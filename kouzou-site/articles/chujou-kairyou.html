@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>柱状改良とは？支持力の計算方法と改良率の求め方【無料Excel】｜構造設計ナビ</title>
+<meta name="description" content="柱状改良（ちゅうじょうかいりょう）は、セメント系固化材で地盤を円柱状に固める地盤改良工法です。この記事では工法の説明にとどまらず、許容支持力度を実際にどう計算するかを解説します。複合地盤としての qa1 と改良体単独としての qa2 を比べて小さいほうを採る考え方、改良率apによる改良体の鉛直応力度の照査、2m×24mの設備基礎を改良体20本で支える計算例まで、現役の構造設計一級建築士が図解で説明。支持力計算Excelを無料ダウンロードできます。">
+<meta property="og:title" content="柱状改良とは？支持力の計算方法と改良率の求め方【無料Excel】｜構造設計ナビ">
+<meta property="og:description" content="柱状改良の許容支持力度を複合地盤qa1と改良体単独qa2の両面から計算する方法を解説。改良率apの意味と計算例つき。支持力計算Excelを無料配布。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/chujou-kairyou.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-chujou-kairyou.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-chujou-kairyou.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/chujou-kairyou.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "柱状改良とは？支持力の計算方法と改良率の求め方",
+   "description": "柱状改良の許容支持力度を複合地盤qa1と改良体単独qa2の両面から計算する方法を解説。改良率apの意味と計算例つき。支持力計算Excelを無料配布。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/chujou-kairyou.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/chujou-kairyou.html",
+   "datePublished": "2026-12-01",
+   "dateModified": "2026-12-01",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-chujou-kairyou.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "基礎構造",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso-kouzou"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "N値と支持層とは？ボーリング調査（標準貫入試験）の読み方",
+     "item": "https://www.kouzou-navi.com/articles/chujou-kairyou.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "柱状改良の支持力は何で決まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "「複合地盤としての支持力」と「改良体1本ずつの支持力」の2つを計算し、小さいほうを採用します。前者は改良体と周囲の地盤をひとかたまりのブロックとみなす見方、後者は改良体を杭のように1本ずつ数える見方です。地盤条件によってどちらが効くかが変わるため、両方を計算しないと安全側かどうか判断できません。"}},
+ {"@type": "Question", "name": "柱状改良と杭基礎はどう違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "もっとも大きな違いは、基礎と一体化しているかどうかです。杭は鉄筋などで基礎と緊結されますが、柱状改良の改良体は基礎の下に置かれているだけで、引き抜きや水平力には期待できません。したがって液状化が懸念される地盤や、引き抜き力が生じる建物では、柱状改良ではなく杭基礎を検討します。"}},
+ {"@type": "Question", "name": "改良率（置換率）とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "基礎の底面積に対して、改良体の断面積が占める割合です。ap＝n·Ap／Af で求めます（n：本数、Ap：改良体1本の断面積、Af：基礎面積）。建物の荷重は地盤より硬い改良体に集中するため、改良体が受ける応力度は接地圧σeの1／ap倍になります。改良率が小さいほど改良体1本への負担が重くなります。"}},
+ {"@type": "Question", "name": "柱状改良はどのくらいの深さまで対応できますか？", "acceptedAnswer": {"@type": "Answer", "text": "一般的な施工機械では8〜10m程度が目安です。それより深い位置に支持層がある場合は、鋼管杭などの杭基礎とコストを比較して判断します。ただし深さの上限は施工機械や敷地条件によって変わるため、施工会社への確認が必要です。"}},
+ {"@type": "Question", "name": "改良体が支持層に届かない場合はどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "周囲の地盤との摩擦力だけで支える「摩擦杭」に近い考え方になります。先端支持力が期待できないぶん支持力は小さくなり、沈下量の検討がより重要になります。設計上の扱いは採用する指針によって異なるため、支持層到達を前提とするかどうかを設計方針として明確にしておく必要があります。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso-kouzou">基礎構造</a> › 柱状改良と支持力計算</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">基礎構造</span>
+        <span>公開日：2026年12月1日</span>
+        <span>更新日：2026年12月1日</span>
+      </div>
+      <h1>柱状改良とは？支持力の計算方法と改良率の求め方【無料Excel】</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-n-chi.jpg" alt="柱状改良とは？支持力の計算方法と改良率の求め方【無料Excel】" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>柱状改良</strong>（ちゅうじょうかいりょう）は、セメント系固化材で地盤を円柱状に固める地盤改良工法です。工法そのものの説明は各所で見かけますが、<strong>支持力を実際にどう計算するのか</strong>まで踏み込んだ解説はあまりありません。この記事では、許容支持力度を「複合地盤として見る計算」と「改良体1本ずつとして見る計算」の両面から求め、<strong>なぜ小さいほうを採るのか</strong>、改良率a<sub>p</sub>が何を意味するのかを、実際の検討例の数値を追いながら解説します。記事末では<strong>支持力計算Excel</strong>を無料配布しています。</p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>許容支持力度は <strong>q<sub>a</sub>＝min(q<sub>a1</sub>, q<sub>a2</sub>)</strong>。複合地盤と改良体単独の<strong>両方</strong>を計算して小さいほうを採る。</li>
+          <li>計算例では q<sub>a1</sub>＝324.8 に対し q<sub>a2</sub>＝65.4 と<strong>5倍近い差</strong>。片方だけでは危険側になる。</li>
+          <li>支持力が足りても終わりではない。<strong>改良率 a<sub>p</sub></strong> から改良体自身の応力度を照査する。</li>
+          <li>改良体は<strong>基礎と一体化していない</strong>。液状化が懸念される地盤では杭基礎を選ぶ。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#toha">柱状改良とは</a></li>
+          <li><a href="#futatsu">支持力は「2つの見方」で決まる</a></li>
+          <li><a href="#qa1">① 複合地盤としての許容支持力度</a></li>
+          <li><a href="#qa2">② 改良体単独としての許容支持力度</a></li>
+          <li><a href="#ap">改良率と改良体の鉛直応力度</a></li>
+          <li><a href="#rei">計算例：2m×24mの設備基礎</a></li>
+          <li><a href="#sekou">施工の流れ</a></li>
+          <li><a href="#ekijouka">液状化が懸念される地盤では杭基礎を</a></li>
+          <li><a href="#excel">支持力計算Excelの無料ダウンロード</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="toha">柱状改良とは</h2>
+      <p><strong>柱状改良</strong>（ちゅうじょうかいりょう）は、セメント系固化材を水と混ぜたスラリーを地盤に注入し、撹拌しながら<strong>円柱状の改良体</strong>をつくる地盤改良工法です。軟弱な地盤の一部を、硬い柱に置き換えるものと考えてください。</p>
+      <p>地盤改良の工法は、<strong>支持層がどの深さにあるか</strong>で選び分けます。柱状改良は、表層改良では届かず、杭基礎を使うほどでもない——その中間を受け持ちます。</p>
+      <figure class="article-fig">
+        <img src="../assets/chujou-kairyou-fig1.webp" alt="支持層の深さによる工法の違い（表層改良・柱状改良・杭基礎の比較模式図）" width="1536" height="1024" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption>支持層が浅ければ表層改良、やや深ければ柱状改良、深ければ杭基礎。深さが工法選定の第一の判断軸になる。</figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>工法</th><th>支持層の深さ</th><th>改良のしかた</th></tr>
+        <tr><td>表層改良</td><td>浅い（おおむね2m以内）</td><td>浅い地盤を面状に固める</td></tr>
+        <tr><td><strong>柱状改良</strong></td><td><strong>やや深い（8〜10m程度まで）</strong></td><td>地盤を柱状に固める</td></tr>
+        <tr><td><a href="kiso-kouzou.html">杭基礎</a></td><td>深い</td><td>杭で深い支持層に荷重を伝える</td></tr>
+      </table>
+      <p>深さの目安は施工機械によって変わります。8〜10mを超える位置に支持層がある場合は、鋼管杭などとコストを比較して判断することになります。</p>
+
+      <h2 id="futatsu">支持力は「2つの見方」で決まる</h2>
+      <p>ここからが本題です。柱状改良の許容支持力度は、<strong>性格のまったく違う2つの計算を行い、小さいほうを採用</strong>します。この構造を理解していないと、出てきた数字が何を意味するのか読めません。</p>
+      <div class="formula">
+        q<sub>a</sub> ＝ min ( q<sub>a1</sub>, q<sub>a2</sub> )
+        <span class="note">q<sub>a1</sub>：複合地盤としての許容支持力度／q<sub>a2</sub>：改良体単独としての許容支持力度</span>
+      </div>
+      <table class="data">
+        <tr><th></th><th>① 複合地盤 q<sub>a1</sub></th><th>② 改良体単独 q<sub>a2</sub></th></tr>
+        <tr><td>見方</td><td>改良体と周囲の地盤を<strong>ひとかたまりのブロック</strong>とみなす</td><td>改良体を<strong>杭のように1本ずつ</strong>数える</td></tr>
+        <tr><td>支えるもの</td><td>ブロック底面の地盤＋側面の摩擦</td><td>各改良体の先端支持力＋周面摩擦力</td></tr>
+        <tr><td>効きやすい条件</td><td>改良体の本数が少ない／間隔が広い</td><td>改良体の本数が多い／ブロックが大きい</td></tr>
+        <tr><td>破壊のイメージ</td><td>改良体ごと地盤が沈む</td><td>改良体が地盤の中へ突き抜ける</td></tr>
+      </table>
+      <p>同じ地盤でも、どちらが小さくなるかは本数と基礎の大きさで入れ替わります。<strong>片方だけ計算して満足してはいけない</strong>というのが、この工法の設計で最初に押さえるべき点です。</p>
+
+      <h2 id="qa1">① 複合地盤としての許容支持力度 q<sub>a1</sub></h2>
+      <p>改良体の集合体を1つの大きな基礎とみなし、その底面が支える力を計算します。</p>
+      <div class="formula">
+        q<sub>a1</sub> ＝ (1／F<sub>s</sub>) { q<sub>d</sub>·A<sub>b</sub> ＋ Σ(τ<sub>di</sub>·h<sub>i</sub>)·L<sub>s</sub> } ／ A<sub>f</sub>
+        <span class="note">F<sub>s</sub>：安全率（長期3）／q<sub>d</sub>：下部地盤の極限鉛直支持力度／A<sub>b</sub>：改良ブロックの底面積<br>τ<sub>di</sub>：側面の摩擦／L<sub>s</sub>：ブロック周長／A<sub>f</sub>：基礎の面積</span>
+      </div>
+      <p>q<sub>d</sub> は、支持力係数を使った一般的な極限支持力の式で求めます。</p>
+      <div class="formula">
+        q<sub>d</sub> ＝ i<sub>c</sub>·α·c·N<sub>c</sub> ＋ i<sub>γ</sub>·β·γ<sub>1</sub>·B<sub>b</sub>·η·N<sub>γ</sub> ＋ i<sub>q</sub>·γ<sub>2</sub>·D<sub>f</sub>·N<sub>q</sub>
+        <span class="note">左から順に「粘着力の項」「基礎幅の項（寸法効果）」「根入れの項（根入効果）」</span>
+      </div>
+      <p>砂質土なら粘着力c＝0なので第1項は消え、粘性土なら第2項の寄与が小さくなります。<strong>土質によってどの項が効くかが変わる</strong>ため、入力する土質の選択を間違えると結果が大きくずれます。</p>
+
+      <h2 id="qa2">② 改良体単独としての許容支持力度 q<sub>a2</sub></h2>
+      <p>今度は改良体を杭と同じように扱い、1本あたりの耐力に本数を掛けます。</p>
+      <div class="formula">
+        q<sub>a2</sub> ＝ (1／F<sub>s</sub>)·(n·R<sub>u</sub>) ／ A<sub>f</sub>
+        <span class="note">n：改良体の本数／R<sub>u</sub>：改良体1本の極限支持力</span>
+      </div>
+      <p>改良体1本の極限支持力は、先端で支える力と側面の摩擦で支える力の和です。この図が、改良体1本に働く力を表しています。</p>
+      <figure class="article-fig">
+        <img src="../assets/chujou-kairyou-fig5.webp" alt="改良体1本に働く力（先端支持力と周面摩擦力）の模式図" width="2000" height="1125" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption>改良体を下から支えるのは、先端で受ける力（先端支持力）と、側面が地盤とこすれて受ける力（周面摩擦力）の2つ。杭とまったく同じ考え方。</figcaption>
+      </figure>
+      <p>先端支持力は土質によって式が変わります。</p>
+      <div class="formula">
+        砂質土　R<sub>pu</sub> ＝ 75·N·A<sub>p</sub>　　　粘性土　R<sub>pu</sub> ＝ 6·c·A<sub>p</sub>
+        <span class="note">N：先端の<a href="n-chi.html">N値</a>／c：粘着力／A<sub>p</sub>：改良体1本の断面積</span>
+      </div>
+      <div class="point-box">
+        <span class="label">支持層に届いていることが前提</span>
+        <p>先端支持力の式は、改良体の先端が<strong>支持層に達している</strong>ことを前提としています。届いていない場合は先端支持力が期待できず、周面摩擦だけで支える「摩擦杭」に近い扱いになります。設計方針として<strong>支持層到達を前提とするかどうか</strong>を最初に決めておかないと、計算の意味が変わってしまいます。</p>
+      </div>
+
+      <h2 id="ap">改良率 a<sub>p</sub> と改良体の鉛直応力度</h2>
+      <p>支持力の判定を通っても、まだ終わりではありません。<strong>改良体そのものが潰れないか</strong>を確認する必要があります。</p>
+      <p>建物の荷重は基礎の底面に一様にかかりますが、その下には硬い改良体と軟らかい地盤が混在しています。<strong>荷重は硬いほうに集中する</strong>ので、改良体が受ける応力度は接地圧より大きくなります。</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 740 330" role="img" aria-label="基礎底面積に対する改良体断面積の割合（改良率）と、改良体に荷重が集中するしくみの図">
+          <title>改良率と改良体への応力集中</title>
+          <rect x="0" y="0" width="740" height="330" fill="#ffffff"/>
+          <text x="175" y="26" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a3a5c">基礎を下から見る（平面）</text>
+          <text x="545" y="26" text-anchor="middle" font-size="15" font-weight="bold" fill="#c0392b">荷重は改良体に集中する</text>
+          <g transform="translate(55,46)">
+            <rect x="0" y="0" width="240" height="180" fill="#eef1f4" stroke="#1a3a5c" stroke-width="2.5"/>
+            <g fill="#9fc0dd" stroke="#1a3a5c" stroke-width="1.6">
+              <circle cx="40" cy="36" r="21"/><circle cx="120" cy="36" r="21"/><circle cx="200" cy="36" r="21"/>
+              <circle cx="40" cy="90" r="21"/><circle cx="120" cy="90" r="21"/><circle cx="200" cy="90" r="21"/>
+              <circle cx="40" cy="144" r="21"/><circle cx="120" cy="144" r="21"/><circle cx="200" cy="144" r="21"/>
+            </g>
+            <text x="120" y="204" text-anchor="middle" font-size="12.5" fill="#1a3a5c">● 改良体（断面積 A<tspan font-size="9" dy="3">p</tspan><tspan dy="-3"> × n本）</tspan></text>
+            <text x="120" y="222" text-anchor="middle" font-size="12.5" fill="#666">□ 基礎（面積 A<tspan font-size="9" dy="3">f</tspan><tspan dy="-3">）</tspan></text>
+          </g>
+          <rect x="350" y="52" width="340" height="52" rx="7" fill="#f4f7fa" stroke="#9fc0dd"/>
+          <text x="520" y="74" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1a3a5c">改良率　a<tspan font-size="10" dy="3">p</tspan><tspan dy="-3"> ＝ n·A</tspan><tspan font-size="10" dy="3">p</tspan><tspan dy="-3"> ／ A</tspan><tspan font-size="10" dy="3">f</tspan></text>
+          <text x="520" y="94" text-anchor="middle" font-size="12" fill="#666">基礎の面積に対する改良体の断面積の割合</text>
+          <g transform="translate(380,126)">
+            <g stroke="#e8843c" stroke-width="3">
+              <line x1="10" y1="0" x2="10" y2="26"/><line x1="60" y1="0" x2="60" y2="26"/>
+              <line x1="110" y1="0" x2="110" y2="26"/><line x1="160" y1="0" x2="160" y2="26"/>
+              <line x1="210" y1="0" x2="210" y2="26"/><line x1="260" y1="0" x2="260" y2="26"/>
+            </g>
+            <text x="286" y="20" font-size="12" fill="#e8843c">接地圧 σe</text>
+            <rect x="0" y="30" width="270" height="16" fill="#9aa8b4"/>
+            <text x="286" y="43" font-size="12" fill="#666">基礎</text>
+            <g>
+              <rect x="30" y="46" width="30" height="74" fill="#9fc0dd" stroke="#1a3a5c" stroke-width="1.5"/>
+              <rect x="120" y="46" width="30" height="74" fill="#9fc0dd" stroke="#1a3a5c" stroke-width="1.5"/>
+              <rect x="210" y="46" width="30" height="74" fill="#9fc0dd" stroke="#1a3a5c" stroke-width="1.5"/>
+            </g>
+            <g stroke="#c0392b" stroke-width="4">
+              <line x1="45" y1="54" x2="45" y2="112"/><line x1="135" y1="54" x2="135" y2="112"/><line x1="225" y1="54" x2="225" y2="112"/>
+            </g>
+            <text x="286" y="88" font-size="12.5" font-weight="bold" fill="#c0392b">σe／a<tspan font-size="9" dy="3">p</tspan></text>
+            <text x="135" y="140" text-anchor="middle" font-size="12" fill="#666">軟らかい地盤は荷重をほとんど受け持たない</text>
+          </g>
+        </svg>
+        <figcaption>改良率が0.3なら、改良体が受ける応力度は接地圧の約3.3倍。改良率が小さいほど1本あたりの負担が重くなる。</figcaption>
+      </figure>
+      <div class="formula">
+        q<sub>p</sub> ＝ (1／a<sub>p</sub>)·σ<sub>e</sub>　　　a<sub>p</sub> ＝ n·A<sub>p</sub> ／ A<sub>f</sub>
+        <span class="note">この q<sub>p</sub> が、改良体の設計基準強度以下であることを確認する</span>
+      </div>
+
+      <h2 id="rei">計算例：2m×24mの設備基礎</h2>
+      <p>配布Excelに入っている実際の検討例を、そのまま追いかけます。</p>
+      <table class="data">
+        <tr><th>項目</th><th>値</th></tr>
+        <tr><td>基礎</td><td>B＝2.0m × D＝24.0m　→　A<sub>f</sub> ＝ <strong>48.0m²</strong></td></tr>
+        <tr><td>改良体</td><td>φ1.0m × L＝8.6m、<strong>20本</strong></td></tr>
+        <tr><td>地盤</td><td>砂質土、先端N値＝8、平均N値＝8、γ<sub>1</sub>＝7kN/m³</td></tr>
+        <tr><td>接地圧</td><td>長期 σ<sub>e</sub>＝60kN/m²、短期 σ<sub>e</sub>＝100kN/m²</td></tr>
+        <tr><td>安全率</td><td>F<sub>s</sub> ＝ 3（長期）</td></tr>
+      </table>
+      <div class="formula">
+        <strong>地盤定数</strong>　φ ＝ √(20N) ＋ 15 ＝ √160 ＋ 15 ＝ <strong>27.65°</strong><br>
+        　　　　　　E<sub>0</sub> ＝ 700N ＝ <strong>5,600kN/m²</strong><br><br>
+        <strong>① 複合地盤</strong>　q<sub>d</sub> ＝ 0（粘着項）＋ 72.3（寸法効果）＋ 906.6（根入効果）＝ 978.9kN/m²<br>
+        　　　　　　q<sub>a1</sub> ＝ (1/3)×978.9×47.79 ／ 48.0 ＝ <strong>324.8kN/m²</strong><br><br>
+        <strong>② 改良体単独</strong>　A<sub>p</sub> ＝ (1.0/2)²π ＝ 0.7854m²<br>
+        　　　　　　R<sub>pu</sub> ＝ 75×8×0.7854 ＝ 471.2kN／本<br>
+        　　　　　　q<sub>a2</sub> ＝ (1/3)×20×471.2 ／ 48.0 ＝ <strong>65.4kN/m²</strong>
+      </div>
+      <div class="point-box">
+        <span class="label">q<sub>a2</sub> が q<sub>a1</sub> の5分の1</span>
+        <p>この例では、複合地盤の324.8に対して改良体単独は65.4。<strong>5倍近い差がついて、単独の検討が支配しています。</strong>もし複合地盤だけを計算していたら、実際の5倍の支持力があると誤認するところでした。<br>こうなる理由は、基礎が2m×24mと細長く、ブロックとして見たときの底面積が大きいのに対し、改良体が20本しかないからです。<strong>基礎が大きく本数が少ないほど、単独の検討が効いてきます。</strong></p>
+      </div>
+      <div class="formula">
+        <strong>③ 採用値</strong>　q<sub>a</sub> ＝ min(324.8, 65.4) ＝ <strong>65.4kN/m²</strong><br><br>
+        <strong>④ 支持力の判定</strong><br>
+        　長期　σ<sub>e</sub> ＝ 60 ＜ q<sub>a</sub> ＝ 65.4kN/m²　→　<strong>OK</strong>（検定比 0.92）<br>
+        　短期　σ<sub>e</sub> ＝ 100 ＜ 2q<sub>a</sub> ＝ 130.9kN/m²　→　<strong>OK</strong>（検定比 0.76）<br><br>
+        <strong>⑤ 改良率と改良体の応力度</strong><br>
+        　a<sub>p</sub> ＝ 20×0.7854 ／ 48.0 ＝ <strong>0.327</strong><br>
+        　長期　q<sub>p</sub> ＝ 60 ／ 0.327 ＝ <strong>183.3kN/m²</strong><br>
+        　短期　q<sub>p</sub> ＝ 100 ／ 0.327 ＝ <strong>305.6kN/m²</strong>
+      </div>
+      <p>最後の q<sub>p</sub> を、改良体の設計基準強度と比べます。長期で183kN/m²ということは、改良体には<strong>接地圧の約3倍の応力</strong>がかかっている計算です。改良率0.327（＝約1/3）の逆数がそのまま倍率になっています。</p>
+
+      <h2 id="sekou">施工の流れ</h2>
+      <p>計算で決めた改良体を、現場では次の手順でつくります。</p>
+      <figure class="article-fig">
+        <img src="../assets/chujou-kairyou-fig4.webp" alt="柱状改良の施工の流れ（位置決め・掘削撹拌・先端部の撹拌・引上げ撹拌）の断面模式図" width="1774" height="887" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption>撹拌軸を所定位置に合わせ、固化材を注入しながら掘り進み、先端で入念に混ぜてから引き上げる。この一連で改良体が1本できる。</figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>順</th><th>工程</th><th>内容</th></tr>
+        <tr><td>1</td><td>杭心セット</td><td>改良体の中心位置に撹拌軸を合わせる</td></tr>
+        <tr><td>2</td><td>掘進注入撹拌混合</td><td>固化材を注入しながら掘り進み、地盤と混ぜる</td></tr>
+        <tr><td>3</td><td>先端部練返撹拌</td><td>先端部分を繰り返し撹拌する</td></tr>
+        <tr><td>4</td><td>引上撹拌混合</td><td>撹拌しながら引き上げ、改良体を形成する</td></tr>
+      </table>
+      <p>品質を左右するのが<strong>撹拌の程度</strong>です。施工時には固化材の注入添加量（kg/m³）、撹拌回数（回/m）、掘進・引上速度（m/分）、オーガー軸の回転数（回/分）が記録されます。国土交通省の建築基準整備促進事業の報告資料に掲載された試験施工では、オーガー軸の回転数は<strong>掘進時25回/分、引上・練返時35回/分</strong>とされています。</p>
+      <div class="point-box">
+        <span class="label">なぜ先端部を繰り返し混ぜるのか</span>
+        <p>手順3で先端を念入りに撹拌するのは、<strong>先端支持力がこの部分の品質で決まる</strong>からです。計算では R<sub>pu</sub>＝75N·A<sub>p</sub> として先端の支持力を見込んでいますが、先端のセメントが十分に混ざっていなければ、この前提が崩れます。計算書どおりの性能が出るかどうかは、この工程にかかっています。</p>
+      </div>
+
+      <h2 id="ekijouka">液状化が懸念される地盤では杭基礎を</h2>
+      <p>柱状改良には、設計上はっきりした限界があります。<strong>改良体は基礎と一体化していません。</strong>基礎の下に置かれているだけです。</p>
+      <table class="data">
+        <tr><th></th><th>柱状改良</th><th>杭基礎</th></tr>
+        <tr><td>基礎との関係</td><td>載っているだけ（<strong>非一体</strong>）</td><td>鉄筋等で緊結（<strong>一体</strong>）</td></tr>
+        <tr><td>引き抜き力</td><td>期待できない</td><td>設計で考慮できる</td></tr>
+        <tr><td>水平力</td><td>期待できない</td><td>設計で考慮できる</td></tr>
+        <tr><td>液状化時</td><td>基礎と改良体がずれる恐れ</td><td>一体として挙動する</td></tr>
+      </table>
+      <p>液状化が起きると周囲の地盤が支持力を失い、基礎と改良体がずれる可能性があります。<strong>液状化の懸念がある地盤では、柱状改良ではなく杭基礎を選ぶべき</strong>だと考えます。液状化を考慮して適切に設計された杭基礎であれば、柱状改良より高い耐震性が期待できます。</p>
+      <p>同じことは、引き抜き力が生じる建物にも当てはまります。背の高い建物や、ブレースの柱脚で引き抜きが生じる場合は、柱状改良では対応できません。<a href="kiso-taishin.html">基礎構造と耐震性</a>もあわせてご確認ください。</p>
+
+      <h2 id="excel">柱状改良 支持力計算Excelの無料ダウンロード</h2>
+      <div class="cta-box">
+        <span class="cta-label">無料ダウンロード</span>
+        <h3>柱状改良の支持力検討 Excel</h3>
+        <p>本記事の計算をそのまま実装したExcelです。基礎寸法・改良体の径と長さ・本数・土質・N値・接地圧を入力すると、<strong>内部摩擦角φ、支持力係数N<sub>c</sub>・N<sub>γ</sub>、複合地盤の許容支持力度q<sub>a1</sub>、改良体単独の許容支持力度q<sub>a2</sub>、採用値q<sub>a</sub>、長期短期の判定、改良率a<sub>p</sub>、改良体の鉛直応力度</strong>までを自動計算します。土質（砂／粘土）を切り替えると、粘着項と寸法効果の扱いが自動で入れ替わります。</p>
+        <div class="cta-actions">
+          <a class="cta-btn" href="../assets/chujou-kairyou-shijiryoku.xlsx" download>📥 柱状改良 支持力計算Excelをダウンロード（無料）</a>
+        </div>
+        <p class="cta-note">※ Microsoft Excel（.xlsx）。計算結果は設計者ご自身の責任でご確認のうえご使用ください。</p>
+        <p class="cta-note">📂 <a href="../downloads.html">その他の無料Excel一覧はこちら ›</a></p>
+      </div>
+
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>本記事とExcelは、柱状改良の支持力計算の考え方を理解するための解説資料です。支持力係数、安全率、先端支持力の係数（砂75N・粘土6c）、改良体の設計基準強度の扱いは、採用する指針によって規定が異なります。実際の設計にあたっては、日本建築センター「建築物のための改良地盤の設計及び品質管理指針」をはじめとする採用指針の原文で、式・記号の定義・適用条件を必ず確認してください。計算例の数値は特定の条件下のものであり、そのまま他の物件に当てはめることはできません。</p>
+      </div>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 柱状改良の支持力は何で決まりますか？</h3>
+      <p>「複合地盤としての支持力」と「改良体1本ずつの支持力」の2つを計算し、<strong>小さいほうを採用</strong>します。前者は改良体と周囲の地盤をひとかたまりのブロックとみなす見方、後者は改良体を杭のように1本ずつ数える見方です。地盤条件によってどちらが効くかが変わるため、両方を計算しないと安全側かどうか判断できません。</p>
+      <h3>Q2. 柱状改良と杭基礎はどう違いますか？</h3>
+      <p>もっとも大きな違いは、基礎と一体化しているかどうかです。杭は鉄筋などで基礎と緊結されますが、柱状改良の改良体は基礎の下に置かれているだけで、引き抜きや水平力には期待できません。したがって液状化が懸念される地盤や、引き抜き力が生じる建物では、柱状改良ではなく杭基礎を検討します。</p>
+      <h3>Q3. 改良率（置換率）とは何ですか？</h3>
+      <p>基礎の底面積に対して、改良体の断面積が占める割合です。ap＝n·Ap／Af で求めます（n：本数、Ap：改良体1本の断面積、Af：基礎面積）。建物の荷重は地盤より硬い改良体に集中するため、改良体が受ける応力度は接地圧σeの1／ap倍になります。改良率が小さいほど改良体1本への負担が重くなります。</p>
+      <h3>Q4. 柱状改良はどのくらいの深さまで対応できますか？</h3>
+      <p>一般的な施工機械では8〜10m程度が目安です。それより深い位置に支持層がある場合は、鋼管杭などの杭基礎とコストを比較して判断します。ただし深さの上限は施工機械や敷地条件によって変わるため、施工会社への確認が必要です。</p>
+      <h3>Q5. 改良体が支持層に届かない場合はどうなりますか？</h3>
+      <p>周囲の地盤との摩擦力だけで支える「摩擦杭」に近い考え方になります。先端支持力が期待できないぶん支持力は小さくなり、沈下量の検討がより重要になります。設計上の扱いは採用する指針によって異なるため、支持層到達を前提とするかどうかを設計方針として明確にしておく必要があります。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li><strong>柱状改良</strong>はセメント系固化材で地盤を円柱状に固める工法。支持層が8〜10m程度までのときに選ばれる。</li>
+        <li>許容支持力度は <strong>q<sub>a</sub>＝min(q<sub>a1</sub>, q<sub>a2</sub>)</strong>。複合地盤（ブロックとみなす）と改良体単独（杭とみなす）の<strong>両方を計算し、小さいほうを採る</strong>。</li>
+        <li>計算例では q<sub>a1</sub>＝324.8 に対し q<sub>a2</sub>＝65.4。<strong>基礎が大きく本数が少ないほど単独の検討が支配する。</strong></li>
+        <li>支持力の判定を通っても終わりではない。<strong>改良率 a<sub>p</sub>＝n·A<sub>p</sub>／A<sub>f</sub></strong> から、改良体自身の応力度 q<sub>p</sub>＝σ<sub>e</sub>／a<sub>p</sub> を照査する。</li>
+        <li>改良体は<strong>基礎と一体化していない</strong>。液状化の懸念や引き抜き力が生じる場合は杭基礎を選ぶ。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <p>基礎形式の選び方は「<a href="kiso-kouzou.html">基礎構造とは？</a>」、支持層の判断は「<a href="n-chi.html">N値と支持層</a>」、基礎の種類は「<a href="chokusetsu-kiso.html">べた基礎・布基礎・独立基礎</a>」、耐震性との関係は「<a href="kiso-taishin.html">基礎構造と耐震性</a>」、偏心基礎の検討は「<a href="strut-tie.html">ストラット・タイモデル</a>」をどうぞ。</p>
+      </div>
+
+      <div class="note-box">
+        <span class="label">参考資料</span>
+        <p>国土交通省「平成31年度 建築基準整備促進事業報告会」／一般社団法人建築性能基準推進協会「地震時における高強度改良地盤の応力評価法の合理化に関する検討」<br>
+        一般財団法人日本建築総合試験所「わかりやすい試験シリーズ 土−15 改良土の一軸圧縮試験」<br>
+        一般財団法人日本建築センター「建築物のための改良地盤の設計及び品質管理指針」</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>基礎構造の記事</h4>
+        <ul>
+          <li><a href="kiso-kouzou.html">基礎構造とは？直接基礎と杭基礎の違い</a></li>
+          <li><a href="chokusetsu-kiso.html">基礎とは？べた・布・独立基礎の種類</a></li>
+          <li><a href="kiso-taishin.html">基礎構造と耐震性｜設計との関係</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
