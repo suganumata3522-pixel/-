@@ -15,7 +15,8 @@
     <span class="price-notes">
       {%- if sort != 'price' %}<span class="tag">商品 ¥{{ item.price | yen }}</span>{% endif -%}
       <span class="tag{% if item.shipping_fee %} tag-ship{% endif %}">{{ shipping_text(item, rules) }}</span>
-      {%- if item.total_points %}<span class="tag tag-point">−{{ item.total_points | yen }}pt</span>{% endif -%}
+      {%- if item.total_points %}<span class="tag tag-point" title="{% for l in item.point_lines if l.points %}{{ l.label }} {{ l.points | yen }}pt{% if l.limited %}(期間限定){% endif %}{% if not loop.last %} / {% endif %}{% endfor %}">−{{ item.total_points | yen }}pt</span>{% endif -%}
+      {%- if item.missed_points %}<span class="tag tag-entry">エントリーで+{{ item.missed_points | yen }}pt</span>{% endif -%}
     </span>
   </div>
 {%- endmacro %}
@@ -30,15 +31,26 @@
       {%- elif item.shipping_estimated and item.shipping_kind != 'unknown' %}¥0<small>目安（¥{{ rules.free_line | yen }}以上で送料無料）</small>
       {%- else %}{{ shipping_text(item, rules) }}{% endif -%}
     </dd>
-    <dt>ポイント</dt>
-    <dd>
-      {%- if item.total_points %}−{{ item.total_points | yen }}pt
-        {%- if item.bonus_points %}<small>（うち上乗せ設定分 {{ item.bonus_points | yen }}pt）</small>{% endif -%}
-      {%- else %}なし{% endif -%}
-    </dd>
     <dt class="total">送料込みの支払額</dt><dd class="total">¥{{ item.total_price | yen }}</dd>
+    {% for line in item.point_lines %}
+      <dt class="pt">{{ line.label }}{% if line.limited %}<span class="tag tag-limited">期間限定</span>{% endif %}</dt>
+      <dd>{% if line.points %}−{{ line.points | yen }}pt{% else %}0pt{% endif %}{% if line.note %}<small>{{ line.note }}</small>{% endif %}</dd>
+    {% else %}
+      <dt class="pt">ポイント</dt><dd>なし</dd>
+    {% endfor %}
+    {% if item.limited_points and item.limited_value < 100 %}
+      <dt class="pt">期間限定ポイントの換算</dt>
+      <dd>{{ item.limited_points | yen }}pt × {{ item.limited_value }}%<small>＝ {{ (item.limited_points * item.limited_value // 100) | yen }}円分として計算</small></dd>
+    {% endif %}
     <dt class="total">実質価格</dt><dd class="total total-strong">¥{{ item.effective_price | yen }}</dd>
   </dl>
+  {% if item.missed_lines %}
+    <p class="missed">
+      <strong>エントリーするとさらにお得：</strong>
+      {% for line in item.missed_lines %}「{{ line.label }}」+{{ line.points | yen }}pt{% if line.note %}（{{ line.note }}）{% endif %}{% if not loop.last %}、{% endif %}{% endfor %}
+      → 実質 ¥{{ item.effective_if_entered | yen }}
+    </p>
+  {% endif %}
 {%- endmacro %}
 
 {% block content %}
@@ -190,8 +202,13 @@
         <strong>計算のしかた：</strong>
         送料別の商品には送料の目安 <strong>¥{{ result.rules.shipping_estimate | yen }}</strong> を足しています。
         条件付き送料無料の商品と楽天の送料別の商品（3,980円以上送料無料の店舗が大半のため）は、¥{{ result.rules.free_line | yen }} 以上なら送料0円として計算します。
-        ポイントは各サイトの通常ポイント＋ショップのポイントアップ{% if result.rules.extra_point_rates.rakuten or result.rules.extra_point_rates.yahoo %}＋設定した上乗せ分{% endif %}の目安です（税抜価格に対して計算）。
-        <a href="{{ url_for('settings_page') }}">送料の目安・上乗せポイントを設定で変える</a>
+        ポイントは各サイトの通常ポイント＋ショップのポイントアップ＋登録したキャンペーンのうち今日の条件に合うものです（税抜価格に対して計算し、キャンペーンの上限で頭打ち）。
+        {% if result.rules.limited_value < 100 %}期間限定ポイントは {{ result.rules.limited_value }}% の価値として数えています。{% endif %}
+        {% set active = result.rules.active_campaigns() %}
+        {% if active %}<br>今日（{{ result.rules.today.month }}/{{ result.rules.today.day }}）有効なキャンペーン：
+          {% for c in active %}<span class="tag tag-campaign">{{ c.name }}{% if c.entry == 'todo' %}（未エントリー）{% endif %}</span>{% endfor %}
+        {% endif %}
+        <a href="{{ url_for('settings_page') }}#campaigns">送料の目安・キャンペーンを設定で変える</a>
       </p>
       <ol class="results">
         {% for item in result.items %}

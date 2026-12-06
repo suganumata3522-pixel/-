@@ -6,6 +6,9 @@ from urllib.parse import urlsplit
 from flask import Flask, abort, flash, jsonify, redirect, render_template, request, url_for
 
 from . import config
+from .campaigns import (CAMPAIGN_SITES, ENTRY_LABELS, Campaign, load_campaigns,
+                        parse_days)
+from .check import check_connections
 from .models import SHIP_FREE, SHIP_INCLUDED, SHIP_UNKNOWN, Item
 from .search import SORTS, PriceRules, SearchOptions, build_sources, clear_cache, run_search, to_int
 from .sites import SITE_BY_KEY, SITES
@@ -53,6 +56,31 @@ def options_from_args(args, settings: dict) -> SearchOptions:
         cheapest_first=args.get("mode") == "cheap",
         sort=args.get("sort", "effective"),
     )
+
+
+CAMPAIGN_FIELDS = ("name", "site", "rate", "cap", "entry", "point_type", "start", "end", "days", "min_price")
+
+
+def campaigns_from_form(form) -> tuple[list[dict], list[str]]:
+    """設定画面のキャンペーン欄(c0_name, c0_rate, ...)を読み取る。戻り値: (一覧, 注意メッセージ)。"""
+    campaigns, warnings = [], []
+    count = to_int(form.get("campaign_count"), 0)
+    for i in range(min(count, 100)):
+        row = {f: (form.get(f"c{i}_{f}") or "").strip() for f in CAMPAIGN_FIELDS}
+        if form.get(f"c{i}_delete") == "1" or not (row["name"] or row["rate"]):
+            continue
+        label = row["name"] or f"{i + 1}件目"
+        campaign = Campaign.from_dict({**row, "enabled": form.get(f"c{i}_enabled") == "1"})
+        if campaign.rate <= 0:
+            warnings.append(f"キャンペーン「{label}」: 上乗せ率(%)を入れてください（保存はしましたが計算には使いません）。")
+        _, _, invalid = parse_days(row["days"])
+        if invalid:
+            warnings.append(f"キャンペーン「{label}」: 対象日の「{'・'.join(invalid)}」は読み取れませんでした。"
+                            "「5と0のつく日」「5,10,15」「日」(曜日)のように入れてください。")
+        if campaign.start and campaign.end and campaign.start > campaign.end:
+            warnings.append(f"キャンペーン「{label}」: 開始日が終了日より後になっています。")
+        campaigns.append(campaign.to_dict())
+    return campaigns, warnings
 
 
 def create_app(test_config: dict | None = None) -> Flask:
@@ -112,12 +140,29 @@ def create_app(test_config: dict | None = None) -> Flask:
             values = {key: request.form[key] for key in config.DEFAULTS if key in request.form}
             if "rakuten_allowed_site" in values and not values["rakuten_allowed_site"].strip():
                 values["rakuten_allowed_site"] = config.DEFAULTS["rakuten_allowed_site"]
+            if "campaign_count" in request.form:
+                values["campaigns"], warnings = campaigns_from_form(request.form)
+                for message in warnings:
+                    flash(message, "warn")
             config.save(values)
             clear_cache()
             flash("設定を保存しました。", "ok")
             return redirect(url_for("settings_page"))
+        return render_settings()
+
+    @app.post("/settings/test")
+    def settings_test():
+        if not same_origin():
+            abort(403)
+        return render_settings(test_results=check_connections(config.load()))
+
+    def render_settings(test_results=None):
         settings = config.load()
-        sources = build_sources(settings)
-        return render_template("settings.html", settings=settings, sources=sources)
+        campaigns = load_campaigns(settings.get("campaigns"))
+        rules = PriceRules.from_settings(settings)
+        return render_template("settings.html", settings=settings, sources=build_sources(settings),
+                               campaigns=campaigns, active=rules.active_campaigns(), today=rules.today,
+                               test_results=test_results, CAMPAIGN_SITES=CAMPAIGN_SITES,
+                               ENTRY_LABELS=ENTRY_LABELS)
 
     return app

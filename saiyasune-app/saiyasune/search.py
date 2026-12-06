@@ -5,6 +5,7 @@ APIのないフリマサイトは「安い順」で開くリンクとして返�
 """
 from __future__ import annotations
 
+import datetime as dt
 import logging
 import re
 import threading
@@ -15,11 +16,12 @@ from concurrent.futures import TimeoutError as FutureTimeout
 from dataclasses import dataclass, field, replace
 from typing import Optional
 
+from .campaigns import ENTRY_TODO, Campaign, load_campaigns
 from .models import (SHIP_CONDITIONAL, SHIP_EXTRA, SHIP_FREE, SHIP_INCLUDED,
-                     Item)
+                     Item, PointLine)
 from .sites import SITES, Site
 from .sources import (DemoSource, KeepaSource, RakutenSource, SourceError,
-                      SPAPISource, YahooSource, points_excluding_tax)
+                      SPAPISource, YahooSource)
 
 log = logging.getLogger(__name__)
 
@@ -58,13 +60,6 @@ def to_int(value, default: int = 0) -> int:
         return default
 
 
-def to_float(value, default: float = 0.0) -> float:
-    try:
-        return max(float(str(value).replace("%", "").strip()), 0.0)
-    except (TypeError, ValueError):
-        return default
-
-
 SORTS = {
     "effective": "送料・ポイント込みの実質価格",
     "total": "送料込みの支払額",
@@ -78,18 +73,49 @@ class PriceRules:
 
     shipping_estimate: int = 800      # 送料別の商品に足す送料の目安
     free_line: int = 3980             # この金額以上は条件付き送料無料を0円とみなす
-    extra_point_rates: dict = field(default_factory=dict)  # サイト → 上乗せポイント率(%)
+    limited_value: int = 100          # 期間限定ポイントを何%の価値として数えるか
+    shop_limited: dict = field(default_factory=lambda: {"rakuten": True, "yahoo": True})
+    campaigns: list = field(default_factory=list)   # [Campaign]
+    today: dt.date = field(default_factory=dt.date.today)
 
     @classmethod
-    def from_settings(cls, settings: dict) -> "PriceRules":
+    def from_settings(cls, settings: dict, today: dt.date | None = None) -> "PriceRules":
         return cls(
             shipping_estimate=to_int(settings.get("shipping_estimate"), 800),
             free_line=to_int(settings.get("free_shipping_line"), 3980),
-            extra_point_rates={
-                "rakuten": to_float(settings.get("rakuten_extra_point_rate")),
-                "yahoo": to_float(settings.get("yahoo_extra_point_rate")),
+            limited_value=min(to_int(settings.get("limited_point_value"), 100), 100),
+            shop_limited={
+                "rakuten": settings.get("rakuten_shop_points_limited", "1") != "0",
+                "yahoo": settings.get("yahoo_shop_points_limited", "1") != "0",
             },
+            campaigns=load_campaigns(settings.get("campaigns")),
+            today=today or dt.date.today(),
         )
+
+    def active_campaigns(self) -> list[Campaign]:
+        """今日の条件(期間・対象日)に合うキャンペーン。"""
+        return [c for c in self.campaigns if c.active_on(self.today)]
+
+    def point_lines(self, item: Item) -> tuple[list[PointLine], list[PointLine]]:
+        """(付くポイントの内訳, 未エントリーで付かないキャンペーン)。"""
+        lines = []
+        if item.points:
+            lines.append(PointLine("通常ポイント", item.points))
+        if item.shop_points:
+            lines.append(PointLine("ショップのポイントアップ", item.shop_points,
+                                   self.shop_limited.get(item.site, True), item.shop_point_note))
+        elif item.shop_point_note:   # まだ始まっていないポイントアップの予告
+            lines.append(PointLine("ショップのポイントアップ", 0, False, item.shop_point_note))
+        missed = []
+        for c in self.campaigns:
+            if not c.applies_to(item.site, item.price, self.today):
+                continue
+            points, capped = c.points_for(item.price)
+            if points <= 0:
+                continue
+            line = PointLine(c.name, points, c.limited, "上限に達しています" if capped else "")
+            (missed if c.entry == ENTRY_TODO else lines).append(line)
+        return lines, missed
 
     def shipping_fee(self, item: Item) -> tuple[int, bool]:
         """(足す送料, 目安かどうか)。
@@ -113,9 +139,9 @@ class PriceRules:
 
     def apply(self, item: Item) -> Item:
         fee, estimated = self.shipping_fee(item)
-        rate = self.extra_point_rates.get(item.site, 0)
-        bonus = points_excluding_tax(item.price, rate) if rate else 0
-        return replace(item, shipping_fee=fee, shipping_estimated=estimated, bonus_points=bonus)
+        lines, missed = self.point_lines(item)
+        return replace(item, shipping_fee=fee, shipping_estimated=estimated,
+                       point_lines=lines, missed_lines=missed, limited_value=self.limited_value)
 
 
 @dataclass

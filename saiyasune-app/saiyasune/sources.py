@@ -5,6 +5,7 @@ APIキーが1つも設定されていないときは DemoSource で画面の動�
 """
 from __future__ import annotations
 
+import datetime as dt
 import hashlib
 import random
 import threading
@@ -13,6 +14,7 @@ from typing import Iterable
 
 import requests
 
+from .campaigns import points_excluding_tax
 from .models import (SHIP_CONDITIONAL, SHIP_EXTRA, SHIP_FREE, SHIP_INCLUDED,
                      SHIP_UNKNOWN, Item)
 from .sites import SITE_BY_KEY
@@ -25,16 +27,47 @@ class SourceError(Exception):
     """利用者に見せるエラー(原因とヒントを日本語で入れる)。"""
 
 
+def now() -> dt.datetime:
+    """現在時刻(テストで差し替える)。"""
+    return dt.datetime.now()
+
+
+def _datetime(text) -> dt.datetime | None:
+    text = str(text or "").strip()
+    for fmt in ("%Y-%m-%d %H:%M", "%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S"):
+        try:
+            return dt.datetime.strptime(text[:19] if "T" in text else text, fmt)
+        except ValueError:
+            continue
+    return None
+
+
+def _md_hm(t: dt.datetime) -> str:
+    return f"{t.month}/{t.day} {t.hour:02d}:{t.minute:02d}"
+
+
+def rakuten_shop_bonus(price: int, rate: int, start: str, end: str,
+                       current: dt.datetime) -> tuple[int, str]:
+    """楽天のショップ別ポイントアップ(倍率の1倍を超える分)。戻り値: (ポイント, 説明)。
+
+    pointRateStartTime / pointRateEndTime の期間外なら付かない。開始前なら予告を返す。
+    """
+    if rate <= 1:
+        return 0, ""
+    begin, finish = _datetime(start), _datetime(end)
+    if begin and current < begin:
+        return 0, f"ポイント{rate}倍は{_md_hm(begin)}から"
+    if finish and current > finish:
+        return 0, ""
+    note = f"ポイント{rate}倍" + (f"（{_md_hm(finish)}まで）" if finish else "")
+    return points_excluding_tax(price, rate - 1), note
+
+
 def _int(value, default: int = 0) -> int:
     try:
         return int(round(float(value)))
     except (TypeError, ValueError):
         return default
-
-
-def points_excluding_tax(price: int, rate_percent: float) -> int:
-    """税抜価格(税込÷1.1)に対するポイント数。楽天・Yahoo!は税抜価格に付与される。"""
-    return int(price * 100 // 110 * rate_percent // 100)
 
 
 def _json(res: requests.Response, label: str):
@@ -53,9 +86,11 @@ class RakutenSource:
     LABEL = "楽天API"
     # 新バージョン → 旧バージョンの順に試す
     URLS = [
+        "https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20260701",
         "https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20260401",
         "https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20220601",
     ]
+    _working_url = ""  # 一度つながったバージョンを覚えて、次からそれを最初に使う
     HITS = 30  # APIの上限
 
     def __init__(self, app_id: str, access_key: str = "", allowed_site: str = ""):
@@ -96,7 +131,10 @@ class RakutenSource:
                    "User-Agent": "Mozilla/5.0 (saiyasune-app)"}
 
         last_error = ""
-        for url in self.URLS:
+        urls = self.URLS
+        if RakutenSource._working_url:
+            urls = [RakutenSource._working_url] + [u for u in self.URLS if u != RakutenSource._working_url]
+        for url in urls:
             try:
                 res = http.get(url, params=params, headers=headers, timeout=TIMEOUT)
             except requests.RequestException as e:
@@ -107,6 +145,7 @@ class RakutenSource:
             data = _json(res, self.LABEL)
             if res.status_code != 200:
                 raise SourceError(self._error_message(res.status_code, data))
+            RakutenSource._working_url = url
             return self._parse(data)
         raise SourceError(f"{self.LABEL}: {last_error}")
 
@@ -124,6 +163,7 @@ class RakutenSource:
 
     def _parse(self, data) -> list[Item]:
         items = []
+        current = now()
         for wrap in (data.get("Items") or []) if isinstance(data, dict) else []:
             it = wrap.get("Item", wrap) if isinstance(wrap, dict) else {}
             price = _int(it.get("itemPrice"))
@@ -135,6 +175,8 @@ class RakutenSource:
                 first = images[0]
                 image = first.get("imageUrl", "") if isinstance(first, dict) else str(first)
             rate = _int(it.get("pointRate"), 1) or 1  # ポイント倍率(1倍=1%)
+            shop_points, shop_note = rakuten_shop_bonus(
+                price, rate, it.get("pointRateStartTime"), it.get("pointRateEndTime"), current)
             postage = _int(it.get("postageFlag"), -1)  # 0=送料込 / 1=送料別
             items.append(Item(
                 site=self.site,
@@ -145,7 +187,9 @@ class RakutenSource:
                 shop=it.get("shopName", ""),
                 shipping={0: "送料込", 1: "送料別"}.get(postage, ""),
                 shipping_kind={0: SHIP_INCLUDED, 1: SHIP_EXTRA}.get(postage, SHIP_UNKNOWN),
-                points=points_excluding_tax(price, rate),
+                points=points_excluding_tax(price, 1),   # 通常ポイント(1倍)
+                shop_points=shop_points,
+                shop_point_note=shop_note,
             ))
         return items
 
@@ -214,8 +258,8 @@ class YahooSource:
                 shop=(it.get("seller") or {}).get("name", ""),
                 shipping=label,
                 shipping_kind=kind,
-                # 通常ポイント + ストアのポイントアップ分
-                points=_int(point.get("amount")) + _int(point.get("bonusAmount")),
+                points=_int(point.get("amount")),             # 通常ポイント
+                shop_points=_int(point.get("bonusAmount")),   # ストアのポイントアップ分
                 condition={"new": "新品", "used": "中古"}.get(it.get("condition", ""), ""),
             ))
         return items
@@ -498,7 +542,8 @@ class DemoSource:
                 site=self.site, title=f"{keyword} {variant}".strip() + f"(デモ商品{i + 1})",
                 price=price, url=url, shop=f"デモショップ{rng.randint(1, 9)}",
                 shipping=label, shipping_kind=kind,
-                points=0 if self.site == "amazon" else points_excluding_tax(price, rng.choice([1, 1, 2, 5, 10])),
+                points=0 if self.site == "amazon" else points_excluding_tax(price, 1),
+                shop_points=0 if self.site == "amazon" else points_excluding_tax(price, rng.choice([0, 0, 1, 4, 9])),
                 condition="新品", demo=True,
             ))
         for acc in rng.sample(self.ACCESSORIES, 2):

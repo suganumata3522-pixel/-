@@ -2,6 +2,7 @@
 
     python -m pytest tests
 """
+import datetime as dt
 import json
 import os
 import sys
@@ -11,7 +12,8 @@ import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from saiyasune import config, create_app, search, sources  # noqa: E402
+from saiyasune import check, config, create_app, search, sources  # noqa: E402
+from saiyasune.campaigns import Campaign, parse_days  # noqa: E402
 from saiyasune.models import (SHIP_CONDITIONAL, SHIP_EXTRA, SHIP_FREE,  # noqa: E402
                               SHIP_INCLUDED, SHIP_UNKNOWN, Item)
 from saiyasune.search import PriceRules, SearchOptions, keep_item, run_search  # noqa: E402
@@ -58,6 +60,9 @@ def isolated(tmp_path, monkeypatch):
     monkeypatch.setenv("SAIYASUNE_SETTINGS", str(tmp_path / "settings.json"))
     search.clear_cache()
     sources._token_cache.clear()
+    sources.RakutenSource._working_url = ""
+    for key in config.DEFAULTS:
+        monkeypatch.delenv("SAIYASUNE_" + key.upper(), raising=False)
     yield
     search.clear_cache()
 
@@ -92,15 +97,16 @@ def test_rakuten_request_and_parse(monkeypatch):
     items = src.search("ゲーム機", cheapest=True, min_price=100, max_price=50000, exclude=["中古"])
 
     method, url, kwargs = fake.calls[0]
-    assert url.endswith("/IchibaItem/Search/20260401")
+    assert url.endswith("/IchibaItem/Search/20260701")
     params, headers = kwargs["params"], kwargs["headers"]
     assert params["applicationId"] == "app-id" and params["accessKey"] == "pk_test"
     assert params["sort"] == "+itemPrice" and params["NGKeyword"] == "中古"
     assert params["minPrice"] == 100 and params["maxPrice"] == 50000
     assert headers["Origin"] == "https://example.com" and headers["Referer"] == "https://example.com/"
 
-    # ポイントは税抜価格(30000÷1.1=27272円)の10倍(10%)
-    assert items[0].price == 30000 and items[0].points == 2727
+    # ポイントは税抜価格(30000÷1.1=27272円)に対して 通常1倍 + ショップのポイントアップ9倍
+    assert items[0].price == 30000 and items[0].points == 272 and items[0].shop_points == 2454
+    assert items[0].shop_point_note == "ポイント10倍"
     assert items[0].shipping == "送料込" and items[0].shipping_kind == SHIP_INCLUDED
     assert items[0].image.endswith("a.jpg")
     assert items[1].shipping == "送料別" and items[1].shipping_kind == SHIP_EXTRA
@@ -113,12 +119,24 @@ def test_rakuten_free_shipping_only_uses_api_filter(monkeypatch):
     assert fake.calls[0][2]["params"]["postageFlag"] == 1
 
 
-def test_rakuten_falls_back_to_older_version(monkeypatch):
-    def respond(kwargs):
-        return FakeResponse({"Items": []})
-    fake = use_http(monkeypatch, {"20260401": FakeResponse({}, 404), "20220601": respond})
+def test_rakuten_falls_back_to_older_version_and_remembers_it(monkeypatch):
+    fake = use_http(monkeypatch, {"20260701": FakeResponse({}, 404), "20260401": FakeResponse({}, 404),
+                                  "20220601": FakeResponse({"Items": []})})
     assert sources.RakutenSource("id").search("x") == []
-    assert len(fake.calls) == 2
+    assert len(fake.calls) == 3
+    sources.RakutenSource("id").search("y")       # 2回目は つながったバージョンから使う
+    assert len(fake.calls) == 4 and fake.calls[3][1].endswith("20220601")
+
+
+@pytest.mark.parametrize("start, end, current, expected", [
+    ("", "", "2026-12-06 12:00", (2454, "ポイント10倍")),
+    ("2026-12-04 20:00", "2026-12-11 01:59", "2026-12-06 12:00", (2454, "ポイント10倍（12/11 01:59まで）")),
+    ("2026-12-10 20:00", "2026-12-16 01:59", "2026-12-06 12:00", (0, "ポイント10倍は12/10 20:00から")),
+    ("2026-11-01 00:00", "2026-11-30 23:59", "2026-12-06 12:00", (0, "")),
+])
+def test_rakuten_shop_point_up_period(start, end, current, expected):
+    now = dt.datetime.strptime(current, "%Y-%m-%d %H:%M")
+    assert sources.rakuten_shop_bonus(30000, 10, start, end, now) == expected
 
 
 def test_rakuten_error_has_hint(monkeypatch):
@@ -152,7 +170,8 @@ def test_yahoo_shipping_codes(shipping, expected):
 def test_yahoo_points_include_store_bonus(monkeypatch):
     payload = {"hits": [{"name": "x", "price": 11000, "url": "https://a", "point": {"amount": 100, "bonusAmount": 400}}]}
     use_http(monkeypatch, {"shopping.yahooapis.jp": FakeResponse(payload)})
-    assert sources.YahooSource("id").search("x")[0].points == 500
+    item = sources.YahooSource("id").search("x")[0]
+    assert (item.points, item.shop_points, item.total_points) == (100, 400, 500)
 
 
 def test_yahoo_forbidden(monkeypatch):
@@ -301,15 +320,96 @@ def test_shipping_fee_rules(site, price, kind, fee, estimated):
     assert PriceRules().shipping_fee(priced(site, price, kind)) == (fee, estimated)
 
 
-def test_rules_from_settings_and_bonus_points():
-    rules = PriceRules.from_settings(dict(config.DEFAULTS, shipping_estimate="1000",
-                                          free_shipping_line="5000", rakuten_extra_point_rate="2.5"))
+def test_rules_from_settings_with_campaign():
+    settings = dict(config.DEFAULTS, shipping_estimate="1000", free_shipping_line="5000",
+                    campaigns=[{"name": "SPU", "site": "rakuten", "rate": "2.5", "point_type": "limited"}])
+    rules = PriceRules.from_settings(settings, today=dt.date(2026, 12, 6))
     item = rules.apply(priced("rakuten", 4400, SHIP_EXTRA, points=40))
     assert item.shipping_fee == 1000                 # 5000円未満なので送料が付く
-    assert item.bonus_points == 100                  # 税抜4000円の2.5%
+    assert [(l.label, l.points, l.limited) for l in item.point_lines] == [
+        ("通常ポイント", 40, False), ("SPU", 100, True)]   # 税抜4000円の2.5%
     assert item.total_price == 5400
     assert item.effective_price == 5400 - 140
-    assert rules.apply(priced("yahoo", 4400, SHIP_EXTRA)).bonus_points == 0
+    assert rules.apply(priced("yahoo", 4400, SHIP_EXTRA)).total_points == 0   # 楽天のキャンペーンは対象外
+
+
+# ----------------------------------------------------------- キャンペーン
+
+DAY = dt.date(2026, 12, 5)   # 土曜日・5のつく日
+
+
+@pytest.mark.parametrize("fields, active", [
+    ({}, True),
+    ({"days": "5と0のつく日"}, True),
+    ({"days": "0のつく日"}, False),
+    ({"days": "土"}, True),
+    ({"days": "日曜日"}, False),
+    ({"start": "2026-12-04", "end": "2026-12-11"}, True),
+    ({"start": "2026-12-06"}, False),
+    ({"end": "2026-12-04"}, False),
+    ({"enabled": False}, False),
+    ({"rate": "0"}, False),
+])
+def test_campaign_active_on(fields, active):
+    campaign = Campaign.from_dict({"name": "c", "site": "rakuten", "rate": "2", **fields})
+    assert campaign.active_on(DAY) is active
+
+
+def test_campaign_min_price_site_and_cap():
+    c = Campaign.from_dict({"name": "c", "site": "yahoo", "rate": "5", "cap": "300", "min_price": "3000"})
+    assert not c.applies_to("yahoo", 2999, DAY)
+    assert c.applies_to("yahoo", 3000, DAY)
+    assert not c.applies_to("rakuten", 3000, DAY)
+    assert c.points_for(3300) == (150, False)      # 税抜3000円の5%
+    assert c.points_for(11000) == (300, True)      # 500pt → 上限300pt
+
+
+def test_parse_days_reports_unknown_words():
+    assert parse_days("5,10、15 日") == ({5, 10, 15}, {6}, [])
+    assert parse_days("5のつく日 abc")[2] == ["abc"]
+
+
+def campaign_rules(*campaigns, limited_value="100", shop_limited="1"):
+    settings = dict(config.DEFAULTS, limited_point_value=limited_value,
+                    rakuten_shop_points_limited=shop_limited, campaigns=list(campaigns))
+    return PriceRules.from_settings(settings, today=DAY)
+
+
+def test_unentered_campaign_is_shown_but_not_counted():
+    rules = campaign_rules(
+        {"name": "SPU", "site": "rakuten", "rate": "3", "entry": "none"},
+        {"name": "マラソン", "site": "rakuten", "rate": "9", "cap": "500", "entry": "todo"},
+        {"name": "5と0の日", "site": "rakuten", "rate": "1", "entry": "done", "days": "5と0のつく日"},
+    )
+    item = rules.apply(priced("rakuten", 11000, SHIP_FREE, points=100))
+    assert [l.label for l in item.point_lines] == ["通常ポイント", "SPU", "5と0の日"]
+    assert item.total_points == 100 + 300 + 100
+    assert [(l.label, l.points, l.note) for l in item.missed_lines] == [("マラソン", 500, "上限に達しています")]
+    assert item.effective_price == 11000 - 500
+    assert item.effective_if_entered == 11000 - 1000
+
+
+def test_limited_points_are_valued_lower():
+    rules = campaign_rules({"name": "SPU", "site": "rakuten", "rate": "10"}, limited_value="50")
+    item = rules.apply(Item(site="rakuten", title="x", price=11000, url="https://a",
+                            shipping_kind=SHIP_FREE, points=100, shop_points=400))
+    # 通常100pt + ショップ400pt(期間限定) + SPU1000pt(期間限定) → 100 + (1400 × 50%) = 800円分
+    assert item.total_points == 1500 and item.limited_points == 1400
+    assert item.point_value == 800
+    assert item.effective_price == 11000 - 800
+
+
+def test_shop_points_can_be_counted_as_normal():
+    rules = campaign_rules(limited_value="0", shop_limited="0")
+    item = rules.apply(Item(site="rakuten", title="x", price=11000, url="https://a", points=100, shop_points=400))
+    assert item.limited_points == 0 and item.point_value == 500
+
+
+def test_not_started_shop_point_up_is_listed_with_zero():
+    item = PriceRules().apply(Item(site="rakuten", title="x", price=1000, url="https://a", points=9,
+                                   shop_point_note="ポイント10倍は12/10 20:00から"))
+    assert [(l.points, l.note) for l in item.point_lines][-1] == (0, "ポイント10倍は12/10 20:00から")
+    assert item.total_points == 9
 
 
 def test_blank_settings_fall_back_to_defaults():
@@ -371,9 +471,9 @@ def test_effective_price_sort(monkeypatch):
         "shopping.yahooapis.jp": FakeResponse(YAHOO_PAYLOAD),
     })
     result = run_search(SearchOptions(keyword="ゲーム機 本体", sort="effective"), configured_settings())
-    # 楽天 30000(送料込)-2727pt=27273 < Yahoo 29800(送料無料)-298pt=29502
+    # 楽天 30000(送料込)-(272+2454)pt=27274 < Yahoo 29800(送料無料)-298pt=29502
     assert result.best.site == "rakuten"
-    assert result.best.effective_price == 27273
+    assert result.best.effective_price == 27274
 
 
 def test_one_site_error_does_not_hide_others(monkeypatch):
@@ -467,6 +567,100 @@ def test_unsafe_urls_are_not_linked(client, monkeypatch):
     config.save({"yahoo_app_id": "dj00"})
     page = client.get("/?q=ゲーム機").get_data(as_text=True)
     assert "javascript:alert" not in page
+
+
+# ------------------------------------------------------ 設定の移行・環境変数
+
+def test_old_extra_rates_are_migrated_to_campaigns():
+    with open(config.settings_path(), "w", encoding="utf-8") as f:
+        json.dump({"yahoo_app_id": "dj00", "rakuten_extra_point_rate": "2", "yahoo_extra_point_rate": "0"}, f)
+    loaded = config.load()
+    assert [(c["site"], c["rate"]) for c in loaded["campaigns"]] == [("rakuten", "2")]
+    config.save({"default_exclude": "中古"})
+    saved = json.load(open(config.settings_path(), encoding="utf-8"))
+    assert saved["campaigns"][0]["site"] == "rakuten"
+    assert "rakuten_extra_point_rate" not in saved
+
+
+def test_env_vars_fill_empty_keys_but_are_not_saved(monkeypatch):
+    monkeypatch.setenv("SAIYASUNE_YAHOO_APP_ID", "dj00env")
+    assert config.load()["yahoo_app_id"] == "dj00env"
+    config.save({"default_exclude": "x"})
+    assert json.load(open(config.settings_path(), encoding="utf-8"))["yahoo_app_id"] == ""
+    config.save({"yahoo_app_id": "dj00file"})
+    assert config.load()["yahoo_app_id"] == "dj00file"     # ファイルの値が優先
+
+
+def test_settings_form_saves_campaigns(client):
+    form = {
+        "campaign_count": "3",
+        "c0_name": "SPU", "c0_site": "rakuten", "c0_rate": "2", "c0_cap": "1000", "c0_entry": "none",
+        "c0_point_type": "limited", "c0_enabled": "1",
+        "c1_name": "消す", "c1_rate": "1", "c1_delete": "1", "c1_enabled": "1",
+        "c2_name": "5のつく日", "c2_site": "yahoo", "c2_rate": "4", "c2_entry": "todo", "c2_days": "5のつく日 xyz",
+        "c2_point_type": "limited", "c2_start": "2026-12-01", "c2_end": "2026-12-31", "c2_min_price": "3000",
+    }
+    res = client.post("/settings", data=form, headers={"Origin": "http://localhost"}, follow_redirects=True)
+    page = res.get_data(as_text=True)
+    assert "読み取れませんでした" in page and "xyz" in page
+    campaigns = config.load()["campaigns"]
+    assert [c["name"] for c in campaigns] == ["SPU", "5のつく日"]
+    assert campaigns[0]["cap"] == "1000" and campaigns[0]["enabled"] is True
+    assert campaigns[1]["enabled"] is False            # 「計算に使う」のチェックなし
+    assert (campaigns[1]["entry"], campaigns[1]["start"], campaigns[1]["min_price"]) == ("todo", "2026-12-01", "3000")
+    assert 'value="SPU"' in client.get("/settings").get_data(as_text=True)
+
+
+def test_saving_other_settings_keeps_campaigns(client):
+    config.save({"campaigns": [{"name": "SPU", "site": "rakuten", "rate": "2"}]})
+    client.post("/settings", data={"default_exclude": "中古"}, headers={"Origin": "http://localhost"})
+    assert config.load()["campaigns"][0]["name"] == "SPU"
+
+
+def test_result_page_shows_campaign_breakdown(client, monkeypatch):
+    payload = {"hits": [{"name": "ゲーム機", "price": 11000, "url": "https://a", "shipping": {"code": 2},
+                         "point": {"amount": 100, "bonusAmount": 200}}]}
+    use_http(monkeypatch, {"shopping.yahooapis.jp": FakeResponse(payload)})
+    config.save({"yahoo_app_id": "dj00", "limited_point_value": "50", "campaigns": [
+        {"name": "LYPプレミアム", "site": "yahoo", "rate": "2", "entry": "none", "point_type": "limited"},
+        {"name": "超PayPay祭", "site": "yahoo", "rate": "10", "cap": "700", "entry": "todo"},
+    ]})
+    page = client.get("/?q=ゲーム機").get_data(as_text=True)
+    assert "LYPプレミアム" in page and "期間限定" in page
+    assert "エントリーで+700pt" in page and "「超PayPay祭」+700pt（上限に達しています）" in page
+    # 11000 - (通常100 + (ストア200 + LYP200) × 50%) = 10700
+    assert "¥10,700" in page
+    assert "期間限定ポイントは 50% の価値として数えています" in page
+
+
+# ------------------------------------------------------------- 接続テスト
+
+def test_check_connections_reports_each_site(monkeypatch):
+    use_http(monkeypatch, {
+        "openapi.rakuten.co.jp": FakeResponse(RAKUTEN_PAYLOAD),
+        "shopping.yahooapis.jp": FakeResponse({"Error": {"Message": "Forbidden"}}, 403),
+    })
+    results = {r.site: r for r in check.check_connections(configured_settings())}
+    assert results["rakuten"].status == "ok" and "2件取得" in results["rakuten"].message
+    assert results["rakuten"].sample.price == 500
+    assert results["yahoo"].status == "error" and "Client ID" in results["yahoo"].message
+    assert results["amazon"].status == "unset"
+
+
+def test_check_cli_exit_code(monkeypatch, capsys):
+    use_http(monkeypatch, {"shopping.yahooapis.jp": FakeResponse(YAHOO_PAYLOAD)})
+    config.save({"yahoo_app_id": "dj00"})
+    assert check.main([]) == 0
+    out = capsys.readouterr().out
+    assert "OK  Yahoo!ショッピング" in out and "--  楽天市場" in out
+
+
+def test_settings_test_button(client, monkeypatch):
+    use_http(monkeypatch, {"shopping.yahooapis.jp": FakeResponse(YAHOO_PAYLOAD)})
+    config.save({"yahoo_app_id": "dj00"})
+    page = client.post("/settings/test", headers={"Origin": "http://localhost"}).get_data(as_text=True)
+    assert "✓ 成功" in page and "接続できました" in page
+    assert client.post("/settings/test", headers={"Origin": "https://evil.example"}).status_code == 403
 
 
 # ------------------------------------------------------------------ URL

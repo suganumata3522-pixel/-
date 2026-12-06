@@ -5,13 +5,59 @@
   {% if ok %}<span class="tag tag-ok">設定済み</span>{% else %}<span class="tag">未設定</span>{% endif %}
 {%- endmacro %}
 
-{% macro field(name, label, placeholder='', secret=False, help='') -%}
+{% macro field(name, label, placeholder='', secret=False, help='', type='text') -%}
   <label class="field">
     <span>{{ label }}</span>
-    <input type="{{ 'password' if secret else 'text' }}" name="{{ name }}" value="{{ settings[name] }}"
-           placeholder="{{ placeholder }}" autocomplete="off" spellcheck="false">
+    <input type="{{ 'password' if secret else type }}" name="{{ name }}" value="{{ settings[name] }}"
+           placeholder="{{ placeholder }}" autocomplete="off" spellcheck="false"
+           {% if type == 'number' %}min="0" step="any" inputmode="decimal"{% endif %}>
     {% if help %}<small>{{ help }}</small>{% endif %}
   </label>
+{%- endmacro %}
+
+{% macro select(name, label, options, value, help='') -%}
+  <label class="field">
+    <span>{{ label }}</span>
+    <select name="{{ name }}">
+      {% for key, text in options %}<option value="{{ key }}" {% if key == value %}selected{% endif %}>{{ text }}</option>{% endfor %}
+    </select>
+    {% if help %}<small>{{ help }}</small>{% endif %}
+  </label>
+{%- endmacro %}
+
+{# キャンペーン1件分の入力欄。c が None なら新規追加用の空欄 #}
+{% macro campaign_row(i, c) -%}
+  {% set d = c.to_dict() if c else {} %}
+  <fieldset class="campaign{% if c and not c.enabled %} campaign-off{% endif %}">
+    <legend>{% if c %}{{ c.name }}{% else %}＋ 新しいキャンペーンを追加{% endif %}</legend>
+    <div class="campaign-grid">
+      <label class="field wide"><span>名前</span>
+        <input type="text" name="c{{ i }}_name" value="{{ d.name or '' }}" placeholder="例: SPU 楽天カード / 5と0のつく日 / お買い物マラソン"></label>
+      <label class="field"><span>サイト</span>
+        <select name="c{{ i }}_site">{% for key, text in CAMPAIGN_SITES.items() %}<option value="{{ key }}" {% if d.site == key %}selected{% endif %}>{{ text }}</option>{% endfor %}</select></label>
+      <label class="field"><span>上乗せ率（%）</span>
+        <input type="number" name="c{{ i }}_rate" value="{{ d.rate or '' }}" min="0" step="any" inputmode="decimal" placeholder="例: 2"></label>
+      <label class="field"><span>上限ポイント（残り）</span>
+        <input type="number" name="c{{ i }}_cap" value="{{ d.cap or '' }}" min="0" step="1" inputmode="numeric" placeholder="空欄なら上限なし"></label>
+      <label class="field"><span>エントリー</span>
+        <select name="c{{ i }}_entry">{% for key, text in ENTRY_LABELS.items() %}<option value="{{ key }}" {% if d.entry == key %}selected{% endif %}>{{ text }}</option>{% endfor %}</select></label>
+      <label class="field"><span>ポイントの種類</span>
+        <select name="c{{ i }}_point_type">
+          <option value="limited" {% if d.point_type != 'normal' %}selected{% endif %}>期間限定ポイント</option>
+          <option value="normal" {% if d.point_type == 'normal' %}selected{% endif %}>通常ポイント</option>
+        </select></label>
+      <label class="field"><span>開始日</span><input type="date" name="c{{ i }}_start" value="{{ d.start or '' }}"></label>
+      <label class="field"><span>終了日</span><input type="date" name="c{{ i }}_end" value="{{ d.end or '' }}"></label>
+      <label class="field"><span>対象日</span>
+        <input type="text" name="c{{ i }}_days" value="{{ d.days or '' }}" placeholder="空欄=毎日 / 5と0のつく日 / 日"></label>
+      <label class="field"><span>最低購入額（円）</span>
+        <input type="number" name="c{{ i }}_min_price" value="{{ d.min_price or '' }}" min="0" step="1" inputmode="numeric" placeholder="例: 3000"></label>
+    </div>
+    <div class="campaign-flags">
+      <label class="check"><input type="checkbox" name="c{{ i }}_enabled" value="1" {% if not c or c.enabled %}checked{% endif %}> 計算に使う</label>
+      {% if c %}<label class="check"><input type="checkbox" name="c{{ i }}_delete" value="1"> 削除する</label>{% endif %}
+    </div>
+  </fieldset>
 {%- endmacro %}
 
 {% block content %}
@@ -21,7 +67,27 @@
   キーの取り方はアプリのフォルダにある <code>README.md</code> の「APIキーの取り方」を見てください。
 </p>
 
-<form method="post" class="settings">
+<section class="card test-card">
+  <h2>接続テスト</h2>
+  <p class="muted">保存済みのAPIキーで、楽天・Yahoo!・Amazonに実際に検索を1回ずつ送って、つながるか確かめます。キーを入れたら先に「設定を保存」を押してください。</p>
+  <form method="post" action="{{ url_for('settings_test') }}">
+    <button type="submit">接続テストをする</button>
+  </form>
+  {% if test_results %}
+    <ul class="test-results">
+      {% for r in test_results %}
+        <li class="test-{{ r.status }}">
+          <strong>{{ r.label }}</strong>
+          <span class="test-mark">{% if r.status == 'ok' %}✓ 成功{% elif r.status == 'error' %}✗ 失敗{% else %}－ 未設定{% endif %}</span>
+          <span>{{ r.message }}{% if r.seconds %}（{{ '%.1f' | format(r.seconds) }}秒）{% endif %}</span>
+          {% if r.sample %}<small>例: ¥{{ r.sample.price | yen }} {{ r.sample.title[:50] }}</small>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>
+
+<form method="post" action="{{ url_for('settings_page') }}" class="settings">
   <section class="card">
     <h2>楽天市場 {{ status('rakuten' in sources) }}</h2>
     <p class="muted">無料。<a href="https://webservice.rakuten.co.jp/" target="_blank" rel="noopener noreferrer">楽天ウェブサービス</a>でアプリを作ると発行されます（2026年の刷新後は「アプリID」と「アクセスキー」の2つが必要です）。</p>
@@ -59,13 +125,39 @@
       楽天・Yahoo!のAPIは送料の金額を返さず「送料無料・送料別」などの区分だけを返します。
       そのため送料別の商品は、ここで決めた目安の送料を足して比べます。
     </p>
-    {{ field('shipping_estimate', '送料別の商品に足す送料の目安（円）', '800') }}
-    {{ field('free_shipping_line', '送料無料ライン（円）', '3980',
+    {{ field('shipping_estimate', '送料別の商品に足す送料の目安（円）', '800', type='number') }}
+    {{ field('free_shipping_line', '送料無料ライン（円）', '3980', type='number',
              help='「条件付き送料無料」の商品と楽天の送料別の商品は、この金額以上なら送料0円として計算します（楽天の共通ラインは3,980円）。') }}
-    {{ field('rakuten_extra_point_rate', '楽天の上乗せポイント率（%）', '0',
-             help='SPU（楽天カード・楽天モバイルなど）で通常の1%に上乗せされる分。例: 楽天カードで+1%なら「1」。') }}
-    {{ field('yahoo_extra_point_rate', 'Yahoo!ショッピングの上乗せポイント率（%）', '0',
-             help='LYPプレミアムやPayPayカードなどで上乗せされる分。例: +2%なら「2」。') }}
+    {{ field('limited_point_value', '期間限定ポイントの価値（%）', '100', type='number',
+             help='期間限定ポイントを使い切れないことがあるなら、100より小さくします。例: 「80」なら期間限定1ポイント＝0.8円として実質価格を計算します。') }}
+    {{ select('rakuten_shop_points_limited', '楽天：ショップのポイントアップ分の種類',
+              [('1', '期間限定ポイントとして数える'), ('0', '通常ポイントとして数える')], settings.rakuten_shop_points_limited,
+              help='商品ページの「ポイント◯倍」の付与内容で確認できます。') }}
+    {{ select('yahoo_shop_points_limited', 'Yahoo!：ストアのポイントアップ分の種類',
+              [('1', '期間限定ポイントとして数える'), ('0', '通常ポイントとして数える')], settings.yahoo_shop_points_limited) }}
+  </section>
+
+  <section class="card" id="campaigns">
+    <h2>ポイントアップキャンペーン</h2>
+    <p class="muted">
+      SPU、5と0のつく日、お買い物マラソン、LYPプレミアムなど、<strong>自分に当てはまるキャンペーン</strong>を登録すると、
+      検索した日の条件（期間・対象日・最低購入額）に合うものだけを商品ごとに計算します。
+      倍率や上限は毎回変わるので、各キャンペーンのページを見て入れてください。
+    </p>
+    <ul class="campaign-help">
+      <li><strong>上乗せ率</strong>：通常ポイント（1%）に上乗せされる分。例: 「+2倍」なら 2。税抜価格に対して計算します。</li>
+      <li><strong>上限ポイント（残り）</strong>：そのキャンペーンで今期間にまだもらえるポイント数。すでにもらった分を引いて入れると正確です。</li>
+      <li><strong>エントリー</strong>：「未エントリー」にしたキャンペーンは実質価格に含めず、検索結果に「エントリーすると +◯pt」と表示します。</li>
+      <li><strong>対象日</strong>：空欄なら毎日。「5と0のつく日」「5のつく日」「ゾロ目の日」「5,10,15」「日」（曜日）などで指定できます。</li>
+    </ul>
+    <p class="today">
+      今日（{{ today.month }}/{{ today.day }}・{{ '月火水木金土日'[today.weekday()] }}）有効なキャンペーン：
+      {% if active %}{% for c in active %}<span class="tag tag-campaign">{{ c.name }}（{{ c.summary() }}）</span>{% endfor %}
+      {% else %}なし{% endif %}
+    </p>
+    <input type="hidden" name="campaign_count" value="{{ campaigns | length + 1 }}">
+    {% for c in campaigns %}{{ campaign_row(loop.index0, c) }}{% endfor %}
+    {{ campaign_row(campaigns | length, None) }}
   </section>
 
   <section class="card">
