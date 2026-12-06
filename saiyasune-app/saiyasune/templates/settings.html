@@ -54,6 +54,21 @@
   </section>
 
   <section class="card">
+    <h2>送料・ポイントの計算</h2>
+    <p class="muted">
+      楽天・Yahoo!のAPIは送料の金額を返さず「送料無料・送料別」などの区分だけを返します。
+      そのため送料別の商品は、ここで決めた目安の送料を足して比べます。
+    </p>
+    {{ field('shipping_estimate', '送料別の商品に足す送料の目安（円）', '800') }}
+    {{ field('free_shipping_line', '送料無料ライン（円）', '3980',
+             help='「条件付き送料無料」の商品と楽天の送料別の商品は、この金額以上なら送料0円として計算します（楽天の共通ラインは3,980円）。') }}
+    {{ field('rakuten_extra_point_rate', '楽天の上乗せポイント率（%）', '0',
+             help='SPU（楽天カード・楽天モバイルなど）で通常の1%に上乗せされる分。例: 楽天カードで+1%なら「1」。') }}
+    {{ field('yahoo_extra_point_rate', 'Yahoo!ショッピングの上乗せポイント率（%）', '0',
+             help='LYPプレミアムやPayPayカードなどで上乗せされる分。例: +2%なら「2」。') }}
+  </section>
+
+  <section class="card">
     <h2>検索の既定値</h2>
     {{ field('default_exclude', 'いつも除外するワード（スペース区切り）', '例: 中古 訳あり 海外版') }}
   </section>

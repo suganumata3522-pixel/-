@@ -13,7 +13,8 @@ from typing import Iterable
 
 import requests
 
-from .models import Item
+from .models import (SHIP_CONDITIONAL, SHIP_EXTRA, SHIP_FREE, SHIP_INCLUDED,
+                     SHIP_UNKNOWN, Item)
 from .sites import SITE_BY_KEY
 
 TIMEOUT = 10
@@ -29,6 +30,11 @@ def _int(value, default: int = 0) -> int:
         return int(round(float(value)))
     except (TypeError, ValueError):
         return default
+
+
+def points_excluding_tax(price: int, rate_percent: float) -> int:
+    """税抜価格(税込÷1.1)に対するポイント数。楽天・Yahoo!は税抜価格に付与される。"""
+    return int(price * 100 // 110 * rate_percent // 100)
 
 
 def _json(res: requests.Response, label: str):
@@ -66,7 +72,8 @@ class RakutenSource:
         return f"rakuten:{self.app_id}"
 
     def search(self, keyword: str, *, cheapest: bool = False, min_price: int = 0,
-               max_price: int = 0, exclude: Iterable[str] = ()) -> list[Item]:
+               max_price: int = 0, exclude: Iterable[str] = (),
+               free_shipping_only: bool = False) -> list[Item]:
         params = {
             "applicationId": self.app_id,
             "keyword": keyword,
@@ -83,6 +90,8 @@ class RakutenSource:
         ng = " ".join(exclude)
         if ng:
             params["NGKeyword"] = ng
+        if free_shipping_only:
+            params["postageFlag"] = 1  # 送料込み・送料無料の商品だけ
         headers = {"Origin": self.origin, "Referer": self.referer,
                    "User-Agent": "Mozilla/5.0 (saiyasune-app)"}
 
@@ -125,8 +134,8 @@ class RakutenSource:
             if images:
                 first = images[0]
                 image = first.get("imageUrl", "") if isinstance(first, dict) else str(first)
-            rate = _int(it.get("pointRate"), 1) or 1
-            postage = it.get("postageFlag")
+            rate = _int(it.get("pointRate"), 1) or 1  # ポイント倍率(1倍=1%)
+            postage = _int(it.get("postageFlag"), -1)  # 0=送料込 / 1=送料別
             items.append(Item(
                 site=self.site,
                 title=it.get("itemName", ""),
@@ -134,8 +143,9 @@ class RakutenSource:
                 url=it.get("itemUrl", ""),
                 image=image,
                 shop=it.get("shopName", ""),
-                shipping={0: "送料込", 1: "送料別"}.get(_int(postage, -1), ""),
-                points=price * rate // 100,
+                shipping={0: "送料込", 1: "送料別"}.get(postage, ""),
+                shipping_kind={0: SHIP_INCLUDED, 1: SHIP_EXTRA}.get(postage, SHIP_UNKNOWN),
+                points=points_excluding_tax(price, rate),
             ))
         return items
 
@@ -157,7 +167,8 @@ class YahooSource:
         return f"yahoo:{self.app_id}"
 
     def search(self, keyword: str, *, cheapest: bool = False, min_price: int = 0,
-               max_price: int = 0, exclude: Iterable[str] = ()) -> list[Item]:
+               max_price: int = 0, exclude: Iterable[str] = (),
+               free_shipping_only: bool = False) -> list[Item]:
         params = {
             "appid": self.app_id,
             "query": keyword,
@@ -192,7 +203,7 @@ class YahooSource:
             if price <= 0:
                 continue
             image = (it.get("image") or {}).get("medium", "")
-            shipping = (it.get("shipping") or {}).get("name", "") or ""
+            label, kind = yahoo_shipping(it.get("shipping") or {})
             point = it.get("point") or {}
             items.append(Item(
                 site=self.site,
@@ -201,11 +212,26 @@ class YahooSource:
                 url=it.get("url", ""),
                 image=image,
                 shop=(it.get("seller") or {}).get("name", ""),
-                shipping=shipping,
-                points=_int(point.get("amount")),
+                shipping=label,
+                shipping_kind=kind,
+                # 通常ポイント + ストアのポイントアップ分
+                points=_int(point.get("amount")) + _int(point.get("bonusAmount")),
                 condition={"new": "新品", "used": "中古"}.get(it.get("condition", ""), ""),
             ))
         return items
+
+
+def yahoo_shipping(shipping: dict) -> tuple[str, str]:
+    """Yahoo!の送料情報 → (表記, 区分)。code: 1=設定なし(送料別) 2=送料無料 3=条件付き送料無料。"""
+    code = _int(shipping.get("code"), 0)
+    name = shipping.get("name", "") or ""
+    if code == 2 or (not code and name == "送料無料"):
+        return "送料無料", SHIP_FREE
+    if code == 3 or "条件付" in name:
+        return "条件付き送料無料", SHIP_CONDITIONAL
+    if code == 1:
+        return "送料別", SHIP_EXTRA
+    return name, SHIP_UNKNOWN
 
 
 # ------------------------------------------------------------ Amazon (Keepa)
@@ -225,7 +251,8 @@ class KeepaSource:
         return "keepa"
 
     def search(self, keyword: str, *, cheapest: bool = False, min_price: int = 0,
-               max_price: int = 0, exclude: Iterable[str] = ()) -> list[Item]:
+               max_price: int = 0, exclude: Iterable[str] = (),
+               free_shipping_only: bool = False) -> list[Item]:
         params = {
             "key": self.api_key,
             "domain": 5,
@@ -249,7 +276,7 @@ class KeepaSource:
 
         items = []
         for product in data.get("products") or []:
-            price = keepa_current_price(product)
+            price, with_shipping = keepa_current_price(product)
             asin = product.get("asin", "")
             if not price or not asin:
                 continue
@@ -259,6 +286,9 @@ class KeepaSource:
                 price=price,
                 url=f"https://www.amazon.co.jp/dp/{asin}",
                 image=self._image(product),
+                shipping="送料込" if with_shipping else "",
+                shipping_kind=SHIP_INCLUDED if with_shipping else SHIP_UNKNOWN,
+                condition="新品",
             ))
         return items
 
@@ -273,11 +303,12 @@ class KeepaSource:
         return ""
 
 
-def keepa_current_price(product: dict) -> int:
-    """Keepaの stats.current から現在の新品最安値を取り出す。
+def keepa_current_price(product: dict) -> tuple[int, bool]:
+    """Keepaの stats.current から新品の最安値を取り出す。戻り値: (価格, 送料込みか)。
 
-    インデックス: 0=Amazon本体, 1=新品最安(マーケットプレイス), 18=カート価格。
-    -1 はデータなし。
+    インデックス: 0=Amazon本体, 7=出品者発送の新品最安(送料込), 10=FBAの新品最安,
+    18=カート価格(送料込), 1=新品最安(送料別)。-1 はデータなし。
+    Amazon本体とFBAは送料無料(プライム会員、または2,000円以上)として扱う。
     """
     current = (product.get("stats") or {}).get("current") or []
 
@@ -285,8 +316,10 @@ def keepa_current_price(product: dict) -> int:
         v = current[i] if i < len(current) else -1
         return int(v) if isinstance(v, (int, float)) and v > 0 else 0
 
-    candidates = [p for p in (at(1), at(0)) if p]
-    return min(candidates) if candidates else at(18)
+    with_shipping = [p for p in (at(0), at(7), at(10), at(18)) if p]
+    if with_shipping:
+        return min(with_shipping), True
+    return at(1), False
 
 
 # ---------------------------------------------------------- Amazon (SP-API)
@@ -351,7 +384,8 @@ class SPAPISource:
         return data
 
     def search(self, keyword: str, *, cheapest: bool = False, min_price: int = 0,
-               max_price: int = 0, exclude: Iterable[str] = ()) -> list[Item]:
+               max_price: int = 0, exclude: Iterable[str] = (),
+               free_shipping_only: bool = False) -> list[Item]:
         catalog = self._request("GET", "/catalog/2022-04-01/items", params={
             "marketplaceIds": JP_MARKETPLACE_ID,
             "keywords": ",".join(keyword.split()),
@@ -394,6 +428,7 @@ class SPAPISource:
                 url=f"https://www.amazon.co.jp/dp/{asin}",
                 image=products[asin]["image"],
                 shipping="送料込",
+                shipping_kind=SHIP_INCLUDED,
                 points=points,
                 condition="新品",
             ))
@@ -444,25 +479,32 @@ class DemoSource:
         return f"demo:{self.site}"
 
     def search(self, keyword: str, *, cheapest: bool = False, min_price: int = 0,
-               max_price: int = 0, exclude: Iterable[str] = ()) -> list[Item]:
+               max_price: int = 0, exclude: Iterable[str] = (),
+               free_shipping_only: bool = False) -> list[Item]:
         seed = int(hashlib.md5(f"{self.site}:{keyword}".encode("utf-8")).hexdigest(), 16)
         rng = random.Random(seed)
         base = int(hashlib.md5(keyword.encode("utf-8")).hexdigest(), 16) % 25000 + 3000
         url = SITE_BY_KEY[self.site].search_url(keyword)
         items = []
+        shipping_choices = [("送料無料", SHIP_FREE), ("送料無料", SHIP_FREE), ("送料別", SHIP_EXTRA),
+                            ("条件付き送料無料", SHIP_CONDITIONAL)]
         for i in range(8):
             variant = rng.choice(self.VARIANTS)
             price = int(base * rng.uniform(0.88, 1.25) / 10) * 10 + rng.choice([0, 0, 8, 80])
+            label, kind = rng.choice(shipping_choices)
+            if self.site == "amazon":
+                label, kind = "送料込", SHIP_INCLUDED
             items.append(Item(
                 site=self.site, title=f"{keyword} {variant}".strip() + f"(デモ商品{i + 1})",
                 price=price, url=url, shop=f"デモショップ{rng.randint(1, 9)}",
-                shipping=rng.choice(["送料無料", "送料無料", "送料別"]),
-                points=price * rng.choice([1, 1, 2, 5, 10]) // 100,
+                shipping=label, shipping_kind=kind,
+                points=0 if self.site == "amazon" else points_excluding_tax(price, rng.choice([1, 1, 2, 5, 10])),
                 condition="新品", demo=True,
             ))
         for acc in rng.sample(self.ACCESSORIES, 2):
             title = f"{acc}{keyword}" if acc.startswith("【") else f"{keyword} {acc}"
             price = rng.randint(3, 15) * 100 - 20
             items.append(Item(site=self.site, title=title + "(デモ商品)", price=price, url=url,
-                              shop="デモアクセサリー店", shipping="送料別", demo=True))
+                              shop="デモアクセサリー店", shipping="送料別", shipping_kind=SHIP_EXTRA,
+                              demo=True))
         return items

@@ -26,6 +26,11 @@ DEFAULTS: dict[str, str] = {
     "spapi_refresh_token": "",
     # 検索のたびに自動で付ける除外ワード(スペース区切り)
     "default_exclude": "",
+    # 送料・ポイントの計算
+    "shipping_estimate": "800",        # 送料別の商品に足す送料の目安(円)
+    "free_shipping_line": "3980",      # この金額以上は「条件付き送料無料」を無料とみなす(円)
+    "rakuten_extra_point_rate": "0",   # 楽天でSPUなどにより上乗せされるポイント率(%)
+    "yahoo_extra_point_rate": "0",     # Yahoo!でLYPプレミアムなどにより上乗せされるポイント率(%)
 }
 
 _lock = threading.Lock()

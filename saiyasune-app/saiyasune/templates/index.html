@@ -5,17 +5,40 @@
   <span class="badge" style="--site: {{ site.color }}">{{ site.label }}</span>
 {%- endmacro %}
 
-{% macro price_block(item, sort) -%}
+{% set SORT_SHORT = {'effective': '実質', 'total': '送料込', 'price': '商品価格'} %}
+
+{# 一覧用: 並び順の金額を大きく、内訳(商品価格・送料・ポイント)を小さく #}
+{% macro price_block(item, sort, rules) -%}
   <div class="price">
-    <span class="yen">¥{{ item.price | yen }}</span>
+    <span class="price-label">{{ SORT_SHORT[sort] }}</span>
+    <span class="yen">¥{{ display_price(item, sort) | yen }}</span>
     <span class="price-notes">
-      {%- if item.shipping %}<span class="tag">{{ item.shipping }}</span>{% endif -%}
-      {%- if item.points %}<span class="tag tag-point">{{ item.points | yen }}pt</span>{% endif -%}
+      {%- if sort != 'price' %}<span class="tag">商品 ¥{{ item.price | yen }}</span>{% endif -%}
+      <span class="tag{% if item.shipping_fee %} tag-ship{% endif %}">{{ shipping_text(item, rules) }}</span>
+      {%- if item.total_points %}<span class="tag tag-point">−{{ item.total_points | yen }}pt</span>{% endif -%}
     </span>
-    {%- if sort == 'effective' and item.points %}
-      <span class="effective">実質 ¥{{ item.effective_price | yen }}</span>
-    {%- endif %}
   </div>
+{%- endmacro %}
+
+{# いちばん安い商品用: 計算の内訳を表で見せる #}
+{% macro breakdown(item, sort, rules) -%}
+  <dl class="breakdown">
+    <dt>商品価格</dt><dd>¥{{ item.price | yen }}</dd>
+    <dt>送料</dt>
+    <dd>
+      {%- if item.shipping_fee %}+¥{{ item.shipping_fee | yen }}<small>目安（{{ item.shipping or '送料別' }}）</small>
+      {%- elif item.shipping_estimated and item.shipping_kind != 'unknown' %}¥0<small>目安（¥{{ rules.free_line | yen }}以上で送料無料）</small>
+      {%- else %}{{ shipping_text(item, rules) }}{% endif -%}
+    </dd>
+    <dt>ポイント</dt>
+    <dd>
+      {%- if item.total_points %}−{{ item.total_points | yen }}pt
+        {%- if item.bonus_points %}<small>（うち上乗せ設定分 {{ item.bonus_points | yen }}pt）</small>{% endif -%}
+      {%- else %}なし{% endif -%}
+    </dd>
+    <dt class="total">送料込みの支払額</dt><dd class="total">¥{{ item.total_price | yen }}</dd>
+    <dt class="total">実質価格</dt><dd class="total total-strong">¥{{ item.effective_price | yen }}</dd>
+  </dl>
 {%- endmacro %}
 
 {% block content %}
@@ -57,6 +80,7 @@
         <legend>絞り込み</legend>
         <label class="check"><input type="checkbox" name="all" value="1" {% if opts.match_all %}checked{% endif %}> キーワードを全部含む商品だけ</label>
         <label class="check"><input type="checkbox" name="acc" value="1" {% if opts.hide_accessories %}checked{% endif %}> ケース・フィルム・ジャンク品などを除く</label>
+        <label class="check"><input type="checkbox" name="ship" value="1" {% if opts.free_shipping_only %}checked{% endif %}> 送料無料・送料込みの商品だけ</label>
       </fieldset>
 
       <fieldset>
@@ -66,9 +90,10 @@
       </fieldset>
 
       <fieldset>
-        <legend>並び順</legend>
-        <label class="check"><input type="radio" name="sort" value="price" {% if opts.sort == 'price' %}checked{% endif %}> 価格が安い順</label>
-        <label class="check"><input type="radio" name="sort" value="effective" {% if opts.sort == 'effective' %}checked{% endif %}> ポイントを引いた実質価格が安い順</label>
+        <legend>比べる金額（安い順に並べる）</legend>
+        {% for key, label in SORTS.items() %}
+          <label class="check"><input type="radio" name="sort" value="{{ key }}" {% if opts.sort == key %}checked{% endif %}> {{ label }}{% if key == 'effective' %}（おすすめ）{% endif %}</label>
+        {% endfor %}
       </fieldset>
     </div>
   </details>
@@ -87,14 +112,15 @@
   <section class="best card">
     {% if best %}
       {% set site = SITES | selectattr('key', 'equalto', best.site) | first %}
-      <p class="eyebrow">取り込めた {{ result.items | length }} 件の中でいちばん安い商品</p>
+      <p class="eyebrow">取り込めた {{ result.items | length }} 件の中で{{ SORTS[opts.sort] }}がいちばん安い商品</p>
       <div class="best-body">
         {% if best.image %}<img class="best-img" src="{{ best.image | safe_url }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}
         <div class="best-main">
           {{ badge(site) }}{% if best.demo %}<span class="tag tag-demo">デモ</span>{% endif %}
           <a class="best-title" href="{{ best.url | safe_url }}" target="_blank" rel="noopener noreferrer">{{ best.title }}</a>
           <p class="meta">{% if best.shop %}{{ best.shop }}{% endif %}{% if best.condition %}・{{ best.condition }}{% endif %}</p>
-          {{ price_block(best, opts.sort) }}
+          <p class="best-price"><span class="price-label">{{ SORT_SHORT[opts.sort] }}</span><span class="yen">¥{{ display_price(best, opts.sort) | yen }}</span></p>
+          {{ breakdown(best, opts.sort, result.rules) }}
           <a class="button" href="{{ best.url | safe_url }}" target="_blank" rel="noopener noreferrer">商品ページを開く ↗</a>
         </div>
       </div>
@@ -130,7 +156,12 @@
             {% if st.error %}
               <p class="error">{{ st.error }}</p>
             {% elif st.best %}
-              <p class="site-price">¥{{ st.best.price | yen }}{% if st.best.shipping %}<span class="tag">{{ st.best.shipping }}</span>{% endif %}</p>
+              <p class="site-price"><span class="price-label">{{ SORT_SHORT[opts.sort] }}</span>¥{{ display_price(st.best, opts.sort) | yen }}</p>
+              <p class="price-notes">
+                {%- if opts.sort != 'price' %}<span class="tag">商品 ¥{{ st.best.price | yen }}</span>{% endif -%}
+                <span class="tag{% if st.best.shipping_fee %} tag-ship{% endif %}">{{ shipping_text(st.best, result.rules) }}</span>
+                {%- if st.best.total_points %}<span class="tag tag-point">−{{ st.best.total_points | yen }}pt</span>{% endif -%}
+              </p>
               <a class="site-item" href="{{ st.best.url | safe_url }}" target="_blank" rel="noopener noreferrer">{{ st.best.title }}</a>
               <p class="meta">{{ st.kept }} 件が条件に一致（取得 {{ st.fetched }} 件）</p>
             {% else %}
@@ -141,7 +172,7 @@
             {% if st.site.has_api %}
               <p class="muted">APIキーを<a href="{{ url_for('settings_page') }}">設定</a>すると、ここに最安値が表示されます。</p>
             {% else %}
-              <p class="muted">公式の検索APIがないため、販売中の商品を安い順に並べたページを開きます（中古・個人出品が中心）。</p>
+              <p class="muted">公式の検索APIがないため、販売中の商品を安い順に並べたページを開きます。中古・個人出品が中心で、表示価格はほとんどが<strong>送料込み</strong>（出品者負担）です。</p>
             {% endif %}
             <a class="button button-site" href="{{ st.url }}" target="_blank" rel="noopener noreferrer">{{ st.site.label }}で安い順に見る ↗</a>
           {% else %}
@@ -154,7 +185,14 @@
 
   {% if result.items %}
     <section>
-      <h2>{% if opts.sort == 'effective' %}実質価格{% else %}価格{% endif %}が安い順 <small>{{ result.items | length }} 件</small></h2>
+      <h2>{{ SORTS[opts.sort] }}が安い順 <small>{{ result.items | length }} 件</small></h2>
+      <p class="rules">
+        <strong>計算のしかた：</strong>
+        送料別の商品には送料の目安 <strong>¥{{ result.rules.shipping_estimate | yen }}</strong> を足しています。
+        条件付き送料無料の商品と楽天の送料別の商品（3,980円以上送料無料の店舗が大半のため）は、¥{{ result.rules.free_line | yen }} 以上なら送料0円として計算します。
+        ポイントは各サイトの通常ポイント＋ショップのポイントアップ{% if result.rules.extra_point_rates.rakuten or result.rules.extra_point_rates.yahoo %}＋設定した上乗せ分{% endif %}の目安です（税抜価格に対して計算）。
+        <a href="{{ url_for('settings_page') }}">送料の目安・上乗せポイントを設定で変える</a>
+      </p>
       <ol class="results">
         {% for item in result.items %}
           {% set site = SITES | selectattr('key', 'equalto', item.site) | first %}
@@ -170,7 +208,7 @@
               <a class="row-title" href="{{ item.url | safe_url }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
               {% if item.shop %}<p class="meta">{{ item.shop }}</p>{% endif %}
             </div>
-            {{ price_block(item, opts.sort) }}
+            {{ price_block(item, opts.sort, result.rules) }}
           </li>
         {% endfor %}
       </ol>
@@ -188,6 +226,7 @@
     <ul>
       <li>型番やJANコード（バーコードの数字）で検索すると、別の商品が混ざりにくくなります。</li>
       <li>安い順だけで並べると付属品やジャンク品が上位に来やすいため、初期設定では除外しています。</li>
+      <li>初期設定では、送料を足してポイントを引いた<strong>実質価格</strong>で比べます。楽天のSPUなど自分の上乗せポイント率は「設定」で入れられます。</li>
     </ul>
   </section>
 {% endif %}

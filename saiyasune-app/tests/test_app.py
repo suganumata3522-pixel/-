@@ -12,8 +12,9 @@ import pytest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from saiyasune import config, create_app, search, sources  # noqa: E402
-from saiyasune.models import Item  # noqa: E402
-from saiyasune.search import SearchOptions, keep_item, run_search  # noqa: E402
+from saiyasune.models import (SHIP_CONDITIONAL, SHIP_EXTRA, SHIP_FREE,  # noqa: E402
+                              SHIP_INCLUDED, SHIP_UNKNOWN, Item)
+from saiyasune.search import PriceRules, SearchOptions, keep_item, run_search  # noqa: E402
 from saiyasune.sites import SITE_BY_KEY  # noqa: E402
 
 
@@ -98,9 +99,18 @@ def test_rakuten_request_and_parse(monkeypatch):
     assert params["minPrice"] == 100 and params["maxPrice"] == 50000
     assert headers["Origin"] == "https://example.com" and headers["Referer"] == "https://example.com/"
 
-    assert items[0].price == 30000 and items[0].points == 3000
-    assert items[0].shipping == "送料込" and items[0].image.endswith("a.jpg")
-    assert items[1].shipping == "送料別"
+    # ポイントは税抜価格(30000÷1.1=27272円)の10倍(10%)
+    assert items[0].price == 30000 and items[0].points == 2727
+    assert items[0].shipping == "送料込" and items[0].shipping_kind == SHIP_INCLUDED
+    assert items[0].image.endswith("a.jpg")
+    assert items[1].shipping == "送料別" and items[1].shipping_kind == SHIP_EXTRA
+    assert "postageFlag" not in params
+
+
+def test_rakuten_free_shipping_only_uses_api_filter(monkeypatch):
+    fake = use_http(monkeypatch, {"openapi.rakuten.co.jp": FakeResponse({"Items": []})})
+    sources.RakutenSource("id").search("x", free_shipping_only=True)
+    assert fake.calls[0][2]["params"]["postageFlag"] == 1
 
 
 def test_rakuten_falls_back_to_older_version(monkeypatch):
@@ -125,8 +135,24 @@ def test_yahoo_request_and_parse(monkeypatch):
     params = fake.calls[0][2]["params"]
     assert params["appid"] == "dj00test" and params["sort"] == "-score" and params["price_to"] == 40000
     first = items[0]
-    assert (first.price, first.points, first.shipping, first.condition, first.shop) == \
-        (29800, 298, "送料無料", "新品", "ヤフー店")
+    assert (first.price, first.points, first.shipping, first.shipping_kind, first.condition, first.shop) == \
+        (29800, 298, "送料無料", SHIP_FREE, "新品", "ヤフー店")
+
+
+@pytest.mark.parametrize("shipping, expected", [
+    ({"code": 1, "name": "設定なし"}, ("送料別", SHIP_EXTRA)),
+    ({"code": 2, "name": "送料無料"}, ("送料無料", SHIP_FREE)),
+    ({"code": 3, "name": "条件付き送料無料"}, ("条件付き送料無料", SHIP_CONDITIONAL)),
+    ({}, ("", SHIP_UNKNOWN)),
+])
+def test_yahoo_shipping_codes(shipping, expected):
+    assert sources.yahoo_shipping(shipping) == expected
+
+
+def test_yahoo_points_include_store_bonus(monkeypatch):
+    payload = {"hits": [{"name": "x", "price": 11000, "url": "https://a", "point": {"amount": 100, "bonusAmount": 400}}]}
+    use_http(monkeypatch, {"shopping.yahooapis.jp": FakeResponse(payload)})
+    assert sources.YahooSource("id").search("x")[0].points == 500
 
 
 def test_yahoo_forbidden(monkeypatch):
@@ -147,9 +173,18 @@ def test_keepa_parse(monkeypatch):
     items = sources.KeepaSource("key").search("ゲーム機")
     assert fake.calls[0][2]["params"]["domain"] == 5
     assert len(items) == 1
-    assert items[0].price == 24500
+    # 送料込みの価格(Amazon本体 25000 / カート 26000)の安い方。送料別の新品最安24500は使わない
+    assert items[0].price == 25000 and items[0].shipping_kind == SHIP_INCLUDED
     assert items[0].url == "https://www.amazon.co.jp/dp/B000TEST01"
     assert items[0].image == "https://m.media-amazon.com/images/I/abc.jpg"
+
+
+def test_keepa_price_without_shipping_is_marked_unknown():
+    current = [-1] * 20
+    current[1] = 9800
+    assert sources.keepa_current_price({"stats": {"current": current}}) == (9800, False)
+    current[7], current[10] = 10500, 10200
+    assert sources.keepa_current_price({"stats": {"current": current}}) == (10200, True)
 
 
 def test_keepa_out_of_tokens(monkeypatch):
@@ -183,6 +218,7 @@ def test_spapi_search_and_lowest_price(monkeypatch):
     items = sources.SPAPISource("cid", "secret", "Atzr|r").search("ゲーム機 本体")
     assert [i.price for i in items] == [29980]
     assert items[0].points == 300 and items[0].image.endswith("a.jpg")
+    assert items[0].shipping_kind == SHIP_INCLUDED
 
     catalog_call = fake.calls[1]
     assert catalog_call[2]["params"]["keywords"] == "ゲーム機,本体"
@@ -234,6 +270,70 @@ def test_jan_code_search_skips_title_match():
     assert keep_item(item("商品名にJANはない", 1000), opts, words, opts.exclude_words())
 
 
+def test_free_shipping_only_filter():
+    opts = SearchOptions(keyword="x", free_shipping_only=True, hide_accessories=False)
+    words = search.split_words("x")
+    def kind(k):
+        return Item(site="yahoo", title="x", price=1000, url="https://a", shipping_kind=k)
+    assert keep_item(kind(SHIP_FREE), opts, words, [])
+    assert keep_item(kind(SHIP_INCLUDED), opts, words, [])
+    assert not keep_item(kind(SHIP_EXTRA), opts, words, [])
+    assert not keep_item(kind(SHIP_CONDITIONAL), opts, words, [])
+
+
+# ------------------------------------------------------ 送料・ポイント計算
+
+def priced(site, price, kind, points=0):
+    return Item(site=site, title="x", price=price, url="https://a", shipping_kind=kind, points=points)
+
+
+@pytest.mark.parametrize("site, price, kind, fee, estimated", [
+    ("yahoo", 5000, SHIP_FREE, 0, False),
+    ("amazon", 5000, SHIP_INCLUDED, 0, False),
+    ("yahoo", 5000, SHIP_EXTRA, 800, True),           # 送料別 → 目安を足す
+    ("yahoo", 2000, SHIP_CONDITIONAL, 800, True),     # 無料ライン未満
+    ("yahoo", 3980, SHIP_CONDITIONAL, 0, True),       # 無料ライン以上
+    ("rakuten", 3980, SHIP_EXTRA, 0, True),           # 楽天の送料別は共通ライン以上で0円
+    ("rakuten", 3979, SHIP_EXTRA, 800, True),
+    ("amazon", 5000, SHIP_UNKNOWN, 0, True),
+])
+def test_shipping_fee_rules(site, price, kind, fee, estimated):
+    assert PriceRules().shipping_fee(priced(site, price, kind)) == (fee, estimated)
+
+
+def test_rules_from_settings_and_bonus_points():
+    rules = PriceRules.from_settings(dict(config.DEFAULTS, shipping_estimate="1000",
+                                          free_shipping_line="5000", rakuten_extra_point_rate="2.5"))
+    item = rules.apply(priced("rakuten", 4400, SHIP_EXTRA, points=40))
+    assert item.shipping_fee == 1000                 # 5000円未満なので送料が付く
+    assert item.bonus_points == 100                  # 税抜4000円の2.5%
+    assert item.total_price == 5400
+    assert item.effective_price == 5400 - 140
+    assert rules.apply(priced("yahoo", 4400, SHIP_EXTRA)).bonus_points == 0
+
+
+def test_blank_settings_fall_back_to_defaults():
+    rules = PriceRules.from_settings(dict(config.DEFAULTS, shipping_estimate="", free_shipping_line="abc"))
+    assert (rules.shipping_estimate, rules.free_line) == (800, 3980)
+
+
+def test_effective_sort_counts_shipping(monkeypatch):
+    """送料別で商品価格が安い商品より、送料無料の商品のほうが実質安ければ上に来る。"""
+    settings = dict(config.DEFAULTS, yahoo_app_id="dj00")
+    payload = {"hits": [
+        {"name": "ゲーム機", "price": 9500, "url": "https://a", "shipping": {"code": 1}},
+        {"name": "ゲーム機", "price": 10000, "url": "https://b", "shipping": {"code": 2}},
+    ]}
+    use_http(monkeypatch, {"shopping.yahooapis.jp": FakeResponse(payload)})
+
+    def run(sort):
+        return run_search(SearchOptions(keyword="ゲーム機", sort=sort), settings).items
+
+    assert [i.url for i in run("effective")] == ["https://b", "https://a"]   # 10000 < 9500+800
+    assert [i.total_price for i in run("total")] == [10000, 10300]
+    assert [i.url for i in run("price")] == ["https://a", "https://b"]
+
+
 def test_price_range_is_normalized():
     opts = SearchOptions(keyword="x", min_price=5000, max_price=1000)
     assert (opts.min_price, opts.max_price) == (1000, 5000)
@@ -252,7 +352,7 @@ def test_run_search_merges_sorts_and_reports_errors(monkeypatch):
         "openapi.rakuten.co.jp": FakeResponse(RAKUTEN_PAYLOAD),
         "shopping.yahooapis.jp": FakeResponse(YAHOO_PAYLOAD),
     })
-    result = run_search(SearchOptions(keyword="ゲーム機 本体"), configured_settings())
+    result = run_search(SearchOptions(keyword="ゲーム機 本体", sort="price"), configured_settings())
     assert not result.demo
     assert [(i.site, i.price) for i in result.items] == [("yahoo", 29800), ("rakuten", 30000)]
     assert result.best.site == "yahoo"
@@ -271,8 +371,9 @@ def test_effective_price_sort(monkeypatch):
         "shopping.yahooapis.jp": FakeResponse(YAHOO_PAYLOAD),
     })
     result = run_search(SearchOptions(keyword="ゲーム機 本体", sort="effective"), configured_settings())
-    # 楽天 30000-3000pt=27000 < Yahoo 29800-298=29502
+    # 楽天 30000(送料込)-2727pt=27273 < Yahoo 29800(送料無料)-298pt=29502
     assert result.best.site == "rakuten"
+    assert result.best.effective_price == 27273
 
 
 def test_one_site_error_does_not_hide_others(monkeypatch):
@@ -321,6 +422,19 @@ def test_demo_mode_pages(client):
     assert "デモデータで表示中" in page
     assert "いちばん安い商品" in page
     assert "メルカリで安い順に見る" in page and "ラクマで安い順に見る" in page and "Yahoo!フリマで安い順に見る" in page
+
+
+def test_result_page_shows_breakdown(client, monkeypatch):
+    payload = {"hits": [{"name": "ゲーム機", "price": 2000, "url": "https://a", "shipping": {"code": 1},
+                         "point": {"amount": 18}}]}
+    use_http(monkeypatch, {"shopping.yahooapis.jp": FakeResponse(payload)})
+    config.save({"yahoo_app_id": "dj00", "shipping_estimate": "700"})
+    page = client.get("/?q=ゲーム機").get_data(as_text=True)
+    assert "送料・ポイント込みの実質価格がいちばん安い商品" in page
+    assert "+¥700" in page and "送料+¥700(目安)" in page
+    assert "−18pt" in page
+    assert "¥2,682" in page                          # 2000 + 700 - 18
+    assert "送料の目安 <strong>¥700</strong>" in page
 
 
 def test_form_unchecked_boxes_are_respected(client):

@@ -6,8 +6,30 @@ from urllib.parse import urlsplit
 from flask import Flask, abort, flash, jsonify, redirect, render_template, request, url_for
 
 from . import config
-from .search import SearchOptions, build_sources, clear_cache, run_search, to_int
+from .models import SHIP_FREE, SHIP_INCLUDED, SHIP_UNKNOWN, Item
+from .search import SORTS, PriceRules, SearchOptions, build_sources, clear_cache, run_search, to_int
 from .sites import SITE_BY_KEY, SITES
+
+
+def display_price(item: Item, sort: str) -> int:
+    """並び順に合わせて大きく表示する金額。"""
+    if sort == "effective":
+        return item.effective_price
+    if sort == "total":
+        return item.total_price
+    return item.price
+
+
+def shipping_text(item: Item, rules: PriceRules) -> str:
+    if item.shipping_kind == SHIP_FREE:
+        return "送料無料"
+    if item.shipping_kind == SHIP_INCLUDED:
+        return "送料込"
+    if item.shipping_kind == SHIP_UNKNOWN and not item.shipping_fee:
+        return "送料不明"
+    if item.shipping_fee:
+        return f"送料+¥{item.shipping_fee:,}(目安)"
+    return f"送料0円({rules.free_line:,}円以上)"
 
 
 def options_from_args(args, settings: dict) -> SearchOptions:
@@ -27,8 +49,9 @@ def options_from_args(args, settings: dict) -> SearchOptions:
         max_price=to_int(args.get("max")),
         match_all=args.get("all") == "1" if submitted else True,
         hide_accessories=args.get("acc") == "1" if submitted else True,
+        free_shipping_only=args.get("ship") == "1",
         cheapest_first=args.get("mode") == "cheap",
-        sort=args.get("sort", "price"),
+        sort=args.get("sort", "effective"),
     )
 
 
@@ -50,8 +73,9 @@ def create_app(test_config: dict | None = None) -> Flask:
         return value if urlsplit(value).scheme in ("http", "https") else "#"
 
     @app.context_processor
-    def inject_sites():
-        return {"SITES": SITES}
+    def inject_globals():
+        return {"SITES": SITES, "SORTS": SORTS, "display_price": display_price,
+                "shipping_text": shipping_text}
 
     def same_origin() -> bool:
         """他のWebサイトからこのアプリの設定を書き換えられないようにする。"""

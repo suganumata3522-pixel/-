@@ -12,13 +12,14 @@ import time
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from concurrent.futures import TimeoutError as FutureTimeout
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Optional
 
-from .models import Item
+from .models import (SHIP_CONDITIONAL, SHIP_EXTRA, SHIP_FREE, SHIP_INCLUDED,
+                     Item)
 from .sites import SITES, Site
 from .sources import (DemoSource, KeepaSource, RakutenSource, SourceError,
-                      SPAPISource, YahooSource)
+                      SPAPISource, YahooSource, points_excluding_tax)
 
 log = logging.getLogger(__name__)
 
@@ -57,6 +58,66 @@ def to_int(value, default: int = 0) -> int:
         return default
 
 
+def to_float(value, default: float = 0.0) -> float:
+    try:
+        return max(float(str(value).replace("%", "").strip()), 0.0)
+    except (TypeError, ValueError):
+        return default
+
+
+SORTS = {
+    "effective": "送料・ポイント込みの実質価格",
+    "total": "送料込みの支払額",
+    "price": "商品価格",
+}
+
+
+@dataclass
+class PriceRules:
+    """送料・ポイントを価格に含めるときの計算ルール(設定画面で変更できる)。"""
+
+    shipping_estimate: int = 800      # 送料別の商品に足す送料の目安
+    free_line: int = 3980             # この金額以上は条件付き送料無料を0円とみなす
+    extra_point_rates: dict = field(default_factory=dict)  # サイト → 上乗せポイント率(%)
+
+    @classmethod
+    def from_settings(cls, settings: dict) -> "PriceRules":
+        return cls(
+            shipping_estimate=to_int(settings.get("shipping_estimate"), 800),
+            free_line=to_int(settings.get("free_shipping_line"), 3980),
+            extra_point_rates={
+                "rakuten": to_float(settings.get("rakuten_extra_point_rate")),
+                "yahoo": to_float(settings.get("yahoo_extra_point_rate")),
+            },
+        )
+
+    def shipping_fee(self, item: Item) -> tuple[int, bool]:
+        """(足す送料, 目安かどうか)。
+
+        - 送料無料・送料込み: 0円
+        - 条件付き送料無料: 無料ライン以上なら0円、未満なら目安の送料
+        - 送料別: 目安の送料。ただし楽天は「3,980円以上送料無料」の共通ラインを
+          導入している店舗が大半のため、条件付き送料無料と同じ扱いにする
+        - 不明: 足さない(目安扱い)
+        """
+        kind = item.shipping_kind
+        if kind in (SHIP_FREE, SHIP_INCLUDED):
+            return 0, False
+        if kind == SHIP_CONDITIONAL or (kind == SHIP_EXTRA and item.site == "rakuten"):
+            if self.free_line and item.price >= self.free_line:
+                return 0, True
+            return self.shipping_estimate, True
+        if kind == SHIP_EXTRA:
+            return self.shipping_estimate, True
+        return 0, True
+
+    def apply(self, item: Item) -> Item:
+        fee, estimated = self.shipping_fee(item)
+        rate = self.extra_point_rates.get(item.site, 0)
+        bonus = points_excluding_tax(item.price, rate) if rate else 0
+        return replace(item, shipping_fee=fee, shipping_estimated=estimated, bonus_points=bonus)
+
+
 @dataclass
 class SearchOptions:
     keyword: str
@@ -66,15 +127,16 @@ class SearchOptions:
     max_price: int = 0
     match_all: bool = True         # キーワードの全単語を商品名に含むものだけ残す
     hide_accessories: bool = True  # ケース・フィルム・ジャンク品などを除く
+    free_shipping_only: bool = False  # 送料無料・送料込みの商品だけ
     cheapest_first: bool = False   # True: 各サイトの「安い順」で取得 / False: 関連度順で取得
-    sort: str = "price"            # "price"=価格順 / "effective"=ポイント差引後の実質価格順
+    sort: str = "effective"        # SORTS のキー
 
     def __post_init__(self):
         self.keyword = " ".join((self.keyword or "").split())
         if self.max_price and self.min_price > self.max_price:
             self.min_price, self.max_price = self.max_price, self.min_price
-        if self.sort not in ("price", "effective"):
-            self.sort = "price"
+        if self.sort not in SORTS:
+            self.sort = "effective"
 
     def exclude_words(self) -> list[str]:
         """除外する語(正規化済み)。検索キーワード自体に含まれる語は除外しない。"""
@@ -108,6 +170,7 @@ class SearchResult:
     items: list[Item]
     statuses: list[SiteStatus]
     demo: bool
+    rules: PriceRules = field(default_factory=PriceRules)
     elapsed: float = 0.0
 
     @property
@@ -117,6 +180,7 @@ class SearchResult:
     def to_dict(self) -> dict:
         return {
             "keyword": self.options.keyword,
+            "sort": self.options.sort,
             "demo": self.demo,
             "best": self.best.to_dict() if self.best else None,
             "items": [i.to_dict() for i in self.items],
@@ -166,14 +230,15 @@ def _fetch(source, opts: SearchOptions) -> list[Item]:
     # APIへ渡す除外語は利用者が入力したものだけ(付属品リストは手元で除外する)
     exclude = [w for w in split_words(opts.exclude) if w not in normalize(opts.keyword)]
     key = (source.cache_key(), normalize(opts.keyword), opts.cheapest_first,
-           opts.min_price, opts.max_price, tuple(exclude))
+           opts.min_price, opts.max_price, tuple(exclude), opts.free_shipping_only)
     now = time.time()
     with _cache_lock:
         hit = _cache.get(key)
         if hit and now - hit[0] < CACHE_TTL:
             return list(hit[1])
     items = source.search(opts.keyword, cheapest=opts.cheapest_first,
-                          min_price=opts.min_price, max_price=opts.max_price, exclude=exclude)
+                          min_price=opts.min_price, max_price=opts.max_price, exclude=exclude,
+                          free_shipping_only=opts.free_shipping_only)
     with _cache_lock:
         for k in [k for k, (t, _) in _cache.items() if now - t >= CACHE_TTL]:
             del _cache[k]
@@ -190,6 +255,8 @@ def keep_item(item: Item, opts: SearchOptions, words: list[str], exclude: list[s
         return False
     if opts.max_price and item.price > opts.max_price:
         return False
+    if opts.free_shipping_only and item.shipping_kind not in (SHIP_FREE, SHIP_INCLUDED):
+        return False
     title = normalize(item.title)
     if any(w in title for w in exclude):
         return False
@@ -203,14 +270,17 @@ def keep_item(item: Item, opts: SearchOptions, words: list[str], exclude: list[s
 def sort_key(opts: SearchOptions):
     order = {s.key: i for i, s in enumerate(SITES)}
     if opts.sort == "effective":
-        return lambda it: (it.effective_price, it.price, order.get(it.site, 99))
-    return lambda it: (it.price, -it.points, order.get(it.site, 99))
+        return lambda it: (it.effective_price, it.total_price, order.get(it.site, 99))
+    if opts.sort == "total":
+        return lambda it: (it.total_price, -it.total_points, order.get(it.site, 99))
+    return lambda it: (it.price, -it.total_points, order.get(it.site, 99))
 
 
 # ------------------------------------------------------------------ 検索
 
 def run_search(opts: SearchOptions, settings: dict) -> SearchResult:
     started = time.time()
+    rules = PriceRules.from_settings(settings)
     sources = build_sources(settings)
     demo = not sources
     if demo:
@@ -251,7 +321,7 @@ def run_search(opts: SearchOptions, settings: dict) -> SearchResult:
                 log.exception("search failed: %s", key)
                 status.error = "予期しないエラーが発生しました。時間をおいて再検索してください。"
                 continue
-            kept = [it for it in fetched if keep_item(it, opts, words, exclude)]
+            kept = [rules.apply(it) for it in fetched if keep_item(it, opts, words, exclude)]
             status.fetched, status.kept = len(fetched), len(kept)
             if kept:
                 status.best = min(kept, key=sort_key(opts))
@@ -266,5 +336,6 @@ def run_search(opts: SearchOptions, settings: dict) -> SearchResult:
         items=all_items[:MAX_RESULTS],
         statuses=[statuses[s.key] for s in SITES],
         demo=demo,
+        rules=rules,
         elapsed=time.time() - started,
     )
