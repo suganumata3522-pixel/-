@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}設定 - 最安値まとめ検索{% endblock %}
+
+{% macro status(ok) -%}
+  {% if ok %}<span class="tag tag-ok">設定済み</span>{% else %}<span class="tag">未設定</span>{% endif %}
+{%- endmacro %}
+
+{% macro field(name, label, placeholder='', secret=False, help='') -%}
+  <label class="field">
+    <span>{{ label }}</span>
+    <input type="{{ 'password' if secret else 'text' }}" name="{{ name }}" value="{{ settings[name] }}"
+           placeholder="{{ placeholder }}" autocomplete="off" spellcheck="false">
+    {% if help %}<small>{{ help }}</small>{% endif %}
+  </label>
+{%- endmacro %}
+
+{% block content %}
+<h1>設定</h1>
+<p class="lead">
+  APIキーは、このパソコンの <code>settings.json</code> にだけ保存されます（インターネット上には送られません）。
+  キーの取り方はアプリのフォルダにある <code>README.md</code> の「APIキーの取り方」を見てください。
+</p>
+
+<form method="post" class="settings">
+  <section class="card">
+    <h2>楽天市場 {{ status('rakuten' in sources) }}</h2>
+    <p class="muted">無料。<a href="https://webservice.rakuten.co.jp/" target="_blank" rel="noopener noreferrer">楽天ウェブサービス</a>でアプリを作ると発行されます（2026年の刷新後は「アプリID」と「アクセスキー」の2つが必要です）。</p>
+    {{ field('rakuten_app_id', 'アプリID（アプリケーションID）', '例: 10013719-5b44-...') }}
+    {{ field('rakuten_access_key', 'アクセスキー', 'pk_ で始まる文字列', secret=True) }}
+    {{ field('rakuten_allowed_site', '許可ウェブサイト', 'https://example.com',
+             help='楽天のアプリ作成画面で「許可されたウェブサイト」に登録したドメインと同じにします。') }}
+  </section>
+
+  <section class="card">
+    <h2>Yahoo!ショッピング {{ status('yahoo' in sources) }}</h2>
+    <p class="muted">無料。<a href="https://e.developer.yahoo.co.jp/register" target="_blank" rel="noopener noreferrer">Yahoo!デベロッパーネットワーク</a>でアプリケーションを登録すると発行されます。</p>
+    {{ field('yahoo_app_id', 'Client ID', 'dj00 で始まる文字列') }}
+  </section>
+
+  <section class="card">
+    <h2>Amazon {{ status('amazon' in sources) }}</h2>
+    <p class="muted">
+      Amazonの商品検索APIは無料では使えません。次のどちらかを持っている場合だけ設定してください（両方ある場合はKeepaを使います）。
+      どちらもない場合でも、検索結果の「Amazonで安い順に見る」ボタンから価格を確認できます。
+    </p>
+    <h3>A. Keepa（有料の価格データサービス）</h3>
+    {{ field('keepa_api_key', 'Keepa APIキー', '', secret=True,
+             help='1回の検索でトークンを消費します。') }}
+    <h3>B. Amazon SP-API（大口出品者向け）</h3>
+    {{ field('spapi_client_id', 'LWA クライアントID', 'amzn1.application-oa2-client....') }}
+    {{ field('spapi_client_secret', 'LWA クライアントシークレット', '', secret=True) }}
+    {{ field('spapi_refresh_token', 'リフレッシュトークン', 'Atzr|...', secret=True,
+             help='価格取得APIの回数制限が厳しいため、続けて検索するとAmazon欄だけ「10秒ほど待って」と表示されることがあります。') }}
+  </section>
+
+  <section class="card">
+    <h2>検索の既定値</h2>
+    {{ field('default_exclude', 'いつも除外するワード（スペース区切り）', '例: 中古 訳あり 海外版') }}
+  </section>
+
+  <button type="submit" class="button-primary">設定を保存</button>
+</form>
+{% endblock %}

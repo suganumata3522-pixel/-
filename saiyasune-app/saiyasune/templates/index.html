@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+{% block title %}{% if opts.keyword %}{{ opts.keyword }} の最安値 - {% endif %}最安値まとめ検索{% endblock %}
+
+{% macro badge(site) -%}
+  <span class="badge" style="--site: {{ site.color }}">{{ site.label }}</span>
+{%- endmacro %}
+
+{% macro price_block(item, sort) -%}
+  <div class="price">
+    <span class="yen">¥{{ item.price | yen }}</span>
+    <span class="price-notes">
+      {%- if item.shipping %}<span class="tag">{{ item.shipping }}</span>{% endif -%}
+      {%- if item.points %}<span class="tag tag-point">{{ item.points | yen }}pt</span>{% endif -%}
+    </span>
+    {%- if sort == 'effective' and item.points %}
+      <span class="effective">実質 ¥{{ item.effective_price | yen }}</span>
+    {%- endif %}
+  </div>
+{%- endmacro %}
+
+{% block content %}
+<form class="search card" method="get" action="{{ url_for('index') }}">
+  <input type="hidden" name="f" value="1">
+  <div class="search-bar">
+    <input type="search" name="q" value="{{ opts.keyword }}" placeholder="商品名・型番・JANコードを入力（例: Nintendo Switch 2）" aria-label="検索キーワード" {% if not opts.keyword %}autofocus{% endif %} required>
+    <button type="submit">最安値を検索</button>
+  </div>
+
+  <details class="filters"{% if result and not result.items %} open{% endif %}>
+    <summary>検索条件を変える</summary>
+    <div class="filter-grid">
+      <fieldset class="field-sites">
+        <legend>検索するサイト</legend>
+        {% for site in SITES %}
+          <label class="check">
+            <input type="checkbox" name="s" value="{{ site.key }}" {% if site.key in opts.sites %}checked{% endif %}>
+            {{ site.label }}
+          </label>
+        {% endfor %}
+      </fieldset>
+
+      <label class="field">
+        <span>除外ワード（スペース区切り）</span>
+        <input type="text" name="x" value="{{ opts.exclude }}" placeholder="例: 中古 訳あり 海外版">
+      </label>
+
+      <div class="field">
+        <span>価格の範囲（円）</span>
+        <div class="range">
+          <input type="number" name="min" min="0" step="1" value="{{ opts.min_price or '' }}" placeholder="下限" aria-label="価格の下限">
+          <span>〜</span>
+          <input type="number" name="max" min="0" step="1" value="{{ opts.max_price or '' }}" placeholder="上限" aria-label="価格の上限">
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>絞り込み</legend>
+        <label class="check"><input type="checkbox" name="all" value="1" {% if opts.match_all %}checked{% endif %}> キーワードを全部含む商品だけ</label>
+        <label class="check"><input type="checkbox" name="acc" value="1" {% if opts.hide_accessories %}checked{% endif %}> ケース・フィルム・ジャンク品などを除く</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>各サイトからの取り方</legend>
+        <label class="check"><input type="radio" name="mode" value="rel" {% if not opts.cheapest_first %}checked{% endif %}> 関連度の高い商品の中から最安を探す（おすすめ）</label>
+        <label class="check"><input type="radio" name="mode" value="cheap" {% if opts.cheapest_first %}checked{% endif %}> 各サイトの「安い順」で取る</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>並び順</legend>
+        <label class="check"><input type="radio" name="sort" value="price" {% if opts.sort == 'price' %}checked{% endif %}> 価格が安い順</label>
+        <label class="check"><input type="radio" name="sort" value="effective" {% if opts.sort == 'effective' %}checked{% endif %}> ポイントを引いた実質価格が安い順</label>
+      </fieldset>
+    </div>
+  </details>
+</form>
+
+{% if demo %}
+  <div class="notice notice-demo">
+    <strong>デモデータで表示中です。</strong>
+    APIキーがまだ設定されていないため、Amazon・楽天市場・Yahoo!ショッピングの欄には架空の商品を表示しています。
+    <a href="{{ url_for('settings_page') }}">設定</a>で楽天・Yahoo!のキー（無料）を入れると実際の商品が表示されます。
+  </div>
+{% endif %}
+
+{% if result %}
+  {% set best = result.best %}
+  <section class="best card">
+    {% if best %}
+      {% set site = SITES | selectattr('key', 'equalto', best.site) | first %}
+      <p class="eyebrow">取り込めた {{ result.items | length }} 件の中でいちばん安い商品</p>
+      <div class="best-body">
+        {% if best.image %}<img class="best-img" src="{{ best.image | safe_url }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}
+        <div class="best-main">
+          {{ badge(site) }}{% if best.demo %}<span class="tag tag-demo">デモ</span>{% endif %}
+          <a class="best-title" href="{{ best.url | safe_url }}" target="_blank" rel="noopener noreferrer">{{ best.title }}</a>
+          <p class="meta">{% if best.shop %}{{ best.shop }}{% endif %}{% if best.condition %}・{{ best.condition }}{% endif %}</p>
+          {{ price_block(best, opts.sort) }}
+          <a class="button" href="{{ best.url | safe_url }}" target="_blank" rel="noopener noreferrer">商品ページを開く ↗</a>
+        </div>
+      </div>
+      {% if 'mercari' in opts.sites or 'rakuma' in opts.sites or 'yahoo_flea' in opts.sites %}
+        <p class="hint">メルカリ・ラクマ・Yahoo!フリマの価格はこの比較に含まれていません。下の「サイト別」から安い順のページを開いて見比べてください。</p>
+      {% endif %}
+    {% else %}
+      <p class="eyebrow">「{{ opts.keyword }}」</p>
+      <p class="empty">条件に合う商品が見つかりませんでした。</p>
+      <ul class="tips">
+        <li>キーワードを短くする・別の言い方にする（例: 「スイッチ」→「Switch」）</li>
+        <li>「キーワードを全部含む商品だけ」や「ケース・フィルム・ジャンク品などを除く」のチェックを外す</li>
+        <li>価格の範囲や除外ワードを見直す</li>
+      </ul>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>サイト別</h2>
+    <div class="site-grid">
+      {% for st in result.statuses %}
+        <article class="site-card mode-{{ st.mode }}" style="--site: {{ st.site.color }}">
+          <header>
+            <span class="site-name">{{ st.site.label }}</span>
+            <span class="site-mode">
+              {%- if st.mode == 'api' -%}API取得
+              {%- elif st.mode == 'demo' -%}デモ
+              {%- elif st.mode == 'link' -%}{% if st.site.has_api %}APIキー未設定{% else %}リンクで確認{% endif %}
+              {%- else -%}検索対象外{%- endif -%}
+            </span>
+          </header>
+          {% if st.mode in ('api', 'demo') %}
+            {% if st.error %}
+              <p class="error">{{ st.error }}</p>
+            {% elif st.best %}
+              <p class="site-price">¥{{ st.best.price | yen }}{% if st.best.shipping %}<span class="tag">{{ st.best.shipping }}</span>{% endif %}</p>
+              <a class="site-item" href="{{ st.best.url | safe_url }}" target="_blank" rel="noopener noreferrer">{{ st.best.title }}</a>
+              <p class="meta">{{ st.kept }} 件が条件に一致（取得 {{ st.fetched }} 件）</p>
+            {% else %}
+              <p class="muted">条件に合う商品がありませんでした（取得 {{ st.fetched }} 件）</p>
+            {% endif %}
+            <a class="link" href="{{ st.url }}" target="_blank" rel="noopener noreferrer">サイトで安い順に見る ↗</a>
+          {% elif st.mode == 'link' %}
+            {% if st.site.has_api %}
+              <p class="muted">APIキーを<a href="{{ url_for('settings_page') }}">設定</a>すると、ここに最安値が表示されます。</p>
+            {% else %}
+              <p class="muted">公式の検索APIがないため、販売中の商品を安い順に並べたページを開きます（中古・個人出品が中心）。</p>
+            {% endif %}
+            <a class="button button-site" href="{{ st.url }}" target="_blank" rel="noopener noreferrer">{{ st.site.label }}で安い順に見る ↗</a>
+          {% else %}
+            <p class="muted">「検索条件を変える」でチェックすると検索します。</p>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if result.items %}
+    <section>
+      <h2>{% if opts.sort == 'effective' %}実質価格{% else %}価格{% endif %}が安い順 <small>{{ result.items | length }} 件</small></h2>
+      <ol class="results">
+        {% for item in result.items %}
+          {% set site = SITES | selectattr('key', 'equalto', item.site) | first %}
+          <li class="row">
+            <span class="rank">{{ loop.index }}</span>
+            {% if item.image %}
+              <img class="thumb" src="{{ item.image | safe_url }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+            {% else %}
+              <span class="thumb thumb-empty" aria-hidden="true"></span>
+            {% endif %}
+            <div class="row-main">
+              <div>{{ badge(site) }}{% if item.demo %}<span class="tag tag-demo">デモ</span>{% endif %}{% if item.condition %}<span class="tag">{{ item.condition }}</span>{% endif %}</div>
+              <a class="row-title" href="{{ item.url | safe_url }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
+              {% if item.shop %}<p class="meta">{{ item.shop }}</p>{% endif %}
+            </div>
+            {{ price_block(item, opts.sort) }}
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% endif %}
+{% else %}
+  <section class="intro card">
+    <h2>使い方</h2>
+    <ol>
+      <li>商品名・型番・JANコードを入れて「最安値を検索」を押します。</li>
+      <li><strong>Amazon・楽天市場・Yahoo!ショッピング</strong>は公式APIで価格を取り込み、まとめて安い順に並べます。</li>
+      <li><strong>メルカリ・ラクマ・Yahoo!フリマ</strong>は公式APIがないため、各サイトを「販売中・安い順」で開くボタンを表示します。</li>
+    </ol>
+    <h3>キーワードのコツ</h3>
+    <ul>
+      <li>型番やJANコード（バーコードの数字）で検索すると、別の商品が混ざりにくくなります。</li>
+      <li>安い順だけで並べると付属品やジャンク品が上位に来やすいため、初期設定では除外しています。</li>
+    </ul>
+  </section>
+{% endif %}
+{% endblock %}
