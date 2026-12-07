@@ -149,14 +149,26 @@ class RakutenSource:
             return self._parse(data)
         raise SourceError(f"{self.LABEL}: {last_error}")
 
+    # 2026年刷新後のAPIが返すエラー文 → 利用者向けのヒント(実際の応答で確認したもの)
+    MESSAGE_HINTS = [
+        ("invalid access key", "アクセスキー（pk_ で始まる文字列）が正しくありません。貼り間違いや前後の空白がないか確認してください。"),
+        ("accesskey must be present", "アクセスキー（pk_ で始まる文字列）が設定されていません。"),
+        ("applicationid must be present", "アプリIDが設定されていません。"),
+    ]
+
     def _error_message(self, status: int, data) -> str:
         detail = ""
         if isinstance(data, dict):
-            detail = data.get("error_description") or data.get("error") or ""
-        hint = {
+            errors = data.get("errors")
+            if isinstance(errors, dict):          # 2026年刷新後: {"errors": {"errorCode", "errorMessage"}}
+                detail = errors.get("errorMessage", "")
+            else:                                 # 旧形式: {"error", "error_description"}
+                detail = data.get("error_description") or data.get("error") or ""
+        lowered = str(detail).lower()
+        hint = next((h for key, h in self.MESSAGE_HINTS if key in lowered), "") or {
             400: "アプリIDとアクセスキーの貼り間違い・空白の混入、またはキーワードが短すぎないか確認してください。",
-            401: "設定の「楽天 許可ウェブサイト」が楽天に登録したドメインと一致しているか確認してください。",
-            403: "設定の「楽天 許可ウェブサイト」が楽天に登録したドメインと一致しているか確認してください。",
+            401: "アプリID・アクセスキー、または設定の「楽天 許可ウェブサイト」が楽天に登録した内容と一致しているか確認してください。",
+            403: "アプリID・アクセスキー、または設定の「楽天 許可ウェブサイト」が楽天に登録した内容と一致しているか確認してください。",
             429: "短時間に検索しすぎです。数秒待ってから再検索してください。",
         }.get(status, "")
         return f"{self.LABEL}: {detail or f'HTTP {status}'} {hint}".strip()
@@ -235,8 +247,10 @@ class YahooSource:
                 err = data.get("Error") or data.get("error") or {}
                 detail = err.get("Message", "") if isinstance(err, dict) else str(err)
             hint = ""
-            if res.status_code in (401, 403):
-                hint = "設定の「Yahoo! Client ID」が正しいか確認してください。"
+            if res.status_code == 401:     # appid なし: "Authentication parameters in your request incompleted."
+                hint = "設定の「Yahoo! Client ID」が入っていません。"
+            elif res.status_code == 403:   # appid 誤り: "Your Request was Forbidden"
+                hint = "設定の「Yahoo! Client ID」が正しいか確認してください（シークレットではなく Client ID を使います）。"
             elif res.status_code == 429:
                 hint = "短時間に検索しすぎです。数秒待ってから再検索してください。"
             raise SourceError(f"{self.LABEL}: {detail or f'HTTP {res.status_code}'} {hint}".strip())

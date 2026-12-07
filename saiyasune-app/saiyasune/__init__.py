@@ -8,7 +8,6 @@ from flask import Flask, abort, flash, jsonify, redirect, render_template, reque
 from . import config
 from .campaigns import (CAMPAIGN_SITES, ENTRY_LABELS, Campaign, load_campaigns,
                         parse_days)
-from .check import check_connections
 from .models import SHIP_FREE, SHIP_INCLUDED, SHIP_UNKNOWN, Item
 from .search import SORTS, PriceRules, SearchOptions, build_sources, clear_cache, run_search, to_int
 from .sites import SITE_BY_KEY, SITES
@@ -154,6 +153,7 @@ def create_app(test_config: dict | None = None) -> Flask:
     def settings_test():
         if not same_origin():
             abort(403)
+        from .check import check_connections  # python -m saiyasune.check と二重に読み込まないよう遅延import
         return render_settings(test_results=check_connections(config.load()))
 
     def render_settings(test_results=None):

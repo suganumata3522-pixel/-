@@ -147,6 +147,33 @@ def test_rakuten_error_has_hint(monkeypatch):
     assert "specify valid applicationId" in str(e.value) and "貼り間違い" in str(e.value)
 
 
+# 2026年12月に実際のAPIから返ってきたエラー応答
+@pytest.mark.parametrize("status, body, expected", [
+    (403, {"errors": {"errorCode": 403, "errorMessage": "Invalid Access Key"}}, "アクセスキー（pk_ で始まる文字列）が正しくありません"),
+    (400, {"errors": {"errorCode": 400, "errorMessage": "accessKey must be present as a query parameter or in the header"}},
+     "アクセスキー（pk_ で始まる文字列）が設定されていません"),
+    (400, {"errors": {"errorCode": 400, "errorMessage": "applicationId must be present in the query parameter or request body"}},
+     "アプリIDが設定されていません"),
+    (403, {"errors": {"errorCode": 403, "errorMessage": "something else"}}, "許可ウェブサイト"),
+])
+def test_rakuten_2026_error_format(monkeypatch, status, body, expected):
+    use_http(monkeypatch, {"openapi.rakuten.co.jp": FakeResponse(body, status)})
+    with pytest.raises(sources.SourceError) as e:
+        sources.RakutenSource("id", "pk").search("x")
+    assert body["errors"]["errorMessage"] in str(e.value) and expected in str(e.value)
+
+
+@pytest.mark.parametrize("status, body, expected", [
+    (401, {"Error": {"Message": "Bad Request: Authentication parameters in your request incompleted."}}, "入っていません"),
+    (403, {"Error": {"Message": "Your Request was Forbidden"}}, "正しいか確認"),
+])
+def test_yahoo_real_error_responses(monkeypatch, status, body, expected):
+    use_http(monkeypatch, {"shopping.yahooapis.jp": FakeResponse(body, status)})
+    with pytest.raises(sources.SourceError) as e:
+        sources.YahooSource("x").search("x")
+    assert body["Error"]["Message"] in str(e.value) and expected in str(e.value)
+
+
 def test_yahoo_request_and_parse(monkeypatch):
     fake = use_http(monkeypatch, {"shopping.yahooapis.jp": FakeResponse(YAHOO_PAYLOAD)})
     items = sources.YahooSource("dj00test").search("ゲーム機", max_price=40000)
