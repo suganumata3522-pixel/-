@@ -36,7 +36,7 @@
    "url": "https://www.kouzou-navi.com/articles/chujou-kairyou.html",
    "mainEntityOfPage": "https://www.kouzou-navi.com/articles/chujou-kairyou.html",
    "datePublished": "2026-12-01",
-   "dateModified": "2026-12-01",
+   "dateModified": "2026-12-07",
    "image": "https://www.kouzou-navi.com/assets/eyecatch-chujou-kairyou.jpg",
    "author": {
     "@type": "Person",
@@ -120,7 +120,7 @@
       <div class="meta">
         <span class="tag">基礎構造</span>
         <span>公開日：2026年12月1日</span>
-        <span>更新日：2026年12月1日</span>
+        <span>更新日：2026年12月7日</span>
       </div>
       <h1>柱状改良とは？支持力の計算方法と改良率の求め方【無料Excel】</h1>
       <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
@@ -305,7 +305,13 @@
         　長期　q<sub>p</sub> ＝ 60 ／ 0.327 ＝ <strong>183.3kN/m²</strong><br>
         　短期　q<sub>p</sub> ＝ 100 ／ 0.327 ＝ <strong>305.6kN/m²</strong>
       </div>
-      <p>最後の q<sub>p</sub> を、改良体の設計基準強度と比べます。長期で183kN/m²ということは、改良体には<strong>接地圧の約3倍の応力</strong>がかかっている計算です。改良率0.327（＝約1/3）の逆数がそのまま倍率になっています。</p>
+      <p>最後の q<sub>p</sub> を、改良体の<strong>設計基準強度 F<sub>c</sub></strong> と比べます。判定式は q<sub>p</sub> ≦ F<sub>c</sub>／F<sub>s</sub> で、長期は F<sub>s</sub>＝3、短期は F<sub>s</sub>＝1.5 です。</p>
+      <div class="formula">
+        F<sub>c</sub> ＝ 1,000kN/m² とした場合<br>
+        長期　q<sub>p</sub> ＝ 183.3 ≦ F<sub>c</sub>／3 ＝ 333.3kN/m²　→　<strong>OK</strong>（検定比 0.55）<br>
+        短期　q<sub>p</sub> ＝ 305.6 ≦ F<sub>c</sub>／1.5 ＝ 666.7kN/m²　→　<strong>OK</strong>（検定比 0.46）
+      </div>
+      <p>長期で183kN/m²ということは、改良体には<strong>接地圧の約3倍の応力</strong>がかかっている計算です。改良率0.327（＝約1/3）の逆数が、そのまま倍率になっています。支持力の検定比が0.92だったのに対し、改良体の強度側は0.55と余裕があります。<strong>この例では支持力が支配しており、改良体の強度を上げても解決にはなりません。</strong>本数を増やすか、改良体の径を大きくするのが効く対処です。</p>
 
       <h2 id="sekou">施工の流れ</h2>
       <p>計算で決めた改良体を、現場では次の手順でつくります。</p>
@@ -342,7 +348,12 @@
       <div class="cta-box">
         <span class="cta-label">無料ダウンロード</span>
         <h3>柱状改良の支持力検討 Excel</h3>
-        <p>本記事の計算をそのまま実装したExcelです。基礎寸法・改良体の径と長さ・本数・土質・N値・接地圧を入力すると、<strong>内部摩擦角φ、支持力係数N<sub>c</sub>・N<sub>γ</sub>、複合地盤の許容支持力度q<sub>a1</sub>、改良体単独の許容支持力度q<sub>a2</sub>、採用値q<sub>a</sub>、長期短期の判定、改良率a<sub>p</sub>、改良体の鉛直応力度</strong>までを自動計算します。土質（砂／粘土）を切り替えると、粘着項と寸法効果の扱いが自動で入れ替わります。</p>
+        <p>本記事の計算をそのまま実装したExcelです。基礎寸法・根入れ深さ・改良体の径と長さ・本数・設計基準強度・土質・N値・接地圧を入力すると、<strong>内部摩擦角φ、支持力係数N<sub>c</sub>・N<sub>γ</sub>・N<sub>q</sub>、複合地盤の許容支持力度q<sub>a1</sub>、改良体単独の許容支持力度q<sub>a2</sub>、採用値q<sub>a</sub>、改良率a<sub>p</sub>、改良体の鉛直応力度q<sub>p</sub></strong>を長期・短期それぞれ自動計算します。</p>
+        <ul>
+          <li><strong>シート冒頭に判定表</strong>——σ<sub>e</sub>≦q<sub>a</sub> と q<sub>p</sub>≦F<sub>c</sub>/F<sub>s</sub> の2つの照査結果、および<strong>q<sub>a</sub>がどちらのケースで決まったか</strong>が一目でわかります。</li>
+          <li><strong>土質の切替</strong>——砂／粘土を選ぶと、粘着項・寸法効果・先端支持力の式が自動で入れ替わります。</li>
+          <li><strong>支持力係数は表から直線補間</strong>——基礎指針の表を同じシートに載せ、φから N<sub>c</sub>・N<sub>γ</sub>・N<sub>q</sub> を補間しています。値の根拠を追えます。</li>
+        </ul>
         <div class="cta-actions">
           <a class="cta-btn" href="../assets/chujou-kairyou-shijiryoku.xlsx" download>📥 柱状改良 支持力計算Excelをダウンロード（無料）</a>
         </div>
