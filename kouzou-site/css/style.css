@@ -814,6 +814,43 @@ table.data tr:nth-child(even) td { background: var(--bg-soft); }
 }
 
 /* ---------- レスポンシブ ---------- */
+/* ---------- 記事内：出典・表の横スクロール・参考文献 ---------- */
+.source-note {
+  font-size: 0.78rem;
+  color: var(--sub);
+  margin-top: -6px;
+}
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+.table-wrap table.data { margin: 0; min-width: 520px; }
+.article-main .refs { font-size: 0.85rem; }
+.article-main .refs li { margin-bottom: 8px; word-break: break-all; }
+
+/* 文字の多い図：スマホでは縮めすぎず横スクロールで見せる */
+.diagram-scroll { overflow-x: auto; }
+
+/* ---------- ダウンロードボックス（記事内） ---------- */
+.download-box {
+  background: linear-gradient(135deg, var(--navy), #2d6190);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 26px 28px 22px;
+  margin: 24px 0;
+}
+.download-box .dl-head { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+.download-box .dl-ic { font-size: 2.2rem; line-height: 1; }
+.article-main .download-box h3 {
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 900;
+  margin: 0 0 2px;
+  padding: 0;
+  border: none;
+}
+.article-main .download-box .dl-head p { margin: 0; color: #c9d8e8; font-size: 0.8rem; }
+.article-main .download-box ul { margin: 0 0 20px 1.2em; color: #e6eef6; font-size: 0.88rem; }
+.download-box .btn { margin-bottom: 14px; }
+.article-main .download-box .dl-note { margin: 0; color: #c9d8e8; font-size: 0.74rem; line-height: 1.7; }
+
 @media (max-width: 860px) {
   .page-layout { grid-template-columns: 1fr; }
   .article-main { padding: 28px 22px 36px; }
@@ -822,6 +859,9 @@ table.data tr:nth-child(even) td { background: var(--bg-soft); }
   .footer-grid { grid-template-columns: 1fr; gap: 24px; }
   .steps { grid-template-columns: 1fr; gap: 14px; }
   .step:not(:last-child)::after { display: none; }
+
+  .diagram-scroll svg { min-width: 560px; }
+  .diagram-scroll .cap::after { content: "（図は横にスクロールできます）"; display: block; }
 
   .nav-toggle { display: block; }
   .global-nav {
