@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>手すり支柱の埋込部の強度計算｜縁応力度とコーン状破壊を図解【無料Excel】｜構造設計ナビ</title>
+<meta name="description" content="バルコニー手すりの支柱をコンクリートに埋め込むときの躯体強度の検討方法を、計算例と図解で解説します。縁応力度（コンクリートがつぶれないか）と前面コーン状破壊（欠け落ちないか）の2つの検定、手すりの脱落・転落事故の実例、許容値の取り方で結論が変わる点、設計・施工のチェックポイントまで。現役の構造設計一級建築士が解説し、計算用Excel（使い方・計算・解説の3シート）を無料配布します。">
+<meta property="og:title" content="手すり支柱の埋込部の強度計算｜縁応力度とコーン状破壊を図解【無料Excel】｜構造設計ナビ">
+<meta property="og:description" content="手すり支柱の埋込部まわりのコンクリートが「つぶれないか」「欠け落ちないか」を確かめる計算を計算例と図解で解説。脱落事故の事例と計算Excel（無料）つき。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/tesuri-umekomi.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-tesuri-umekomi.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-tesuri-umekomi.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/tesuri-umekomi.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "手すり支柱の埋込部の強度計算｜縁応力度とコーン状破壊",
+   "description": "手すり支柱の埋込部まわりのコンクリートが「つぶれないか」「欠け落ちないか」を確かめる計算を計算例と図解で解説。脱落事故の事例と計算Excel（無料）つき。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/tesuri-umekomi.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/tesuri-umekomi.html",
+   "datePublished": "2026-12-07",
+   "dateModified": "2026-12-07",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-tesuri-umekomi.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "基礎構造",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso-kouzou"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "N値と支持層とは？ボーリング調査（標準貫入試験）の読み方",
+     "item": "https://www.kouzou-navi.com/articles/tesuri-umekomi.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "手すりの強度は建築基準法で数値が決まっていますか？", "acceptedAnswer": {"@type": "Answer", "text": "高さについては建築基準法施行令第126条が「2階以上のバルコニー等の周囲に高さ1.1m以上の手すり壁・さく等を設ける」と定めていますが、強度の数値そのものは定めていません。風圧力は平成12年建設省告示第1458号の考え方などで算定し、人荷重は採用する基準（BL基準、メーカー基準、発注者仕様など）によって値が異なります。したがって「どの基準で設計したか」を計算書で明示することが重要になります。"}},
+ {"@type": "Question", "name": "埋込部の検討で、どちらの検定が厳しくなりやすいですか？", "acceptedAnswer": {"@type": "Answer", "text": "多くの場合前面コーン状破壊です。支柱の前にあるコンクリート（へりあき w1）が薄いと、割れ面を投影した有効投影面積 Ac が小さくなり、耐力が足りなくなります。記事の計算例でも、縁応力度の安全率1.52・1.62に対し、コーン状破壊は1.13と最も余裕がありませんでした。立上りの厚さを確保することが効きます。"}},
+ {"@type": "Question", "name": "補修しろ h2 を抵抗に数えないのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "躯体天端の付近はモルタルで補修される部分で、躯体コンクリートと一体とはいえず欠けやすいためです。そのため有効埋込み深さは h1＝DH−h2 として評価します。h2を抵抗に含めると、実際より深く埋まっている前提で計算することになり危険側になります。"}},
+ {"@type": "Question", "name": "許容値の取り方で結論が変わるとはどういうことですか？", "acceptedAnswer": {"@type": "Answer", "text": "縁応力度の許容値 fc を Fc とするか 2/3·Fc とするか、コーン状破壊に低減係数 φ＝2/3 を掛けるかどうかで、同じ寸法でも判定が変わります。記事の計算例では、前提の違いにより「OK（最大ピッチ約1,010mm）」から「NG（約670mm）」まで差が出ました。メーカーの計算書を確認するときは、結果のOK／NGだけでなくどの前提で計算されているかを必ず見てください。"}},
+ {"@type": "Question", "name": "この計算だけで手すりの安全性は確認できますか？", "acceptedAnswer": {"@type": "Answer", "text": "できません。この計算で確かめているのは埋込部まわりのコンクリートだけです。支柱・手すり子・パネル・接合部の強度、立上り全体の強度、端部支柱や出隅部の横方向のへりあきは、別途確認が必要です。実際の事故は接合部の外れや支柱根元の腐食でも起きているため、計算だけでなく定期点検も欠かせません。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#jitsumu">構造計算の実務</a> › 手すり支柱の埋込部の強度計算</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造計算の実務</span>
+        <span>公開日：2026年12月7日</span>
+        <span>更新日：2026年12月7日</span>
+      </div>
+      <h1>手すり支柱の埋込部の強度計算｜縁応力度とコーン状破壊を図解【無料Excel】</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-n-chi.jpg" alt="手すり支柱の埋込部の強度計算｜縁応力度とコーン状破壊を図解【無料Excel】" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+      <p>バルコニーや外廊下の手すりは、人の転落を防ぐ「最後の砦」です。手すりの強度というと支柱や手すり子そのものに目が行きがちですが、<strong>支柱を固定しているコンクリート側が壊れても、手すりは役目を果たせません</strong>。この記事では、手すりの支柱をコンクリートの立上りに埋め込む場合に、埋込部まわりのコンクリートが<strong>「つぶれないか」「欠け落ちないか」</strong>を確かめる計算を、実際の事故事例から計算例・図解まで通して解説します。記事末では<strong>計算Excel</strong>を無料配布しています。</p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>手すりの脱落・転落事故は<strong>実際に起きている</strong>。支柱の根元や埋込部は劣化が外から見えにくい要注意部位。</li>
+          <li>埋込部の検定は<strong>①縁応力度（つぶれないか）②前面コーン状破壊（欠け落ちないか）</strong>の2つ。</li>
+          <li>かかる力はすべて<strong>支柱ピッチ L に比例</strong>する。最大ピッチは L × 最小安全率で求まる。</li>
+          <li><strong>許容値の取り方で結論が変わる</strong>。同じ寸法でOKがNGになり、可能なピッチが1,010mm→670mmまで変化する。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#jiko">手すりの脱落・転落事故は実際に起きている</a></li>
+          <li><a href="#kajuu">手すりにかかる荷重 ― 風圧力と人の力</a></li>
+          <li><a href="#kowarekata">埋込部で起こる2つの壊れ方</a></li>
+          <li><a href="#rei">計算の手順と計算例</a></li>
+          <li><a href="#kyoyou">許容値の取り方で結論が変わる</a></li>
+          <li><a href="#excel">計算Excelを無料ダウンロード</a></li>
+          <li><a href="#check">設計・施工・維持管理のチェックポイント</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+          <li><a href="#refs">参考文献</a></li>
+        </ol>
+      </nav>
+
+
+
+      <p>バルコニーや外廊下の手すりは、人の転落を防ぐ「最後の砦」です。手すりの強度というと支柱や手すり子そのものに目が行きがちですが、<strong>支柱を固定しているコンクリート側が壊れても、手すりは役目を果たせません</strong>。</p>
+      <p>この記事では、手すりの支柱をコンクリートの立上りに埋め込む場合に、埋込部まわりのコンクリートが「つぶれないか」「欠け落ちないか」を確かめる計算を、計算例と図解で解説します。計算をそのまま使えるExcelも無料で配布しています。</p>
+
+      <div class="point-box">
+        <span class="label">この記事でわかること</span>
+        <ul>
+          <li>手すりの脱落・転落事故の実例と、手すりの主な壊れ方</li>
+          <li>手すりの支柱にかかる荷重（風圧力・人荷重）の求め方</li>
+          <li>埋込部の2つの検定（縁応力度・前面コーン状破壊）の考え方と計算手順</li>
+          <li>許容値の取り方で結論が変わる点と、設計・施工のチェックポイント</li>
+        </ul>
+      </div>
+
+      <h2 id="jiko">手すりの脱落・転落事故は実際に起きている</h2>
+      <p>手すりの事故は、強い地震や台風のときだけに起きるわけではありません。<strong>人が普通に手をかけたとき</strong>に部材が外れて転落した事故が、実際に起きています。</p>
+
+      <h3>事例1：手すり子が外れて3階から転落（2006年・愛知県）</h3>
+      <p>2006年8月6日、愛知県西尾市の県営住宅（1981年建築・5階建て）で、部屋からベランダに出ようとした男性がバランスを崩して手すりにつかまったところ、<strong>手すり子が外れて3階から1階に転落</strong>し、肋骨骨折などの重傷を負いました。</p>
+      <p>国土交通省は5日後の8月11日、共同住宅の所有者等にバルコニーの手すりの状況を調査して報告するよう要請し、建築基準法第12条に基づく定期調査・報告の徹底を指示しました。公営住宅については、「転落のおそれあり」とされた手すりの不具合の内容（損傷、錆、腐食など）の報告も求めています。</p>
+      <p class="cta-note">出典：国土交通省「愛知県営緑町住宅におけるベランダからの転落事故への対応について」（2006年8月11日）［参考文献4・5］</p>
+
+      <h3>事例2：老朽化した手すりが基部から外れて転落（裁判例）</h3>
+      <p>国土技術政策総合研究所の「建物事故予防ナレッジベース」には、築20年余りの手すりに触れたところ<strong>基部から外れ</strong>、約3.7m下に転落した事故の裁判例が収められています。この事案では、被害者側が手すりを管理する占有者の立場にあたるとして所有者への請求は認められませんでしたが、手すりが「老朽化し脱落し易い状態になっていた」こと自体は、工作物の瑕疵にあたると判断されています。</p>
+      <p class="cta-note">出典：国土技術政策総合研究所「建物事故予防ナレッジベース」［参考文献7］</p>
+
+      <h3>支柱の根元は「見えないところ」で傷む</h3>
+      <p>支柱をコンクリートや地中に埋め込んで立てる道路標識や照明柱について、国土交通省の点検要領は「路面境界部及び柱・基礎境界部の腐食は、突然の倒壊を起こす要因になる」とし、支柱内部の滞水についても「変状が急速に進展することがある」と注意を促しています［参考文献6］。</p>
+      <p>手すりの支柱も同じで、雨水が入り込んで根元にたまると、外から見えないまま腐食が進みます。マンションの大規模修繕などで、支柱の根元まわりの錆汁や、コンクリートのひび割れ・欠けが見つかることが多いのもこのためです。</p>
+
+      <h3>手すりの不具合は「建物の基本的な安全性」の問題</h3>
+      <p>最高裁判所は、設計者・施工者等の責任が争われた判決（平成19年7月6日）の中で、「バルコニーの手すりの瑕疵であっても、これにより居住者等が通常の使用をしている際に転落するという、生命又は身体を危険にさらすようなものもあり得る」と述べ、そのような瑕疵は「建物としての基本的な安全性を損なう瑕疵」にあたるとしています［参考文献8］。手すりは仕上げ材のように見えて、人命に直結する部位なのです。</p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 660 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="手すりの主な壊れ方3つ：手すり子・パネルの外れ、支柱根元の腐食・破断、埋込部コンクリートの欠け">
+          <defs>
+            <marker id="f0r" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#b3261e"/></marker>
+            <pattern id="f0c" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#eef1f5"/><circle cx="2" cy="2" r="0.9" fill="#b8c2cd"/><circle cx="6" cy="6" r="0.7" fill="#b8c2cd"/></pattern>
+          </defs>
+          <!-- パネル枠 -->
+          <rect x="6" y="6" width="204" height="250" rx="10" fill="#f7f9fb" stroke="#e7ebf0"/>
+          <rect x="228" y="6" width="204" height="250" rx="10" fill="#f7f9fb" stroke="#e7ebf0"/>
+          <rect x="450" y="6" width="204" height="250" rx="10" fill="#fdf1e7" stroke="#f3d9bd" stroke-width="1.5"/>
+          <g font-size="13" font-weight="bold" fill="#1a3a5c" text-anchor="middle">
+            <text x="108" y="32">① 手すり子・パネルが外れる</text>
+            <text x="330" y="32">② 支柱の根元が腐食・破断</text>
+            <text x="552" y="32">③ 埋込部のコンクリートが欠ける</text>
+          </g>
+
+          <!-- ① 手すり子の外れ -->
+          <rect x="26" y="182" width="164" height="22" fill="url(#f0c)" stroke="#8a96a3"/>
+          <rect x="28" y="60" width="9" height="122" fill="#1a3a5c"/>
+          <rect x="179" y="60" width="9" height="122" fill="#1a3a5c"/>
+          <rect x="22" y="54" width="172" height="9" rx="3" fill="#1a3a5c"/>
+          <rect x="37" y="166" width="142" height="6" fill="#1a3a5c"/>
+          <g fill="#5f86ad">
+            <rect x="50" y="63" width="5" height="103"/>
+            <rect x="68" y="63" width="5" height="103"/>
+            <rect x="86" y="63" width="5" height="103"/>
+            <rect x="140" y="63" width="5" height="103"/>
+            <rect x="158" y="63" width="5" height="103"/>
+          </g>
+          <rect x="104" y="63" width="5" height="103" fill="none" stroke="#b3261e" stroke-dasharray="3 2"/>
+          <rect x="122" y="63" width="5" height="103" fill="none" stroke="#b3261e" stroke-dasharray="3 2"/>
+          <rect x="112" y="98" width="5" height="96" fill="#5f86ad" transform="rotate(24 114 146)"/>
+          <line x1="118" y1="120" x2="150" y2="140" stroke="#b3261e" stroke-width="2" marker-end="url(#f0r)"/>
+          <text x="108" y="226" text-anchor="middle" font-size="11" fill="#1f2933">接合部の外れ・劣化</text>
+          <text x="108" y="242" text-anchor="middle" font-size="10.5" fill="#6b7785">→ 部材・接合部の強度、点検</text>
+
+          <!-- ② 支柱根元の腐食 -->
+          <rect x="262" y="176" width="136" height="44" fill="url(#f0c)" stroke="#8a96a3"/>
+          <g transform="rotate(8 331 176)">
+            <rect x="322" y="60" width="18" height="116" fill="#ffffff" stroke="#1a3a5c" stroke-width="4"/>
+            <rect x="316" y="52" width="30" height="9" rx="3" fill="#1a3a5c"/>
+            <path d="M320,164 q4,3 1,7 q-3,3 0,6 h22 q-3,-4 0,-7 q3,-3 -1,-6 z" fill="#a0522d"/>
+          </g>
+          <rect x="322" y="176" width="18" height="34" fill="#ffffff" stroke="#1a3a5c" stroke-width="4"/>
+          <rect x="324" y="186" width="14" height="22" fill="#7fb7e0"/>
+          <path d="M341,170 l8,-6 l-4,9 l9,-4" fill="none" stroke="#b3261e" stroke-width="1.6"/>
+          <line x1="324" y1="196" x2="296" y2="150" stroke="#2c6fa3" stroke-width="1"/>
+          <text x="292" y="132" text-anchor="middle" font-size="10" fill="#2c6fa3">支柱の中に</text>
+          <text x="292" y="145" text-anchor="middle" font-size="10" fill="#2c6fa3">水がたまる</text>
+          <line x1="344" y1="172" x2="366" y2="150" stroke="#a0522d" stroke-width="1"/>
+          <text x="372" y="146" text-anchor="middle" font-size="10" fill="#a0522d">さび・腐食</text>
+          <text x="330" y="236" text-anchor="middle" font-size="11" fill="#1f2933">水の滞留・塩化物による腐食</text>
+          <text x="330" y="250" text-anchor="middle" font-size="10.5" fill="#6b7785">→ 水抜き・防食、点検</text>
+
+          <!-- ③ 埋込部コンクリートの欠け -->
+          <polygon points="478,124 556,124 556,162 600,206 600,214 478,214" fill="url(#f0c)" stroke="#8a96a3"/>
+          <g transform="translate(16,-6) rotate(14 600 124)">
+            <polygon points="556,124 600,124 600,206 556,162" fill="url(#f0c)" stroke="#b3261e" stroke-width="1.6"/>
+          </g>
+          <line x1="556" y1="162" x2="600" y2="206" stroke="#b3261e" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <g transform="rotate(9 542 176)">
+            <rect x="528" y="54" width="28" height="140" fill="#1a3a5c"/>
+          </g>
+          <line x1="580" y1="72" x2="626" y2="72" stroke="#b3261e" stroke-width="2.2" marker-end="url(#f0r)"/>
+          <text x="502" y="112" text-anchor="middle" font-size="10" fill="#6b7785">背面側</text>
+            <text x="552" y="236" text-anchor="middle" font-size="11" fill="#1f2933">へりあき・埋込み不足、充填不良</text>
+          <rect x="490" y="241" width="124" height="15" rx="7.5" fill="#e8843c"/>
+          <text x="552" y="252.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">この記事の計算で確認</text>
+        </svg>
+        <figcaption>図1：手すりの主な壊れ方。この記事で扱うのは③の埋込部のコンクリートの検討</figcaption>
+      </figure>
+
+      
+        <table class="data">
+          <tr><th>壊れ方</th><th>主な原因</th><th>確認すること</th></tr>
+          <tr><td>① 手すり子・パネルが外れる</td><td>接合部の強度不足・ゆるみ・腐食</td><td>部材・接合部の強度（メーカーの強度試験など）、定期点検</td></tr>
+          <tr><td>② 支柱の根元が腐食・破断する</td><td>支柱内の滞水、塩化物、異種金属の接触</td><td>水抜き・防食の納まり、定期点検</td></tr>
+          <tr><td>③ 埋込部のコンクリートが割れる・欠ける</td><td>へりあき・埋込み深さの不足、充填不良</td><td><strong>この記事の計算（縁応力度・前面コーン状破壊）</strong></td></tr>
+        </table>
+
+      <h2 id="kajuu">手すりにかかる荷重 ― 風圧力と人の力</h2>
+      <p>手すりの支柱には、主に次の2つの水平力がかかります。</p>
+      <ul>
+        <li><strong>風圧力</strong>：手すりの面に均等にかかる力。支柱1本が受け持つのは「支柱ピッチ L × 手すり高さ h」の範囲です。</li>
+        <li><strong>人荷重</strong>：人が寄りかかったり押したりする力。手すりの上端に、長さ1mあたりの力（N/m）として作用させます。</li>
+      </ul>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 700 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="手すりの支柱1本が受け持つ範囲と、支柱にかかる風圧力・人荷重">
+          <defs>
+            <marker id="f1a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#e8843c"/></marker>
+            <marker id="f1n" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#1a3a5c"/></marker>
+            <marker id="f1d" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7" fill="none" stroke="#6b7785" stroke-width="1.2"/></marker>
+            <pattern id="f1c" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#eef1f5"/><circle cx="2" cy="2" r="0.9" fill="#b8c2cd"/><circle cx="6" cy="6" r="0.7" fill="#b8c2cd"/></pattern>
+          </defs>
+          <!-- ===== 左：正面図 ===== -->
+          <text x="160" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a3a5c">正面図（支柱1本の負担範囲）</text>
+          <rect x="38" y="70" width="114" height="160" fill="#e3edf6" stroke="#9fb6cc"/>
+          <rect x="168" y="70" width="114" height="160" fill="#e3edf6" stroke="#9fb6cc"/>
+          <rect x="26" y="58" width="10" height="176" fill="#1a3a5c"/>
+          <rect x="155" y="58" width="10" height="176" fill="#1a3a5c"/>
+          <rect x="284" y="58" width="10" height="176" fill="#1a3a5c"/>
+          <rect x="18" y="50" width="284" height="10" rx="3" fill="#1a3a5c"/>
+          <!-- 負担範囲（前面に半透明で重ねる） -->
+          <rect x="96" y="50" width="128" height="184" fill="#e8843c" fill-opacity="0.16" stroke="#e8843c" stroke-width="1.8" stroke-dasharray="6 4"/>
+          <text x="195" y="148" text-anchor="middle" font-size="14" font-weight="bold" fill="#b35309">L×h</text>
+          <text x="195" y="166" text-anchor="middle" font-size="10.5" fill="#b35309">負担面積</text>
+          <rect x="10" y="234" width="300" height="34" fill="url(#f1c)" stroke="#8a96a3"/>
+          <text x="160" y="256" text-anchor="middle" font-size="11" fill="#6b7785">コンクリート立上り</text>
+          <line x1="96" y1="286" x2="224" y2="286" stroke="#6b7785" stroke-width="1.2" marker-start="url(#f1d)" marker-end="url(#f1d)"/>
+          <line x1="96" y1="272" x2="96" y2="292" stroke="#6b7785"/>
+          <line x1="224" y1="272" x2="224" y2="292" stroke="#6b7785"/>
+          <text x="160" y="306" text-anchor="middle" font-size="12" fill="#1f2933">L（支柱ピッチ）</text>
+          <line x1="306" y1="50" x2="306" y2="234" stroke="#6b7785" stroke-width="1.2" marker-start="url(#f1d)" marker-end="url(#f1d)"/>
+          <text x="314" y="146" font-size="12" fill="#1f2933">h</text>
+
+          <!-- ===== 右：断面図 ===== -->
+          <text x="540" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a3a5c">断面図（支柱にかかる力）</text>
+          <rect x="488" y="234" width="80" height="78" fill="url(#f1c)" stroke="#8a96a3"/>
+          <rect x="520" y="50" width="16" height="240" fill="#1a3a5c"/>
+          <line x1="520" y1="234" x2="536" y2="234" stroke="#fff" stroke-width="1" stroke-dasharray="2 2"/>
+          <g stroke="#e8843c" stroke-width="1.8">
+            <line x1="430" y1="62" x2="514" y2="62" marker-end="url(#f1a)"/>
+            <line x1="430" y1="96" x2="514" y2="96" marker-end="url(#f1a)"/>
+            <line x1="430" y1="130" x2="514" y2="130" marker-end="url(#f1a)"/>
+            <line x1="430" y1="164" x2="514" y2="164" marker-end="url(#f1a)"/>
+            <line x1="430" y1="198" x2="514" y2="198" marker-end="url(#f1a)"/>
+            <line x1="430" y1="230" x2="514" y2="230" marker-end="url(#f1a)"/>
+          </g>
+          <line x1="430" y1="58" x2="430" y2="234" stroke="#e8843c" stroke-width="1.5"/>
+          <text x="430" y="46" font-size="12" font-weight="bold" fill="#b35309">風圧力 Wa</text>
+          <text x="480" y="256" text-anchor="end" font-size="10.5" fill="#6b7785">合力 Qs＝Wa·L·h</text>
+          <text x="480" y="271" text-anchor="end" font-size="10.5" fill="#6b7785">（高さ h/2 に作用）</text>
+          <line x1="540" y1="56" x2="604" y2="56" stroke="#1a3a5c" stroke-width="2.4" marker-end="url(#f1n)"/>
+          <text x="612" y="52" font-size="12" font-weight="bold" fill="#1a3a5c">人荷重</text>
+          <text x="612" y="68" font-size="10.5" fill="#1a3a5c">Qp＝Wp·L</text>
+          <text x="612" y="82" font-size="10.5" fill="#6b7785">（上端に作用）</text>
+          <path d="M 552 190 A 26 26 0 1 1 552 232" fill="none" stroke="#1a3a5c" stroke-width="1.8" marker-end="url(#f1n)"/>
+          <text x="592" y="206" font-size="12" font-weight="bold" fill="#1a3a5c">柱脚に</text>
+          <text x="592" y="222" font-size="12" font-weight="bold" fill="#1a3a5c">Q・Mb</text>
+          <line x1="580" y1="234" x2="580" y2="290" stroke="#6b7785" stroke-width="1.2" marker-start="url(#f1d)" marker-end="url(#f1d)"/>
+          <line x1="568" y1="290" x2="586" y2="290" stroke="#6b7785"/>
+          <text x="588" y="266" font-size="11" fill="#1f2933">埋込み深さ DH</text>
+        </svg>
+        <figcaption>図2：支柱1本が受け持つ範囲（左）と、支柱にかかる力（右）</figcaption>
+      </figure>
+
+      <div class="formula">
+        風圧力：Qs = Wa × L × h　　Msb = Qs × h / 2<br>
+        人荷重：Qp = Wp × L　　　　Mpb = Qp × h
+        <span class="note">Qs・Qp：柱脚のせん断力（N）／ Msb・Mpb：柱脚のモーメント（N·m）／ Wa：充実率を掛けた風圧力（N/m²）／ Wp：人荷重（N/m）／ L：支柱ピッチ（m）／ h：手すり高さ（m）</span>
+      </div>
+      <p>風は手すり全面に均等にかかるので、合力は高さの中央（h/2）に作用します。人荷重は上端に作用するので、腕の長さは h です。検討には、せん断力 Q とモーメント Mb それぞれについて<strong>大きい方</strong>を用います（安全側の扱い）。</p>
+
+      <div class="note-box">
+        <span class="label">荷重の値はどう決める？</span>
+        <ul>
+          <li>建築基準法施行令第126条は、2階以上のバルコニーなどの周囲に<strong>高さ1.1m以上</strong>の手すり壁・さく等を設けることを求めていますが、手すりの強度の数値は定めていません。</li>
+          <li>風圧力は、平成12年建設省告示第1458号（屋外に面する帳壁の風圧力）の考え方などにより、建物の高さ・地域・手すりの位置（隅角部ほど大きい）に応じて算定します。</li>
+          <li>人荷重は、採用する基準（BL基準、メーカー基準、発注者の仕様など）や用途によって値が異なります。この記事の計算例では、アルミ手すりの強度計算でよく使われる 1,450 N/m（約150kgf/m）を用いています。</li>
+        </ul>
+      </div>
+
+      <h2 id="kowarekata">埋込部で起こる2つの壊れ方</h2>
+      <p>支柱が押されると、支柱は根元を中心に倒れようとし、埋め込まれた部分がまわりのコンクリートを押します。<strong>上側では前面（押される側）を、下側では背面を押す</strong>、シーソーのような動きです。</p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 640 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="埋込部のコンクリートに生じる縁応力度σ1・σ2の分布と、前面の合力R、コーン状破壊面">
+          <defs>
+            <marker id="f2a" markerWidth="7" markerHeight="7" refX="5" refY="2.5" orient="auto"><path d="M0,0 L6,2.5 L0,5 Z" fill="#d06f28"/></marker>
+            <marker id="f2r" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#b3261e"/></marker>
+            <marker id="f2n" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#1a3a5c"/></marker>
+            <marker id="f2w" markerWidth="7" markerHeight="7" refX="5" refY="2.5" orient="auto"><path d="M0,0 L6,2.5 L0,5 Z" fill="#ffffff"/></marker>
+            <marker id="f2d" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7" fill="none" stroke="#6b7785" stroke-width="1.2"/></marker>
+            <pattern id="f2c" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#eef1f5"/><circle cx="2" cy="2" r="0.9" fill="#b8c2cd"/><circle cx="6" cy="6" r="0.7" fill="#b8c2cd"/></pattern>
+            <pattern id="f2m" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f4f6f8"/><line x1="0" y1="0" x2="0" y2="6" stroke="#c9d1da" stroke-width="2"/></pattern>
+          </defs>
+          <!-- 躯体 -->
+          <rect x="230" y="70" width="225" height="250" fill="url(#f2c)" stroke="#8a96a3" stroke-width="1.2"/>
+          <!-- 補修しろ帯 -->
+          <rect x="230" y="70" width="225" height="25" fill="url(#f2m)"/>
+          <line x1="230" y1="95" x2="455" y2="95" stroke="#9aa5b1" stroke-dasharray="4 3"/>
+          <!-- コーン状破壊の欠け落ちる部分 -->
+          <polygon points="380,70 455,70 455,226 380,151" fill="#b3261e" fill-opacity="0.07"/>
+          <line x1="380" y1="151" x2="455" y2="226" stroke="#b3261e" stroke-width="1.8" stroke-dasharray="7 4"/>
+          <!-- 支柱 -->
+          <rect x="305" y="16" width="75" height="241.5" fill="#1a3a5c"/>
+          <line x1="300" y1="16" x2="385" y2="16" stroke="#fff" stroke-width="3"/>
+          <!-- 前面の応力（σ1） -->
+          <polygon points="380,95 444,95 380,179" fill="#e8843c" fill-opacity="0.38" stroke="#d06f28" stroke-width="1.5"/>
+          <g stroke="#d06f28" stroke-width="1.3">
+            <line x1="381" y1="104" x2="433" y2="104" marker-end="url(#f2a)"/>
+            <line x1="381" y1="141" x2="405" y2="141" marker-end="url(#f2a)"/>
+          </g>
+          <!-- 背面の応力（σ2） -->
+          <polygon points="305,179 305,257.5 245,257.5" fill="#e8843c" fill-opacity="0.38" stroke="#d06f28" stroke-width="1.5"/>
+          <g stroke="#d06f28" stroke-width="1.3">
+            <line x1="304" y1="248" x2="256" y2="248" marker-end="url(#f2a)"/>
+            <line x1="304" y1="216" x2="281" y2="216" marker-end="url(#f2a)"/>
+          </g>
+          <!-- 合力R -->
+          <line x1="383" y1="123" x2="447" y2="123" stroke="#b3261e" stroke-width="3" marker-end="url(#f2r)"/>
+          <text x="462" y="128" font-size="13" font-weight="bold" fill="#b3261e">R（前面の合力）</text>
+          <!-- ラベル σ1, σ2 -->
+          <text x="450" y="90" font-size="14" font-weight="bold" fill="#b35309">σ1</text>
+          <text x="221" y="251" font-size="14" font-weight="bold" fill="#b35309">σ2</text>
+          <!-- 埋込中央の M・Q -->
+          <line x1="305" y1="176" x2="380" y2="176" stroke="#ffffff" stroke-width="1" stroke-dasharray="3 3"/>
+          <path d="M 331 166 A 12 12 0 1 1 331 186" fill="none" stroke="#fff" stroke-width="1.5" marker-end="url(#f2w)"/>
+          <text x="352" y="172" font-size="11" font-weight="bold" fill="#fff">M</text>
+          <text x="352" y="188" font-size="11" font-weight="bold" fill="#fff">Q→</text>
+          <!-- 地上部からの力 -->
+          <line x1="386" y1="34" x2="436" y2="34" stroke="#1a3a5c" stroke-width="2.2" marker-end="url(#f2n)"/>
+          <text x="444" y="39" font-size="11.5" fill="#1a3a5c">手すりからの力（Q・Mb）</text>
+          <!-- 前面/背面 -->
+          <text x="267" y="62" text-anchor="middle" font-size="11.5" fill="#1f2933">背面側</text>
+          <text x="418" y="62" text-anchor="middle" font-size="11.5" fill="#1f2933">前面側</text>
+          <!-- 破壊面ラベル -->
+          <text x="462" y="226" font-size="11.5" fill="#b3261e">コーン状破壊面</text>
+          <text x="462" y="242" font-size="11.5" fill="#b3261e">（約45°に広がる）</text>
+          <!-- 左の寸法 -->
+          <g stroke="#6b7785" stroke-width="1.2">
+            <line x1="212" y1="70" x2="212" y2="95" marker-start="url(#f2d)" marker-end="url(#f2d)"/>
+            <line x1="212" y1="95" x2="212" y2="257.5" marker-start="url(#f2d)" marker-end="url(#f2d)"/>
+            <line x1="150" y1="70" x2="150" y2="257.5" marker-start="url(#f2d)" marker-end="url(#f2d)"/>
+            <line x1="142" y1="70" x2="230" y2="70" stroke-width="0.8"/>
+            <line x1="142" y1="257.5" x2="305" y2="257.5" stroke-width="0.8" stroke-dasharray="3 3"/>
+          </g>
+          <text x="206" y="87" text-anchor="end" font-size="11.5" fill="#1f2933">h2</text>
+          <text x="206" y="180" text-anchor="end" font-size="11.5" fill="#1f2933">h1</text>
+          <text x="144" y="167" text-anchor="end" font-size="11.5" fill="#1f2933">DH</text>
+          <text x="60" y="292" font-size="10.5" fill="#6b7785">h2：補修しろ（抵抗に算入しない）</text>
+          <text x="60" y="307" font-size="10.5" fill="#6b7785">h1＝DH−h2：有効埋込み深さ</text>
+          <!-- 右の寸法 x1 -->
+          <g stroke="#6b7785" stroke-width="1.2">
+            <line x1="604" y1="95" x2="604" y2="179" marker-start="url(#f2d)" marker-end="url(#f2d)"/>
+            <line x1="455" y1="95" x2="612" y2="95" stroke-width="0.8" stroke-dasharray="3 3"/>
+            <line x1="380" y1="179" x2="612" y2="179" stroke-width="0.8" stroke-dasharray="3 3"/>
+          </g>
+          <text x="596" y="158" text-anchor="end" font-size="12" font-weight="bold" fill="#1f2933">x1</text>
+          <!-- 下の寸法 -->
+          <g stroke="#6b7785" stroke-width="1.2">
+            <line x1="230" y1="290" x2="305" y2="290" marker-start="url(#f2d)" marker-end="url(#f2d)"/>
+            <line x1="305" y1="290" x2="380" y2="290" marker-start="url(#f2d)" marker-end="url(#f2d)"/>
+            <line x1="380" y1="290" x2="455" y2="290" marker-start="url(#f2d)" marker-end="url(#f2d)"/>
+            <line x1="230" y1="344" x2="455" y2="344" marker-start="url(#f2d)" marker-end="url(#f2d)"/>
+            <line x1="230" y1="320" x2="230" y2="352" stroke-width="0.8"/>
+            <line x1="455" y1="320" x2="455" y2="352" stroke-width="0.8"/>
+          </g>
+          <text x="267.5" y="284" text-anchor="middle" font-size="11.5" fill="#1f2933">w1</text>
+          <text x="342.5" y="284" text-anchor="middle" font-size="11.5" fill="#1f2933">d</text>
+          <text x="417.5" y="284" text-anchor="middle" font-size="11.5" fill="#1f2933">w1</text>
+          <text x="342.5" y="362" text-anchor="middle" font-size="11.5" fill="#1f2933">D（立上りの厚さ）</text>
+        </svg>
+        <figcaption>図3：埋込部のコンクリートに生じる応力。前面上側で σ1、背面下側で σ2 が最大になる</figcaption>
+      </figure>
+
+      <p>このとき問題になるのが次の2つです。</p>
+      <ol>
+        <li><strong>コンクリートがつぶれる（縁応力度）</strong>：押し付けが集中する前面の上端（σ1）と背面の下端（σ2）の応力度が、コンクリートの許容値 fc を超えないか。</li>
+        <li><strong>前側のコンクリートが欠け落ちる（前面コーン状破壊）</strong>：支柱の前にあるコンクリート（へりあき w1）が、押す力の合計 R によって、表面に向かって約45°に広がる面で割れないか。</li>
+      </ol>
+      <p>コンクリートは圧縮に強く、引張に弱い材料です（<a href="concrete-jakuten.html">コンクリートの弱点</a>）。①は圧縮の強さで、②は引張の強さで決まります。へりあき w1 が薄いほど②が厳しくなります。</p>
+
+      <h2 id="rei">計算の手順と計算例</h2>
+      <p>次の条件で、実際に計算してみましょう（数値は説明用の例です）。</p>
+      
+        <table class="data">
+          <tr><th>項目</th><th>記号</th><th>計算例の値</th></tr>
+          <tr><td>設計風圧力（充実率100%）</td><td>Wa</td><td>3,000 N/m²</td></tr>
+          <tr><td>支柱ピッチ</td><td>L</td><td>900 mm</td></tr>
+          <tr><td>手すり高さ（躯体天端〜上端）</td><td>h</td><td>1,100 mm</td></tr>
+          <tr><td>人荷重</td><td>Wp</td><td>1,450 N/m</td></tr>
+          <tr><td>支柱の見付幅 × 奥行</td><td>b × d</td><td>35 × 60 mm</td></tr>
+          <tr><td>埋込み深さ／補修しろ</td><td>DH／h2</td><td>150 mm／20 mm</td></tr>
+          <tr><td>立上りの厚さ</td><td>D</td><td>180 mm</td></tr>
+          <tr><td>コンクリートの設計基準強度</td><td>Fc</td><td>30 N/mm²</td></tr>
+        </table>
+
+      <h3>STEP 1　支柱1本にかかる力</h3>
+      <div class="formula">
+        風圧力：Qs = 3,000 × 0.9 × 1.1 = 2,970 N<br>
+        Msb = 2,970 × 1.1 / 2 ≒ 1,634 N·m<br>
+        人荷重：Qp = 1,450 × 0.9 = 1,305 N<br>
+        Mpb = 1,305 × 1.1 ≒ 1,436 N·m
+        <span class="note">L = 0.9 m、h = 1.1 m として計算。いずれも風圧力の方が大きいので、Q = 2,970 N、Mb = 1,634 N·m を採用する。</span>
+      </div>
+
+      <h3>STEP 2　埋込部の寸法を整理する</h3>
+      <div class="formula">
+        有効埋込み深さ　h1 = DH − h2 = 150 − 20 = 130 mm<br>
+        へりあき寸法　w1 = (D − d) / 2 = (180 − 60) / 2 = 60 mm
+      </div>
+      <p>埋込みの上端 h2（補修しろ）は、モルタルで補修される部分で欠けやすいため、抵抗に数えません。実際に効くのは h1 の範囲です。</p>
+
+      <h3>STEP 3　埋込中央での曲げモーメント</h3>
+      <div class="formula">
+        M = Mb + Q × (h2 + h1/2) = 1,634 + 2,970 × 0.085 ≒ 1,886 N·m
+        <span class="note">柱脚から埋込部の中央（天端から 20 + 65 = 85 mm 下）まで下がる分だけ、モーメントが Q × 距離 だけ増える。</span>
+      </div>
+
+      <h3>STEP 4　検定①：縁応力度（コンクリートがつぶれないか）</h3>
+      <p>埋込部を「幅 b × 高さ h1 の長方形断面」とみなし、梁の曲げと同じ考え方（σ = M/Z）で押し付け応力を求めます（<a href="danmen-keisu.html">断面係数とは？</a>）。</p>
+      <div class="formula">
+        Zcon = b × h1² / 6 = 35 × 130² / 6 ≒ 98,583 mm³<br>
+        Acon = b × h1 = 35 × 130 = 4,550 mm²<br>
+        σ1 = M / Zcon + Q / Acon = 19.13 + 0.65 ≒ 19.8 N/mm²<br>
+        σ2 = M / Zcon − Q / Acon = 19.13 − 0.65 ≒ 18.5 N/mm²<br>
+        σ1・σ2 ≦ fc = 30 N/mm²　→ OK（安全率 1.52・1.62）
+        <span class="note">M = 1,886 N·m = 1,886 × 10³ N·mm に換算して Zcon で割る。fc の取り方は後述（ここでは fc = Fc）。</span>
+      </div>
+      <p>曲げによる押し付け（M/Zcon）に、せん断力による平均的な押し付け（Q/Acon）が、前面上側では加わり、背面下側では差し引かれます。</p>
+
+      <h3>STEP 5　検定②：前面コーン状破壊（前側のコンクリートが欠け落ちないか）</h3>
+      <p>まず、前面を押している力の合計 R を求めます。前面の応力は、上端で σ1、深さ x1 でゼロになる三角形の分布です（図3）。</p>
+      <div class="formula">
+        x1 = h1 × σ1 / (σ1 + σ2) = 130 × 19.78 / (19.78 + 18.48) ≒ 67.2 mm<br>
+        R = b × x1 × σ1 / 2 = 35 × 67.2 × 19.78 / 2 ≒ 23,271 N
+        <span class="note">x1 は応力分布の三角形の相似から求まる。R は三角形の面積 × 幅 b。</span>
+      </div>
+      <p>次に、これに抵抗するコンクリートの耐力 q を求めます。押された前側のコンクリートは、表面に向かって約45°に広がる面で割れようとします。その割れ面を立上りの前面に投影した面積が<strong>有効投影面積 Ac</strong>です。支柱の真正面（斜線部）は押されて圧縮される部分なので、引張で抵抗する面積からは除きます。</p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 640 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="前面コーン状破壊の有効投影面積Acの内訳（立上りの前面から見た図）">
+          <defs>
+            <marker id="f3d" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7" fill="none" stroke="#6b7785" stroke-width="1.2"/></marker>
+            <pattern id="f3c" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f3f5f8"/><circle cx="2" cy="2" r="0.8" fill="#c3ccd6"/><circle cx="6" cy="6" r="0.6" fill="#c3ccd6"/></pattern>
+            <pattern id="f3h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#ffffff"/><line x1="0" y1="0" x2="0" y2="7" stroke="#1a3a5c" stroke-width="1.6"/></pattern>
+          </defs>
+          <text x="330" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a3a5c">立上りの前面（外側の面）を正面から見た図</text>
+          <!-- 立上り前面 -->
+          <rect x="100" y="70" width="460" height="232" fill="url(#f3c)" stroke="#8a96a3"/>
+          <line x1="100" y1="70" x2="560" y2="70" stroke="#1a3a5c" stroke-width="2.5"/>
+          <text x="106" y="62" font-size="11" fill="#6b7785">躯体天端</text>
+          <!-- ① 両脇の帯 -->
+          <rect x="206" y="70" width="96" height="103.7" fill="#cfe0f0" stroke="#5f86ad" stroke-width="1"/>
+          <rect x="358" y="70" width="96" height="103.7" fill="#cfe0f0" stroke="#5f86ad" stroke-width="1"/>
+          <!-- ② 下部の円弧（1/4円×2） -->
+          <path d="M302,173.7 L302,269.7 A96,96 0 0 1 206,173.7 Z" fill="#fbd9bd" stroke="#d08a4e" stroke-width="1"/>
+          <path d="M358,173.7 L454,173.7 A96,96 0 0 1 358,269.7 Z" fill="#fbd9bd" stroke="#d08a4e" stroke-width="1"/>
+          <!-- ③ 支柱の下の帯 -->
+          <rect x="302" y="173.7" width="56" height="96" fill="#cfeadc" stroke="#4f9a72" stroke-width="1"/>
+          <!-- 支圧部（除外） -->
+          <rect x="302" y="70" width="56" height="103.7" fill="url(#f3h)" stroke="#1a3a5c" stroke-width="1.5"/>
+          <!-- 番号 -->
+          <g font-size="15" font-weight="bold" text-anchor="middle">
+            <text x="254" y="128" fill="#2f5d8a">①</text>
+            <text x="406" y="128" fill="#2f5d8a">①</text>
+            <text x="264" y="222" fill="#b35309">②</text>
+            <text x="396" y="222" fill="#b35309">②</text>
+            <text x="330" y="227" fill="#2e7d55">③</text>
+          </g>
+          <!-- 支圧部の引出し -->
+          <line x1="340" y1="150" x2="500" y2="210" stroke="#1a3a5c" stroke-width="1"/>
+          <circle cx="340" cy="150" r="2.5" fill="#1a3a5c"/>
+          <text x="472" y="226" font-size="11" fill="#1a3a5c">斜線部＝支柱が押す部分</text>
+          <text x="472" y="241" font-size="11" fill="#1a3a5c">（Ac から除く）</text>
+          <!-- 寸法：上 -->
+          <g stroke="#6b7785" stroke-width="1.2">
+            <line x1="206" y1="50" x2="302" y2="50" marker-start="url(#f3d)" marker-end="url(#f3d)"/>
+            <line x1="302" y1="50" x2="358" y2="50" marker-start="url(#f3d)" marker-end="url(#f3d)"/>
+            <line x1="358" y1="50" x2="454" y2="50" marker-start="url(#f3d)" marker-end="url(#f3d)"/>
+            <line x1="206" y1="42" x2="206" y2="70" stroke-width="0.8"/>
+            <line x1="302" y1="42" x2="302" y2="70" stroke-width="0.8"/>
+            <line x1="358" y1="42" x2="358" y2="70" stroke-width="0.8"/>
+            <line x1="454" y1="42" x2="454" y2="70" stroke-width="0.8"/>
+          </g>
+          <text x="254" y="45" text-anchor="middle" font-size="11.5" fill="#1f2933">w1</text>
+          <text x="330" y="45" text-anchor="middle" font-size="11.5" fill="#1f2933">b</text>
+          <text x="406" y="45" text-anchor="middle" font-size="11.5" fill="#1f2933">w1</text>
+          <!-- 寸法：左 -->
+          <g stroke="#6b7785" stroke-width="1.2">
+            <line x1="186" y1="70" x2="186" y2="173.7" marker-start="url(#f3d)" marker-end="url(#f3d)"/>
+            <line x1="186" y1="173.7" x2="186" y2="269.7" marker-start="url(#f3d)" marker-end="url(#f3d)"/>
+            <line x1="178" y1="173.7" x2="206" y2="173.7" stroke-width="0.8"/>
+            <line x1="178" y1="269.7" x2="302" y2="269.7" stroke-width="0.8" stroke-dasharray="3 3"/>
+          </g>
+          <text x="180" y="120" text-anchor="end" font-size="11.5" fill="#1f2933">h2＋</text>
+          <text x="180" y="136" text-anchor="end" font-size="11.5" fill="#1f2933">2/3·x1</text>
+          <text x="180" y="226" text-anchor="end" font-size="11.5" fill="#1f2933">w1</text>
+          <!-- 凡例 -->
+          <g font-size="11.5" fill="#1f2933">
+            <rect x="60" y="324" width="14" height="14" fill="#cfe0f0" stroke="#5f86ad"/>
+            <text x="80" y="336">① 両脇の帯 (h2＋2/3·x1)×w1×2</text>
+            <rect x="290" y="324" width="14" height="14" fill="#fbd9bd" stroke="#d08a4e"/>
+            <text x="310" y="336">② 下の円弧 π×w1²/2</text>
+            <rect x="466" y="324" width="14" height="14" fill="#cfeadc" stroke="#4f9a72"/>
+            <text x="486" y="336">③ 下の帯 b×w1</text>
+          </g>
+          <text x="330" y="362" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a3a5c">Ac ＝ ① ＋ ② ＋ ③</text>
+        </svg>
+        <figcaption>図4：前面コーン状破壊の有効投影面積 Ac の内訳（立上りの前面から見た図）</figcaption>
+      </figure>
+
+      <div class="formula">
+        Ac = (h2 + 2/3·x1) × 2 × w1 + π × w1² / 2 + b × w1<br>
+        = 7,777 + 5,655 + 2,100 ≒ 15,532 mm²<br>
+        q = 0.31√Fc × Ac = 0.31 × √30 × 15,532 ≒ 26,373 N<br>
+        q ≧ R = 23,271 N　→ OK（安全率 1.13）
+        <span class="note">0.31√Fc（≒ 1.70 N/mm²）は、日本建築学会「各種アンカーボルト設計指針」でコーン状破壊の検討に用いるコンクリートの引張強度。この計算法では Fc の上限を 36 N/mm² とする。</span>
+      </div>
+
+      <div class="point-box">
+        <span class="label">計算結果のまとめ</span>
+        
+          <table class="data">
+            <tr><th>検定</th><th>作用値</th><th>許容値</th><th>安全率</th><th>判定</th></tr>
+            <tr><td>① 縁応力度 σ1（前面上側）</td><td>19.8 N/mm²</td><td>30 N/mm²</td><td>1.52</td><td>OK</td></tr>
+            <tr><td>② 縁応力度 σ2（背面下側）</td><td>18.5 N/mm²</td><td>30 N/mm²</td><td>1.62</td><td>OK</td></tr>
+            <tr><td>③ 前面コーン状破壊</td><td>R = 23,271 N</td><td>q = 26,373 N</td><td>1.13</td><td>OK</td></tr>
+          </table>
+        <p>3つの中で最も厳しいのは③の前面コーン状破壊です。支柱の前のコンクリートが薄い（w1 = 60 mm）ため、割れ面の面積が小さく、耐力に余裕がありません。</p>
+      </div>
+
+      <div class="note-box">
+        <span class="label">検算のコツ</span>
+        <p>前面の合力 R（23,271 N）と、背面の合力 b × (h1 − x1) × σ2 / 2（≒ 20,301 N）の差は 2,970 N で、せん断力 Q と一致します。水平方向の力のつり合いが取れていることを確かめておくと、計算ミスに気づけます。</p>
+      </div>
+
+      <h3>最大支柱ピッチの求め方</h3>
+      <p>かかる力（Q・M・σ・R）はすべて支柱ピッチ L に比例し、許容値（fc・q）は L によりません。そのため、安全率は L に反比例し、この条件で可能な最大ピッチは次のように求まります。</p>
+      <div class="formula">
+        最大支柱ピッチ ＝ L × 最小安全率 ＝ 900 × 1.133 ≒ 1,019 mm
+        <span class="note">配布しているExcelでは、10mm単位で切り捨てて「1,010 mm」と表示します。</span>
+      </div>
+
+      <h2 id="kyoyou">許容値の取り方で結論が変わる</h2>
+      <p>この計算でもっとも判断が分かれるのが、許容値の設定です。</p>
+      <ul>
+        <li><strong>縁応力度の許容値 fc</strong>：上の計算例は、局部的な押し付け（支圧）では一般の圧縮より大きな応力度が期待できるとして fc = Fc としています。手すりの強度計算書でよく見られる考え方です。一方、一般的な短期許容圧縮応力度 2/3·Fc（Fc = 30 なら 20 N/mm²）とする考え方もあります。</li>
+        <li><strong>コーン状破壊耐力の低減係数 φ</strong>：計算例は耐力式をそのまま使っています。日本建築学会の指針で短期の許容耐力とする場合は、コンクリートの破壊に対して低減係数 φ = 2/3 を掛けます。</li>
+      </ul>
+      <p>計算例と同じ寸法で、考え方を変えて比べると次のようになります。</p>
+      
+        <table class="data">
+          <tr><th>考え方</th><th>fc（N/mm²）</th><th>φ</th><th>判定（最小安全率）</th><th>最大ピッチの目安</th></tr>
+          <tr><td>A：計算例（支圧を考慮）</td><td>Fc = 30</td><td>1.0</td><td>OK（1.13：③で決まる）</td><td>約1,010 mm</td></tr>
+          <tr><td>B：fc を短期許容応力度に</td><td>2/3·Fc = 20</td><td>1.0</td><td>OK（1.01：①で決まる）</td><td>約900 mm</td></tr>
+          <tr><td>C：B に加えて φ = 2/3</td><td>2/3·Fc = 20</td><td>2/3</td><td><strong>NG</strong>（0.76：③で決まる）</td><td>約670 mm</td></tr>
+        </table>
+      <p>同じ寸法でも、考え方しだいで「OK」が「NG」に変わり、可能な支柱ピッチは約1,010 mm から約670 mm まで変わります。どの考え方を採るかは構造設計者の判断です。メーカーの計算書をチェックするときは、結果の OK／NG だけでなく、<strong>どの前提で計算されているか</strong>を確認しましょう。</p>
+
+      <h2 id="excel">計算Excelを無料ダウンロード</h2>
+      <p>この記事の計算を、条件を入れ替えて使えるExcelにまとめました。</p>
+      <div class="cta-box">
+        <span class="cta-label">無料ダウンロード</span>
+        <h3>手すり支柱 埋込部のコンクリート躯体強度 検討シート</h3>
+        <p>この記事の計算を、条件を入れ替えて使えるExcelにまとめました。<strong>「使い方」「計算シート」「解説」の3シート構成</strong>です。</p>
+        <ul>
+          <li>黄色いセルに入力するだけで、<strong>縁応力度と前面コーン状破壊を自動判定</strong>（OK／NG・安全率）</li>
+          <li>その条件で可能な<strong>最大支柱ピッチの目安</strong>を表示</li>
+          <li>許容値の考え方（fc＝Fc／2/3·Fc、φ＝1.0／2/3）を<strong>プルダウンで切替</strong></li>
+          <li>入力値を使って計算の流れを表示する「解説」シート（図解つき）</li>
+        </ul>
+        <div class="cta-actions">
+          <a class="cta-btn" href="../assets/tesuri-umekomi-keisan.xlsx" download>📥 手すり埋込部 計算Excelをダウンロード（無料）</a>
+        </div>
+        <p class="cta-note">※ Microsoft Excel（.xlsx）。登録不要。計算結果は設計者ご自身の責任でご確認のうえご使用ください。</p>
+        <p class="cta-note">📂 <a href="../downloads.html">その他の無料Excel一覧はこちら ›</a></p>
+      </div>
+
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>本記事とExcelは、手すり埋込部の検討の考え方を理解するための解説資料です。許容値の取り方（fc・φ）、風圧力・人荷重の設定、コーン状破壊の耐力式は、採用する基準・指針によって規定が異なります。実際の設計にあたっては、日本建築学会「各種合成構造設計指針・同解説」第4編 各種アンカーボルト設計指針をはじめとする採用規準の原文で、式・記号の定義・適用条件を必ず確認してください。確認できるのは埋込部まわりのコンクリートのみで、支柱・手すり子・接合部・立上り全体の強度は別途検討が必要です。</p>
+      </div>
+
+      <h2 id="check">設計・施工・維持管理のチェックポイント</h2>
+      <h3>設計時</h3>
+      <ul>
+        <li><strong>へりあき（立上りの厚さ）</strong>：前面コーン状破壊には w1 が大きく効きます。支柱は立上りの中央に配置し、前後の小さい方で検討します。端部の支柱や出隅では、横方向のへりあきも不足しやすいので別途確認が必要です。</li>
+        <li><strong>埋込み深さ</strong>：天端の補修しろを除いた有効埋込み深さ h1 で評価します。</li>
+        <li><strong>支柱ピッチ</strong>：建物の隅角部は風圧力が大きくなるため、一般部と同じピッチで良いとは限りません。</li>
+        <li><strong>この計算の範囲</strong>：確認しているのは埋込部まわりのコンクリートだけです。支柱・手すり子・接合部の強度や、立上り全体の強度は別途確認します。</li>
+      </ul>
+      <h3>施工時</h3>
+      <ul>
+        <li><strong>グラウト（無収縮モルタル）</strong>：強度は躯体コンクリート以上とし、すき間なく充填します。充填不良があると、この計算の前提が成り立ちません。</li>
+        <li><strong>塩化物を含む材料を使わない</strong>：塩化物を含むモルタル・コンクリートは、アルミの支柱を腐食させるおそれがあります。メーカーの施工要領でも注意喚起されています。</li>
+        <li><strong>水抜き</strong>：支柱内に入った雨水が根元にたまらないよう、水抜き穴やシーリングの納まりを確認します。たまった水は腐食の原因になり、寒冷地では凍結による破損の原因にもなります。</li>
+        <li><strong>異種金属の接触</strong>：アルミと鋼材（補強材・アンカーなど）が接する部分は、電食を防ぐ絶縁処理を行います。</li>
+      </ul>
+      <h3>維持管理</h3>
+      <ul>
+        <li>支柱の根元まわりの錆汁、コンクリートのひび割れ・欠け、手すりのぐらつきは要注意のサインです。</li>
+        <li>建築基準法第12条の定期調査・報告の対象となる建物では、その機会も活用して手すりの状態を確認しましょう。</li>
+      </ul>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 手すりの強度は建築基準法で数値が決まっていますか？</h3>
+      <p>高さについては建築基準法施行令第126条が「2階以上のバルコニー等の周囲に高さ1.1m以上の手すり壁・さく等を設ける」と定めていますが、<strong>強度の数値そのものは定めていません</strong>。風圧力は平成12年建設省告示第1458号の考え方などで算定し、人荷重は採用する基準（BL基準、メーカー基準、発注者仕様など）によって値が異なります。したがって「どの基準で設計したか」を計算書で明示することが重要になります。</p>
+      <h3>Q2. 埋込部の検討で、どちらの検定が厳しくなりやすいですか？</h3>
+      <p>多くの場合<strong>前面コーン状破壊</strong>です。支柱の前にあるコンクリート（へりあき w1）が薄いと、割れ面を投影した有効投影面積 Ac が小さくなり、耐力が足りなくなります。記事の計算例でも、縁応力度の安全率1.52・1.62に対し、コーン状破壊は1.13と最も余裕がありませんでした。立上りの厚さを確保することが効きます。</p>
+      <h3>Q3. 補修しろ h2 を抵抗に数えないのはなぜですか？</h3>
+      <p>躯体天端の付近はモルタルで補修される部分で、躯体コンクリートと一体とはいえず欠けやすいためです。そのため有効埋込み深さは h1＝DH−h2 として評価します。h2を抵抗に含めると、実際より深く埋まっている前提で計算することになり危険側になります。</p>
+      <h3>Q4. 許容値の取り方で結論が変わるとはどういうことですか？</h3>
+      <p>縁応力度の許容値 fc を Fc とするか 2/3·Fc とするか、コーン状破壊に低減係数 φ＝2/3 を掛けるかどうかで、同じ寸法でも判定が変わります。記事の計算例では、前提の違いにより「OK（最大ピッチ約1,010mm）」から「NG（約670mm）」まで差が出ました。メーカーの計算書を確認するときは、結果のOK／NGだけでなく<strong>どの前提で計算されているか</strong>を必ず見てください。</p>
+      <h3>Q5. この計算だけで手すりの安全性は確認できますか？</h3>
+      <p>できません。この計算で確かめているのは<strong>埋込部まわりのコンクリートだけ</strong>です。支柱・手すり子・パネル・接合部の強度、立上り全体の強度、端部支柱や出隅部の横方向のへりあきは、別途確認が必要です。実際の事故は接合部の外れや支柱根元の腐食でも起きているため、計算だけでなく定期点検も欠かせません。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>手すりの脱落・転落事故は実際に起きている。支柱の根元や埋込部は、劣化が外から見えにくい要注意部位。</li>
+        <li>埋込部の検討は「縁応力度（つぶれないか）」と「前面コーン状破壊（欠け落ちないか）」の2つ。</li>
+        <li>かかる力は支柱ピッチ L に比例する。最大ピッチは L × 最小安全率 で求まる。</li>
+        <li>決まりやすいのは前面コーン状破壊で、へりあき w1（立上りの厚さ）が効く。</li>
+        <li>許容値の取り方（fc、φ）で結論が変わる。結果を見る前に前提を確認する。</li>
+      </ul>
+
+      <h2 id="refs">参考文献</h2>
+      <ol>
+        <li>日本建築学会「各種合成構造設計指針・同解説」第4編 各種アンカーボルト設計指針（2010年改定）</li>
+        <li>平成12年建設省告示第1458号（屋根ふき材及び屋外に面する帳壁の風圧に対する構造計算の基準）</li>
+        <li>建築基準法施行令第126条（屋上広場等の手すり壁・さく）</li>
+        <li>国土交通省「<a href="https://www.mlit.go.jp/kisha/kisha06/07/070811_2_.html" target="_blank" rel="noopener">愛知県営緑町住宅におけるベランダからの転落事故への対応について</a>」（2006年8月11日）</li>
+        <li>国土交通省住宅局「<a href="https://www.mlit.go.jp/kisha/kisha06/07/070811_2/02.pdf" target="_blank" rel="noopener">公営住宅のバルコニーの手すり部分の不具合による転落事故について</a>」（事務連絡、2006年8月11日）</li>
+        <li>国土交通省道路局「<a href="https://www.mlit.go.jp/road/sisaku/yobohozen/tenken/yobo7_12.pdf" target="_blank" rel="noopener">小規模附属物点検要領</a>」（2017年3月）</li>
+        <li>国土技術政策総合研究所「<a href="https://www.tatemonojikoyobo.nilim.go.jp/kjkb/case_card.php?id=189" target="_blank" rel="noopener">建物事故予防ナレッジベース：手すりなどの強度不足による墜落の事例</a>」</li>
+        <li>最高裁判所 平成19年7月6日判決（民集61巻5号1769頁）</li>
+      </ol>
+    
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>基礎構造の記事</h4>
+        <ul>
+          <li><a href="danmen-keisu.html">断面係数とは？曲げ応力度の計算</a></li>
+          <li><a href="concrete-jakuten.html">コンクリートの弱点とひび割れ</a></li>
+          <li><a href="kiso-kouzou.html">基礎構造とは？直接基礎と杭基礎の違い</a></li>
+          <li><a href="chokusetsu-kiso.html">基礎とは？べた・布・独立基礎の種類</a></li>
+          <li><a href="kiso-taishin.html">基礎構造と耐震性｜設計との関係</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
