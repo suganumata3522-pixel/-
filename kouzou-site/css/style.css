@@ -606,7 +606,21 @@ table.data th, table.data td {
 }
 table.data th { background: var(--navy); color: #fff; font-weight: 600; }
 table.data tr:nth-child(even) td { background: var(--bg-soft); }
+/* 平均値などの上線付き記号（N̄ の合成文字は和文フォントで崩れるため span で引く） */
+.ovl { text-decoration: overline; text-decoration-thickness: 1px; text-underline-offset: 0; }
+
 table.data caption { caption-side: top; text-align: left; font-weight: 700; color: var(--navy); margin-bottom: 8px; font-size: 0.9rem; }
+/* 列数の多い表がスマホで画面からはみ出さないよう、表の中だけ横スクロールさせる */
+@media (max-width: 720px) {
+  table.data {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: 0.82rem;
+  }
+  table.data th, table.data td { padding: 8px 10px; }
+}
 
 /* ---------- サイドバー ---------- */
 .sidebar { display: flex; flex-direction: column; gap: 24px; }
