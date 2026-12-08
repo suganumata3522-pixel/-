@@ -466,8 +466,8 @@
           <text x="470" y="145" font-size="11.5" fill="#444">A</text><text x="478" y="148" font-size="9" fill="#444">b</text>
           <text x="484" y="145" font-size="11.5" fill="#444">＝ π r² ＝ 63.6 m²</text>
           <text x="470" y="168" font-size="11.5" fill="#444">R</text><text x="478" y="171" font-size="9" fill="#444">a</text>
-          <text x="484" y="168" font-size="11.5" fill="#444">＝ 25,447 ＋ 5,667 － 1,616</text>
-          <text x="470" y="190" font-size="12.5" font-weight="bold" fill="#1a3a5c">　 ＝ 29,450 kN（長期）</text>
+          <text x="484" y="168" font-size="11.5" fill="#444">＝ 25,447 ＋ 5,667 － 1,500</text>
+          <text x="470" y="190" font-size="12.5" font-weight="bold" fill="#1a3a5c">　 ＝ 29,600 kN（長期）</text>
           <rect x="455" y="214" width="333" height="143" rx="8" fill="#f4f7fa" stroke="#9fc0dd"/>
           <text x="621" y="238" text-anchor="middle" font-size="13" font-weight="bold" fill="#c0392b">その2　圧密沈下の検討（tanθ＝0.5）</text>
           <text x="470" y="265" font-size="11.5" fill="#444">p ＝ 22,000 ／ 7.07 ＝ 3,112 kN/m²</text>
@@ -478,7 +478,7 @@
         </svg>
         <figcaption>同じ杭でも、支持力は tanθ＝0.3（分散幅9.0m）、圧密沈下は tanθ＝0.5（分散幅13.0m）で評価する。</figcaption>
       </figure>
-      <p>計算例の杭（拡底径 D＝3.0m、H＝10m、c<sub>u</sub>＝200kN/m²、R<sub>f</sub>＝17,000kN、W<sub>P</sub>＝1,616kN）で追ってみます。</p>
+      <p>計算例の杭（拡底径 D＝3.0m、H＝10m、c<sub>u</sub>＝200kN/m²、R<sub>f</sub>＝17,000kN、W<sub>P</sub>＝1,500kN）で追ってみます。</p>
       <table class="data">
         <tr><th>手順</th><th>計算</th><th>結果</th></tr>
         <tr><td>下部粘性土層の地耐力</td><td>q<sub>a</sub>＝6×200／3</td><td>400 kN/m²</td></tr>
@@ -486,10 +486,10 @@
         <tr><td>分散面積</td><td>A<sub>b</sub>＝π×4.5²</td><td>63.62 m²</td></tr>
         <tr><td>地耐力の負担分</td><td>400×63.62</td><td>25,446.9 kN</td></tr>
         <tr><td>周面摩擦力</td><td>17,000／3</td><td>5,666.7 kN</td></tr>
-        <tr><td>杭自重</td><td>－W<sub>P</sub></td><td>−1,616 kN</td></tr>
-        <tr><td><strong>二層地盤による支持力 R<sub>a</sub></strong></td><td>25,446.9＋5,666.7−1,616</td><td><strong>29,497.6 →  29,450 kN</strong></td></tr>
+        <tr><td>杭自重</td><td>－W<sub>P</sub></td><td>−1,500 kN</td></tr>
+        <tr><td><strong>二層地盤による支持力 R<sub>a</sub></strong></td><td>25,446.9＋5,666.7−1,500</td><td><strong>29,613.6 →  29,600 kN</strong></td></tr>
       </table>
-      <p>最後の丸めは、設計値として<strong>50kN単位に切り捨て</strong>たものです（端数が10kN未満のときはさらに50kN減じます）。この杭では地盤22,000kN・杭体22,903kNのほうが小さいので、<strong>二層地盤では決まりませんでした</strong>。H＝10m、H／D＝3.3と支持層が十分に厚いためです。</p>
+      <p>最後の丸めは、設計値として<strong>50kN単位に切り捨て</strong>たものです（端数が10kN未満のときはさらに50kN減じます）。この杭では地盤22,000kN・杭体23,000kNのほうが小さいので、<strong>二層地盤では決まりませんでした</strong>。H＝10m、H／D＝3.3と支持層が十分に厚いためです。</p>
 
       <h3>その2：下部粘性土層の圧密沈下</h3>
       <p>支持力が足りていても、粘性土が<strong>圧密降伏応力 p<sub>c</sub> を超えて押されると、時間をかけて沈下</strong>します。そこで、分散した杭先端応力に<strong>地表面からの土の自重による有効応力を足した応力 p″</strong> を、p<sub>c</sub> と比べます。</p>
@@ -530,13 +530,13 @@
       <p>配布Excelに入っている検討例です。中間支持層の下に粘性土層があり、3つすべてが効いてきます。</p>
       <table class="data">
         <tr><th></th><th>① 地盤</th><th>② 杭体</th><th>③ 二層地盤</th><th>採用値</th><th>決定要因</th></tr>
-        <tr><td><strong>長期</strong></td><td>22,000</td><td>22,903</td><td>29,450</td><td><strong>22,000</strong></td><td style="color:#c0392b;font-weight:bold;">地盤</td></tr>
-        <tr><td><strong>短期</strong></td><td>54,096</td><td>45,805</td><td>58,900</td><td><strong>45,805</strong></td><td style="color:#e8843c;font-weight:bold;">杭体</td></tr>
-        <tr><td><strong>終局</strong></td><td>66,000</td><td>68,709</td><td>88,350</td><td><strong>66,000</strong></td><td style="color:#c0392b;font-weight:bold;">地盤</td></tr>
+        <tr><td><strong>長期</strong></td><td>22,000</td><td>23,000</td><td>29,600</td><td><strong>22,000</strong></td><td style="color:#c0392b;font-weight:bold;">地盤</td></tr>
+        <tr><td><strong>短期</strong></td><td>46,000</td><td>45,000</td><td>59,200</td><td><strong>45,000</strong></td><td style="color:#e8843c;font-weight:bold;">杭体</td></tr>
+        <tr><td><strong>終局</strong></td><td>66,000</td><td>69,000</td><td>88,800</td><td><strong>66,000</strong></td><td style="color:#c0392b;font-weight:bold;">地盤</td></tr>
         <tr><td colspan="6">単位：kN／本。圧密沈下は p″＝942.2 ≦ p<sub>c</sub>＝1,100 kN/m²（検定比0.86）で OK。</td></tr>
       </table>
       <p>この表でいちばん大事なのは、<strong>長期は「地盤」、短期は「杭体」で決まっている</strong>という点です。長期だけを見て「この杭は地盤で決まる」と覚えてしまうと、短期の検討で足りなくなったときに原因を見誤ります。<strong>決定要因は期ごとに入れ替わります。</strong></p>
-      <p>もうひとつ。③の二層地盤は長期29,450kNと、①②より大きい値になりました。<strong>検討した結果「効かなかった」ことがわかるのは、検討した場合だけ</strong>です。H／D＝3.3とそれなりに余裕のある条件でしたが、これがH＝3m（H／D＝1）なら分散幅は3.0＋2×3×0.3＝4.8m、A<sub>b</sub>＝18.1m²となり、R<sub>a</sub>は約11,300kNまで落ちて一気に支配的になります。</p>
+      <p>もうひとつ。③の二層地盤は長期29,600kNと、①②より大きい値になりました。<strong>検討した結果「効かなかった」ことがわかるのは、検討した場合だけ</strong>です。H／D＝3.3とそれなりに余裕のある条件でしたが、これがH＝3m（H／D＝1）なら分散幅は3.0＋2×3×0.3＝4.8m、A<sub>b</sub>＝18.1m²となり、R<sub>a</sub>は約11,400kNまで落ちて一気に支配的になります。</p>
 
       <h2 id="excel">二層地盤の検討Excelの無料ダウンロード</h2>
       <div class="cta-box">
