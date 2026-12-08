@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>場所打ち杭の支持力の求め方｜告示式と学会式の違い・杭体耐力・二層地盤｜構造設計ナビ</title>
+<meta name="description" content="場所打ちコンクリート杭の鉛直支持力は「地盤」「杭体」「二層地盤」の3つの検討の最小値で決まります。この記事では告示式と日本建築学会の式（2001／2019）を、係数・採用N値の算出範囲・上限値まで並べて比較し、まったく同じ杭を3通りで計算した結果を示します。杭体の許容圧縮耐力Na＝fc·A·(1−α/100)の使い方、泥水中打設でコンクリート強度が頭打ちになる理由、支持層が薄いときの二層地盤の応力分散の検討まで、現役の構造設計一級建築士が図解で解説します。">
+<meta property="og:title" content="場所打ち杭の支持力の求め方｜告示式と学会式の違い・杭体耐力・二層地盤｜構造設計ナビ">
+<meta property="og:description" content="場所打ち杭の支持力は地盤・杭体・二層地盤の3つの最小値。告示式と学会式（2001／2019）の係数・採用N値・上限値の違いを、同じ杭の計算例で比較して解説します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/bashouchi-kui-shijiryoku.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-bashouchi-kui-shijiryoku.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-bashouchi-kui-shijiryoku.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/bashouchi-kui-shijiryoku.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "場所打ち杭の支持力の求め方｜告示式と学会式の違い・杭体耐力・二層地盤",
+   "description": "場所打ち杭の支持力は地盤・杭体・二層地盤の3つの最小値。告示式と学会式（2001／2019）の係数・採用N値・上限値の違いを、同じ杭の計算例で比較して解説します。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/bashouchi-kui-shijiryoku.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/bashouchi-kui-shijiryoku.html",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-bashouchi-kui-shijiryoku.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "基礎構造",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso-kouzou"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "場所打ち杭の支持力の求め方｜告示式と学会式の違い・杭体耐力・二層地盤",
+     "item": "https://www.kouzou-navi.com/articles/bashouchi-kui-shijiryoku.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "場所打ち杭の支持力は何で決まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "3つの検討の最小値で決まります。①地盤が支えられる力（許容支持力）、②杭そのものが潰れずに耐えられる力（杭体の許容圧縮耐力）、③支持層が薄い場合にその下の軟弱層が支えられる力（二層地盤の検討）の3つです。どれかひとつでも足りなければ、その値が杭1本の支持力の上限になります。一般的な建物では①の地盤で決まることが多く、杭が細長い場合や支持層が薄い場合に②③が効いてきます。"}},
+ {"@type": "Question", "name": "告示式と学会式はどちらを使えばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "確認申請上の最低ラインは告示式（平成13年国土交通省告示第1113号）です。日本建築学会「建築基礎構造設計指針」の式は、より実状に近い評価を行うための設計指針で、採用する場合は設計方針として明示し、審査機関と事前に調整するのが実務的です。また大臣認定を受けた杭工法（拡底杭や高支持力工法など）を使う場合は、認定書に記載された係数と適用範囲が優先されます。どの基準で計算したのかを構造計算書に明記することが重要です。"}},
+ {"@type": "Question", "name": "同じ地盤なのに告示式と学会式で平均N値が変わるのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "平均N値を計算する範囲（深さの範囲）が違うからです。告示は杭先端から上に4D・下に1D（Dは杭径）の範囲を平均し、学会指針は上に1D・下に1Dの範囲を平均します。告示は上方向に広く取るため、支持層の上にある軟らかい層まで平均に含まれてしまい、平均N値が小さく出る傾向があります。式の係数だけを見比べても支持力の大小は判断できないのは、このためです。"}},
+ {"@type": "Question", "name": "場所打ち杭のコンクリートの許容応力度が通常のRCより小さいのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "地中で打設するため、品質を目視で確認できず、泥や地下水が混じるリスクがあるからです。通常のRC部材の長期許容圧縮応力度はFc/3ですが、場所打ち杭ではその3/4にあたるFc/4まで低減します。さらに泥水中で打設する場合はFc/4.5かつ6N/mm²以下に抑えられます。この6N/mm²という頭打ちがあるため、泥水中打設ではFcを27より高くしても杭体の許容圧縮応力度は増えません。"}},
+ {"@type": "Question", "name": "二層地盤の検討はどんなときに必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "支持層が薄く、その下に軟らかい層がある場合に必要です。杭先端の荷重は支持層の中で斜めに広がって下へ伝わるため、支持層が薄いと荷重が下の軟弱層まで届いてしまいます。杭1本では持つように見えても、下の層が沈めば建物も沈みます。一般に支持層の厚さが杭径の5倍程度に満たない場合は検討が必要と考え、荷重の分散角を仮定して軟弱層上面の応力度を照査します。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso-kouzou">基礎構造</a> › 場所打ち杭の支持力</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">基礎構造</span>
+        <span>公開日：2026年12月8日</span>
+      </div>
+      <h1>場所打ち杭の支持力の求め方｜告示式と学会式の違い・杭体耐力・二層地盤</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-bashouchi-kui-shijiryoku.jpg" alt="場所打ち杭の支持力の求め方｜告示式と学会式の違い・杭体耐力・二層地盤" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>場所打ちコンクリート杭</strong>の支持力を求めるとき、「告示の式に数字を入れて終わり」になってはいないでしょうか。実際には<strong>性格の違う3つの検討</strong>があり、そのうちいちばん小さい値が杭1本の支持力になります。さらに、地盤の支持力ひとつをとっても<strong>告示式と日本建築学会の式では答えが変わります</strong>。係数が違うだけでなく、<strong>代入するN値の算出範囲そのものが違う</strong>からです。</p>
+      <p>この記事では、3つの検討の関係を整理したうえで、<strong>まったく同じ杭を告示式・学会2001・学会2019の3通りで計算</strong>し、どこで差がつくのかを数字で追います。そのうえで、見落とされやすい杭体耐力と二層地盤の検討まで、図を使って解説します。</p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>杭1本の支持力は <strong>min（地盤の支持力, 杭体の耐力, 二層地盤の検討）</strong>。3つとも計算して初めて決まる。</li>
+          <li>告示と学会指針では<strong>平均N値を取る範囲が違う</strong>（告示＝上4D＋下1D／学会＝上1D＋下1D）。同じ地盤でも採用N値が変わる。</li>
+          <li>計算例では長期許容支持力が <strong>告示1,869kN／学会2001が1,944kN／学会2019が2,582kN</strong>。約1.4倍の開きが出た。</li>
+          <li>泥水中で打設すると杭体の許容圧縮応力度は<strong>6N/mm²で頭打ち</strong>。F<sub>c</sub>を上げても増えない。</li>
+          <li>支持層が薄いと<strong>杭は持っても下の軟弱層が沈む</strong>。分散角の取り方ひとつで判定が逆転する。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#san">杭の支持力は「3つの検討」の最小値で決まる</a></li>
+          <li><a href="#jiban">① 地盤で決まる支持力（告示式と学会式）</a></li>
+          <li><a href="#nchi">告示と学会でN値の算出範囲が違う</a></li>
+          <li><a href="#mukou">周面摩擦力を見込めない範囲</a></li>
+          <li><a href="#rei">計算例：同じ杭を3つの式で計算する</a></li>
+          <li><a href="#kuitai">② 杭体で決まる支持力（許容圧縮耐力）</a></li>
+          <li><a href="#nisou">③ 二層地盤の検討</a></li>
+          <li><a href="#saiyou">3つを並べて採用値を決める</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+          <li><a href="#sanko">参考文献</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="san">杭の支持力は「3つの検討」の最小値で決まる</h2>
+      <p>最初に全体像をつかんでおきましょう。杭1本が受け持てる力は、次の3つのうち<strong>いちばん小さい値</strong>です。</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 780 320" role="img" aria-label="杭の支持力は地盤の許容支持力・杭体の許容圧縮耐力・二層地盤の検討の3つのうち最小値で決まることを示す図">
+          <title>杭の支持力を決める3つの検討</title>
+          <rect x="0" y="0" width="780" height="320" fill="#ffffff"/>
+          <g>
+            <rect x="24" y="30" width="218" height="150" rx="9" fill="#f4f7fa" stroke="#1a3a5c" stroke-width="2"/>
+            <text x="133" y="58" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a3a5c">① 地盤で決まる</text>
+            <text x="133" y="82" text-anchor="middle" font-size="12.5" fill="#444">地盤が支えられる力</text>
+            <text x="133" y="110" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a3a5c">L R a</text>
+            <text x="133" y="134" text-anchor="middle" font-size="11.5" fill="#666">先端支持力＋周面摩擦力</text>
+            <text x="133" y="154" text-anchor="middle" font-size="11.5" fill="#666">告示式／学会式</text>
+            <text x="133" y="172" text-anchor="middle" font-size="11" fill="#2e7d4f">▶ 多くの建物はここで決まる</text>
+          </g>
+          <g>
+            <rect x="256" y="30" width="218" height="150" rx="9" fill="#f4f7fa" stroke="#1a3a5c" stroke-width="2"/>
+            <text x="365" y="58" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a3a5c">② 杭体で決まる</text>
+            <text x="365" y="82" text-anchor="middle" font-size="12.5" fill="#444">杭そのものが潰れない力</text>
+            <text x="365" y="110" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a3a5c">N a</text>
+            <text x="365" y="134" text-anchor="middle" font-size="11.5" fill="#666">コンクリートの許容応力度</text>
+            <text x="365" y="154" text-anchor="middle" font-size="11.5" fill="#666">×断面積×長さ径比の低減</text>
+            <text x="365" y="172" text-anchor="middle" font-size="11" fill="#e8843c">▶ 細長い杭・低強度で効く</text>
+          </g>
+          <g>
+            <rect x="488" y="30" width="218" height="150" rx="9" fill="#f4f7fa" stroke="#1a3a5c" stroke-width="2"/>
+            <text x="597" y="58" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a3a5c">③ 二層地盤で決まる</text>
+            <text x="597" y="82" text-anchor="middle" font-size="12.5" fill="#444">下の軟弱層が支えられる力</text>
+            <text x="597" y="110" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a3a5c">σ ≦ q a</text>
+            <text x="597" y="134" text-anchor="middle" font-size="11.5" fill="#666">支持層内で荷重が分散し</text>
+            <text x="597" y="154" text-anchor="middle" font-size="11.5" fill="#666">軟弱層上面に届く応力度</text>
+            <text x="597" y="172" text-anchor="middle" font-size="11" fill="#c0392b">▶ 支持層が薄いと効く</text>
+          </g>
+          <g stroke="#9fc0dd" stroke-width="2.5" fill="none">
+            <path d="M133 180 L133 214 L365 214"/><path d="M365 180 L365 214"/><path d="M597 180 L597 214 L365 214"/>
+          </g>
+          <line x1="365" y1="214" x2="365" y2="238" stroke="#9fc0dd" stroke-width="2.5"/>
+          <polygon points="365,248 359,236 371,236" fill="#9fc0dd"/>
+          <rect x="205" y="252" width="320" height="46" rx="8" fill="#1a3a5c"/>
+          <text x="365" y="281" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">採用値 ＝ この3つのうち最小</text>
+        </svg>
+        <figcaption>①だけを計算して満足すると、細長い杭や薄い支持層で危険側になる。3つとも計算して初めて杭1本の支持力が決まる。</figcaption>
+      </figure>
+      <p>実際には①の地盤で決まることが多いのですが、<strong>「多い」であって「必ず」ではありません</strong>。杭が細長ければ②が、支持層が薄ければ③が効いてきます。基礎形式そのものの選び方は「<a href="kiso-kouzou.html">基礎構造とは？直接基礎と杭基礎の違い</a>」、支持層の判断は「<a href="n-chi.html">N値と支持層とは？</a>」でも解説しています。</p>
+
+      <h2 id="jiban">① 地盤で決まる支持力（告示式と学会式）</h2>
+      <p>地盤の長期許容支持力 L<sub>Ra</sub>（kN／本）は、次の形の式で求めます。短期許容支持力は長期の2倍とします。</p>
+      <div class="formula">
+        L<sub>Ra</sub> ＝ <sup>1</sup>⁄<sub>3</sub> [ A<sub>1</sub>·α·β·γ·λ·N̄·A<sub>P</sub> ＋ ( A<sub>2</sub>·N̄<sub>s</sub>·L<sub>s</sub> ＋ A<sub>3</sub>·q<sub>u</sub>·L<sub>c</sub> )·φ ] − W<sub>P</sub>
+        <span class="note">左の項が<strong>先端支持力</strong>、カッコ内が<strong>周面摩擦力</strong>。最後に杭の自重を差し引く。</span>
+      </div>
+      <p>記号の意味は次のとおりです。見慣れない記号が並びますが、<strong>「下から押し上げる力（先端）」と「横からこすれて支える力（周面）」を足して3で割る</strong>、それだけの式です。</p>
+      <table class="data">
+        <tr><th>記号</th><th>意味</th></tr>
+        <tr><td>A<sub>1</sub>·α·β·γ·λ</td><td>杭先端支持力にかかる係数（工法・杭径などによる）</td></tr>
+        <tr><td>N̄</td><td>杭先端の指定範囲での平均N値</td></tr>
+        <tr><td>A<sub>P</sub></td><td>杭先端の断面積（m²）</td></tr>
+        <tr><td>A<sub>2</sub>／N̄<sub>s</sub>／L<sub>s</sub></td><td>砂質土部分の周面摩擦力の係数／平均N値／杭長さ（m）</td></tr>
+        <tr><td>A<sub>3</sub>／q<sub>u</sub>／L<sub>c</sub></td><td>粘性土部分の周面摩擦力の係数／平均一軸圧縮強度（kN/m²）／杭長さ（m）</td></tr>
+        <tr><td>φ</td><td>杭の周長（m）</td></tr>
+        <tr><td>W<sub>P</sub></td><td>杭の自重（kN）</td></tr>
+      </table>
+      <div class="note-box">
+        <span class="label">W<sub>P</sub> を引くか引かないか</span>
+        <p>杭自身の重さは、支持力のうち杭を支えるぶんとして消費されます。そのため式の最後で W<sub>P</sub> を差し引くのが基本です。ただし<strong>学会2019の式では W<sub>P</sub> を差し引きません</strong>。杭の自重は周囲の土を押しのけたぶんと相殺されるという考え方で、長い杭ほどこの差は大きくなります。後述の計算例では、この1項だけで約377kNの違いが出ます。</p>
+      </div>
+
+      <h2 id="nchi">告示と学会でN値の算出範囲が違う</h2>
+      <p>ここがこの記事でいちばんお伝えしたい点です。<strong>告示式と学会式は、係数が違うだけでなく、式に入れるN̄（平均N値）を計算する範囲そのものが違います。</strong></p>
+      <figure class="article-fig">
+        <img src="../assets/bashouchi-kui-nchi-hani.webp" alt="告示・学会2001・学会2019それぞれの杭先端平均N値の算出範囲の比較図。告示は杭先端より上4D＋下1D、学会は上1D＋下1D" width="700" height="640" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption>D は杭径。着色部が平均N値を取る範囲。告示だけが杭先端より<strong>上方向に4D</strong>と広く取る。</figcaption>
+      </figure>
+      <p>告示は上方向に4D（杭径1mなら4m）も遡って平均します。支持層の真上に軟らかい層があると、<strong>その軟らかい層まで平均に巻き込まれてN̄が小さく出ます</strong>。一方、学会指針は上下とも1Dなので、支持層に十分根入れしていれば支持層のN値がほぼそのまま使えます。</p>
+      <p>そのうえで、式の係数と上限値も違います。並べると次のようになります。なお本記事の<strong>「学会2001」「学会2019」は、日本建築学会『建築基礎構造設計指針』の2001年版（第2版）と2019年版（第3版、2019年11月刊行）</strong>を指します。名前のよく似た別団体の「建築構造設計指針」とは異なる文献ですのでご注意ください。</p>
+      <table class="data">
+        <tr><th>式の係数</th><th>告示</th><th>学会2001</th><th>学会2019</th></tr>
+        <tr><td>A<sub>1</sub>（先端）</td><td>150</td><td>100</td><td>120</td></tr>
+        <tr><td>A<sub>2</sub>（砂質土の周面）</td><td>10／3</td><td>3.3</td><td>3.3</td></tr>
+        <tr><td>A<sub>3</sub>（粘性土の周面）</td><td>0.5</td><td>0.5</td><td>0.5</td></tr>
+        <tr><td>W<sub>P</sub> の控除</td><td>あり</td><td>あり</td><td><strong>なし</strong></td></tr>
+      </table>
+      <table class="data">
+        <tr><th>上限値</th><th>告示</th><th>学会2001</th><th>学会2019</th></tr>
+        <tr><td>平均N値の上限（先端支持力算定用）</td><td>60</td><td>75</td><td>62.5</td></tr>
+        <tr><td>換算N値の上限値</td><td>—</td><td>100</td><td>100</td></tr>
+        <tr><td>各深度のN値の上限（N̄<sub>s</sub>算定用）</td><td>30</td><td>50</td><td>50</td></tr>
+        <tr><td>各深度の q<sub>u</sub> の上限（kN/m²）</td><td>200</td><td>200</td><td>200</td></tr>
+      </table>
+      <p>学会2019の平均N値の上限62.5は、<strong>極限先端支持力度の上限7,500kN/m² を係数120で割った値</strong>（7,500÷120＝62.5）です。つまり「N値がいくら大きくても先端支持力度は7,500kN/m²まで」という頭打ちを、N値側に換算したものです。学会2001も同じく100×75＝7,500kN/m² で揃っています。</p>
+      <p>注意していただきたいのは、<strong>A<sub>1</sub>の数字だけを見比べても支持力の大小は判断できない</strong>ということです。告示のA<sub>1</sub>＝150は学会2001の1.5倍ですが、そのぶん採用するN̄が小さくなります。後の計算例で、この打ち消し合いが実際にどうなるかを見ます。</p>
+
+      <h2 id="mukou">周面摩擦力を見込めない範囲</h2>
+      <p>周面摩擦力は「杭の側面が土とこすれて生じる抵抗」ですが、<strong>杭の全長で期待できるわけではありません</strong>。とくに先端を広げた<strong>拡底杭</strong>では、拡底部のまわりの土がゆるむため、先端付近の一定範囲は周面摩擦を見込まない扱いになります。</p>
+      <figure class="article-fig">
+        <img src="../assets/bashouchi-kui-kakutei.webp" alt="拡底杭の周面摩擦力の無効範囲。杭の先端径・支持層への根入れ長さ・傾斜部分＋立上がり部分500mmの3つのうち最も大きい範囲を無効とする" width="1752" height="897" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption>拡底杭では、下図の3つの範囲のうち<strong>最も大きいもの</strong>を周面摩擦の無効範囲とする。</figcaption>
+      </figure>
+      <ol>
+        <li><strong>杭の先端径</strong>（拡底部の直径）</li>
+        <li><strong>杭先端の支持層中への根入れ長さ</strong></li>
+        <li><strong>杭の傾斜部分＋立上がり部分</strong>（立上がり部分は500mmとする）</li>
+      </ol>
+      <p>拡底部の傾斜角は12度程度が一般的です。無効範囲は杭長が短いほど相対的に効いてくるので、短めの拡底杭では周面摩擦力がほとんど残らないこともあります。<strong>具体的な無効範囲の取り方は採用する工法の大臣認定書に明記されています</strong>ので、必ず認定書で確認してください。</p>
+
+      <h2 id="rei">計算例：同じ杭を3つの式で計算する</h2>
+      <p>言葉だけでは実感が湧かないので、<strong>まったく同じ杭・同じ地盤</strong>を3つの式で計算してみます。</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 820 480" role="img" aria-label="計算例の地層モデルと、告示・学会それぞれの平均N値算出範囲を示した断面図">
+          <title>計算例の地層モデルと平均N値の算出範囲</title>
+          <rect x="0" y="0" width="820" height="480" fill="#ffffff"/>
+          <text x="20" y="28" font-size="14" font-weight="bold" fill="#1a3a5c">地層モデル（杭径 D＝1.0m、杭長 20m）</text>
+          <g font-size="11" fill="#888" text-anchor="end">
+            <text x="60" y="66">GL±0</text><text x="60" y="204">−8m</text><text x="60" y="343">−16m</text>
+            <text x="60" y="377">−18m</text><text x="60" y="412">−20m</text><text x="60" y="429">−21m</text>
+          </g>
+          <g stroke="#ccc" stroke-width="1" stroke-dasharray="3 3">
+            <line x1="64" y1="62" x2="560" y2="62"/><line x1="64" y1="200" x2="560" y2="200"/>
+            <line x1="64" y1="373" x2="560" y2="373"/><line x1="64" y1="425" x2="560" y2="425"/>
+          </g>
+          <rect x="70" y="62" width="230" height="138" fill="#e9e3da" stroke="#b8ac9c"/>
+          <rect x="70" y="200" width="230" height="173" fill="#f5e8cd" stroke="#d8c48c"/>
+          <rect x="70" y="373" width="230" height="70" fill="#e0cfa4" stroke="#bda66c"/>
+          <g font-size="12.5" fill="#5a4a33">
+            <text x="82" y="120">粘性土</text><text x="82" y="138" font-size="11.5">q<tspan font-size="9" dy="3">u</tspan><tspan dy="-3">＝60 kN/m²</tspan></text>
+            <text x="82" y="275">砂質土</text><text x="82" y="293" font-size="11.5">N＝12</text>
+            <text x="82" y="398">砂礫（支持層）</text><text x="82" y="416" font-size="11.5">N＝50</text>
+          </g>
+          <rect x="163" y="62" width="44" height="346" fill="#cfd6dc" stroke="#1a3a5c" stroke-width="2"/>
+          <text x="185" y="250" text-anchor="middle" font-size="13" fill="#1a3a5c" font-weight="bold">杭</text>
+          <line x1="163" y1="408" x2="207" y2="408" stroke="#1a3a5c" stroke-width="4"/>
+          <text x="214" y="406" font-size="11" fill="#1a3a5c">杭先端 GL−20m</text>
+          <g>
+            <rect x="330" y="343" width="90" height="82" fill="#9fc0dd" opacity="0.55"/>
+            <rect x="330" y="343" width="90" height="82" fill="none" stroke="#1a3a5c" stroke-width="1.6"/>
+            <text x="375" y="320" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1a3a5c">告示</text>
+            <text x="375" y="337" text-anchor="middle" font-size="11" fill="#1a3a5c">上4D＋下1D</text>
+            <text x="375" y="447" text-anchor="middle" font-size="12" fill="#1a3a5c">GL−16〜−21m</text>
+            <text x="375" y="465" text-anchor="middle" font-size="13" font-weight="bold" fill="#c0392b">N̄ ＝ 34.8</text>
+          </g>
+          <g>
+            <rect x="450" y="391" width="90" height="34" fill="#2e7d4f" opacity="0.4"/>
+            <rect x="450" y="391" width="90" height="34" fill="none" stroke="#2e7d4f" stroke-width="1.6"/>
+            <text x="495" y="320" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#2e7d4f">学会</text>
+            <text x="495" y="337" text-anchor="middle" font-size="11" fill="#2e7d4f">上1D＋下1D</text>
+            <text x="495" y="447" text-anchor="middle" font-size="12" fill="#2e7d4f">GL−19〜−21m</text>
+            <text x="495" y="465" text-anchor="middle" font-size="13" font-weight="bold" fill="#2e7d4f">N̄ ＝ 50.0</text>
+          </g>
+          <rect x="580" y="62" width="222" height="238" rx="8" fill="#f4f7fa" stroke="#9fc0dd"/>
+          <text x="691" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a3a5c">告示のN̄が小さくなる理由</text>
+          <text x="596" y="116" font-size="11.5" fill="#444">上方向に4m遡るため、支持層</text>
+          <text x="596" y="136" font-size="11.5" fill="#444">の上にある砂質土（N＝12）が</text>
+          <text x="596" y="156" font-size="11.5" fill="#444">2m分、平均に混ざる。</text>
+          <line x1="596" y1="174" x2="786" y2="174" stroke="#cfdbe6"/>
+          <text x="596" y="200" font-size="11.5" fill="#1a3a5c">告示：</text>
+          <text x="596" y="222" font-size="11.5" fill="#444">(12×2 ＋ 50×3) ÷ 5 ＝ 34.8</text>
+          <text x="596" y="252" font-size="11.5" fill="#2e7d4f">学会：</text>
+          <text x="596" y="274" font-size="11.5" fill="#444">範囲がすべて支持層 → 50.0</text>
+        </svg>
+        <figcaption>同じ地盤でも、平均する範囲が違えば採用N値は変わる。この例では告示が34.8、学会が50.0と約1.4倍の差がついた。</figcaption>
+      </figure>
+      <p>杭の諸元は、杭径 D＝1.0m（A<sub>P</sub>＝0.785m²、周長 φ＝3.142m）、杭長 20m、杭の単位体積重量 24kN/m³ とします。周面摩擦は砂質土部分が GL−8〜−20m（うち N＝12 が10m、N＝50 が2m）、粘性土部分が GL0〜−8m（q<sub>u</sub>＝60kN/m²）です。</p>
+      <table class="data">
+        <tr><th>項目</th><th>告示</th><th>学会2001</th><th>学会2019</th></tr>
+        <tr><td>採用 N̄</td><td>34.8</td><td>50.0</td><td>50.0</td></tr>
+        <tr><td>先端支持力度（kN/m²）</td><td>150×34.8＝5,220</td><td>100×50＝5,000</td><td>120×50＝6,000</td></tr>
+        <tr><td>先端支持力 R<sub>p</sub>（kN）</td><td>4,099.8</td><td>3,927.0</td><td>4,712.4</td></tr>
+        <tr><td>砂質土 Σ（各深度N値の上限）</td><td>(10/3)×(12×10＋<strong>30</strong>×2)＝600</td><td>3.3×(12×10＋<strong>50</strong>×2)＝726</td><td>3.3×(12×10＋<strong>50</strong>×2)＝726</td></tr>
+        <tr><td>粘性土 Σ</td><td colspan="3">0.5×60×8 ＝ 240（3式とも共通）</td></tr>
+        <tr><td>周面摩擦力 R<sub>f</sub>（kN）</td><td>840×3.142＝2,638.9</td><td>966×3.142＝3,034.8</td><td>966×3.142＝3,034.8</td></tr>
+        <tr><td>極限支持力 R<sub>u</sub>（kN）</td><td>6,738.7</td><td>6,961.8</td><td>7,747.2</td></tr>
+        <tr><td>R<sub>u</sub>／3（kN）</td><td>2,246.2</td><td>2,320.6</td><td>2,582.4</td></tr>
+        <tr><td>杭自重 W<sub>P</sub>（kN）</td><td>−377.0</td><td>−377.0</td><td><strong>控除しない</strong></td></tr>
+        <tr><td><strong>長期許容支持力 L<sub>Ra</sub>（kN）</strong></td><td><strong>1,869</strong></td><td><strong>1,944</strong></td><td><strong>2,582</strong></td></tr>
+        <tr><td>告示を1.00としたとき</td><td>1.00</td><td>1.04</td><td><strong>1.38</strong></td></tr>
+      </table>
+      <p>結果を読み解くと、設計上おさえるべき点が3つ見えてきます。</p>
+      <ul>
+        <li><strong>告示と学会2001はほぼ同じ（1.04倍）。</strong> 告示はA<sub>1</sub>が1.5倍と大きいのに、N̄が34.8と小さくなるため、先端支持力はむしろ学会2001より少し大きい程度に収まります。一方で周面摩擦は、各深度のN値上限が30に抑えられるぶん告示が不利です。この2つが打ち消し合って、総和はほぼ並びます。</li>
+        <li><strong>学会2019だけが大きく飛び出す（1.38倍）。</strong> 先端係数が100から120へ2割上がったことに加え、<strong>W<sub>P</sub>を控除しない</strong>ことが効いています。控除をやめただけで377kN、全体の約15%にあたります。</li>
+        <li><strong>差は「どこで出たか」を見ること。</strong> 最終値だけ比べても意味がありません。先端で差がついたのか、周面で差がついたのか、W<sub>P</sub>なのかを分けて見ると、地盤条件が変わったときにどう動くかが予想できるようになります。</li>
+      </ul>
+      <div class="note-box">
+        <span class="label">この計算例の位置づけ</span>
+        <p>上の数値は、記事で説明した係数と上限値をそのまま当てはめた<strong>比較のための計算</strong>です。実際の設計では、採用する工法の大臣認定書・評定書に記載された係数と適用範囲が優先されます。また α・β・γ・λ といった補正係数は工法や杭径によって値が変わるため、ここでは1.0として扱っています。数値をそのまま他の物件に流用することはできません。</p>
+      </div>
+
+      <h2 id="kuitai">② 杭体で決まる支持力（許容圧縮耐力）</h2>
+      <p>地盤が十分に強くても、<strong>杭そのものが潰れてしまっては意味がありません</strong>。杭体の許容圧縮耐力 N<sub>a</sub>（kN／本）は次式で求め、杭の断面が途中で変わる場合は<strong>各断面で計算して最小のものを採用</strong>します。</p>
+      <div class="formula">
+        N<sub>a</sub> ＝ f<sub>c</sub> · A · ( 1 − α／100 )
+        <span class="note">f<sub>c</sub>：コンクリートの許容圧縮応力度（kN/m²）／A：杭の断面積（m²）／α：長さ径比による低減率（%）</span>
+      </div>
+      <div class="formula">
+        L／d ≧ 60 のとき　α ＝ L／d − 60　　　L／d &lt; 60 のとき　α ＝ 0
+        <span class="note">L：杭長（埋込長を含まない）／d：杭径（最小径）（m）</span>
+      </div>
+      <p>細長い杭ほど施工時の鉛直精度が落ち、わずかな傾きが偏心として効いてきます。それを見込んだ低減です。たとえば杭径0.8m・杭長50mなら L／d＝62.5 なので α＝2.5%、耐力が2.5%減ります。杭径1.0m・杭長20mなら L／d＝20 で低減なしです。<strong>一般的な建物の杭では低減がかからないことがほとんど</strong>で、超高層や深い支持層の物件で効いてきます。</p>
+
+      <h3>コンクリートの許容応力度は打設方法で変わる</h3>
+      <p>場所打ち杭のコンクリートは地中で打つため、目視で品質を確認できません。泥や地下水が混じるリスクを見込んで、<strong>通常のRC部材より小さい許容応力度</strong>を使います。</p>
+      <figure class="article-fig">
+        <img src="../assets/bashouchi-kui-concrete.webp" alt="場所打ち杭の杭体コンクリートの長期・短期の許容圧縮応力度と許容せん断応力度を、空掘りまたは評定工法と泥水中に分けて示した表" width="2000" height="667" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption>空掘り・評定工法か、泥水中かで値が変わる。短期は圧縮が長期の2倍、せん断が長期の1.5倍。</figcaption>
+      </figure>
+      <p>通常のRC部材の長期許容圧縮応力度は F<sub>c</sub>／3 ですが、場所打ち杭ではその<strong>3/4にあたる F<sub>c</sub>／4</strong> まで落とします。せん断も同じく3/4です。泥水中ではさらに厳しくなります。実際の数値にすると次のとおりです。</p>
+      <table class="data">
+        <tr><th>F<sub>c</sub><br>(N/mm²)</th><th>長期圧縮<br>空掘り・評定工法</th><th>長期圧縮<br>泥水中</th><th>長期せん断<br>空掘り・評定工法</th><th>長期せん断<br>泥水中</th></tr>
+        <tr><td>24</td><td>6.00</td><td>5.33</td><td>0.548</td><td>0.533</td></tr>
+        <tr><td>27</td><td>6.75</td><td>6.00</td><td>0.570</td><td>0.570</td></tr>
+        <tr><td>30</td><td>7.50</td><td><strong>6.00</strong></td><td>0.593</td><td>0.593</td></tr>
+        <tr><td>36</td><td>9.00</td><td><strong>6.00</strong></td><td>0.638</td><td>0.638</td></tr>
+      </table>
+      <p>この表から、実務でそのまま使える事実が2つ読み取れます。</p>
+      <ul>
+        <li><strong>泥水中では F<sub>c</sub>＝27 以上にしても長期圧縮は6.00N/mm²から増えません。</strong> 「6N/mm²以下」という頭打ちがあるためです。泥水中打設の工法で杭体耐力が足りないときに、コンクリート強度を上げても解決しません。杭径を太くするか、本数を増やすことになります。</li>
+        <li><strong>せん断は F<sub>c</sub>＝27 以上で空掘りと泥水中が同じ値になります。</strong> F<sub>c</sub>／40（または／45）より 3／4×(0.49＋F<sub>c</sub>／100) のほうが小さくなり、そちらが採用されるためです。</li>
+      </ul>
+      <div class="note-box">
+        <span class="label">実務での割り切り</span>
+        <p>アースドリル工法・オールケーシング工法・リバースサーキュレーション工法など、<strong>各メーカーの評定・認定を受けた工法を採用する場合は F<sub>c</sub>／4 で計算して構いません</strong>。泥水中の低減が問題になるのは、認定を受けていない在来工法で安定液を用いる場合などに限られます。迷ったら、工法の評定書・認定書に記載された許容応力度を確認するのが確実です。</p>
+      </div>
+      <p>先ほどの計算例（D＝1.0m、L＝20m、F<sub>c</sub>＝30N/mm²、評定工法）で確かめてみます。L／d＝20 なので α＝0、f<sub>c</sub>＝30／4＝7.5N/mm²＝7,500kN/m²、A＝0.785m² なので、</p>
+      <div class="formula">
+        N<sub>a</sub> ＝ 7,500 × 0.785 × (1 − 0) ≒ <strong>5,890 kN</strong>
+      </div>
+      <p>地盤で決まる1,869kN（告示）に対して3倍以上あります。<strong>この杭は地盤で決まっている</strong>とわかります。コンクリートの話は「<a href="concrete-kyoyo.html">コンクリートの許容応力度</a>」でも扱っていますので、基本から確認したい方はあわせてどうぞ。</p>
+
+      <h2 id="nisou">③ 二層地盤の検討</h2>
+      <p>最後が、見落とされやすい<strong>二層地盤の検討</strong>です。支持層が薄く、その下に軟らかい層がある場合に必要になります。</p>
+      <figure class="article-fig">
+        <img src="../assets/bashouchi-kui-nisou.webp" alt="二層地盤の概念図。杭先端の荷重が支持層の中で広がり、厚さHの下にある軟弱層の上面に分散して伝わる様子" width="1536" height="1024" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption>杭先端の荷重は支持層の中で斜めに広がる。支持層の厚さ H が薄いと、広がりきらないまま軟弱層に届いてしまう。</figcaption>
+      </figure>
+      <p>考え方はシンプルです。<strong>杭1本が持つかどうかではなく、その下にある軟弱層が沈まないかを確かめる</strong>のです。杭先端の荷重は支持層の中で円錐状に広がりながら下へ伝わるので、広がった先の面積で割れば軟弱層上面の応力度が求まります。</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 780 400" role="img" aria-label="支持層の厚さHと分散角から分散幅を求め、軟弱層上面の応力度を照査する計算図">
+          <title>二層地盤の応力分散と分散幅の計算</title>
+          <rect x="0" y="0" width="780" height="400" fill="#ffffff"/>
+          <rect x="40" y="60" width="420" height="150" fill="#e0cfa4" stroke="#bda66c"/>
+          <rect x="40" y="210" width="420" height="110" fill="#cfe0ee" stroke="#9fc0dd"/>
+          <text x="54" y="84" font-size="12.5" fill="#5a4a33">支持層</text>
+          <text x="54" y="236" font-size="12.5" fill="#1a3a5c">軟弱層（q<tspan font-size="9" dy="3">a</tspan><tspan dy="-3">＝60 kN/m²）</tspan></text>
+          <rect x="228" y="18" width="44" height="42" fill="#cfd6dc" stroke="#1a3a5c" stroke-width="2"/>
+          <text x="250" y="14" text-anchor="middle" font-size="11.5" fill="#1a3a5c">杭 D＝1.0m</text>
+          <line x1="228" y1="60" x2="272" y2="60" stroke="#1a3a5c" stroke-width="3.5"/>
+          <polygon points="228,60 272,60 390,210 110,210" fill="#9fc0dd" opacity="0.45"/>
+          <g stroke="#1a3a5c" stroke-width="1.8" stroke-dasharray="5 4" fill="none">
+            <line x1="228" y1="60" x2="110" y2="210"/><line x1="272" y1="60" x2="390" y2="210"/>
+          </g>
+          <path d="M272 90 A 34 34 0 0 0 295 98" fill="none" stroke="#e8843c" stroke-width="1.6"/>
+          <text x="300" y="92" font-size="12.5" font-weight="bold" fill="#e8843c">θ＝30°</text>
+          <g stroke="#c0392b" stroke-width="1.4">
+            <line x1="478" y1="60" x2="478" y2="210"/>
+            <line x1="470" y1="60" x2="486" y2="60"/><line x1="470" y1="210" x2="486" y2="210"/>
+          </g>
+          <text x="494" y="140" font-size="13" font-weight="bold" fill="#c0392b">H ＝ 5.0m</text>
+          <text x="494" y="158" font-size="11" fill="#c0392b">支持層の厚さ</text>
+          <g stroke="#1a3a5c" stroke-width="1.4">
+            <line x1="110" y1="238" x2="390" y2="238"/>
+            <line x1="110" y1="230" x2="110" y2="246"/><line x1="390" y1="230" x2="390" y2="246"/>
+          </g>
+          <text x="250" y="260" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a3a5c">分散幅 B′ ＝ 6.774m</text>
+          <g stroke="#1a3a5c" stroke-width="2.5">
+            <line x1="130" y1="190" x2="130" y2="206"/><line x1="190" y1="190" x2="190" y2="206"/>
+            <line x1="250" y1="190" x2="250" y2="206"/><line x1="310" y1="190" x2="310" y2="206"/>
+            <line x1="370" y1="190" x2="370" y2="206"/>
+          </g>
+          <polygon points="250,212 244,200 256,200" fill="#1a3a5c"/>
+          <text x="250" y="300" text-anchor="middle" font-size="12" fill="#666">分散した荷重が軟弱層の上面に届く</text>
+          <rect x="520" y="60" width="244" height="230" rx="8" fill="#f4f7fa" stroke="#9fc0dd"/>
+          <text x="642" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a3a5c">照査の流れ</text>
+          <text x="536" y="116" font-size="12" fill="#444">① B′ ＝ D ＋ 2H·tanθ</text>
+          <text x="548" y="136" font-size="11.5" fill="#888">＝1.0＋2×5.0×0.5774＝6.774m</text>
+          <text x="536" y="164" font-size="12" fill="#444">② A ＝ π B′² ／ 4</text>
+          <text x="548" y="184" font-size="11.5" fill="#888">＝36.0 m²</text>
+          <text x="536" y="212" font-size="12" fill="#444">③ σ ＝ N ／ A</text>
+          <text x="548" y="232" font-size="11.5" fill="#888">＝1,800／36.0＝50.0 kN/m²</text>
+          <text x="536" y="262" font-size="12.5" font-weight="bold" fill="#2e7d4f">④ 50.0 ≦ 60 → OK</text>
+          <text x="536" y="282" font-size="11" fill="#888">軟弱層の許容支持力度と比較</text>
+        </svg>
+        <figcaption>杭先端の荷重 N＝1,800kN が、厚さ5.0mの支持層の中で30°に広がって径6.774mの円に分散する。</figcaption>
+      </figure>
+      <p>手順は4ステップです。</p>
+      <ol>
+        <li><strong>分散幅を求める</strong>　B′ ＝ D ＋ 2H·tanθ（H：支持層の厚さ、θ：分散角）</li>
+        <li><strong>分散面積を求める</strong>　A ＝ π·B′²／4</li>
+        <li><strong>軟弱層上面の応力度を求める</strong>　σ ＝ N／A（N：杭先端に伝わる軸力）</li>
+        <li><strong>軟弱層の許容支持力度と比べる</strong>　σ ≦ q<sub>a</sub> なら OK</li>
+      </ol>
+
+      <h3>分散角の取り方で判定が逆転する</h3>
+      <p>ここに実務上の落とし穴があります。<strong>分散角θの取り方に幅がある</strong>のです。30°とする例と、1:2（＝26.57°）とする例があり、どちらを採るかで答えが変わります。同じ条件で比べてみます。</p>
+      <table class="data">
+        <tr><th>支持層厚 H</th><th>分散角</th><th>分散幅 B′</th><th>分散面積</th><th>σ＝1,800／A</th><th>判定（q<sub>a</sub>＝60）</th></tr>
+        <tr><td>2.0m</td><td>30°</td><td>3.309m</td><td>8.60m²</td><td>209.3 kN/m²</td><td style="color:#c0392b;font-weight:bold;">NG</td></tr>
+        <tr><td>5.0m</td><td>30°</td><td>6.774m</td><td>36.03m²</td><td>50.0 kN/m²</td><td style="color:#2e7d4f;font-weight:bold;">OK</td></tr>
+        <tr><td>5.0m</td><td>1:2（26.57°）</td><td>6.000m</td><td>28.27m²</td><td>63.7 kN/m²</td><td style="color:#c0392b;font-weight:bold;">NG</td></tr>
+      </table>
+      <p><strong>支持層厚5.0mという同じ条件でも、分散角を30°と見るか1:2と見るかで判定がひっくり返ります。</strong> 30°で成立させた設計を、1:2で審査されたら通らないということです。採用する分散角と根拠は、構造計算書に明記しておいてください。</p>
+      <p>また、H＝2.0mのケースを見ればわかるとおり、<strong>支持層が薄いと一気に厳しくなります</strong>。この例で30°として成立させるには H≧4.49m、おおむね<strong>杭径の4.5倍の支持層厚</strong>が必要という計算になります。「支持層厚は杭径の5倍程度を確保する」という経験則は、この検討の結果とよく一致します。</p>
+      <div class="note-box">
+        <span class="label">軟弱層の許容支持力度の求め方</span>
+        <p>上の例では q<sub>a</sub>＝60kN/m² としていますが、この値自体も別途求める必要があります。粘性土であれば一軸圧縮強度から、砂質土であればN値から推定するのが一般的です。<a href="n-chi.html">N値から地耐力を推定する方法</a>もあわせてご確認ください。なお、杭先端に伝わる軸力 N を杭頭軸力そのものとするか、周面摩擦で減ったぶんを差し引くかでも結果が変わります。安全側に倒すなら杭頭軸力をそのまま使います。</p>
+      </div>
+
+      <h2 id="saiyou">3つを並べて採用値を決める</h2>
+      <p>ここまでの3つを、計算例の杭について並べます。</p>
+      <table class="data">
+        <tr><th>検討</th><th>値</th><th>判定</th></tr>
+        <tr><td>① 地盤で決まる支持力 L<sub>Ra</sub>（告示）</td><td>1,869 kN</td><td style="color:#c0392b;font-weight:bold;">← これが最小</td></tr>
+        <tr><td>② 杭体の許容圧縮耐力 N<sub>a</sub></td><td>5,890 kN</td><td>余裕あり</td></tr>
+        <tr><td>③ 二層地盤の検討（H＝5.0m、30°）</td><td>σ＝50.0 ≦ 60 kN/m²</td><td>OK</td></tr>
+        <tr><td colspan="2"><strong>杭1本の長期許容支持力（採用値）</strong></td><td><strong>1,869 kN</strong></td></tr>
+      </table>
+      <p>この杭では①が支配しました。これが典型的なパターンです。ただし、たとえば同じ地盤に<strong>杭径0.8mで杭長50mの細長い杭</strong>を打てば②が2割以上下がり、<strong>支持層厚が2mしかなければ</strong>③で不成立になります。<strong>どれが効くかは条件しだい</strong>なので、3つとも計算する癖をつけてください。</p>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 場所打ち杭の支持力は何で決まりますか？</h3>
+      <p>3つの検討の最小値で決まります。①地盤が支えられる力（許容支持力）、②杭そのものが潰れずに耐えられる力（杭体の許容圧縮耐力）、③支持層が薄い場合にその下の軟弱層が支えられる力（二層地盤の検討）の3つです。どれかひとつでも足りなければ、その値が杭1本の支持力の上限になります。一般的な建物では①の地盤で決まることが多く、杭が細長い場合や支持層が薄い場合に②③が効いてきます。</p>
+      <h3>Q2. 告示式と学会式はどちらを使えばよいですか？</h3>
+      <p>確認申請上の最低ラインは告示式（平成13年国土交通省告示第1113号）です。日本建築学会「建築基礎構造設計指針」の式は、より実状に近い評価を行うための設計指針で、採用する場合は設計方針として明示し、審査機関と事前に調整するのが実務的です。また大臣認定を受けた杭工法（拡底杭や高支持力工法など）を使う場合は、<strong>認定書に記載された係数と適用範囲が優先</strong>されます。どの基準で計算したのかを構造計算書に明記することが重要です。</p>
+      <h3>Q3. 同じ地盤なのに告示式と学会式で平均N値が変わるのはなぜですか？</h3>
+      <p>平均N値を計算する範囲（深さの範囲）が違うからです。告示は杭先端から上に4D・下に1D（Dは杭径）の範囲を平均し、学会指針は上に1D・下に1Dの範囲を平均します。告示は上方向に広く取るため、支持層の上にある軟らかい層まで平均に含まれてしまい、平均N値が小さく出る傾向があります。<strong>式の係数だけを見比べても支持力の大小は判断できない</strong>のは、このためです。</p>
+      <h3>Q4. 場所打ち杭のコンクリートの許容応力度が通常のRCより小さいのはなぜですか？</h3>
+      <p>地中で打設するため、品質を目視で確認できず、泥や地下水が混じるリスクがあるからです。通常のRC部材の長期許容圧縮応力度は F<sub>c</sub>／3 ですが、場所打ち杭ではその3/4にあたる F<sub>c</sub>／4 まで低減します。さらに泥水中で打設する場合は F<sub>c</sub>／4.5 かつ 6N/mm² 以下に抑えられます。この6N/mm²という頭打ちがあるため、<strong>泥水中打設では F<sub>c</sub> を27より高くしても杭体の許容圧縮応力度は増えません</strong>。</p>
+      <h3>Q5. 二層地盤の検討はどんなときに必要ですか？</h3>
+      <p>支持層が薄く、その下に軟らかい層がある場合に必要です。杭先端の荷重は支持層の中で斜めに広がって下へ伝わるため、支持層が薄いと荷重が下の軟弱層まで届いてしまいます。杭1本では持つように見えても、下の層が沈めば建物も沈みます。一般に<strong>支持層の厚さが杭径の5倍程度に満たない場合</strong>は検討が必要と考え、荷重の分散角を仮定して軟弱層上面の応力度を照査します。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>杭1本の支持力は <strong>min（地盤の許容支持力, 杭体の許容圧縮耐力, 二層地盤の検討）</strong>。3つとも計算して初めて決まる。</li>
+        <li>地盤の支持力は「<strong>先端支持力＋周面摩擦力を3で割り、杭自重を引く</strong>」式。短期は長期の2倍。</li>
+        <li>告示と学会では<strong>平均N値の算出範囲が違う</strong>（告示＝上4D＋下1D／学会＝上1D＋下1D）。係数だけを見比べても大小はわからない。</li>
+        <li>計算例では <strong>告示1,869kN／学会2001が1,944kN／学会2019が2,582kN</strong>。学会2019が大きいのは係数120とW<sub>P</sub>を控除しないことによる。</li>
+        <li>杭体は <strong>N<sub>a</sub>＝f<sub>c</sub>·A·(1−α/100)</strong>。L／d≧60 で α＝L／d−60 の低減。<strong>泥水中は6N/mm²で頭打ち</strong>。</li>
+        <li>支持層が薄いときは<strong>二層地盤の検討</strong>。分散角を30°とするか1:2とするかで判定が逆転するので、根拠を明記する。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <p>基礎形式の選び方は「<a href="kiso-kouzou.html">基礎構造とは？直接基礎と杭基礎の違い</a>」、支持層とN値の読み方は「<a href="n-chi.html">N値と支持層とは？</a>」、杭を使わない地盤改良は「<a href="chujou-kairyou.html">柱状改良とは？支持力の計算方法</a>」、基礎の種類は「<a href="chokusetsu-kiso.html">べた基礎・布基礎・独立基礎</a>」、耐震性との関係は「<a href="kiso-taishin.html">基礎構造と耐震性</a>」をどうぞ。</p>
+      </div>
+
+      <h2 id="sanko">参考文献</h2>
+      <ol>
+        <li>国土交通省「平成13年国土交通省告示第1113号（地盤の許容応力度及び基礎ぐいの許容支持力を求めるための地盤調査の方法並びにその結果に基づき地盤の許容応力度及び基礎ぐいの許容支持力を定める方法等を定める件）」</li>
+        <li>日本建築学会「建築基礎構造設計指針」第2版（2001年）／第3版（2019年11月）</li>
+        <li>国土交通省住宅局建築指導課ほか監修「建築物の構造関係技術基準解説書」</li>
+        <li>日本建築センター「建築物のための改良地盤の設計及び品質管理指針」</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>本記事は場所打ち杭の支持力算定の考え方を理解するための解説です。係数・上限値・N値の算出範囲・無効範囲の扱いは、採用する基準や工法の大臣認定書によって規定が異なります。実際の設計にあたっては、告示本文および採用する指針・認定書の原文で、式・記号の定義・適用条件を必ずご確認ください。記事中の計算例は特定の条件下のものであり、そのまま他の物件に当てはめることはできません。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>基礎構造の記事</h4>
+        <ul>
+          <li><a href="kiso-kouzou.html">基礎構造とは？直接基礎と杭基礎の違い</a></li>
+          <li><a href="n-chi.html">N値と支持層とは？ボーリング調査の読み方</a></li>
+          <li><a href="chujou-kairyou.html">柱状改良とは？支持力の計算方法</a></li>
+          <li><a href="kiso-taishin.html">基礎構造と耐震性｜設計との関係</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
