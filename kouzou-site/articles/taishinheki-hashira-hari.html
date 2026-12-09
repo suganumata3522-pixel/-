@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>耐震壁の柱型・梁型の断面と配筋｜RC規準の規定をわかりやすく解説｜構造設計ナビ</title>
+<meta name="description" content="RC規準19条「壁部材の算定」のうち、耐震壁まわりの柱と梁の断面・配筋の規定をかみ砕いて解説します。枠柱・枠梁の推奨断面（断面積st′/2、最小径√(st′/3)かつ2t′）がなぜ必要なのか、柱型拘束域の断面積Accの確認式と配筋量（D10以上・間隔100mm以下・帯筋比0.2%・主筋比0.8%）、連層耐震壁の枠梁に生じる引張軸力と曲げモーメント、中間階の梁で選べる4つの方針、壁板の厚さ・せん断補強筋比などの構造規定まで、計算例つきで現役の構造設計一級建築士が解説します。">
+<meta property="og:title" content="耐震壁の柱型・梁型の断面と配筋｜RC規準の規定をわかりやすく解説｜構造設計ナビ">
+<meta property="og:description" content="RC規準19条の壁部材の規定を解説。枠柱・枠梁の推奨断面st′/2の意味、柱型拘束域の確認式と配筋量、連層耐震壁の枠梁に生じる応力まで計算例つきで。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/taishinheki-hashira-hari.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-taishinheki-hashira-hari.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-taishinheki-hashira-hari.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/taishinheki-hashira-hari.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "耐震壁の柱型・梁型の断面と配筋｜RC規準の規定をわかりやすく解説",
+   "description": "RC規準19条の壁部材の規定を解説。枠柱・枠梁の推奨断面st′/2の意味、柱型拘束域の確認式と配筋量、連層耐震壁の枠梁に生じる応力まで計算例つきで。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/taishinheki-hashira-hari.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/taishinheki-hashira-hari.html",
+   "datePublished": "2026-12-09",
+   "dateModified": "2026-12-09",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-taishinheki-hashira-hari.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "RC造",
+     "item": "https://www.kouzou-navi.com/articles.html#rc-zou"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "耐震壁の柱型・梁型の断面と配筋｜RC規準の規定をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/taishinheki-hashira-hari.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "耐震壁の枠柱・枠梁はなぜ必要なのですか？", "acceptedAnswer": {"@type": "Answer", "text": "壁板にせん断ひび割れが入ると、壁板は斜め方向に伸びて広がろうとします。周囲に剛強な柱と梁（付帯ラーメン）があると、この広がりが拘束され、壁板はせん断補強筋だけで負担できる以上のせん断力を負担できるようになります。RC規準では、壁板がひび割れで失う斜め引張力を枠が肩代わりできる寸法として、柱・梁の断面積をst′/2以上、最小径を√(st′/3)かつ2t′以上とすることを推奨しています。"}},
+ {"@type": "Question", "name": "柱型拘束域とは何ですか？柱とは違うのですか？", "acceptedAnswer": {"@type": "Answer", "text": "柱型拘束域は、壁の端部や中間で主筋と閉鎖型の帯筋によってコンクリートを拘束した部位のことです。柱と同じような配筋がある部位という意味で、配筋量や断面形状は特に規定されず、柱の構造規定（最小規定）を満たさない場合も含まれます。幅が壁厚と等しい場合を主な対象としていますが、壁厚より大きい場合も含みます。ただし断面幅が壁厚より小さい場合はRC規準の対象外です。配筋と寸法が柱の要件を満たせば、枠柱として扱えます。"}},
+ {"@type": "Question", "name": "柱型拘束域の配筋にはどんな決まりがありますか？", "acceptedAnswer": {"@type": "Answer", "text": "4つあります。(1)拘束筋はD10以上、(2)間隔100mm以下、(3)帯筋比はどの方向にも拘束域の面積に対して0.002（0.2%）以上、(4)全主筋比は拘束域の断面積に対して0.008（0.8%）以上です。さらに拘束域の断面のせいと幅が支点間距離（通常は階高）の1/15以上であることも確認します。帯筋比は方向ごとに確認が必要で、断面のせいが大きいと外周の帯筋だけでは不足し、中子筋が必要になります。"}},
+ {"@type": "Question", "name": "連層耐震壁の最下階の枠梁では何を検討しますか？", "acceptedAnswer": {"@type": "Answer", "text": "終局強度による検討を行わない場合、RC規準は2つを目安に挙げています。1つは、下枠梁に上部耐震壁のせん断力の一定割合（例えば1/2程度）の引張軸力が生じると考えること。もう1つは、下枠梁の端部の曲げモーメントが下階の引張側の柱の柱頭曲げモーメントと等しいと考えることです。耐震壁下の基礎梁も枠梁として設計し、梁主筋が耐震壁のせん断力の1/2程度を負担しうることを確認するのが望ましいとされています。"}},
+ {"@type": "Question", "name": "連層耐震壁の中間階に梁は必ず必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "必ずしも必要ではありません。上下階に耐震壁が連続していれば、上下の壁板によって拘束効果が期待できるためです。RC規準は中間階の梁について4つの方針を示しています。(1)梁型拘束域を設けず壁の断面と配筋をほぼ連続させる、(2)壁厚と同じか若干広い幅の梁型拘束域を設ける、(3)設計用せん断力に応じた枠梁断面寸法以上の梁を設ける、(4)旧規準の推奨断面寸法以上の梁を設ける。ただし(1)(2)は従来の慣例と異なる詳細になるため、壁厚が一定以上で複配筋の場合に限るのが望ましいとされています。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#rc-zou">RC造</a> › 耐震壁の柱型・梁型</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">RC造</span>
+        <span>公開日：2026年12月9日</span>
+      </div>
+      <h1>耐震壁の柱型・梁型の断面と配筋｜RC規準の規定をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-taishinheki-hashira-hari.jpg" alt="耐震壁の柱型・梁型の断面と配筋｜RC規準の規定をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p>耐震壁の計算をするとき、<strong>壁板の厚さと配筋</strong>には目が行きます。しかし<strong>その周りの柱と梁にどんな決まりがあるのか</strong>——「断面積は s·t′/2 以上」「最小径は √(s·t′/3) かつ 2t′ 以上」といった式が何を意味しているのか——まで説明できる人は多くありません。</p>
+      <p>この記事では、<strong>RC規準（鉄筋コンクリート構造計算規準・同解説）19条「壁部材の算定」</strong>のうち、耐震壁まわりの柱と梁の断面・配筋の規定を、<strong>なぜその数字なのか</strong>という理由からかみ砕いて解説します。柱型拘束域の確認式や、連層耐震壁の枠梁に生じる応力まで、計算例の数字を追いながら見ていきます。</p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>枠柱・枠梁は<strong>壁板のせん断ひび割れの広がりを押さえる</strong>ためにある。だから寸法が壁板の s·t′ で決まる。</li>
+          <li>推奨断面は<strong>断面積 s·t′/2 以上、最小径 √(s·t′/3) かつ 2t′ 以上</strong>。ただし<strong>そのとおりでなくてよい5つのケース</strong>がある。</li>
+          <li>曲げに対しては<strong>柱型拘束域</strong>で確認。配筋は<strong>D10以上・間隔100mm以下・帯筋比0.2%以上・主筋比0.8%以上</strong>。</li>
+          <li>帯筋比は<strong>方向ごとに確認</strong>する。せいが大きいと外周筋だけでは足りず<strong>中子筋</strong>が要る。</li>
+          <li>最下階の下枠梁には<strong>上部耐震壁のせん断力の1/2程度の引張軸力</strong>が生じると考える。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#yakuwari">耐震壁は壁板だけでは成り立たない</a></li>
+          <li><a href="#sendan">① せん断に対する検討｜枠柱・枠梁の最小断面</a></li>
+          <li><a href="#reigai">推奨規定どおりでなくてよい5つのケース</a></li>
+          <li><a href="#kousoku">② 曲げに対する検討｜柱型拘束域</a></li>
+          <li><a href="#wakubari">③ 連層耐震壁の枠梁</a></li>
+          <li><a href="#chukan">④ 連層耐震壁の中間階の梁</a></li>
+          <li><a href="#kitei">壁板そのものの構造規定</a></li>
+          <li><a href="#kaikou">開口に近接する柱・袖壁付き柱の帯筋</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+          <li><a href="#sanko">参考文献</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="yakuwari">耐震壁は壁板だけでは成り立たない</h2>
+      <p>最初に、<strong>なぜ耐震壁のまわりに柱と梁が要るのか</strong>を押さえます。ここが腑に落ちると、後に出てくる寸法の式が「覚えるもの」から「導けるもの」に変わります。</p>
+      <p>壁板に水平力が加わると、壁板には<strong>斜め方向のせん断ひび割れ</strong>が入ります。ひび割れが入った壁板は、斜め方向に伸びて<strong>広がろうとします</strong>。このとき周囲に何もなければ、広がりを止めるのは壁板の中のせん断補強筋だけです。</p>
+      <p>ところが、まわりに<strong>剛強な柱と梁（付帯ラーメン）</strong>があると話が変わります。枠が壁板の広がりを外側から押さえつけるので、<strong>壁板はせん断補強筋だけで負担できる量を超えるせん断力を負担できる</strong>ようになります。</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 780 330" role="img" aria-label="付帯ラーメンの有無による壁板のせん断ひび割れの広がり方の違いを示す図">
+          <title>付帯ラーメンが壁板の広がりを拘束するしくみ</title>
+          <rect x="0" y="0" width="780" height="330" fill="#ffffff"/>
+          <text x="190" y="28" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#c0392b">枠がない</text>
+          <text x="570" y="28" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#2e7d4f">枠がある（付帯ラーメン）</text>
+          <rect x="80" y="48" width="220" height="190" fill="#eef2f6" stroke="#9aa8b4" stroke-width="2"/>
+          <g stroke="#c0392b" stroke-width="2.6">
+            <line x1="110" y1="220" x2="265" y2="70"/><line x1="140" y1="228" x2="290" y2="82"/><line x1="92" y1="190" x2="230" y2="58"/>
+          </g>
+          <g stroke="#c0392b" stroke-width="2.2" stroke-dasharray="6 4">
+            <line x1="80" y1="143" x2="48" y2="143"/><line x1="300" y1="143" x2="332" y2="143"/>
+          </g>
+          <polygon points="40,143 54,136 54,150" fill="#c0392b"/><polygon points="340,143 326,136 326,150" fill="#c0392b"/>
+          <text x="190" y="262" text-anchor="middle" font-size="12.5" fill="#c0392b">ひび割れた壁板が自由に広がる</text>
+          <text x="190" y="282" text-anchor="middle" font-size="12" fill="#666">せん断補強筋だけで抵抗</text>
+          <rect x="440" y="40" width="260" height="206" fill="#d7dee5" stroke="#1a3a5c" stroke-width="2"/>
+          <rect x="478" y="70" width="184" height="146" fill="#eef2f6" stroke="#9aa8b4" stroke-width="1.6"/>
+          <g stroke="#c0392b" stroke-width="2.2">
+            <line x1="500" y1="200" x2="630" y2="88"/><line x1="524" y1="208" x2="650" y2="98"/>
+          </g>
+          <g stroke="#2e7d4f" stroke-width="3">
+            <line x1="452" y1="143" x2="474" y2="143"/><line x1="688" y1="143" x2="666" y2="143"/>
+          </g>
+          <polygon points="478,143 462,135 462,151" fill="#2e7d4f"/><polygon points="662,143 678,135 678,151" fill="#2e7d4f"/>
+          <text x="458" y="60" font-size="11.5" fill="#1a3a5c">枠柱</text>
+          <text x="570" y="58" text-anchor="middle" font-size="11.5" fill="#1a3a5c">枠梁</text>
+          <text x="570" y="268" text-anchor="middle" font-size="12.5" fill="#2e7d4f">枠が広がりを押さえ込む</text>
+          <text x="570" y="288" text-anchor="middle" font-size="12" fill="#666">補強筋 ＋ 枠 で抵抗 → 負担できるせん断力が増える</text>
+          <text x="390" y="314" text-anchor="middle" font-size="12" fill="#888">枠に求められる寸法は、壁板が失う斜め引張力の大きさ（s×t に比例）で決まる</text>
+        </svg>
+        <figcaption>枠の役割は「壁板を支えること」ではなく「ひび割れた壁板が広がるのを押さえること」。だから必要寸法が壁板の寸法で決まる。</figcaption>
+      </figure>
+      <p>つまり枠に求められているのは、<strong>壁板がひび割れによって失う斜め引張力を肩代わりできるだけの断面</strong>です。その斜め引張力は、壁板の短辺の長さ s と壁厚 t の積（s×t）に比例すると仮定されています。<strong>次の節に出てくる「s·t′/2」という式の s·t′ は、ここから来ています。</strong></p>
+
+      <h2 id="sendan">① せん断に対する検討｜枠柱・枠梁の最小断面</h2>
+      <p>RC規準は、耐震壁まわりの柱および梁の断面（拘束域・かぶり厚さを含む）について、次の推奨条件を示しています。</p>
+      <div class="formula">
+        断面積 ≧ <strong>s·t′ ／ 2</strong>　　　最小径 ≧ <strong>√(s·t′ ／ 3)</strong> かつ <strong>2t′</strong>
+        <span class="note">s：壁板 h′×l′ の短辺の長さ／t′：設計用せん断力に対して必要な壁板の最小壁厚さ</span>
+      </div>
+      <p>記号の意味に注意が必要です。</p>
+      <table class="data">
+        <tr><th>記号</th><th>意味</th></tr>
+        <tr><td>h′</td><td>壁板の内法高さ。<strong>連層耐震壁では全層の内法高さ</strong>（1層分ではない）</td></tr>
+        <tr><td>l′</td><td>壁板の内法長さ。連層耐震壁では<strong>全スパンの合計</strong></td></tr>
+        <tr><td>s</td><td>h′ と l′ の<strong>短いほう</strong></td></tr>
+        <tr><td>t′</td><td><strong>実際の壁厚ではなく</strong>、設計用せん断力に対して必要な最小壁厚さ（計算値）</td></tr>
+      </table>
+      <p>t′ は実際の壁厚ではなく<strong>計算上の必要壁厚さ</strong>である点が重要です。せん断補強筋比 p<sub>w</sub>′ が上限値（0.012としてよい）になるときの壁厚さとして求めます。計算値なので<strong>120mm未満になってもそのまま使って構いません</strong>。</p>
+      <div class="note-box">
+        <span class="label">中間に柱型・梁型があるとき</span>
+        <p>連層耐震壁で、中間の梁あるいは中間の柱が<strong>それぞれ枠梁・枠柱としての寸法を確保している</strong>場合は、h′ を各階の内法高さ、l′ を1スパンの壁板内法長さとしてよいとされています。逆に言えば、<strong>中間部材がその寸法を満たしていないなら、h′ も l′ も「通し」で見なければなりません</strong>。連層耐震壁で h′ が大きくなるため、多くの場合 l′ のほうが短辺 s になります。</p>
+      </div>
+
+      <h3>計算例：s＝5.0m、t′＝180mm の場合</h3>
+      <p>5層の連層耐震壁で、全層内法高さ h′＝15.0m、1スパンの壁板内法長さ l′＝5.0m、設計用せん断力から求めた必要壁厚さ t′＝180mm とします。h′ と l′ を比べると l′ のほうが短いので、<strong>s＝5,000mm</strong> です。</p>
+      <table class="data">
+        <tr><th>項目</th><th>計算</th><th>必要値</th></tr>
+        <tr><td>必要断面積</td><td>5,000 × 180 ／ 2</td><td><strong>450,000 mm²</strong>（0.45m²）</td></tr>
+        <tr><td>必要最小径①</td><td>√(5,000 × 180 ／ 3)</td><td><strong>547.7 mm</strong></td></tr>
+        <tr><td>必要最小径②</td><td>2 × 180</td><td>360 mm</td></tr>
+        <tr><td colspan="2"><strong>採用すべき最小径（①②の大きいほう）</strong></td><td><strong>547.7 mm</strong></td></tr>
+      </table>
+      <p>この条件で柱断面が成立するかを確かめます。</p>
+      <table class="data">
+        <tr><th>柱断面</th><th>断面積</th><th>最小径</th><th>判定</th></tr>
+        <tr><td>600 × 800</td><td>480,000 mm² ≧ 450,000</td><td>600 ≧ 547.7</td><td style="color:#2e7d4f;font-weight:bold;">成立</td></tr>
+        <tr><td>550 × 850</td><td>467,500 mm² ≧ 450,000</td><td>550 ≧ 547.7</td><td style="color:#2e7d4f;font-weight:bold;">成立（ぎりぎり）</td></tr>
+        <tr><td>500 × 900</td><td>450,000 mm² ≧ 450,000</td><td>500 &lt; 547.7</td><td style="color:#c0392b;font-weight:bold;">不成立</td></tr>
+      </table>
+      <p>注目していただきたいのは<strong>いちばん下の行</strong>です。500×900 は断面積では足りているのに、<strong>最小径で引っかかって不成立</strong>になります。「面積さえ確保すればいい」と考えて細長い柱にすると落とし穴にはまります。<strong>この例では 2t′＝360mm ではなく √(s·t′/3)＝547.7mm のほうが効いている</strong>点も押さえておいてください。</p>
+      <p>なお、枠柱に直交壁があり、柱と同様の配筋で有効に拘束されている場合は、<strong>直交壁を含めた等価な長方形断面に置換して検討してよい</strong>とされています。ただし等価な断面幅は実際の幅の2倍以下です。</p>
+
+      <h2 id="reigai">推奨規定どおりでなくてよい5つのケース</h2>
+      <p>ここが実務でいちばん効く部分です。RC規準は上の推奨条件を示したうえで、<strong>柱梁の断面、特に最小径は必ずしも必要でない、あるいは明らかに過大である場合も多い</strong>として、次の5つを挙げています。</p>
+      <table class="data">
+        <tr><th></th><th>ケース</th><th>理由</th></tr>
+        <tr><td>①</td><td><strong>連層耐震壁の中間階の梁</strong></td><td>上下階の耐震壁で拘束効果が期待できる。せん断力の伝達や主筋・スラブ筋の定着に問題がなければ、枠の効果は上下に連続する壁板で十分期待できる</td></tr>
+        <tr><td>②</td><td><strong>曲げ降伏型で端部が十分に帯筋で拘束されている壁</strong></td><td>せん断余裕度が確保され、圧縮ひずみを超える領域に十分な拘束筋があれば、拘束域の幅は壁厚の2倍でなくてよい。<strong>壁厚と同じでも靱性のある壁が設計しうる</strong></td></tr>
+        <tr><td>③</td><td><strong>鉛直軸力の負担が小さい壁</strong></td><td>地震力のみを負担する壁では、端部の配筋が柱の構造規定を満たす必要はない。近傍に軸力を負担する柱がある場合も、負担レベルに応じて調整できる</td></tr>
+        <tr><td>④</td><td><strong>大きな開口の周囲や袖壁端部に付加する柱型</strong></td><td>二次設計で耐震壁扱いするために開口端部に柱型を設ける場合、この柱がなくても鉛直荷重は支持できる。構造規定で必要断面積を決めるのは<strong>過剰</strong>なことが多い</td></tr>
+        <tr><td>⑤</td><td><strong>ピロティ構造の最下階の枠梁でスパンが長い場合</strong></td><td>こちらは逆方向。1層分の階高に基づいて断面を決めると<strong>相対的に明らかに過小</strong>になる場合がある</td></tr>
+      </table>
+      <p>①〜④は「推奨規定を満たさなくてよい場合がある」という話、<strong>⑤だけは「推奨規定では足りない場合がある」という逆向きの注意</strong>です。ピロティは最も応力が厳しくなる部位なので、ここを機械的に処理しないことが重要です。</p>
+      <div class="note-box">
+        <span class="label">そもそも推奨規定とは</span>
+        <p>この断面規定は<strong>旧規準（1999年改定版）の推奨規定</strong>を引き継いだものです。許容応力度設計（一次設計）の目標性能に対しては本来不要であるものの、二次設計における靱性確保の暗黙の前提になっているとも考えられており、現行規準では「<strong>確認すればよい</strong>」という位置づけで整理されています。あわせて規準は、連層耐震壁に関する実験的な裏付けは必ずしも十分ではなく、今後の研究により変更される可能性もあることを付記しています。</p>
+      </div>
+
+      <h2 id="kousoku">② 曲げに対する検討｜柱型拘束域</h2>
+      <p>せん断に対する検討が「枠の寸法」の話だったのに対し、曲げに対する検討は「<strong>壁の端部でコンクリートをどれだけ拘束するか</strong>」の話になります。ここで出てくるのが<strong>柱型拘束域</strong>です。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/rc-heki-fig1934.webp" alt="柱型拘束域の定義。主筋の圧縮力を無視する場合はかぶりを含む全断面、考慮する場合は帯筋で囲まれた面積をAccとする" width="2000" height="1161" loading="lazy">
+        <figcaption>柱型拘束域の断面積 A<sub>cc</sub> の取り方。日本建築学会「鉄筋コンクリート構造計算規準・同解説」解説図19.34（p.339）をもとに作図。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>柱型拘束域</strong>とは、壁の端部または中間において、<strong>主筋と閉鎖型の帯筋によってコンクリートが拘束されている部位</strong>のことです。「柱と同じような配筋がある部位」という意味であって、<strong>配筋量や断面形状はとくに規定されていません</strong>。柱の構造規定（最小規定）を満たさない場合も含まれます。</p>
+      <table class="data">
+        <tr><th>断面幅</th><th>扱い</th></tr>
+        <tr><td>壁厚と等しい</td><td>解説図19.34 が主に想定している形（<strong>代表的なケース</strong>）</td></tr>
+        <tr><td>壁厚より大きい</td><td>含まれる。配筋・寸法が柱の要件を満たせば<strong>枠柱</strong>として算定できる</td></tr>
+        <tr><td>壁厚より小さい</td><td><strong>RC規準の対象外</strong></td></tr>
+      </table>
+
+      <h3>A<sub>cc</sub> の取り方は2通り</h3>
+      <p>図19.34 の (a) と (b) の違いがここです。</p>
+      <table class="data">
+        <tr><th></th><th>A<sub>cc</sub> の取り方</th><th>主筋の軸力負担</th></tr>
+        <tr><td>(a)</td><td><strong>かぶりコンクリート相当分も含んだ断面積</strong>（いわゆる柱全断面相当）</td><td>無視する</td></tr>
+        <tr><td>(b)</td><td><strong>帯筋で囲まれた面積</strong></td><td>考慮してよい</td></tr>
+      </table>
+      <p>主筋の負担を見込むなら、かぶりは当てにできないので帯筋の内側だけを数える——という素直な整理です。</p>
+
+      <h3>長期・短期の確認式</h3>
+      <p>拘束域で長期軸力と地震力を負担させる場合、原則は平面保持仮定による検定ですが、簡略には次の2式で A<sub>cc</sub> が足りているかを確認してもよいとされています。</p>
+      <div class="formula">
+        長期：N<sub>cc</sub> ＋ M<sub>w0</sub>／l<sub>w</sub>′ ≦ <sup>1</sup>⁄<sub>3</sub> F<sub>c</sub> A<sub>cc</sub>
+        <span class="note">M<sub>w0</sub>：壁部材の長期設計用曲げモーメント／l<sub>w</sub>′：拘束域中心間距離</span>
+      </div>
+      <div class="formula">
+        短期：N<sub>cc</sub> ＋ M<sub>w</sub>／l<sub>w</sub>′ ≦ <sup>2</sup>⁄<sub>3</sub> F<sub>c</sub> A<sub>cc</sub>
+        <span class="note">M<sub>w</sub>：壁部材の短期設計用曲げモーメント</span>
+      </div>
+      <p>左辺は<strong>軸力と、曲げを偶力に置き換えた圧縮力の合計</strong>です。壁を「両端の柱型が引張と圧縮を分担する1本の部材」とみなし、圧縮側の柱型がコンクリートの許容圧縮応力度を超えないかを見ています。</p>
+
+      <h3>拘束域の配筋量</h3>
+      <p>断面が足りていればよいわけではなく、配筋量にも最低限があります。</p>
+      <table class="data">
+        <tr><th>項目</th><th>規定</th></tr>
+        <tr><td>拘束筋（横補強筋）の径</td><td><strong>D10以上</strong></td></tr>
+        <tr><td>拘束筋の間隔</td><td><strong>100mm以下</strong></td></tr>
+        <tr><td>帯筋比</td><td><strong>いずれの方向にも</strong>、拘束域の面積に対して <strong>0.002（0.2%）以上</strong></td></tr>
+        <tr><td>全主筋比</td><td>拘束域の断面積に対して <strong>0.008（0.8%）以上</strong>（柱の最小規定と同じ）</td></tr>
+        <tr><td>断面のせい・幅</td><td>支点間距離（通常は階高 h）の <strong>1/15以上</strong></td></tr>
+      </table>
+
+      <h3>計算例：拘束域 600×800、F<sub>c</sub>＝27、階高3,500mm</h3>
+      <p>先ほどの柱断面で、主筋の圧縮力を無視する場合（A<sub>cc</sub>＝600×800＝480,000mm²）を確認します。</p>
+      <table class="data">
+        <tr><th>項目</th><th>計算</th><th>結果</th></tr>
+        <tr><td>長期の上限</td><td>(1/3) × 27 × 480,000</td><td><strong>4,320 kN</strong></td></tr>
+        <tr><td>短期の上限</td><td>(2/3) × 27 × 480,000</td><td><strong>8,640 kN</strong></td></tr>
+        <tr><td>せい・幅の下限</td><td>3,500 ／ 15</td><td>233.3 mm（600・800とも満足）</td></tr>
+        <tr><td>必要主筋量</td><td>480,000 × 0.008</td><td>3,840 mm² → D25 を <strong>8本</strong>（4,054mm²）</td></tr>
+      </table>
+      <p>問題は帯筋比です。<strong>「いずれの方向にも」</strong>という条件を、方向ごとに計算してみます。D10（71.3mm²）を@100で配筋するとします。</p>
+      <table class="data">
+        <tr><th>方向</th><th>計算</th><th>帯筋比</th><th>判定</th></tr>
+        <tr><td>幅600mm方向（2本組）</td><td>2 × 71.3 ／ (600 × 100)</td><td>0.00238</td><td style="color:#2e7d4f;font-weight:bold;">OK</td></tr>
+        <tr><td>せい800mm方向（2本組）</td><td>2 × 71.3 ／ (800 × 100)</td><td>0.00178</td><td style="color:#c0392b;font-weight:bold;">NG</td></tr>
+        <tr><td>せい800mm方向（中子1本追加・3本組）</td><td>3 × 71.3 ／ (800 × 100)</td><td>0.00267</td><td style="color:#2e7d4f;font-weight:bold;">OK</td></tr>
+      </table>
+      <p><strong>同じ帯筋でも、断面のせいが大きい方向では 0.002 を下回ります。</strong> 外周のフープだけで済ませず、<strong>中子筋を1本足して初めて成立する</strong>——これが実務でいちばん見落とされやすい点です。帯筋比は「断面に対してひとつの値」ではなく、<strong>方向ごとに計算する</strong>と覚えてください。</p>
+      <div class="note-box">
+        <span class="label">拘束域を設けなくてよい場合</span>
+        <p>軸力負担を考慮しない壁部材や、<strong>平均圧縮軸力が十分に小さい壁（階段室の壁など）</strong>では、従来の慣例または壁式構造の配筋詳細を満足していれば、特に拘束域を設ける必要はないとされています。圧縮応力度が高い端部領域についてのみ、必要に応じて検討すれば足ります。</p>
+      </div>
+      <div class="note-box">
+        <span class="label">二次設計まで考えるなら</span>
+        <p>RC規準の適用範囲外としたうえで、規準は重要な注意を書いています。中高層の連層耐震壁を<strong>安定した曲げ降伏型</strong>に設計する場合、上記の柱断面と配筋を確保するだけでは十分でない場合があります。<strong>柱の帯筋は直交方向のせん断設計で決まることが多く、圧縮力に対する拘束筋量としては不足しうる</strong>ためです。曲げ終局時に想定される圧縮ひずみレベルに応じて、必要な拘束域と拘束筋量を別途検討するのが望ましいとされています。</p>
+      </div>
+
+      <h2 id="wakubari">③ 連層耐震壁の枠梁</h2>
+      <p>耐震壁の基礎梁や、<strong>下階が柱となる耐震壁（ピロティ）の最下階の枠梁</strong>では、杭あるいは下階へ曲げモーメントとせん断力を伝えるため、十分な剛性・強度・靱性が必要です。</p>
+      <p>ただし、必要十分な強度と剛性を<strong>定量的に算定する一般的な方法は現段階では確立していません</strong>。そのためRC規準は、旧規準の推奨規定程度の梁寸法は満たすこと（＝①の推奨規定）が望まれる、としています。</p>
+      <div class="note-box">
+        <span class="label">枠梁では s の取り方に注意</span>
+        <p>枠梁に①を適用するとき、<strong>中間階の梁の有無にかかわらず h′ は連層耐震壁の全層の内法高さとするべき</strong>とされています。したがって通常は<strong>l′ が短辺</strong>になります。中間階の梁があるからといって h′ を1層分にしてはいけません。</p>
+      </div>
+
+      <h3>下枠梁に生じる応力</h3>
+      <p>下階が柱となる耐震壁では、上階耐震壁の柱断面を<strong>下階の柱断面に対して過度に減少させない</strong>ことが重要です。柱せいを減らして下階柱の主筋の一部を梁型拘束域に定着する場合は、枠梁のせいと梁下端筋が効いてきます。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/rc-heki-fig1935.webp" alt="下階が柱となる耐震壁の下枠梁の応力伝達機構。柱筋の定着、水平外力、軸力、接合部の釣合い、鉛直外力、せん断力、曲げモーメントの各図" width="2000" height="1253" loading="lazy">
+        <figcaption>下階が柱となる耐震壁の下枠梁の応力伝達機構。日本建築学会「鉄筋コンクリート構造計算規準・同解説」解説図19.35（p.341）をもとに作図。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>終局強度による検討を行わない場合、RC規準は<strong>2つの目安</strong>を挙げています。</p>
+      <table class="data">
+        <tr><th></th><th>目安</th><th>意味</th></tr>
+        <tr><td>(a)</td><td>下枠梁には、上部耐震壁のせん断力の<strong>一定割合（例えば1/2程度）の引張軸力</strong>が生じると考える</td><td>図19.35(b)(c)。壁板から梁に水平せん断τが流れ込み、梁の両端に Q/2 の軸力が生じる</td></tr>
+        <tr><td>(b)</td><td>下枠梁の端部の曲げモーメント M<sub>b</sub> は、<strong>下階引張側の柱の柱頭曲げモーメント M<sub>1</sub> と等しい</strong>と考える</td><td>図19.35(d)。接合部の釣合いから M<sub>b</sub>＝M<sub>1</sub></td></tr>
+      </table>
+      <p>(a) を数字にしてみます。上部耐震壁のせん断力が Q<sub>w</sub>＝2,000kN なら、下枠梁には<strong>約1,000kNの引張軸力</strong>が生じると考えます。SD345のD25（506.7mm²）1本の短期許容引張力は 506.7×345＝174.8kN なので、<strong>これだけで6本分の主筋が必要</strong>という計算です。曲げに対する主筋とは別に、この軸力を負担できるかを確認しておく必要があります。</p>
+
+      <h3>ピロティ壁は縦筋比と横筋比を同量に</h3>
+      <p>もうひとつ、見落とされやすい指摘があります。<strong>ピロティ壁の最下階では、横筋比と縦筋比を同量とすることが望ましい</strong>とされています。</p>
+      <p>図19.35(e) が示すのは、壁板から下枠梁に作用する<strong>鉛直方向の荷重</strong>です。この大きさは「τ − p<sub>wv</sub>·σ<sub>wy</sub>」、つまり<strong>壁板のせん断応力から、壁の縦筋が受け持つぶんを差し引いた残り</strong>になります。したがって、</p>
+      <ul>
+        <li><strong>縦筋を減らす</strong> → p<sub>wv</sub>·σ<sub>wy</sub> が小さくなる → <strong>梁に流れ込む荷重が増える</strong></li>
+        <li>その結果、下枠梁のせん断力（図f）と曲げモーメント（図g）が<strong>増大する</strong></li>
+      </ul>
+      <p>「縦筋は水平力に効かないから減らしてよい」と考えると、そのしわ寄せが下枠梁に来るということです。また<strong>壁板の長さ l′ が長いほど梁のせん断力と曲げモーメントが増大する</strong>ため、耐震壁の形状にかかわらず l′ を短辺の長さと見なして（s＝l′）下枠梁の断面を設計する方法もあり得る、とされています。</p>
+
+      <h3>耐震壁下の基礎梁</h3>
+      <p>耐震壁下の基礎梁も<strong>枠梁として設計する必要があります</strong>。</p>
+      <ul>
+        <li>基礎梁が枠梁の推奨規定の断面を満足する場合は、当面付加的な検討は不要</li>
+        <li>ただし上記と同様に、<strong>梁主筋が耐震壁のせん断力の1/2程度を負担しうる</strong>ことを確認するのが望ましい</li>
+        <li>基礎梁の幅が推奨規定の断面幅（2t′）を満足しない場合は、<strong>梁材と壁材の中間的な検討</strong>が必要。基礎梁を面材としてモデル化し、梁中間の水平方向の許容せん断力が設計用せん断力を上回ることを確認し、横筋の必要配筋量を検討する</li>
+        <li>基礎梁は水平の配筋が主筋に集中するため、<strong>梁せいが大きい場合は梁中間での配筋量</strong>（トラス機構による伝達、斜めひび割れの防止）を検討する必要がある</li>
+      </ul>
+
+      <h2 id="chukan">④ 連層耐震壁の中間階の梁</h2>
+      <p>上下階に耐震壁が連続している場合、<strong>中間階には必ずしも梁を設けなくてもよい</strong>というのが規準の立場です。設ける場合でも、枠梁として必要な断面寸法を満たさなくても構いません。実務的には次の4つの方針が選択可能とされています。</p>
+      <table class="data">
+        <tr><th></th><th>方針</th><th>備考</th></tr>
+        <tr><td>①</td><td>梁型拘束域は設けず、<strong>壁の断面および配筋をほぼ連続させる</strong></td><td rowspan="2">従来の慣例と異なる詳細。<strong>壁厚が一定以上で複配筋の場合にのみ</strong>適用するのが望ましい</td></tr>
+        <tr><td>②</td><td>壁厚と同じ幅、あるいは<strong>壁厚より若干広い幅の梁型拘束域</strong>を設ける</td></tr>
+        <tr><td>③</td><td>設計用せん断力に応じて必要になる<strong>枠梁断面寸法（√(s·t′/3)、2t′）以上</strong>の梁を設ける</td><td>①の推奨規定を t′ ベースで適用</td></tr>
+        <tr><td>④</td><td>旧規準による<strong>枠梁推奨断面寸法（√(s·t/3)、2t）以上</strong>の梁を設ける</td><td>実壁厚 t ベース。最も安全側</td></tr>
+      </table>
+      <p>①②を選ぶ場合は、<strong>スラブ筋や小梁主筋の定着長さを壁厚内で確保しうる壁の厚さであること</strong>が前提になります。選択する前に、定着詳細・配筋詳細に関する検討を十分に行ってください。また、床スラブと壁のせん断伝達は明示的に検討されないことが多いため、<strong>特別な検討をしない場合はスラブ筋の定着詳細を上端筋・下端筋ともに耐震壁の引張鉄筋として検討する</strong>のが望ましいとされています。</p>
+      <div class="note-box">
+        <span class="label">開口壁では梁を設けたほうがよい</span>
+        <p>開口壁で<strong>開口上下の破壊で耐力が決まる場合</strong>（開口低減率 r<sub>s</sub> が支配的な場合）は、この部分の耐力が耐震壁の耐力を直接支配することになります。この場合は②〜④のように、<strong>梁型拘束域あるいは枠梁を設けるのが望ましい</strong>とされています。</p>
+      </div>
+
+      <h2 id="kitei">壁板そのものの構造規定</h2>
+      <p>柱梁の話に続いて、壁板側の最低ラインもまとめておきます。実務で figure を引く前に確認する項目です。</p>
+      <table class="data">
+        <tr><th>項目</th><th>規定</th></tr>
+        <tr><td>壁板の厚さ t</td><td><strong>120mm以上</strong>、かつ<strong>壁板の内法高さの1/30以上</strong>（梁型がない場合はスラブ間の高さ）</td></tr>
+        <tr><td>（上の緩和）</td><td>①鉛直荷重時の壁板の応力度が十分小さい、②2Q<sub>0</sub> &lt; Q<sub>A</sub> を満たすなど地震時せん断応力度が十分小さい——の<strong>2条件を同時に満たせば 1/30未満でもよい</strong>。ただし <strong>t ≧ 100mm</strong></td></tr>
+        <tr><td>せん断補強筋比</td><td>直交する2方向に関して <strong>0.0025 以上</strong></td></tr>
+        <tr><td>複筋配置</td><td>壁厚 <strong>200mm以上の場合は必ず複筋配置</strong>（180mmでも施工上の支障はほとんどない）</td></tr>
+        <tr><td>壁筋の径</td><td><strong>D10以上の異形鉄筋</strong></td></tr>
+        <tr><td>壁筋の間隔</td><td>見付面に対して <strong>300mm以下</strong>。千鳥に複筋配置する場合でも<strong>片面は450mm以下</strong></td></tr>
+        <tr><td>開口補強筋</td><td>開口縁の縦横および斜め補強筋は <strong>D13以上</strong>の異形鉄筋</td></tr>
+        <tr><td>壁端部の補強筋</td><td>腰壁・垂壁・袖壁および柱なし壁の端部にも <strong>D13以上</strong></td></tr>
+        <tr><td>柱なし壁（壁板）</td><td>構造壁として計算に用いる場合、補強筋は原則として<strong>複筋</strong></td></tr>
+      </table>
+      <p>せん断補強筋比 0.0025 の根拠も規準に書かれています。地震力で壁板にせん断ひび割れが発生する直前、コンクリートが負担していた斜め引張力を鉄筋が負担するので、<strong>せん断補強筋比が著しく小さいと水平せん断力の再配分によって付帯ラーメンに大きな応力と損傷が生じ、急激に剛性が低下します</strong>。一定以上あれば、せん断ひび割れが壁面の全面に分散発生し、応力集中を防げます。主要なひび割れの方向を斜め（45度）に想定しているので、<strong>縦横筋がともに有効</strong>になります。</p>
+      <div class="note-box">
+        <span class="label">柱の帯筋は壁の横筋より多く</span>
+        <p>耐震壁外周の柱・梁の端部には大きなせん断力が生じます。規準は、柱の帯筋について <strong>p<sub>wh</sub> ≧ p<sub>wf</sub></strong>（壁横筋量より柱帯筋量を大きくする）を最低限の目安として挙げています。壁縦筋と梁のあばら筋の関係も同様です。壁厚が柱幅と同じ場合などでは特に注意が必要です。</p>
+      </div>
+
+      <h2 id="kaikou">開口に近接する柱・袖壁付き柱の帯筋</h2>
+      <p>最後に、せん断破壊しやすい2つの部位の割増し規定です。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/rc-heki-fig1936.webp" alt="開口に近接する柱。補壁のせいが300mm未満となる場合は偏在開口として扱い、柱の帯筋比を0.004以上に割り増す" width="2000" height="1161" loading="lazy">
+        <figcaption>開口に近接する柱。日本建築学会「鉄筋コンクリート構造計算規準・同解説」解説図19.36（p.346）をもとに作図。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>部位</th><th>帯筋比</th><th>考え方</th></tr>
+        <tr><td><strong>開口に近接する柱</strong><br>（補壁のせいが300mm未満）</td><td><strong>0.004 以上</strong></td><td>短い梁柱部材と同様に脆性的な破壊の可能性がある。せん断破壊後の短柱であっても残存軸耐力がある程度期待できることを目安にした値</td></tr>
+        <tr><td><strong>袖壁付き柱</strong></td><td><strong>0.003 以上</strong></td><td>剛性が高いため通常の柱よりも水平力による応力が集中する。せん断破壊を確実に防止する方法は十分に確立していないため、最小規定を割り増した</td></tr>
+      </table>
+      <p>どちらも<strong>暫定的な数値</strong>と規準自身が明記しており、副帯筋を数多く使用するなど、さらに特別な配慮をして設計するのが望ましいとされています。なお、構造性能にほとんど影響しないと考えられる<strong>極めて短い袖壁</strong>が取り付く柱などでは、15条のせん断設計を満足していれば本規定を満足する必要はありません。</p>
+      <p>また、こうした開口が<strong>連層耐震壁のヒンジ領域、特に壁脚隅角部にある場合は特に注意</strong>が必要です。無開口耐震壁であってもせん断破壊や曲げ降伏の圧縮破壊は圧縮側柱脚に近い壁板のコンクリートの圧縮破壊に起因して生じる場合が多いためです。このような開口を設ける場合は、柱を十分に拘束補強するとともに、<strong>柱を太くして圧縮応力度を減らし、壁厚を大きめにして平均せん断応力度を減らす</strong>ことが望ましいとされています。</p>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 耐震壁の枠柱・枠梁はなぜ必要なのですか？</h3>
+      <p>壁板にせん断ひび割れが入ると、壁板は斜め方向に伸びて広がろうとします。周囲に剛強な柱と梁（付帯ラーメン）があると、この広がりが拘束され、<strong>壁板はせん断補強筋だけで負担できる以上のせん断力を負担できる</strong>ようになります。RC規準では、壁板がひび割れで失う斜め引張力を枠が肩代わりできる寸法として、柱・梁の断面積を s·t′/2 以上、最小径を √(s·t′/3) かつ 2t′ 以上とすることを推奨しています。</p>
+      <h3>Q2. 柱型拘束域とは何ですか？柱とは違うのですか？</h3>
+      <p>柱型拘束域は、壁の端部や中間で<strong>主筋と閉鎖型の帯筋によってコンクリートを拘束した部位</strong>のことです。柱と同じような配筋がある部位という意味で、配筋量や断面形状は特に規定されず、柱の構造規定（最小規定）を満たさない場合も含まれます。幅が壁厚と等しい場合を主な対象としていますが、壁厚より大きい場合も含みます。ただし<strong>断面幅が壁厚より小さい場合はRC規準の対象外</strong>です。配筋と寸法が柱の要件を満たせば、枠柱として扱えます。</p>
+      <h3>Q3. 柱型拘束域の配筋にはどんな決まりがありますか？</h3>
+      <p>4つあります。(1) 拘束筋は<strong>D10以上</strong>、(2) <strong>間隔100mm以下</strong>、(3) 帯筋比は<strong>どの方向にも</strong>拘束域の面積に対して<strong>0.002（0.2%）以上</strong>、(4) 全主筋比は拘束域の断面積に対して<strong>0.008（0.8%）以上</strong>です。さらに拘束域の断面のせいと幅が<strong>支点間距離（通常は階高）の1/15以上</strong>であることも確認します。帯筋比は方向ごとに確認が必要で、断面のせいが大きいと外周の帯筋だけでは不足し、中子筋が必要になります。</p>
+      <h3>Q4. 連層耐震壁の最下階の枠梁では何を検討しますか？</h3>
+      <p>終局強度による検討を行わない場合、RC規準は2つを目安に挙げています。1つは、<strong>下枠梁に上部耐震壁のせん断力の一定割合（例えば1/2程度）の引張軸力が生じる</strong>と考えること。もう1つは、<strong>下枠梁の端部の曲げモーメントが下階の引張側の柱の柱頭曲げモーメントと等しい</strong>と考えることです。耐震壁下の基礎梁も枠梁として設計し、梁主筋が耐震壁のせん断力の1/2程度を負担しうることを確認するのが望ましいとされています。</p>
+      <h3>Q5. 連層耐震壁の中間階に梁は必ず必要ですか？</h3>
+      <p>必ずしも必要ではありません。上下階に耐震壁が連続していれば、上下の壁板によって拘束効果が期待できるためです。RC規準は4つの方針を示しています。(1) 梁型拘束域を設けず壁の断面と配筋をほぼ連続させる、(2) 壁厚と同じか若干広い幅の梁型拘束域を設ける、(3) 設計用せん断力に応じた枠梁断面寸法以上の梁を設ける、(4) 旧規準の推奨断面寸法以上の梁を設ける。ただし (1)(2) は従来の慣例と異なる詳細になるため、<strong>壁厚が一定以上で複配筋の場合に限るのが望ましい</strong>とされています。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>枠柱・枠梁の役割は「壁板を支える」ことではなく、<strong>ひび割れた壁板が広がるのを押さえる</strong>こと。だから必要寸法が壁板の s·t′ で決まる。</li>
+        <li>推奨断面は<strong>断面積 s·t′/2 以上、最小径 √(s·t′/3) かつ 2t′ 以上</strong>。<strong>面積だけ満たして細長い柱にすると最小径で落ちる。</strong></li>
+        <li>t′ は実壁厚ではなく<strong>計算上の必要最小壁厚さ</strong>。120mm未満でもそのまま使ってよい。</li>
+        <li><strong>推奨規定どおりでなくてよいケースが4つ、逆に足りないケースが1つ（ピロティ最下階）</strong>ある。</li>
+        <li>曲げに対しては<strong>柱型拘束域</strong>。長期 (1/3)F<sub>c</sub>A<sub>cc</sub>、短期 (2/3)F<sub>c</sub>A<sub>cc</sub> で確認する。</li>
+        <li>拘束域の配筋は<strong>D10以上・間隔100mm以下・帯筋比0.2%以上・主筋比0.8%以上・せい幅はh/15以上</strong>。<strong>帯筋比は方向ごとに確認し、せいが大きければ中子筋が要る。</strong></li>
+        <li>最下階の下枠梁には<strong>上部耐震壁のせん断力の1/2程度の引張軸力</strong>が生じ、端部曲げは<strong>下階柱頭の M<sub>1</sub> と等しい</strong>と考える。</li>
+        <li><strong>ピロティ壁の縦筋を減らすと、そのぶん下枠梁のせん断力と曲げが増える。</strong> 縦筋比は横筋比と同量が望ましい。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <p>RC造の全体像は「<a href="rc-zou.html">鉄筋コンクリート造（RC造）とは？</a>」、耐力壁の考え方は「<a href="tairyoku-heki.html">耐力壁とは？役割と配置のポイント</a>」、構造計算の進め方は「<a href="rc-keisan-route.html">RC造の構造計算ルートとは？</a>」、床面の検討は「<a href="goushou.html">剛床とは？剛床仮定と床面内せん断力の検討</a>」、剛性の評価は「<a href="goudo-zoudairitsu.html">剛度増大率とは？</a>」をどうぞ。</p>
+      </div>
+
+      <h2 id="sanko">参考文献</h2>
+      <ol>
+        <li>日本建築学会「鉄筋コンクリート構造計算規準・同解説」19条 壁部材の算定（6項 壁部材の柱と梁の断面と配筋、7項 構造規定）</li>
+        <li>日本建築学会「鉄筋コンクリート構造計算規準・同解説」1999年改定版（枠柱・枠梁の推奨規定）</li>
+        <li>日本建築学会「鉄筋コンクリート造配筋指針・同解説」</li>
+        <li>日本建築センター「壁式ラーメン鉄筋コンクリート造設計施工指針・同解説」2003</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>本記事はRC規準19条の規定を理解するための解説であり、規準本文を置き換えるものではありません。記号の定義・適用条件・例外規定は原文で必ずご確認ください。本文中の図は、原典の解説図をもとに作図したものです。記事中の計算例は特定の条件下のものであり、そのまま他の物件に当てはめることはできません。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>RC造の記事</h4>
+        <ul>
+          <li><a href="rc-zou.html">鉄筋コンクリート造（RC造）とは？</a></li>
+          <li><a href="rc-keisan-route.html">RC造の構造計算ルートとは？</a></li>
+          <li><a href="tairyoku-heki.html">耐力壁とは？役割と配置のポイント</a></li>
+          <li><a href="goushou.html">剛床とは？床面内せん断力の検討</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
