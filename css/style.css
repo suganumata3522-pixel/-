@@ -610,6 +610,15 @@ table.data tr:nth-child(even) td { background: var(--bg-soft); }
 .ovl { text-decoration: overline; text-decoration-thickness: 1px; text-underline-offset: 0; }
 
 table.data caption { caption-side: top; text-align: left; font-weight: 700; color: var(--navy); margin-bottom: 8px; font-size: 0.9rem; }
+/* 横長の図版（式のバナーなど）は、狭い画面では図の中だけ横スクロールさせて可読性を保つ */
+.fig-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.fig-scroll img { display: block; max-width: 100%; height: auto; }
+.sp-hint { display: none; }
+@media (max-width: 760px) {
+  .fig-scroll img { min-width: 660px; max-width: none; }
+  .sp-hint { display: inline; color: #8a93a0; }
+}
+
 /* 列数の多い表がスマホで画面からはみ出さないよう、表の中だけ横スクロールさせる */
 @media (max-width: 720px) {
   table.data {

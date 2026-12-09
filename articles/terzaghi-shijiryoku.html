@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>テルツァーギの支持力公式とは？地耐力の計算と3つの項を解説【無料Excel】｜構造設計ナビ</title>
+<meta name="description" content="地耐力を求めるテルツァーギの支持力公式を、3つの項に分けて解説します。第1項cNcは粘着力、第2項½γ1BNγは基礎下の地盤の自重、第3項γ2DfNqは根入れによる押さえ効果（Df効果）です。支持力係数Nc・Nγ・Nqが内部摩擦角だけで決まる理由、根入れを1m深くすると地耐力がどれだけ増えるか、砂質土と粘性土でDf効果の効き方がまったく違う理由まで、計算例の数字を追いながら現役の構造設計一級建築士が図解で解説します。">
+<meta property="og:title" content="テルツァーギの支持力公式とは？地耐力の計算と3つの項を解説【無料Excel】｜構造設計ナビ">
+<meta property="og:description" content="地耐力を求めるテルツァーギの支持力公式を3つの項に分解して解説。根入れによるDf効果がなぜ効くのか、砂質土と粘性土で効き方がどう違うのかを計算例で示します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/terzaghi-shijiryoku.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-terzaghi-shijiryoku.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-terzaghi-shijiryoku.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/terzaghi-shijiryoku.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "テルツァーギの支持力公式とは？地耐力の計算と3つの項を解説【無料Excel】",
+   "description": "地耐力を求めるテルツァーギの支持力公式を3つの項に分解して解説。根入れによるDf効果がなぜ効くのか、砂質土と粘性土で効き方がどう違うのかを計算例で示します。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/terzaghi-shijiryoku.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/terzaghi-shijiryoku.html",
+   "datePublished": "2026-12-09",
+   "dateModified": "2026-12-09",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-terzaghi-shijiryoku.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "基礎構造",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso-kouzou"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "テルツァーギの支持力公式とは？地耐力の計算と3つの項を解説【無料Excel】",
+     "item": "https://www.kouzou-navi.com/articles/terzaghi-shijiryoku.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "テルツァーギの支持力公式の3つの項は何を表していますか？", "acceptedAnswer": {"@type": "Answer", "text": "第1項のcNcは土の粘り（粘着力）による支持力、第2項の½γ1BNγは基礎の下にある地盤自身の重さによる支持力、第3項のγ2DfNqは根入れ部分の土かぶりが地盤の押し上げを抑える効果（Df効果）です。3つを足したものが極限支持力度quで、これを長期は3、短期は1.5で割ったものが許容応力度になります。どの項が効くかは地盤によって変わり、砂質土では第2項と第3項、粘性土では第1項がほとんどを占めます。"}},
+ {"@type": "Question", "name": "Df効果とは何ですか？なぜ根入れを深くすると地耐力が上がるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "基礎が沈もうとすると、その周りの地盤は横から押し出されて盛り上がろうとします。根入れがあると、基礎の横にある土の重さがこの盛り上がりを上から押さえつけるため、地盤が壊れにくくなります。これがDf効果です。式のγ2·Dfは根入れ部分の土かぶり圧そのもので、Nqがそれを支持力に換算する係数です。計算例では根入れ1.5mの基礎で、全体の約75％を第3項が占めました。"}},
+ {"@type": "Question", "name": "Df効果は粘土でも同じように効きますか？", "acceptedAnswer": {"@type": "Answer", "text": "ほとんど効きません。第3項の係数Nqは内部摩擦角φだけで決まり、φ＝0の粘性土ではNq＝1.0にしかならないためです。計算例では、砂質土で根入れを0.5mから1.5mへ深くすると地耐力が約2.0倍になったのに対し、粘性土では約1.09倍にしかなりませんでした。粘性土の支持力はほぼ第1項（粘着力）で決まるので、根入れを深くするより地盤改良や基礎の拡幅を検討するほうが効果的です。"}},
+ {"@type": "Question", "name": "支持力係数Nc・Nγ・Nqはどうやって求めますか？", "acceptedAnswer": {"@type": "Answer", "text": "内部摩擦角φだけで決まる無次元の数値で、表から読むか式で計算します。建築基礎構造設計指針ではNq＝{(1＋sinφ)／(1−sinφ)}·exp(π·tanφ)、Nc＝(Nq−1)／tanφ、Nγ＝(Nq−1)·tan(1.4φ)で与えられます。砂質土のφはN値から√(20N)＋15（上限45度）で推定するのが一般的です。表の中間の角度は直線補間しますが、式で直接計算すれば補間誤差は出ません。"}},
+ {"@type": "Question", "name": "地耐力と支持力は同じ意味ですか？", "acceptedAnswer": {"@type": "Answer", "text": "違います。地耐力は「支持力から決まる値」と「沈下から決まる値」の小さいほうを指します。テルツァーギの公式で求められるのは前者だけで、地盤が壊れないことしか保証しません。やわらかい粘性土では、壊れる前に沈下のほうが先に限界を迎えることがあり、その場合は沈下側で地耐力が決まります。地盤調査報告書の地耐力がどちらで決まっているかは必ず確認してください。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso-kouzou">基礎構造</a> › テルツァーギの支持力公式</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">基礎構造</span>
+        <span>公開日：2026年12月9日</span>
+      </div>
+      <h1>テルツァーギの支持力公式とは？地耐力の計算と3つの項を解説【無料Excel】</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-terzaghi-shijiryoku.jpg" alt="テルツァーギの支持力公式とは？地耐力の計算と3つの項を解説【無料Excel】" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p>地盤がどれだけの重さに耐えられるか——これを計算するのが<strong>テルツァーギの支持力公式</strong>（Terzaghi式）です。式そのものは3つの項を足すだけですが、<strong>どの項が何を表していて、地盤によってどれが効くのか</strong>を理解していないと、出てきた数字の意味が読めません。</p>
+      <p>この記事では、3つの項を1つずつ分解し、とくに見落とされやすい<strong>根入れによる押さえ効果（Df効果）</strong>を詳しく解説します。計算例では、根入れを深くすると地耐力がどれだけ増えるのか、そして<strong>砂質土と粘性土でDf効果の効き方がまったく違う理由</strong>を、実際の数字で確かめます。</p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>式は <strong>q<sub>u</sub>＝c·N<sub>c</sub>＋½γ<sub>1</sub>·B·N<sub>γ</sub>＋γ<sub>2</sub>·D<sub>f</sub>·N<sub>q</sub></strong>。<strong>粘着力・地盤の自重・根入れ</strong>の3つの足し算。</li>
+          <li>計算例（砂質土・根入れ1.5m）では、<strong>第3項のDf効果だけで全体の約75%</strong>を占めた。</li>
+          <li>根入れを <strong>0.5m→1.5m にすると地耐力は約2.0倍</strong>。基礎を広げるより効くことがある。</li>
+          <li>ただし<strong>粘性土ではDf効果はほとんど効かない</strong>（同じ条件で約1.09倍）。N<sub>q</sub>がφだけで決まるため。</li>
+          <li><strong>地耐力 ＝ min（支持力で決まる値, 沈下で決まる値）</strong>。この式でわかるのは前者だけ。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#jitairyoku">地耐力とは｜支持力と沈下の小さいほう</a></li>
+          <li><a href="#shiki">テルツァーギの支持力公式の構成</a></li>
+          <li><a href="#dai1">第1項 c·N<sub>c</sub>｜粘着力による支持力</a></li>
+          <li><a href="#dai2">第2項 ½γ<sub>1</sub>·B·N<sub>γ</sub>｜地盤の自重による支持力</a></li>
+          <li><a href="#df">第3項 γ<sub>2</sub>·D<sub>f</sub>·N<sub>q</sub>｜根入れによるDf効果</a></li>
+          <li><a href="#keisu">支持力係数は内部摩擦角だけで決まる</a></li>
+          <li><a href="#rei">計算例：独立基礎2.0m角で地耐力を求める</a></li>
+          <li><a href="#sunadonen">砂質土と粘性土でDf効果はこれだけ違う</a></li>
+          <li><a href="#jitsumu">実務で間違えやすいところ</a></li>
+          <li><a href="#excel">地耐力計算Excelの無料ダウンロード</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+          <li><a href="#sanko">参考文献</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="jitairyoku">地耐力とは｜支持力と沈下の小さいほう</h2>
+      <p>本題に入る前に、言葉を整理しておきます。<strong>「支持力」と「地耐力」は同じではありません。</strong></p>
+      <figure class="diagram">
+        <svg viewBox="0 0 780 290" role="img" aria-label="地耐力は支持力で決まる値と沈下で決まる値の小さいほうであることを示す図">
+          <title>地耐力の決まり方</title>
+          <rect x="0" y="0" width="780" height="290" fill="#ffffff"/>
+          <rect x="40" y="30" width="300" height="130" rx="9" fill="#f4f7fa" stroke="#1a3a5c" stroke-width="2"/>
+          <text x="190" y="58" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1a3a5c">① 支持力で決まる値</text>
+          <text x="190" y="84" text-anchor="middle" font-size="12.5" fill="#444">地盤が「壊れない」限界</text>
+          <text x="190" y="110" text-anchor="middle" font-size="12.5" fill="#666">すべり面ができて</text>
+          <text x="190" y="128" text-anchor="middle" font-size="12.5" fill="#666">基礎が沈み込む現象</text>
+          <text x="190" y="150" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8843c">← テルツァーギの公式はこちら</text>
+          <rect x="440" y="30" width="300" height="130" rx="9" fill="#f4f7fa" stroke="#1a3a5c" stroke-width="2"/>
+          <text x="590" y="58" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1a3a5c">② 沈下で決まる値</text>
+          <text x="590" y="84" text-anchor="middle" font-size="12.5" fill="#444">建物が「沈みすぎない」限界</text>
+          <text x="590" y="110" text-anchor="middle" font-size="12.5" fill="#666">壊れなくても沈めば</text>
+          <text x="590" y="128" text-anchor="middle" font-size="12.5" fill="#666">建物は使えなくなる</text>
+          <text x="590" y="150" text-anchor="middle" font-size="12" font-weight="bold" fill="#2e7d4f">← 沈下量の計算で確認</text>
+          <g stroke="#9fc0dd" stroke-width="2.5" fill="none">
+            <path d="M190 160 L190 196 L390 196"/><path d="M590 160 L590 196 L390 196"/>
+          </g>
+          <line x1="390" y1="196" x2="390" y2="218" stroke="#9fc0dd" stroke-width="2.5"/>
+          <polygon points="390,228 384,216 396,216" fill="#9fc0dd"/>
+          <rect x="228" y="232" width="324" height="44" rx="8" fill="#1a3a5c"/>
+          <text x="390" y="260" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#ffffff">地耐力 ＝ 小さいほうを採用</text>
+        </svg>
+        <figcaption>テルツァーギの公式でわかるのは①だけ。やわらかい粘性土では②のほうが小さくなることがある。</figcaption>
+      </figure>
+      <p><strong>地耐力</strong>は、この2つのうち<strong>小さいほう</strong>を指します。テルツァーギの公式で求めるのは①だけなので、「公式で200kN/m²と出たから地耐力は200」とは言い切れません。地盤調査報告書を見るときは、<strong>その地耐力が支持力と沈下のどちらで決まっているか</strong>を必ず確認してください。沈下で決まっているなら、基礎を広げても地耐力は上がらないことがあります。</p>
+
+      <h2 id="shiki">テルツァーギの支持力公式の構成</h2>
+      <p>では本題です。地盤の<strong>極限支持力度 q<sub>u</sub></strong>（これ以上は壊れるという限界の圧力）は、次の3つの足し算で表されます。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/terzaghi-shiki.webp" alt="テルツァーギの支持力公式 qu＝cNc＋½γ1BNγ＋γ2DfNq の3つの項（粘着力・地盤の自重・根入れのDf効果）の構成図" width="2000" height="227" loading="lazy">
+        <figcaption>3つの項がそれぞれ「粘着力」「地盤の自重」「根入れ」に対応する。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="formula">
+        q<sub>u</sub> ＝ c·N<sub>c</sub> ＋ ½·γ<sub>1</sub>·B·N<sub>γ</sub> ＋ γ<sub>2</sub>·D<sub>f</sub>·N<sub>q</sub>
+        <span class="note">q<sub>u</sub>：極限支持力度（kN/m²）</span>
+      </div>
+      <p>記号の意味と、それぞれの項が「何で支えているか」を整理します。</p>
+      <table class="data">
+        <tr><th></th><th>項</th><th>何で支えているか</th><th>記号の意味</th></tr>
+        <tr><td><strong>第1項</strong></td><td>c·N<sub>c</sub></td><td><strong>土の粘り</strong></td><td>c：粘着力（kN/m²）</td></tr>
+        <tr><td><strong>第2項</strong></td><td>½·γ<sub>1</sub>·B·N<sub>γ</sub></td><td><strong>基礎の下にある地盤自身の重さ</strong></td><td>γ<sub>1</sub>：基礎下の地盤の単位体積重量（kN/m³）<br>B：基礎の短辺（m）</td></tr>
+        <tr><td><strong>第3項</strong></td><td>γ<sub>2</sub>·D<sub>f</sub>·N<sub>q</sub></td><td><strong>根入れ部分の土かぶりの押さえ</strong></td><td>γ<sub>2</sub>：基礎より上の地盤の単位体積重量（kN/m³）<br>D<sub>f</sub>：根入れ深さ（m）</td></tr>
+        <tr><td colspan="4">N<sub>c</sub>・N<sub>γ</sub>・N<sub>q</sub>：支持力係数（内部摩擦角φだけで決まる無次元の数値）</td></tr>
+      </table>
+      <p>この q<sub>u</sub> は「壊れる限界」なので、そのままでは設計に使えません。<strong>安全率で割って許容応力度にします。</strong></p>
+      <div class="formula">
+        長期 q<sub>a</sub> ＝ q<sub>u</sub> ／ 3　　　短期 q<sub>a</sub> ＝ q<sub>u</sub> ／ 1.5（＝長期の2倍）
+      </div>
+      <div class="note-box">
+        <span class="label">建築基準法での書かれ方</span>
+        <p>平成13年国土交通省告示第1113号では、同じ式が<strong>形状係数 α・β と荷重の傾斜による係数 i<sub>c</sub>・i<sub>γ</sub>・i<sub>q</sub> を加えた形</strong>で示されています。</p>
+        <p style="margin-top:8px;">q<sub>a</sub> ＝ (1/3)( i<sub>c</sub>·α·c·N<sub>c</sub> ＋ i<sub>γ</sub>·β·γ<sub>1</sub>·B·N<sub>γ</sub> ＋ i<sub>q</sub>·γ<sub>2</sub>·D<sub>f</sub>·N<sub>q</sub> )</p>
+        <p style="margin-top:8px;">α・βは基礎の形で決まる係数です。テルツァーギの原式の「½」は、連続基礎のβ＝0.5に対応しています。</p>
+      </div>
+      <table class="data">
+        <tr><th>基礎の形</th><th>α（第1項）</th><th>β（第2項）</th></tr>
+        <tr><td>連続基礎（布基礎）</td><td>1.0</td><td><strong>0.5</strong></td></tr>
+        <tr><td>正方形</td><td>1.2</td><td>0.3</td></tr>
+        <tr><td>円形</td><td>1.2</td><td>0.3</td></tr>
+        <tr><td>長方形・楕円形</td><td>1.0＋0.2 B／L</td><td>0.5−0.2 B／L</td></tr>
+      </table>
+      <p>Lは基礎の長辺です。<strong>正方形にすると第1項は2割増える代わりに、第2項は6割に減ります。</strong> 粘性土（第1項が効く地盤）では正方形が有利、砂質土（第2項が効く地盤）では連続基礎が有利、という傾向になります。</p>
+
+      <h2 id="dai1">第1項 c·N<sub>c</sub>｜粘着力による支持力</h2>
+      <p>第1項は<strong>土の「粘り」が支える分</strong>です。粘土を指でつまむと形が崩れずにくっついてきます。あの粘り気が c（粘着力）です。</p>
+      <p>重要なのは、<strong>砂には粘着力がほとんどない</strong>ということです。乾いた砂を握っても形が残らないのと同じで、設計上は<strong>砂質土では c＝0</strong> として扱うのが一般的です。つまり<strong>砂質土では第1項はまるごと消えます</strong>。</p>
+      <table class="data">
+        <tr><th>地盤</th><th>c（粘着力）</th><th>第1項の効き方</th></tr>
+        <tr><td>砂質土</td><td>0 とする</td><td><strong>消える</strong>（支持力は第2項・第3項で決まる）</td></tr>
+        <tr><td>粘性土</td><td>一軸圧縮強度 q<sub>u0</sub> の1/2</td><td><strong>支配的</strong>（N<sub>c</sub>が5.1以上あるので大きく効く）</td></tr>
+      </table>
+      <p>粘性土の c は、室内土質試験の一軸圧縮強度 q<sub>u0</sub> の半分（c＝q<sub>u0</sub>／2）として求めるのが一般的です。地盤の硬さの読み方は「<a href="n-chi.html">N値と支持層とは？</a>」もあわせてご確認ください。</p>
+
+      <h2 id="dai2">第2項 ½γ<sub>1</sub>·B·N<sub>γ</sub>｜地盤の自重による支持力</h2>
+      <p>第2項は<strong>基礎の下にある地盤そのものの重さ</strong>が支える分です。すべり面に沿って土が動こうとするとき、その土自身の重さが抵抗になります。</p>
+      <p>この項の特徴は、<strong>基礎の幅Bに比例する</strong>ことです。基礎を広げると支持力度（単位面積あたりの力）そのものが上がります。これを<strong>寸法効果</strong>と呼びます。</p>
+      <div class="note-box">
+        <span class="label">Bは「短辺」です</span>
+        <p>長方形基礎では<strong>短いほうの辺</strong>を使います。1.0m×4.0mの基礎なら B＝1.0m です。長いほうを入れると支持力を過大評価してしまうので注意してください。すべりは短辺方向に起きるためです。</p>
+      </div>
+      <p>なお、地下水位が基礎底面より浅い場合、γ<sub>1</sub>には<strong>水中単位体積重量</strong>（おおむね γ−10 kN/m³）を使います。水に浮いているぶん、土の実質的な重さが軽くなるからです。地下水位が高い敷地では第2項が半分近くまで落ちることがあります。</p>
+
+      <h3>寸法効果の補正係数 η</h3>
+      <p>ただし、基礎を広げれば広げるほど支持力度が青天井で上がるわけではありません。実際には<strong>幅が広いほど単位面積あたりの支持力度は頭打ちになる</strong>ことが知られており、これを見込んだ低減係数が η（イータ）です。</p>
+      <div class="formula">
+        η ＝ ( B ／ B<sub>0</sub> )<sup>−1/3</sup>　　（B<sub>0</sub> ＝ 1 m）
+        <span class="note">第2項に掛ける。B＝1mで η＝1.00、B＝2mで0.79、B＝4mで0.63、B＝8mで0.50</span>
+      </div>
+      <p>B＝1m を基準に、幅が8倍になると第2項は半分まで落ちます。<strong>「基礎を倍にすれば支持力も倍」とはならない</strong>ということです。告示の式には η は現れませんが、建築基礎構造設計指針では寸法効果として扱われており、実務では考慮する／しないを設計方針として決めます。この記事の計算例は<strong>考慮しない（η＝1）</strong>場合で示します。</p>
+
+      <h2 id="df">第3項 γ<sub>2</sub>·D<sub>f</sub>·N<sub>q</sub>｜根入れによるDf効果</h2>
+      <p>3つのうち<strong>もっとも効くことが多いのに、もっとも軽く見られがち</strong>なのがこの項です。</p>
+
+      <h3>なぜ根入れを深くすると地耐力が上がるのか</h3>
+      <p>基礎が沈もうとすると、その真下の土は行き場を失って<strong>横に押し出され、基礎の周りで地面が盛り上がろうとします</strong>。地盤が壊れるというのは、この「盛り上がり」が起きてしまう状態です。</p>
+      <p>ここで根入れがあると、<strong>基礎の横にある土の重さが、盛り上がろうとする地盤を上から押さえつけます</strong>。フタをされた状態なので、地盤は簡単には壊れられません。これが<strong>Df効果</strong>（根入れ効果）です。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/terzaghi-df-kouka.webp" alt="Df効果の説明図。根入れがない場合は地盤が押し上げられるが、根入れがあると周囲の土の重さが押上げを抑えて支持力が増加する" width="2000" height="1063" loading="lazy">
+        <figcaption>左：根入れなし（D<sub>f</sub>＝0）では地盤が自由に押し上げられる。右：根入れがあると土の重さが押上げを抑え、支持力が増える。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>式の形を見ると、この仕組みがそのまま表れています。</p>
+      <div class="formula">
+        γ<sub>2</sub> · D<sub>f</sub> ＝ 根入れ部分の<strong>土かぶり圧</strong>（kN/m²）
+        <span class="note">これに N<sub>q</sub> を掛けて「支持力の増分」に換算する</span>
+      </div>
+      <p>単位体積重量 γ<sub>2</sub>（kN/m³）に深さ D<sub>f</sub>（m）を掛けたものは、<strong>その深さにかかっている土の圧力そのもの</strong>です。γ<sub>2</sub>＝18kN/m³、D<sub>f</sub>＝1.5m なら 27kN/m²。この27kN/m²という「押さえ」が、N<sub>q</sub> 倍されて支持力に変わります。</p>
+      <p>ここがポイントです。<strong>N<sub>q</sub> は小さくありません。</strong> 内部摩擦角φ＝30度の砂なら N<sub>q</sub>＝18.4 なので、27kN/m²の押さえが<strong>約500kN/m²の支持力</strong>に化けます。土かぶりそのものを足しているのではなく、<strong>十数倍から数十倍に増幅して効いてくる</strong>——これがDf効果の正体です。</p>
+      <div class="note-box">
+        <span class="label">D<sub>f</sub> はどこから測るか</span>
+        <p>告示では「<strong>基礎に近接した最低の地盤面</strong>から基礎荷重面（基礎底面）までの深さ」と定められています。「最低の」という言葉が重要で、<strong>傾斜地では低いほうの地盤面から測ります</strong>。また、将来掘り返される可能性がある部分（側溝、埋設配管のルート、土間の下など）は根入れとして期待できません。設計図の断面だけを見て D<sub>f</sub> を決めず、<strong>周囲の地盤がいちばん低いところはどこか</strong>を確認してください。</p>
+      </div>
+
+      <h2 id="keisu">支持力係数は内部摩擦角だけで決まる</h2>
+      <p>N<sub>c</sub>・N<sub>γ</sub>・N<sub>q</sub> は<strong>内部摩擦角φだけで決まる無次元の数値</strong>です。土の硬さでも基礎の大きさでもなく、φひとつで決まります。</p>
+      <p>砂質土のφは、N値から次式で推定するのが一般的です。</p>
+      <div class="formula">
+        φ ＝ √(20·N) ＋ 15　（45度を上限とする）
+        <span class="note">N：標準貫入試験のN値</span>
+      </div>
+      <table class="data">
+        <tr><th>φ（度）</th><th>N<sub>c</sub></th><th>N<sub>γ</sub></th><th>N<sub>q</sub></th></tr>
+        <tr><td>0</td><td>5.1</td><td>0</td><td>1.0</td></tr>
+        <tr><td>5</td><td>6.5</td><td>0.1</td><td>1.6</td></tr>
+        <tr><td>10</td><td>8.3</td><td>0.4</td><td>2.5</td></tr>
+        <tr><td>15</td><td>11.0</td><td>1.1</td><td>3.9</td></tr>
+        <tr><td>20</td><td>14.8</td><td>2.9</td><td>6.4</td></tr>
+        <tr><td>25</td><td>20.7</td><td>6.8</td><td>10.7</td></tr>
+        <tr><td>28</td><td>25.8</td><td>11.2</td><td>14.7</td></tr>
+        <tr><td>30</td><td>30.1</td><td>15.7</td><td>18.4</td></tr>
+        <tr><td>32</td><td>35.5</td><td>22.0</td><td>23.2</td></tr>
+        <tr><td>34</td><td>42.2</td><td>31.1</td><td>29.4</td></tr>
+        <tr><td>36</td><td>50.6</td><td>44.4</td><td>37.8</td></tr>
+        <tr><td>38</td><td>61.4</td><td>64.1</td><td>48.9</td></tr>
+        <tr><td>40</td><td>75.3</td><td>93.7</td><td>64.2</td></tr>
+      </table>
+      <p>表を眺めると、<strong>φが大きくなると係数が爆発的に増える</strong>ことがわかります。φ＝20からφ＝40へ倍になると、N<sub>q</sub>は6.4から64.2へと<strong>10倍</strong>になります。地盤調査でφが少し変わるだけで地耐力が大きく動くのは、このためです。</p>
+      <p>表の中間の角度は直線補間しますが、<strong>式で直接計算すれば補間誤差は出ません</strong>。建築基礎構造設計指針では次式で与えられています。</p>
+      <div class="formula">
+        N<sub>q</sub> ＝ <span style="display:inline-block;text-align:center;vertical-align:middle;">1＋sinφ<span style="border-top:1px solid #333;display:block;">1−sinφ</span></span> · e<sup>π·tanφ</sup>　　N<sub>c</sub> ＝ (N<sub>q</sub>−1)／tanφ　　N<sub>γ</sub> ＝ (N<sub>q</sub>−1)·tan(1.4φ)
+        <span class="note">φ＝0 のときは N<sub>c</sub>＝5.1、N<sub>γ</sub>＝0、N<sub>q</sub>＝1.0</span>
+      </div>
+      <p>上の表の13点すべてが、この式から小数第1位まで一致します。表を引くより、Excelにこの式を入れておくほうが確実です。</p>
+
+      <h2 id="rei">計算例：独立基礎2.0m角で地耐力を求める</h2>
+      <p>実際に数字を入れてみます。条件は次のとおりです。</p>
+      <table class="data">
+        <tr><th>項目</th><th>値</th></tr>
+        <tr><td>基礎の形・寸法</td><td>正方形 2.0m × 2.0m（B＝2.0m、α＝1.2、β＝0.3）</td></tr>
+        <tr><td>根入れ深さ D<sub>f</sub></td><td>1.5 m</td></tr>
+        <tr><td>地盤</td><td>砂質土、N値＝10、地下水位なし</td></tr>
+        <tr><td>単位体積重量 γ<sub>1</sub>＝γ<sub>2</sub></td><td>18 kN/m³</td></tr>
+        <tr><td>粘着力 c</td><td>0（砂質土のため）</td></tr>
+      </table>
+      <p>まず内部摩擦角と支持力係数を求めます。</p>
+      <div class="formula">
+        φ ＝ √(20×10) ＋ 15 ＝ 14.14 ＋ 15 ＝ <strong>29.14°</strong>
+        <span class="note">→ N<sub>c</sub>＝28.17　N<sub>γ</sub>＝13.56　N<sub>q</sub>＝16.71</span>
+      </div>
+      <p>3つの項をそれぞれ計算します。</p>
+      <table class="data">
+        <tr><th>項</th><th>計算</th><th>値（kN/m²）</th><th>割合</th></tr>
+        <tr><td>第1項 α·c·N<sub>c</sub></td><td>1.2 × 0 × 28.17</td><td>0.0</td><td>0.0%</td></tr>
+        <tr><td>第2項 β·γ<sub>1</sub>·B·N<sub>γ</sub></td><td>0.3 × 18 × 2.0 × 13.56</td><td>146.4</td><td>24.5%</td></tr>
+        <tr><td><strong>第3項 γ<sub>2</sub>·D<sub>f</sub>·N<sub>q</sub></strong></td><td>18 × 1.5 × 16.71</td><td><strong>451.1</strong></td><td style="color:#c0392b;font-weight:bold;">75.5%</td></tr>
+        <tr><td><strong>極限支持力度 q<sub>u</sub></strong></td><td>0.0 ＋ 146.4 ＋ 451.1</td><td colspan="2"><strong>597.5 kN/m²</strong></td></tr>
+        <tr><td><strong>長期許容応力度 q<sub>a</sub></strong></td><td>597.5 ／ 3</td><td colspan="2"><strong>199.2 kN/m²（約199kN/m²）</strong></td></tr>
+      </table>
+      <p>注目すべきは<strong>第3項が全体の75.5%を占めている</strong>ことです。根入れ1.5mという、ごく普通の基礎です。それでも支持力の4分の3は根入れから来ています。</p>
+      <div class="note-box">
+        <span class="label">寸法効果を考慮すると</span>
+        <p>この例で η を考慮すると η＝(2.0／1.0)<sup>−1/3</sup>＝0.794 となり、第2項は 146.4 → <strong>116.2 kN/m²</strong>、長期許容応力度は 199.2 → <strong>189.1 kN/m²</strong>（約5%減）になります。第3項の割合は79.5%とさらに上がります。配布Excelでは考慮する／しないをプルダウンで切り替えられます。</p>
+      </div>
+
+      <h3>根入れを変えると地耐力はどれだけ動くか</h3>
+      <p>ほかの条件をすべて同じにして、D<sub>f</sub> だけを変えてみます。</p>
+      <figure class="chart-figure">
+        <div class="bar-chart">
+          <div class="bar-row"><span class="bar-label">D<sub>f</sub>＝0m</span><span class="bar"><span class="bar-fill" style="width:19.6%;">48.8 kN/m²</span></span></div>
+          <div class="bar-row"><span class="bar-label">D<sub>f</sub>＝0.5m</span><span class="bar"><span class="bar-fill" style="width:39.7%;">98.9 kN/m²</span></span></div>
+          <div class="bar-row"><span class="bar-label">D<sub>f</sub>＝1.0m</span><span class="bar"><span class="bar-fill" style="width:59.8%;">149.0 kN/m²</span></span></div>
+          <div class="bar-row"><span class="bar-label">D<sub>f</sub>＝1.5m</span><span class="bar"><span class="bar-fill" style="width:79.9%;">199.2 kN/m²</span></span></div>
+          <div class="bar-row"><span class="bar-label">D<sub>f</sub>＝2.0m</span><span class="bar"><span class="bar-fill" style="width:100%;">249.3 kN/m²</span></span></div>
+        </div>
+        <figcaption>根入れ深さ別の長期許容応力度（2.0m角・砂質土N＝10・γ＝18kN/m³。ほかの条件は同じ）</figcaption>
+      </figure>
+      <p>きれいな直線になります。D<sub>f</sub> が式に1乗で入っているので当然ですが、効き方の大きさは実感しておく価値があります。<strong>根入れ0.5mを1.5mにするだけで、地耐力は98.9→199.2と約2.0倍</strong>。基礎を大きくするより、根入れを50cm深くするほうが安上がりで効く、という場面は実務でよくあります。</p>
+      <p>逆に言えば、<strong>D<sub>f</sub>＝0 とすると地耐力は48.8kN/m²まで落ちます</strong>。根入れ1.5mのときの4分の1です。「地表面に直置き」の条件がいかに不利かがわかります。</p>
+
+      <h2 id="sunadonen">砂質土と粘性土でDf効果はこれだけ違う</h2>
+      <p>ここまで「Df効果は大きい」と書いてきましたが、<strong>これは砂質土の話です。粘性土ではほとんど効きません。</strong></p>
+      <p>理由は単純で、<strong>N<sub>q</sub> がφだけで決まるから</strong>です。粘性土はφ＝0として扱うので、N<sub>q</sub>＝1.0。増幅がまったく起きません。同じ2.0m角の基礎で比べます。</p>
+      <table class="data">
+        <tr><th>地盤</th><th>φ</th><th>N<sub>q</sub></th><th>D<sub>f</sub>＝0.5m</th><th>D<sub>f</sub>＝1.5m</th><th>増加</th></tr>
+        <tr><td>砂質土（N＝10）</td><td>29.1°</td><td><strong>16.71</strong></td><td>98.9 kN/m²</td><td>199.2 kN/m²</td><td style="color:#c0392b;font-weight:bold;">約2.0倍</td></tr>
+        <tr><td>粘性土（c＝30kN/m²）</td><td>0°</td><td><strong>1.0</strong></td><td>64.2 kN/m²</td><td>70.2 kN/m²</td><td style="color:#2e7d4f;font-weight:bold;">約1.09倍</td></tr>
+        <tr><td colspan="6">いずれも長期許容応力度。粘性土は α·c·N<sub>c</sub>＝1.2×30×5.1＝183.6kN/m² が支配的。</td></tr>
+      </table>
+      <p>粘性土では、根入れを1m深くしても地耐力は1割も増えません。<strong>支持力のほとんどを第1項（粘着力）が稼いでいる</strong>ためです。粘性土の地盤で地耐力が足りないときに根切りを深くしても、ほとんど報われません。地盤改良や基礎の拡幅、あるいは<a href="kiso-kouzou.html">杭基礎</a>への変更を検討することになります。</p>
+      <div class="note-box">
+        <span class="label">覚え方</span>
+        <p><strong>砂は根入れで稼ぐ、粘土は粘りで稼ぐ。</strong> 地盤調査報告書を開いたら、まず砂質土か粘性土かを見て、どの項で勝負するのかを決める——この順番で考えると、対策の方向を間違えません。</p>
+      </div>
+
+      <h2 id="jitsumu">実務で間違えやすいところ</h2>
+      <ul>
+        <li><strong>Bに長辺を入れてしまう。</strong> Bは<strong>短辺</strong>です。1.0m×4.0mなら1.0m。長辺を入れると第2項を4倍に過大評価します。</li>
+        <li><strong>D<sub>f</sub> を図面の断面だけで決めてしまう。</strong> 「基礎に近接した<strong>最低の</strong>地盤面」からです。傾斜地、側溝、将来の掘削を考慮してください。</li>
+        <li><strong>地下水位を無視する。</strong> 地下水位以下の土は浮力で軽くなるため、γ には水中単位体積重量（おおむね γ−10 kN/m³）を使います。基礎底面より上なら γ<sub>2</sub>、下なら γ<sub>1</sub> に効きます。</li>
+        <li><strong>埋戻し土を根入れに数える。</strong> 根切り後に埋め戻した土は締固めが不十分だと所定の重量・強度が期待できません。施工方法とセットで判断します。</li>
+        <li><strong>沈下の検討を忘れる。</strong> 冒頭で述べたとおり、<strong>地耐力＝min（支持力, 沈下）</strong>です。やわらかい粘性土では沈下で決まることがあります。</li>
+        <li><strong>N値からφを出すときに上限を忘れる。</strong> φ＝√(20N)＋15 には<strong>45度の上限</strong>があります。N値が大きい地盤でそのまま計算すると過大になります。</li>
+      </ul>
+
+      <h2 id="excel">地耐力計算Excelの無料ダウンロード</h2>
+      <div class="cta-box">
+        <span class="cta-label">無料ダウンロード</span>
+        <h3>設計用地耐力の計算 Excel（告示1113号の式）</h3>
+        <p>この記事の計算をそのまま実装したExcelです。<strong>支持層の土質とN値、根入れ深さ、基礎の短辺・長辺、鉛直力と水平力</strong>を入れると、内部摩擦角φ、支持力係数 N<sub>c</sub>・N<sub>γ</sub>・N<sub>q</sub>、粘着力C、形状係数α・β、寸法効果η、荷重の傾斜による補正係数 i<sub>c</sub>・i<sub>γ</sub>・i<sub>q</sub> を経て、<strong>長期・短期の地盤の許容応力度 q<sub>a</sub></strong> までを自動で計算します。</p>
+        <ul>
+          <li><strong>1枚目が判定表</strong>——計算した q<sub>a</sub> と、設計で採用する地耐力を並べ、<strong>設計用地耐力 ≦ q<sub>a</sub> を検定比つきでOK／NG判定</strong>します。</li>
+          <li><strong>支持力係数は式で計算</strong>——表からの直線補間ではなく N<sub>q</sub>＝{(1＋sinφ)／(1−sinφ)}·e<sup>π·tanφ</sup> で直接求めるので、補間誤差が出ません。</li>
+          <li><strong>土質はプルダウン</strong>——粘性土・改良土・中間土・砂質土と、それぞれの水中の単位体積重量を表から選択。表の名称とγの値は書き換えられます。</li>
+          <li><strong>砂質土／粘性土を自動で切替</strong>——砂質土なら C＝0、粘性土なら φ＝0 と q<sub>u</sub>＝12.5N から C＝q<sub>u</sub>／2 を自動で計算します。</li>
+          <li><strong>荷重の傾斜も計算</strong>——鉛直力と水平力（土圧＋短期増分）から θ＝tan<sup>−1</sup>(H／V) を求め、i<sub>c</sub>・i<sub>γ</sub>・i<sub>q</sub> に反映。図-1つきでそのまま計算書に添付できます。</li>
+        </ul>
+        <div class="cta-actions">
+          <a class="cta-btn" href="../assets/jitairyoku-terzaghi.xlsx" download>📥 地耐力計算Excelをダウンロード（無料）</a>
+        </div>
+        <p class="cta-note">※ Microsoft Excel（.xlsx）。入力されている数値は記載例です。計算結果は設計者ご自身の責任でご確認のうえご使用ください。</p>
+        <p class="cta-note">📂 <a href="../downloads.html">その他の無料Excel一覧はこちら ›</a></p>
+      </div>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. テルツァーギの支持力公式の3つの項は何を表していますか？</h3>
+      <p>第1項の c·N<sub>c</sub> は<strong>土の粘り（粘着力）</strong>による支持力、第2項の ½γ<sub>1</sub>BN<sub>γ</sub> は<strong>基礎の下にある地盤自身の重さ</strong>による支持力、第3項の γ<sub>2</sub>D<sub>f</sub>N<sub>q</sub> は<strong>根入れ部分の土かぶりが地盤の押し上げを抑える効果（Df効果）</strong>です。3つを足したものが極限支持力度 q<sub>u</sub> で、これを長期は3、短期は1.5で割ったものが許容応力度になります。どの項が効くかは地盤によって変わり、砂質土では第2項と第3項、粘性土では第1項がほとんどを占めます。</p>
+      <h3>Q2. Df効果とは何ですか？なぜ根入れを深くすると地耐力が上がるのですか？</h3>
+      <p>基礎が沈もうとすると、その周りの地盤は横から押し出されて盛り上がろうとします。根入れがあると、<strong>基礎の横にある土の重さがこの盛り上がりを上から押さえつける</strong>ため、地盤が壊れにくくなります。これがDf効果です。式の γ<sub>2</sub>·D<sub>f</sub> は根入れ部分の土かぶり圧そのもので、N<sub>q</sub> がそれを支持力に換算する係数です。計算例では根入れ1.5mの基礎で、<strong>全体の約75%を第3項が占めました</strong>。</p>
+      <h3>Q3. Df効果は粘土でも同じように効きますか？</h3>
+      <p>ほとんど効きません。第3項の係数 N<sub>q</sub> は内部摩擦角φだけで決まり、<strong>φ＝0の粘性土では N<sub>q</sub>＝1.0 にしかならない</strong>ためです。計算例では、砂質土で根入れを0.5mから1.5mへ深くすると地耐力が約2.0倍になったのに対し、粘性土では約1.09倍にしかなりませんでした。粘性土の支持力はほぼ第1項（粘着力）で決まるので、根入れを深くするより地盤改良や基礎の拡幅を検討するほうが効果的です。</p>
+      <h3>Q4. 支持力係数 N<sub>c</sub>・N<sub>γ</sub>・N<sub>q</sub> はどうやって求めますか？</h3>
+      <p>内部摩擦角φだけで決まる無次元の数値で、表から読むか式で計算します。建築基礎構造設計指針では N<sub>q</sub>＝{(1＋sinφ)／(1−sinφ)}·e<sup>π·tanφ</sup>、N<sub>c</sub>＝(N<sub>q</sub>−1)／tanφ、N<sub>γ</sub>＝(N<sub>q</sub>−1)·tan(1.4φ) で与えられます。砂質土のφはN値から √(20N)＋15（上限45度）で推定するのが一般的です。表の中間の角度は直線補間しますが、式で直接計算すれば補間誤差は出ません。</p>
+      <h3>Q5. 地耐力と支持力は同じ意味ですか？</h3>
+      <p>違います。<strong>地耐力は「支持力から決まる値」と「沈下から決まる値」の小さいほう</strong>を指します。テルツァーギの公式で求められるのは前者だけで、地盤が壊れないことしか保証しません。やわらかい粘性土では、壊れる前に沈下のほうが先に限界を迎えることがあり、その場合は沈下側で地耐力が決まります。地盤調査報告書の地耐力がどちらで決まっているかは必ず確認してください。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>テルツァーギの支持力公式は <strong>q<sub>u</sub>＝c·N<sub>c</sub>＋½γ<sub>1</sub>·B·N<sub>γ</sub>＋γ<sub>2</sub>·D<sub>f</sub>·N<sub>q</sub></strong>。粘着力・地盤の自重・根入れの3つの足し算。</li>
+        <li>許容応力度は<strong>長期が q<sub>u</sub>／3、短期が q<sub>u</sub>／1.5</strong>。告示式では形状係数 α・β と傾斜係数 i が加わる。</li>
+        <li>第3項の<strong>Df効果は、土かぶり圧 γ<sub>2</sub>·D<sub>f</sub> を N<sub>q</sub> 倍に増幅して効く</strong>。計算例では全体の75.5%を占めた。</li>
+        <li>D<sub>f</sub> は「<strong>基礎に近接した最低の地盤面</strong>」から測る。傾斜地・側溝・将来の掘削に注意。</li>
+        <li><strong>砂は根入れで稼ぎ、粘土は粘りで稼ぐ。</strong> 粘性土は N<sub>q</sub>＝1.0 なのでDf効果はほとんど効かない。</li>
+        <li>支持力係数は<strong>内部摩擦角φだけ</strong>で決まる。φが大きいと爆発的に増えるため、地盤定数の設定が結果を左右する。</li>
+        <li><strong>地耐力＝min（支持力, 沈下）</strong>。この公式でわかるのは支持力側だけ。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <p>基礎形式の選び方は「<a href="kiso-kouzou.html">基礎構造とは？直接基礎と杭基礎の違い</a>」、基礎の種類は「<a href="chokusetsu-kiso.html">べた基礎・布基礎・独立基礎</a>」、N値と地盤の読み方は「<a href="n-chi.html">N値と支持層とは？</a>」、地盤改良する場合は「<a href="chujou-kairyou.html">柱状改良の支持力計算</a>」、杭にする場合は「<a href="bashouchi-kui-shijiryoku.html">場所打ち杭の支持力の求め方</a>」をどうぞ。</p>
+      </div>
+
+      <h2 id="sanko">参考文献</h2>
+      <ol>
+        <li>国土交通省「平成13年国土交通省告示第1113号（地盤の許容応力度及び基礎ぐいの許容支持力を求めるための地盤調査の方法並びにその結果に基づき地盤の許容応力度及び基礎ぐいの許容支持力を定める方法等を定める件）」</li>
+        <li>日本建築学会「建築基礎構造設計指針」</li>
+        <li>国土交通省住宅局建築指導課ほか監修「建築物の構造関係技術基準解説書」</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>本記事は支持力公式の考え方を理解するための解説です。支持力係数・形状係数・安全率・地盤定数の設定方法は、採用する基準によって規定が異なります。実際の設計にあたっては、告示本文および採用する指針の原文で、式・記号の定義・適用条件を必ずご確認ください。記事中の計算例は特定の条件下のものであり、そのまま他の物件に当てはめることはできません。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>基礎構造の記事</h4>
+        <ul>
+          <li><a href="kiso-kouzou.html">基礎構造とは？直接基礎と杭基礎の違い</a></li>
+          <li><a href="n-chi.html">N値と支持層とは？ボーリング調査の読み方</a></li>
+          <li><a href="chujou-kairyou.html">柱状改良とは？支持力の計算方法</a></li>
+          <li><a href="bashouchi-kui-shijiryoku.html">場所打ち杭の支持力の求め方</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
