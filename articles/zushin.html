@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>図心とは？求め方と断面一次モーメントの関係をわかりやすく解説｜構造設計ナビ</title>
+<meta name="description" content="図心は「図形の中心」ではありません。この記事では、図心の意味を板を指1本で支える例から説明し、よく使う図形（長方形・直角三角形・半円）の図心、断面一次モーメントS＝A·yを使った図心の求め方y0＝Σ(A·y)／ΣAまでを図解します。T形断面の計算例では図心y0＝6.78cmを求めたうえで、図心まわりの断面一次モーメントがちょうどゼロになることを使った検算方法も紹介。図心と中立軸が一致する条件と、一致しないケース（軸力がある場合・RC造）まで、現役の構造設計一級建築士が解説します。">
+<meta property="og:title" content="図心とは？求め方と断面一次モーメントの関係をわかりやすく解説｜構造設計ナビ">
+<meta property="og:description" content="図心は図形の中心ではありません。断面一次モーメントS＝A·yを使った求め方y0＝Σ(A·y)／ΣAを、T形断面の計算例と検算方法つきで図解します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/zushin.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-zushin.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-zushin.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/zushin.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "図心とは？求め方と断面一次モーメントの関係をわかりやすく解説",
+   "description": "図心は図形の中心ではありません。断面一次モーメントS＝A·yを使った求め方y0＝Σ(A·y)／ΣAを、T形断面の計算例と検算方法つきで図解します。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/zushin.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/zushin.html",
+   "datePublished": "2026-12-10",
+   "dateModified": "2026-12-10",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-zushin.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造力学の基礎",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "図心とは？求め方と断面一次モーメントの関係をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/zushin.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "図心とは何ですか？図形の中心とは違うのですか？", "acceptedAnswer": {"@type": "Answer", "text": "図心は、その点を支点にすると図形が釣り合う点です。厚さと密度が一様な板なら、図心の真下を指1本で支えれば理論上は倒れません。長方形や円のように対称な図形では図心が中央に来ますが、L形やT形のように対称でない図形では中央から外れます。したがって「図心＝図形の中心」ではありません。外形の真ん中ではなく、面積の分布の釣り合う位置だと考えてください。"}},
+ {"@type": "Question", "name": "図心と重心はどう違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "図心は面積だけで決まる幾何学的な位置、重心は質量の分布で決まる位置です。厚さと材質が全体で一様な板であれば、質量は面積に比例するので両者は一致します。一致しないのは、同じ断面でも材質が違う部分がある場合です。たとえば鉄筋コンクリートは鉄筋とコンクリートで密度もヤング係数も違うため、単純な面積だけで求めた図心と実際の挙動の中心はずれます。構造計算で「図心」と呼ぶときは面積だけで決まる幾何学的な点を指します。"}},
+ {"@type": "Question", "name": "断面一次モーメントとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ある基準軸から図心までの距離yに、面積Aを掛けた値S＝A·yのことです。単位は長さの3乗（cm³やmm³）になります。面積に「てこの腕の長さ」を掛けたものなので、基準軸まわりに図形が与えるモーメントの大きさを表します。図心の位置は、この断面一次モーメントの合計を全面積で割ったy0＝Σ(A·y)／ΣAで求まります。断面一次モーメントは図心を出すためだけでなく、せん断応力度の式τ＝QS／(Ib)にも現れます。"}},
+ {"@type": "Question", "name": "図心の計算が合っているかを確かめる方法はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "図心を通る軸まわりの断面一次モーメントを計算すると、必ずゼロになります。これを使って検算できます。求めた図心位置y0に対してΣA(y−y0)を計算し、ゼロになれば正解です。T形断面の計算例では、16×(4−6.778)＋20×(9−6.778)＝−44.44＋44.44＝0となります。ゼロにならなければ、どこかで面積か距離を間違えています。暗算でも確認できる手軽な検算方法です。"}},
+ {"@type": "Question", "name": "図心と中立軸は同じものですか？", "acceptedAnswer": {"@type": "Answer", "text": "条件つきで一致します。材質が全体で一様（均質）で、弾性範囲にあり、軸力が作用していない曲げだけの状態であれば、中立軸は図心を通ります。一致しないのは、軸力が加わる場合（中立軸が圧縮側または引張側にずれる）、鉄筋コンクリートのようにひび割れ後は引張側のコンクリートが効かなくなる場合、材料が降伏して塑性域に入る場合です。「中立軸＝図心」は無条件に成り立つ関係ではないので注意してください。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso">構造力学の基礎</a> › 図心と断面一次モーメント</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造力学の基礎</span>
+        <span>公開日：2026年12月10日</span>
+      </div>
+      <h1>図心とは？求め方と断面一次モーメントの関係をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-zushin.jpg" alt="図心とは？求め方と断面一次モーメントの関係をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p>四角形の図心が真ん中にあることは、誰でも直感でわかります。では<strong>L形の図心はどこでしょうか</strong>。真ん中——と言いたくなりますが、L形には「真ん中」と呼べる点がそもそもありません。</p>
+      <p>ここでつまずく人が多いのは、<strong>「図心＝図形の中心」だと思い込んでいる</strong>からです。図心は外形の真ん中ではなく、<strong>面積の分布が釣り合う位置</strong>です。この記事では、図心の意味を直感的なイメージから説明し、<strong>断面一次モーメント</strong>を使った求め方、計算が合っているかを一瞬で確かめる検算方法、そして図心と中立軸の関係までを、T形断面の計算例を追いながら解説します。</p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li><strong>図心＝図形の中心ではない。</strong> その点を支えると釣り合う点であって、外形の真ん中ではない。</li>
+          <li>図心は <strong>y<sub>0</sub> ＝ Σ(A·y) ／ ΣA</strong> で求める。分子が<strong>断面一次モーメント</strong>。</li>
+          <li><strong>図心まわりの断面一次モーメントはゼロ。</strong> これを使えば計算ミスが一発でわかる。</li>
+          <li>断面一次モーメントは図心用の道具ではない。<strong>せん断応力度 τ＝QS／(Ib)</strong> にも出てくる。</li>
+          <li><strong>「中立軸＝図心」は条件つき。</strong> 軸力があるとき、RC造のひび割れ後などは一致しない。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#toha">図心とは｜「図形の中心」ではない</a></li>
+          <li><a href="#image">図心のイメージ｜指1本で支えられる点</a></li>
+          <li><a href="#juushin">図心と重心はどう違うのか</a></li>
+          <li><a href="#zukei">よく使う図形の図心</a></li>
+          <li><a href="#ichiji">断面一次モーメントとは</a></li>
+          <li><a href="#zero">図心まわりの断面一次モーメントはゼロ</a></li>
+          <li><a href="#rei">計算例：T形断面の図心を求める</a></li>
+          <li><a href="#sendan">断面一次モーメントのもうひとつの出番</a></li>
+          <li><a href="#chuuritsu">図心と中立軸の関係</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="toha">図心とは｜「図形の中心」ではない</h2>
+      <p><strong>図心</strong>（ずしん）とは、<strong>その位置を支点にしたときに図形が釣り合う点</strong>です。</p>
+      <p>四角形なら図心は中央にあります。縦にも横にも対称だからです。ところが、下の図のL形はどうでしょうか。</p>
+      <figure class="article-fig">
+        <img src="../assets/zushin-shikaku-l.webp" alt="四角形とL形の図心。四角形の図心は中央にあるが、L形の図心は中央ではなく面積の多い側に寄る" width="1752" height="897" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption>四角形の図心は中央。L形は対称でないため、図心は<strong>面積の多い側に寄る</strong>。外形の真ん中ではない。</figcaption>
+      </figure>
+      <p>L形の図心は、外形の真ん中ではなく<strong>面積が集まっているほうに引っ張られた位置</strong>にあります。しかも脚を細くしていくと、<strong>図心が材料のない部分（内側の角の外）に出ることさえあります</strong>。図心は「図形の上にある点」とも限らないのです。</p>
+      <div class="note-box">
+        <span class="label">覚えておきたい言い換え</span>
+        <p>図心は「<strong>図形の真ん中</strong>」ではなく「<strong>面積の釣り合う位置</strong>」です。この一語を置き換えるだけで、複雑な断面でも迷わなくなります。</p>
+      </div>
+
+      <h2 id="image">図心のイメージ｜指1本で支えられる点</h2>
+      <p>言葉よりも、物で考えたほうが早いです。<strong>厚さと密度が一様な板</strong>を思い浮かべてください。</p>
+      <figure class="article-fig">
+        <img src="../assets/zushin-tsuriai.webp" alt="三角形の板を図心の真下で支えると理論上は釣り合うことを示す図。上から見た図と横から見た図" width="1548" height="1016" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption>厚さ・密度が一様な板は、<strong>図心の真下を支えれば理論上つり合う</strong>。これが図心の物理的な意味。</figcaption>
+      </figure>
+      <p>三角形に切った木の板があるとします。この板の<strong>図心の真下に指をかざして支えれば、理論上は傾きません</strong>。どこか別の点を支えると、面積の多い側が下がって倒れてしまいます。</p>
+      <p>図心とは「板をここで支えれば釣り合う」という、<strong>その1点</strong>のことです。図形の形が変われば釣り合う点も変わるので、<strong>図心は形状ごとに違います</strong>。</p>
+
+      <h2 id="juushin">図心と重心はどう違うのか</h2>
+      <p>ここで混同されやすいのが<strong>図心と重心</strong>です。先ほどの板の例では同じ点を指していましたが、この2つは本来べつの概念です。</p>
+      <table class="data">
+        <tr><th></th><th>図心</th><th>重心</th></tr>
+        <tr><td>何で決まるか</td><td><strong>面積</strong>の分布</td><td><strong>質量</strong>の分布</td></tr>
+        <tr><td>性質</td><td>純粋に幾何学的な点</td><td>物理的な点</td></tr>
+        <tr><td>計算</td><td>y<sub>0</sub>＝Σ(A·y)／ΣA</td><td>y<sub>G</sub>＝Σ(W·y)／ΣW</td></tr>
+        <tr><td>一致するか</td><td colspan="2"><strong>厚さと材質が全体で一様なら一致する</strong></td></tr>
+      </table>
+      <p>式の形はまったく同じで、<strong>「面積 A」を「重さ W」に置き換えただけ</strong>です。厚さと材質が一様な板なら質量は面積に比例するので、両者は同じ点になります。</p>
+      <p>では一致しないのはどんなときか。<strong>同じ断面の中に材質の違う部分があるとき</strong>です。鉄筋コンクリートは鉄筋とコンクリートで密度もヤング係数も違うため、単純に面積だけで求めた図心と、実際に力の釣り合う中心はずれます。この場合は鉄筋をコンクリートに換算する（換算断面）などの処理が必要になります。</p>
+      <p><strong>構造計算で「図心」と言うときは、面積だけで決まる幾何学的な点を指します。</strong> 重さから求める計算のほうは「<a href="juushin-moment.html">モーメントのつりあいから重心を求める計算方法</a>」で扱っています。</p>
+
+      <h2 id="zukei">よく使う図形の図心</h2>
+      <p>実務で出てくる断面は、たいてい基本図形の組み合わせです。まずは基本図形の図心を覚えてしまいましょう。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/zushin-3zukei.webp" alt="長方形・直角三角形・半円の図心の位置を示す図" width="2000" height="811" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption>赤丸がそれぞれの図心。<strong>長方形は中央、直角三角形は1/3の位置、半円は直径からやや上</strong>。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>図形</th><th>図心の位置</th></tr>
+        <tr><td>長方形（幅 b、高さ h）</td><td>底辺から <strong>h／2</strong>、左端から <strong>b／2</strong>（中央）</td></tr>
+        <tr><td>直角三角形（底辺 b、高さ h）</td><td>底辺から <strong>h／3</strong>、直角をはさむ辺から <strong>b／3</strong></td></tr>
+        <tr><td>半円（半径 r）</td><td>直径の辺から <strong>4r／(3π) ＝ 約0.424r</strong></td></tr>
+        <tr><td>円（半径 r）</td><td>中心</td></tr>
+      </table>
+      <p>このなかで間違えやすいのが<strong>直角三角形</strong>です。「1/3」という数字は覚えていても、<strong>どこから測った1/3なのか</strong>で迷います。</p>
+      <figure class="article-fig">
+        <img src="../assets/zushin-sankaku.webp" alt="直角三角形の図心の位置。底辺からa/3、直角をはさむ縦の辺からb/3の位置にある" width="1466" height="1073" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption>直角三角形の図心は、<strong>直角の頂点に近いほう</strong>に寄る。面積が多い側に引っ張られると考えれば間違えない。</figcaption>
+      </figure>
+      <p>図のように、<strong>各辺から1/3、反対側から2/3</strong>の位置です。「面積の多い側に寄る」と覚えておけば、どちら向きの三角形でも迷いません。先端の尖った側ではなく、<strong>太いほうに寄る</strong>のが図心です。</p>
+
+      <h2 id="ichiji">断面一次モーメントとは</h2>
+      <p>基本図形を組み合わせた断面の図心は、どう求めればよいのでしょうか。ここで登場するのが<strong>断面一次モーメント</strong>です。</p>
+      <div class="formula">
+        S ＝ A · y
+        <span class="note">A：図形の断面積／y：基準軸から図形の図心までの距離</span>
+      </div>
+      <p>面積に「てこの腕の長さ」を掛けただけの値です。単位は長さの3乗で、<strong>cm³ や mm³</strong> になります（面積 cm² × 距離 cm）。</p>
+      <p>この値が何を表しているかというと、<strong>基準軸まわりに図形が与えるモーメントの大きさ</strong>です。板の例で言えば「この図形が、基準の線を軸にして板を倒そうとする力の強さ」にあたります。</p>
+
+      <h3>なぜ Σ(A·y)／ΣA で図心が出るのか</h3>
+      <p>公式を丸暗記する前に、1行だけ考え方を追っておくと忘れません。</p>
+      <p>図形をバラバラの小片に分けたとき、<strong>基準軸まわりのモーメントの合計</strong>は Σ(A·y) です。一方、<strong>全面積 ΣA がすべて図心 y<sub>0</sub> に集まっている</strong>と考えたときのモーメントは ΣA × y<sub>0</sub> です。</p>
+      <p>図心とは「そこに全部集めても釣り合いが変わらない点」なので、この2つは等しくなければなりません。</p>
+      <div class="formula">
+        ΣA · y<sub>0</sub> ＝ Σ(A · y)　　→　　<strong>y<sub>0</sub> ＝ Σ(A · y) ／ ΣA</strong>
+        <span class="note">分子が断面一次モーメントの合計、分母が全断面積</span>
+      </div>
+      <p>つまり<strong>「断面一次モーメントの合計を、全断面積で割る」</strong>。それだけです。x方向の図心も、yをxに置き換えて同じように計算します。</p>
+      <div class="note-box">
+        <span class="label">穴があいている断面は</span>
+        <p>欠損部（穴）がある断面では、<strong>穴の面積をマイナスの面積として同じ式に入れる</strong>と簡単に計算できます。A も A·y も両方マイナスにするのを忘れないでください。符号の付け忘れが、この計算でいちばん多いミスです。</p>
+      </div>
+
+      <h2 id="zero">図心まわりの断面一次モーメントはゼロ</h2>
+      <p>ここは試験にも実務にも効く、<strong>知っていると得をする性質</strong>です。</p>
+      <div class="formula">
+        <strong>図心を通る軸まわりの断面一次モーメントは、必ずゼロになる</strong>
+      </div>
+      <p>理由は式を見ればすぐわかります。図心 y<sub>0</sub> を基準にした断面一次モーメントは、</p>
+      <div class="formula">
+        ΣA(y − y<sub>0</sub>) ＝ Σ(A·y) − y<sub>0</sub>·ΣA ＝ Σ(A·y) − <span style="display:inline-block;text-align:center;vertical-align:middle;">Σ(A·y)<span style="border-top:1px solid #333;display:block;">ΣA</span></span> × ΣA ＝ 0
+      </div>
+      <p>y<sub>0</sub> の定義をそのまま代入しただけで、きれいに消えます。</p>
+      <p>この性質は<strong>検算に使えます</strong>。図心を求めたら、その位置を基準にして ΣA(y − y<sub>0</sub>) を計算してみてください。<strong>ゼロにならなければ、どこかで面積か距離を間違えています。</strong> 電卓すら要らないことも多く、手計算のミスを拾うのにとても有効です。</p>
+
+      <h2 id="rei">計算例：T形断面の図心を求める</h2>
+      <p>実際に計算してみます。下のT形断面の図心を求めます。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/zushin-t-sunpou.webp" alt="T形断面の寸法図。フランジ10cm×2cm、ウェブ2cm×8cm、全体のせいは10cm" width="2000" height="2000" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption>一見複雑に見えるが、<strong>長方形2つに分ければ</strong>基本図形の組み合わせになる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>手順は3ステップです。</p>
+      <ol>
+        <li><strong>基本図形に分割する</strong>——ここではウェブ①（2cm×8cm）とフランジ②（10cm×2cm）</li>
+        <li><strong>基準軸を決める</strong>——計算しやすい位置に。ここでは<strong>断面の下端</strong>にします</li>
+        <li><strong>それぞれの A と y を出して、Σ(A·y)／ΣA を計算する</strong></li>
+      </ol>
+      <p>基準軸はどこに取っても最終的な図心の位置は同じです。<strong>距離がマイナスにならない端部に取る</strong>のが、ミスを減らすコツです。</p>
+      <table class="data">
+        <tr><th>図形</th><th>寸法</th><th>断面積 A（cm²）</th><th>下端からの距離 y（cm）</th><th>A·y（cm³）</th></tr>
+        <tr><td>① ウェブ</td><td>2 × 8</td><td>16</td><td>8／2 ＝ 4</td><td>16 × 4 ＝ <strong>64</strong></td></tr>
+        <tr><td>② フランジ</td><td>10 × 2</td><td>20</td><td>8 ＋ 2／2 ＝ 9</td><td>20 × 9 ＝ <strong>180</strong></td></tr>
+        <tr><td colspan="2"><strong>合計</strong></td><td><strong>ΣA ＝ 36</strong></td><td>—</td><td><strong>Σ(A·y) ＝ 244</strong></td></tr>
+      </table>
+      <p>あとは割るだけです。</p>
+      <div class="formula">
+        y<sub>0</sub> ＝ 244 ／ 36 ＝ <strong>6.78 cm</strong>（下端から）
+        <span class="note">上端からは 10 − 6.78 ＝ 3.22 cm</span>
+      </div>
+      <figure class="article-fig">
+        <img src="../assets/zushin-t-bunkai.webp" alt="T形断面を2つの長方形に分けたときの、それぞれの図心と全体の図心の位置関係" width="1619" height="971" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption>①と②それぞれの図心と、全体の図心の位置。<strong>面積の大きいフランジ側に引っ張られて</strong>、全体の図心は上寄りになる。</figcaption>
+      </figure>
+      <p>全体のせい10cmに対して図心は下端から6.78cm、つまり<strong>中央（5cm）よりかなり上</strong>です。フランジの面積（20cm²）がウェブ（16cm²）より大きく、しかも上にあるためです。<strong>「真ん中あたりだろう」で済ませると1.8cmもずれます。</strong></p>
+      <p>なお、この断面は左右対称なので<strong>x方向の図心は中心</strong>です。対称軸があれば図心は必ずその軸上に乗るので、計算を省略できます。</p>
+
+      <h3>基準軸はどこに取っても同じ</h3>
+      <p>「基準軸の位置で答えが変わるのでは」と不安になる人が多いので、<strong>上端を基準</strong>にして計算し直してみます。</p>
+      <table class="data">
+        <tr><th>図形</th><th>A（cm²）</th><th>上端からの距離 y（cm）</th><th>A·y（cm³）</th></tr>
+        <tr><td>① ウェブ</td><td>16</td><td>10 − 4 ＝ 6</td><td>96</td></tr>
+        <tr><td>② フランジ</td><td>20</td><td>10 − 9 ＝ 1</td><td>20</td></tr>
+        <tr><td colspan="3"><strong>合計</strong></td><td><strong>116</strong></td></tr>
+      </table>
+      <div class="formula">
+        116 ／ 36 ＝ 3.22 cm（上端から）　→　下端からは 10 − 3.22 ＝ <strong>6.78 cm</strong>
+      </div>
+      <p>先ほどとぴったり同じです。<strong>基準軸はどこに取っても、求まる図心の位置は変わりません。</strong> 計算しやすい場所に取って構いません。</p>
+
+      <h3>検算してみる</h3>
+      <p>先ほどの「図心まわりはゼロ」で確かめます。</p>
+      <div class="formula">
+        16 × (4 − 6.778) ＋ 20 × (9 − 6.778) ＝ −44.44 ＋ 44.44 ＝ <strong>0</strong>
+      </div>
+      <p>ぴったりゼロになりました。<strong>①が下に引く分と、②が上に引く分が完全に釣り合っている</strong>——これが図心の意味そのものです。</p>
+
+      <h2 id="sendan">断面一次モーメントのもうひとつの出番</h2>
+      <p>断面一次モーメントは「図心を求めるための途中計算」だと思われがちですが、<strong>それ自体が主役になる場面</strong>があります。<strong>せん断応力度</strong>の計算です。</p>
+      <div class="formula">
+        τ ＝ <span style="display:inline-block;text-align:center;vertical-align:middle;">Q · S<span style="border-top:1px solid #333;display:block;">I · b</span></span>
+        <span class="note">Q：せん断力／S：調べたい位置から外側の面積の、中立軸まわりの断面一次モーメント<br>I：断面二次モーメント／b：その位置の断面の幅</span>
+      </div>
+      <p>ここでの S は、<strong>応力度を知りたい高さより外側にある面積</strong>について計算した断面一次モーメントです。先ほどのT形断面で、図心位置（中立軸）より上の部分を計算すると、</p>
+      <table class="data">
+        <tr><th>部分</th><th>面積 A（cm²）</th><th>中立軸からの距離（cm）</th><th>A·y（cm³）</th></tr>
+        <tr><td>フランジ全体</td><td>20</td><td>9 − 6.778 ＝ 2.222</td><td>44.44</td></tr>
+        <tr><td>ウェブのうち図心より上</td><td>2 × 1.222 ＝ 2.44</td><td>0.611</td><td>1.49</td></tr>
+        <tr><td colspan="3"><strong>S（合計）</strong></td><td><strong>45.94</strong></td></tr>
+      </table>
+      <p>この断面の I は 314.2cm⁴ なので、せん断力 Q＝10kN が働くとき、中立軸位置のせん断応力度は</p>
+      <div class="formula">
+        τ ＝ 10,000 × 45.94 ／ (314.2 × 2) ＝ 731 N/cm² ＝ <strong>7.31 N/mm²</strong>
+      </div>
+      <p>となります。<strong>図心より下側で計算しても S の絶対値は同じ45.94</strong>になります（符号が逆になるだけ）。これも「図心まわりの合計がゼロ」の裏返しです。</p>
+      <p>断面二次モーメント I や断面係数 Z については「<a href="danmen-niji-moment.html">断面二次モーメントとは？</a>」「<a href="danmen-keisu.html">断面係数とは？</a>」で解説しています。</p>
+
+      <h2 id="chuuritsu">図心と中立軸の関係</h2>
+      <p>最後に、実務でいちばん誤解されやすい点に触れます。</p>
+      <p>部材に<a href="ouryoku.html">曲げモーメント</a>が作用すると、断面の片側が縮み（圧縮）、反対側が伸びます（引張）。その境目に、<strong>伸びも縮みもしない面</strong>があります。これが<strong>中立軸</strong>です。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/zushin-chuuritsujiku.webp" alt="曲げを受ける断面の応力分布。中立軸を境に圧縮側と引張側に分かれ、中立軸上では応力度がゼロになる" width="2000" height="1000" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption>中立軸を境に、片側が圧縮、反対側が引張。<strong>中立軸上では曲げによる応力度がゼロ</strong>になる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>この中立軸は、<strong>多くの場合は図心を通ります</strong>。曲げだけを受けていれば、断面に作用する圧縮力の合計と引張力の合計が等しくなければならず、その条件を満たす軸が図心だからです。</p>
+      <div class="note-box">
+        <span class="label">「中立軸＝図心」が成り立つ条件</span>
+        <p>次の3つが揃っているときに限ります。</p>
+        <ul style="margin-top:8px;">
+          <li><strong>材質が全体で一様</strong>（均質な材料であること）</li>
+          <li><strong>弾性範囲</strong>であること（降伏していない）</li>
+          <li><strong>軸力が作用していない</strong>こと（曲げだけ）</li>
+        </ul>
+      </div>
+      <p>逆に言えば、<strong>次のような場合は中立軸と図心は一致しません</strong>。</p>
+      <table class="data">
+        <tr><th>状況</th><th>どうなるか</th></tr>
+        <tr><td><strong>軸力が加わる</strong></td><td>圧縮軸力があれば中立軸は引張側へ移動する。曲げと軸力の比によっては、断面全体が圧縮になり中立軸が断面の外に出ることもある</td></tr>
+        <tr><td><strong>鉄筋コンクリート</strong></td><td>ひび割れ後は引張側のコンクリートが効かなくなるため、中立軸は圧縮側へ大きく寄る。鉄筋をコンクリートに換算した<strong>換算断面</strong>で求め直す</td></tr>
+        <tr><td><strong>塑性域に入る</strong></td><td>応力分布が三角形でなくなるため、弾性の中立軸とは別の位置になる（全塑性では面積を二等分する軸）</td></tr>
+        <tr><td><strong>合成梁</strong></td><td>鉄骨とコンクリートなど材質が混在するため、ヤング係数比で換算した断面の図心が中立軸になる</td></tr>
+      </table>
+      <p>「中立軸は図心に等しい」という説明をよく見かけますが、<strong>これは無条件に成り立つ関係ではありません</strong>。単純梁の鋼材断面を手計算するような場面では成り立ちますが、柱のように軸力が効く部材やRC部材では、そのまま当てはめると誤ります。</p>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 図心とは何ですか？図形の中心とは違うのですか？</h3>
+      <p>図心は、<strong>その点を支点にすると図形が釣り合う点</strong>です。厚さと密度が一様な板なら、図心の真下を指1本で支えれば理論上は倒れません。長方形や円のように対称な図形では図心が中央に来ますが、L形やT形のように対称でない図形では中央から外れます。したがって<strong>「図心＝図形の中心」ではありません</strong>。外形の真ん中ではなく、面積の分布の釣り合う位置だと考えてください。</p>
+      <h3>Q2. 図心と重心はどう違いますか？</h3>
+      <p>図心は<strong>面積だけで決まる幾何学的な位置</strong>、重心は<strong>質量の分布で決まる位置</strong>です。厚さと材質が全体で一様な板であれば、質量は面積に比例するので両者は一致します。一致しないのは、同じ断面でも材質が違う部分がある場合です。たとえば鉄筋コンクリートは鉄筋とコンクリートで密度もヤング係数も違うため、単純な面積だけで求めた図心と実際の挙動の中心はずれます。構造計算で「図心」と呼ぶときは面積だけで決まる幾何学的な点を指します。</p>
+      <h3>Q3. 断面一次モーメントとは何ですか？</h3>
+      <p>ある基準軸から図心までの距離 y に、面積 A を掛けた値 <strong>S＝A·y</strong> のことです。単位は長さの3乗（cm³やmm³）になります。面積に「てこの腕の長さ」を掛けたものなので、基準軸まわりに図形が与えるモーメントの大きさを表します。図心の位置は、この断面一次モーメントの合計を全面積で割った <strong>y<sub>0</sub>＝Σ(A·y)／ΣA</strong> で求まります。断面一次モーメントは図心を出すためだけでなく、せん断応力度の式 τ＝QS／(Ib) にも現れます。</p>
+      <h3>Q4. 図心の計算が合っているかを確かめる方法はありますか？</h3>
+      <p><strong>図心を通る軸まわりの断面一次モーメントを計算すると、必ずゼロになります。</strong> これを使って検算できます。求めた図心位置 y<sub>0</sub> に対して ΣA(y − y<sub>0</sub>) を計算し、ゼロになれば正解です。T形断面の計算例では、16×(4−6.778)＋20×(9−6.778)＝−44.44＋44.44＝0 となります。ゼロにならなければ、どこかで面積か距離を間違えています。暗算でも確認できる手軽な検算方法です。</p>
+      <h3>Q5. 図心と中立軸は同じものですか？</h3>
+      <p>条件つきで一致します。<strong>材質が全体で一様（均質）で、弾性範囲にあり、軸力が作用していない</strong>曲げだけの状態であれば、中立軸は図心を通ります。一致しないのは、軸力が加わる場合（中立軸が圧縮側または引張側にずれる）、鉄筋コンクリートのようにひび割れ後は引張側のコンクリートが効かなくなる場合、材料が降伏して塑性域に入る場合です。「中立軸＝図心」は無条件に成り立つ関係ではないので注意してください。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li><strong>図心は「図形の中心」ではなく「面積の釣り合う位置」。</strong> 対称でない断面では中央から外れる。</li>
+        <li>厚さ・密度が一様な板なら、<strong>図心の真下を支えると釣り合う</strong>。これが物理的な意味。</li>
+        <li><strong>図心は面積、重心は質量</strong>で決まる。一様な板なら一致し、材質が混在すると一致しない。</li>
+        <li>断面一次モーメント <strong>S＝A·y</strong>（単位 cm³）を使い、<strong>y<sub>0</sub>＝Σ(A·y)／ΣA</strong> で図心が求まる。</li>
+        <li><strong>図心まわりの断面一次モーメントはゼロ。</strong> ΣA(y−y<sub>0</sub>)＝0 で検算できる。</li>
+        <li>T形断面の例では y<sub>0</sub>＝6.78cm。せい10cmの<strong>中央5cmより1.8cmも上</strong>にある。</li>
+        <li>断面一次モーメントは<strong>せん断応力度 τ＝QS／(Ib)</strong> にも登場する。</li>
+        <li><strong>「中立軸＝図心」は条件つき。</strong> 軸力・RC造のひび割れ・塑性化・合成梁では一致しない。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <p>重さから求める版は「<a href="juushin-moment.html">モーメントのつりあいから重心を求める計算方法</a>」、図心を基準に計算する断面性能は「<a href="danmen-niji-moment.html">断面二次モーメントとは？</a>」「<a href="danmen-keisu.html">断面係数とは？</a>」、応力の種類は「<a href="ouryoku.html">応力とは？軸力・せん断力・曲げモーメントの違い</a>」をどうぞ。<a href="../tools/section-calculator.html">断面性能 計算ツール</a>では、b×h を入れるだけで A・I・Z・i を自動計算できます。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>断面性能の記事</h4>
+        <ul>
+          <li><a href="danmen-niji-moment.html">断面二次モーメントとは？</a></li>
+          <li><a href="danmen-keisu.html">断面係数とは？曲げ応力度の計算</a></li>
+          <li><a href="juushin-moment.html">モーメントのつりあいから重心を求める</a></li>
+          <li><a href="ouryoku.html">応力とは？軸力・せん断力・曲げ</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
