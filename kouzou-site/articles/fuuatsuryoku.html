@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>風圧力とは？速度圧・風力係数と風荷重の違いを解説【無料Excel】｜構造設計ナビ</title>
+<meta name="description" content="風圧力は速度圧q×風力係数Cfで求める単位面積あたりの圧力、風荷重はそれに受圧面積を掛けた力です。この記事では速度圧q＝0.6·E·V0²のEが何なのか、E＝Er²·Gfの中身（Zb・ZG・α・ガスト影響係数）を分解し、基準風速が1.13倍になると速度圧が1.28倍になる理由、風上の正圧と風下の負圧、構造骨組用と外装材用の違いまで図解します。H＝13.4m・粗度区分Ⅲ・V0＝34m/sの計算例つき。各階の風荷重を自動計算する無料Excelも配布しています。">
+<meta property="og:title" content="風圧力とは？速度圧・風力係数と風荷重の違いを解説【無料Excel】｜構造設計ナビ">
+<meta property="og:description" content="風圧力＝速度圧×風力係数、風荷重＝風圧力×受圧面積。E＝Er²·Gfの中身を分解し、計算例つきで解説。各階の風荷重を自動計算する無料Excelつき。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/fuuatsuryoku.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-fuuatsuryoku.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-fuuatsuryoku.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/fuuatsuryoku.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "風圧力とは？速度圧・風力係数と風荷重の違いをわかりやすく解説",
+   "description": "風圧力＝速度圧×風力係数、風荷重＝風圧力×受圧面積。E＝Er²·Gfの中身を分解し、計算例つきで解説。各階の風荷重を自動計算する無料Excelつき。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/fuuatsuryoku.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/fuuatsuryoku.html",
+   "datePublished": "2026-12-13",
+   "dateModified": "2026-12-13",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-fuuatsuryoku.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造計算の実務",
+     "item": "https://www.kouzou-navi.com/articles.html#jitsumu"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "風圧力とは？速度圧・風力係数と風荷重の違いをわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/fuuatsuryoku.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "風圧力と風荷重の違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "単位が違います。風圧力wは速度圧q×風力係数Cfで求める単位面積あたりの圧力で、単位はN/m²です。これに受圧面積（見付面積）を掛けたものが風荷重で、単位はkNやNになります。つまり風圧力は「1m²あたりどれだけの力で押されるか」、風荷重は「建物全体に何kNの力が働くか」です。構造計算では各階の床位置に風荷重を作用させて応力を求めます。"}},
+ {"@type": "Question", "name": "速度圧の式 q＝0.6·E·V0² の E とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "Eは速度圧の高さ方向の分布係数で、E＝Er²×Gfで求めます。Erは平均風速の高さ方向の分布係数、Gfはガスト影響係数です。EそのものがGfだと誤解されがちですが、Gfは2つある要素のうちの1つにすぎません。Erは建物高さHが大きいほど大きくなり、Gfは逆にHが大きいほど小さくなりますが、Erが2乗で効くためEは全体として高い建物ほど大きくなります。"}},
+ {"@type": "Question", "name": "ガスト影響係数Gfは建物が高いほど大きくなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "逆です。小さくなります。地表面粗度区分Ⅲなら、H≦10mで2.5、H≧40mで2.1です。Gfは突風（ガスト）による変動の影響を表す係数で、低い建物ほど地表付近の乱れを受けやすいため大きくなります。ただしE＝Er²·GfのErがHとともに増えるため、E全体は高い建物ほど大きくなります。粗度区分Ⅲの例ではH＝10mでE＝1.58、H＝40mでE＝2.30です。"}},
+ {"@type": "Question", "name": "風力係数の外圧係数と内圧係数はなぜ引き算するのですか？", "acceptedAnswer": {"@type": "Answer", "text": "壁は外側と内側の両方から圧力を受けており、実際に壁が受けるのはその差だからです。Cf＝Cpe−Cpiの形になります。風上の壁を外から押す力があっても、室内側からも同じだけ押されていれば壁に作用する正味の力は小さくなります。なお建物全体に働く水平力を求める場合は、風上側と風下側で内圧が打ち消し合うため、内圧係数は結果に影響しません。"}},
+ {"@type": "Question", "name": "風荷重と地震力はどちらで設計しますか？", "acceptedAnswer": {"@type": "Answer", "text": "両方を計算して大きいほうで設計します。一般に、重量の大きいRC造の中低層では地震力が、軽量な鉄骨造や見付面積の大きい建物、高層建物では風荷重が支配しやすくなります。方向によっても変わり、桁行方向は風、張間方向は地震ということも珍しくありません。どちらが効いているかを階ごと・方向ごとに比較しておくと、断面を決めるときの判断が早くなります。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#jitsumu">構造計算の実務</a> › 風圧力と風荷重</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造計算の実務</span>
+        <span>公開日：2026年12月13日</span>
+      </div>
+      <h1>風圧力とは？速度圧・風力係数と風荷重の違いをわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-fuuatsuryoku.jpg" alt="風圧力とは？速度圧・風力係数と風荷重の違いをわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>風圧力</strong>（ふうあつりょく）とは、暴風——いわゆる台風——による圧力のことです。建築基準法施行令87条で定義され、<strong>速度圧 q に風力係数 C<sub>f</sub> を掛けて求めます</strong>。</p>
+      <p>ただし式を知っているだけでは計算できません。<strong>q＝0.6·E·V<sub>0</sub>² の「E」が何なのか</strong>、<strong>風力係数はなぜ引き算なのか</strong>——ここでつまずく人がとても多いところです。この記事では、速度圧と風力係数を中身まで分解し、風圧力と風荷重の違い、各階の風荷重の出し方までを計算例つきで解説します。記事末では<strong>各階の風荷重を自動計算するExcel</strong>を無料配布しています。</p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li><strong>風圧力 w＝q×C<sub>f</sub>（N/m²）、風荷重＝w×受圧面積（kN）。</strong> 単位が違う別物。</li>
+          <li>速度圧は <strong>V<sub>0</sub> の2乗</strong>に比例。基準風速が1.13倍になると速度圧は<strong>1.28倍</strong>。</li>
+          <li><strong>E はガスト影響係数ではない。</strong> E＝E<sub>r</sub>²×G<sub>f</sub> で、G<sub>f</sub> はそのうちの1つ。</li>
+          <li><strong>G<sub>f</sub> は建物が高いほど小さくなる</strong>（粗度Ⅲで2.5→2.1）。それでも E は大きくなる。</li>
+          <li>風は押すだけでなく<strong>引っぱる（負圧）</strong>。屋根・庇の吹上げは見落としやすい。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#zentai">全体像｜速度圧 → 風圧力 → 風荷重</a></li>
+          <li><a href="#chigai">風圧力と風荷重はどう違うのか</a></li>
+          <li><a href="#seiatsu">風は押すだけではない｜正圧と負圧</a></li>
+          <li><a href="#sokudoatsu">速度圧 q＝0.6·E·V<sub>0</sub>²</a></li>
+          <li><a href="#e">E の中身｜E<sub>r</sub> とガスト影響係数 G<sub>f</sub></a></li>
+          <li><a href="#cf">風力係数 C<sub>f</sub>＝C<sub>pe</sub>−C<sub>pi</sub></a></li>
+          <li><a href="#kakukai">各階の風荷重の求め方</a></li>
+          <li><a href="#rei">計算例｜H＝13.4m・粗度区分Ⅲ・V<sub>0</sub>＝34m/s</a></li>
+          <li><a href="#jishin">風と地震、どちらで決まるか</a></li>
+          <li><a href="#excel">風荷重計算Excelの無料ダウンロード</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="zentai">全体像｜速度圧 → 風圧力 → 風荷重</h2>
+      <p>細かい係数に入る前に、<strong>3段構えの流れ</strong>をつかんでおきます。これが頭に入っていれば、どの係数が何のためにあるのか迷いません。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/fuuatsu-flow.webp" alt="速度圧q＝0.6×E×V0²から風圧力w＝q×風力係数Cf、さらに風荷重＝w×受圧面積へと進む流れの図" width="2000" height="667" loading="lazy">
+        <figcaption>①風の強さ（速度圧）→ ②建物の形で補正（風圧力）→ ③面積を掛けて力にする（風荷重）。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>段階</th><th>式</th><th>意味</th><th>単位</th></tr>
+        <tr><td>① 速度圧 q</td><td>0.6 × E × V<sub>0</sub>²</td><td>その土地・その高さで<strong>風がどれだけ強いか</strong></td><td>N/m²</td></tr>
+        <tr><td>② 風圧力 w</td><td>q × C<sub>f</sub></td><td>建物の<strong>形で補正</strong>した、面に働く圧力</td><td>N/m²</td></tr>
+        <tr><td>③ 風荷重</td><td>w × 受圧面積</td><td>建物に実際に働く<strong>力</strong></td><td>kN、N</td></tr>
+      </table>
+      <p>用語を一覧にすると次のとおりです。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/fuuatsu-yougo.webp" alt="風圧力・速度圧・風力係数・風荷重の定義と単位をまとめた一覧表" width="2000" height="911" loading="lazy">
+        <figcaption>風圧力の計算に関わる用語と単位の整理。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+
+      <h2 id="chigai">風圧力と風荷重はどう違うのか</h2>
+      <p>この2つは現場でも混同されがちですが、<strong>単位を見れば一発で区別できます</strong>。</p>
+      <table class="data">
+        <tr><th></th><th>風圧力</th><th>風荷重</th></tr>
+        <tr><td>式</td><td>w ＝ q × C<sub>f</sub></td><td>w × 受圧面積（見付面積）</td></tr>
+        <tr><td>意味</td><td>暴風による<strong>圧力</strong></td><td>建物に作用する<strong>荷重</strong></td></tr>
+        <tr><td>単位</td><td><strong>N/m²</strong></td><td><strong>kN、N</strong></td></tr>
+        <tr><td>たとえると</td><td>1m²あたり何Nで押されるか</td><td>建物全体で何kNの力になるか</td></tr>
+      </table>
+      <p>同じ風が吹いていても、<strong>建物が大きければ受ける力は大きくなります</strong>。だから圧力（N/m²）に面積（m²）を掛けて、力（N）に変換する必要があるわけです。</p>
+
+      <h2 id="seiatsu">風は押すだけではない｜正圧と負圧</h2>
+      <p>風荷重でいちばん誤解されやすいのが、<strong>風は「押す」だけではない</strong>という点です。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/fuuatsu-seiatsu.webp" alt="風上は正圧で押され、風下と屋根は負圧で引っぱられることを示す断面図" width="1920" height="819" loading="lazy">
+        <figcaption>風上の壁は<strong>押される（正圧）</strong>、風下の壁と屋根は<strong>引っぱられる（負圧）</strong>。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>建物の後ろ側では風が剥離して渦ができ、圧力が下がります。その結果、<strong>風下の壁は外へ引っぱられます</strong>。屋根も同じで、飛行機の翼と同じ原理で<strong>上向きに吸い上げられます</strong>。</p>
+      <div class="note-box">
+        <span class="label">台風で屋根が飛ぶ理由</span>
+        <p>台風で屋根材やカーポートが飛ばされるのは、押されたからではなく<strong>吸い上げられたから</strong>です。屋根・庇・バルコニーの手すりなど、<strong>吹上げ（負圧）で決まる部位</strong>は意外に多く、「下向きの荷重しか考えていなかった」が事故につながります。配布Excelでも庇の吹上げを計算対象に入れています。</p>
+      </div>
+
+      <h2 id="sokudoatsu">速度圧 q＝0.6·E·V<sub>0</sub>²</h2>
+      <p>速度圧は、<strong>その土地・その高さで風がどれだけ強いか</strong>を表す値です。</p>
+      <div class="formula">
+        q ＝ 0.6 × E × V<sub>0</sub>²
+        <span class="note">q：速度圧（N/m²）／E：速度圧の高さ方向の分布係数／V<sub>0</sub>：基準風速（m/s）</span>
+      </div>
+      <p><strong>V<sub>0</sub>（基準風速）</strong>は地方ごとに定められた風速で、全国で<strong>30〜46m/s</strong>の範囲です。平12建告第1454号で市町村ごとに決まっています。</p>
+      <p>ここで注目すべきは、<strong>V<sub>0</sub> が2乗で効く</strong>ことです。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/fuuatsu-v0.webp" alt="基準風速30m/sと34m/sで速度圧が540N/m²と694N/m²になり約1.28倍になることを示すグラフ" width="2000" height="844" loading="lazy">
+        <figcaption>E＝1.0 としたときの比較。基準風速が1.13倍になると、速度圧は<strong>1.28倍</strong>になる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>基準風速 V<sub>0</sub></th><th>速度圧 q（E＝1.0）</th><th>V<sub>0</sub>＝30 を1.00として</th></tr>
+        <tr><td>30 m/s</td><td>0.6×1.0×30² ＝ 540 N/m²</td><td>1.00</td></tr>
+        <tr><td>34 m/s</td><td>0.6×1.0×34² ≒ 694 N/m²</td><td><strong>1.28</strong></td></tr>
+      </table>
+      <p>風速が<strong>13%しか上がっていないのに、圧力は28%増える</strong>。これが2乗の効き方です。隣の市と基準風速が違うだけで設計が変わることがあるのは、このためです。</p>
+
+      <h2 id="e">E の中身｜E<sub>r</sub> とガスト影響係数 G<sub>f</sub></h2>
+      <p>ここが最大の山場です。<strong>E をガスト影響係数そのものだと説明している資料を見かけますが、それは正確ではありません。</strong></p>
+      <div class="formula">
+        E ＝ E<sub>r</sub>² × G<sub>f</sub>
+        <span class="note">E<sub>r</sub>：平均風速の高さ方向の分布係数／G<sub>f</sub>：ガスト影響係数</span>
+      </div>
+      <p><strong>E は2つの係数の組み合わせ</strong>であり、G<sub>f</sub> はそのうちの1つにすぎません。</p>
+
+      <h3>E<sub>r</sub>｜高いところほど風は強い</h3>
+      <p>地表付近は建物や樹木に邪魔されて風が弱く、上空ほど強くなります。それを表すのが E<sub>r</sub> です。</p>
+      <div class="formula">
+        H &gt; Z<sub>b</sub> のとき　E<sub>r</sub> ＝ 1.7 × ( H ／ Z<sub>G</sub> )<sup>α</sup><br>
+        H ≦ Z<sub>b</sub> のとき　E<sub>r</sub> ＝ 1.7 × ( Z<sub>b</sub> ／ Z<sub>G</sub> )<sup>α</sup>
+        <span class="note">H：建築物の高さと軒の高さの<strong>平均</strong>（m）</span>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/fuuatsu-sodo.webp" alt="地表面粗度区分Ⅰ〜ⅣごとのZb・ZG・αの値を示した表" width="2000" height="778" loading="lazy">
+        <figcaption>地表面粗度区分ごとの Z<sub>b</sub>・Z<sub>G</sub>・α。平12建告第1454号による。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>Z<sub>b</sub> と Z<sub>G</sub> は「気にしなくていい数字」ではありません。それぞれ意味があります。</p>
+      <table class="data">
+        <tr><th>記号</th><th>意味</th><th>粗度区分Ⅲの値</th></tr>
+        <tr><td>Z<sub>b</sub></td><td><strong>これより低い範囲は風速が一定</strong>とみなす高さ。地表付近は乱れが大きく、高さで整理できないため</td><td>5 m</td></tr>
+        <tr><td>Z<sub>G</sub></td><td><strong>地表面の影響を受けなくなる高さ</strong>（境界層の上端）。ここまでが「地面に引きずられる範囲」</td><td>450 m</td></tr>
+        <tr><td>α</td><td>高さ方向に風速がどれだけ急に増えるかを表す<strong>べき指数</strong>。地表が粗いほど大きい</td><td>0.2</td></tr>
+      </table>
+      <p>粗度区分は、<strong>区分Ⅰが海岸・平坦地、区分Ⅳが都心部</strong>のイメージです。周りに何もない平坦地ほど風が素直に強く吹き込むため、同じ高さでも E<sub>r</sub> は大きくなります。</p>
+
+      <h3>G<sub>f</sub>｜突風のばらつきを見込む係数</h3>
+      <p>実際の風は一定ではなく、瞬間的に強く吹きます（ガスト＝突風）。その変動を見込むのが G<sub>f</sub> です。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/fuuatsu-gf.webp" alt="地表面粗度区分と建物高さHに応じたガスト影響係数Gfの値を示した表" width="2000" height="833" loading="lazy">
+        <figcaption>表の「10以下／10超え40未満／40以上」は、いずれも<strong>建物高さ H</strong> の区分。中間は直線補間する。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="note-box">
+        <span class="label">間違えやすい点｜G<sub>f</sub> は高いほど「小さく」なる</span>
+        <p>表をよく見てください。粗度区分Ⅲなら <strong>H≦10m で 2.5、H≧40m で 2.1</strong>。<strong>建物が高いほど G<sub>f</sub> は小さくなります。</strong> 低い建物ほど地表付近の乱れをまともに受けるからです。</p>
+        <p style="margin-top:8px;">「高いほど G<sub>f</sub> が大きくなる」と覚えている方がいますが、逆です。ただし<strong>E 全体は高い建物ほど大きくなります</strong>。E<sub>r</sub> が2乗で効くので、G<sub>f</sub> の減少を上回るためです。</p>
+      </div>
+      <table class="data">
+        <tr><th>建物高さ H</th><th>E<sub>r</sub></th><th>G<sub>f</sub></th><th>E ＝ E<sub>r</sub>²×G<sub>f</sub></th></tr>
+        <tr><td>10 m</td><td>0.794</td><td>2.50</td><td>1.58</td></tr>
+        <tr><td>20 m</td><td>0.912</td><td>2.37</td><td>1.97</td></tr>
+        <tr><td>40 m</td><td>1.048</td><td>2.10</td><td><strong>2.30</strong></td></tr>
+        <tr><td colspan="4">地表面粗度区分Ⅲの場合。<strong>G<sub>f</sub> は下がるのに E は約1.5倍</strong>になる。</td></tr>
+      </table>
+
+      <h2 id="cf">風力係数 C<sub>f</sub>＝C<sub>pe</sub>−C<sub>pi</sub></h2>
+      <p>風力係数は、一言でいえば<strong>「建物の形による補正係数」</strong>です。同じ風でも、陸屋根か切妻か、壁か屋根かで受け方が変わります。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/fuuatsu-cf.webp" alt="風力係数Cfが外圧係数Cpeから内圧係数Cpiを引いた値であることを示す図" width="2000" height="714" loading="lazy">
+        <figcaption>建物の<strong>外から押す／引く係数</strong>（外圧係数）から、<strong>建物の中の係数</strong>（内圧係数）を引いた値が風力係数。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>なぜ引き算なのか。<strong>壁は外側と内側の両方から圧力を受けている</strong>からです。外から押されていても、室内側からも同じだけ押し返されていれば、壁板に作用する正味の力は小さくなります。だから<strong>差</strong>を取ります。</p>
+      <div class="note-box">
+        <span class="label">建物全体の水平力では、内圧は消える</span>
+        <p>ここは実務で効くポイントです。建物全体に働く水平力を求めるときは、<strong>風上側と風下側で内圧が同じ向き・同じ大きさに働くため、差し引きでちょうど打ち消し合います</strong>。</p>
+        <p style="margin-top:8px;">C<sub>f</sub> ＝ (C<sub>pe,風上</sub> − C<sub>pi</sub>) − (C<sub>pe,風下</sub> − C<sub>pi</sub>) ＝ C<sub>pe,風上</sub> − C<sub>pe,風下</sub></p>
+        <p style="margin-top:8px;">壁面1枚ごとの設計では内圧係数が効きますが、<strong>架構に入れる水平力には効きません</strong>。両者を混同しないようにしてください。</p>
+      </div>
+      <div class="note-box">
+        <span class="label">構造骨組用と外装材用は別物</span>
+        <p>風力係数には<strong>構造骨組用</strong>と<strong>外装材用</strong>の2種類があります。外装材用は<strong>ピーク風力係数</strong>といい、局部的な瞬間の強い風を対象にするため、構造骨組用より大きい値になります。屋根の隅角部や外壁の出隅では特に大きくなります。</p>
+        <p style="margin-top:8px;">柱梁の設計には構造骨組用、サッシやALC板・笠木の留付けには外装材用。<strong>構造骨組用の値で外装材を設計すると危険側</strong>です。</p>
+      </div>
+
+      <h2 id="kakukai">各階の風荷重の求め方</h2>
+      <p>風圧力は単位面積あたりの圧力なので、これを<strong>各階の床位置に集まる力</strong>に置き換えます。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/fuuatsu-jyuatsu.webp" alt="壁面に分布する風圧力を、各階の床位置に集まる風荷重に置き換える考え方の図" width="1774" height="887" loading="lazy">
+        <figcaption>各階の床は、<strong>上下階の階高の半分ずつ</strong>を受け持つ。最上階と1階は片側しかないので半分になる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>受圧面積は「<strong>建物の幅 × 上下階の階高の半分の合計</strong>」です。ただし最上階と1階は上または下に階がないので、一般階のおよそ半分になります。</p>
+      <p>2階建て（各階の高さ h<sub>1</sub>、h<sub>2</sub>）なら次のようになります。</p>
+      <div class="formula">
+        Q<sub>wR</sub> ＝ w × B × h<sub>2</sub>／2　　Q<sub>w2</sub> ＝ w × B × (h<sub>1</sub>＋h<sub>2</sub>)／2　　Q<sub>w1</sub> ＝ w × B × h<sub>1</sub>／2
+        <span class="note">w：風圧力（kN/m²）／B：建物の幅（m）</span>
+      </div>
+      <p>風圧力 w＝1.0kN/m²、幅 B＝10m、各階の高さを 3.0m として計算してみます。</p>
+      <table class="data">
+        <tr><th>階</th><th>受圧面積</th><th>風荷重</th></tr>
+        <tr><td>R階</td><td>10 × 3.0／2 ＝ 15 m²</td><td>1.0 × 15 ＝ <strong>15 kN</strong></td></tr>
+        <tr><td>2階</td><td>10 × (3.0＋3.0)／2 ＝ 30 m²</td><td>1.0 × 30 ＝ <strong>30 kN</strong></td></tr>
+        <tr><td>1階</td><td>10 × 3.0／2 ＝ 15 m²</td><td>1.0 × 15 ＝ <strong>15 kN</strong></td></tr>
+      </table>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/fuuatsu-kakukai.webp" alt="2階建ての建物に作用する各階の風荷重。R階15kN、2階30kN、1階15kN" width="1774" height="887" loading="lazy">
+        <figcaption>中間の階は上下から半分ずつ受けるので、<strong>最上階・1階の2倍</strong>になる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>なお1階（地盤面位置）の風荷重は、そのまま基礎へ流れるため<strong>上部架構の水平力としては扱わない</strong>のが一般的です。計算書の様式に合わせて確認してください。</p>
+
+      <h2 id="rei">計算例｜H＝13.4m・粗度区分Ⅲ・V<sub>0</sub>＝34m/s</h2>
+      <p>配布Excelに入っている例で、最初から最後まで通して計算します。条件は次のとおりです。</p>
+      <table class="data">
+        <tr><th>項目</th><th>値</th></tr>
+        <tr><td>最高高さ H<sub>1</sub>／軒高 H<sub>2</sub></td><td>13.6 m ／ 13.2 m</td></tr>
+        <tr><td>地表面粗度区分</td><td>Ⅲ（Z<sub>b</sub>＝5、Z<sub>G</sub>＝450、α＝0.2）</td></tr>
+        <tr><td>基準風速 V<sub>0</sub></td><td>34 m/s</td></tr>
+        <tr><td>各階の高さ Z</td><td>2F＝13.4 m、1F＝7.45 m</td></tr>
+        <tr><td>内圧係数 C<sub>pi</sub></td><td>0 と −0.2 の2ケース（不利なほうを採用）</td></tr>
+      </table>
+
+      <h3>手順1｜速度圧 q</h3>
+      <table class="data">
+        <tr><th>項目</th><th>計算</th><th>値</th></tr>
+        <tr><td>H（高さと軒高の平均）</td><td>(13.6＋13.2)／2</td><td>13.4 m</td></tr>
+        <tr><td>E<sub>r</sub></td><td>1.7 × (13.4／450)<sup>0.2</sup></td><td>0.842</td></tr>
+        <tr><td>G<sub>f</sub>（10&lt;H&lt;40 なので補間）</td><td>2.5＋(2.5−2.1)／(10−40)×(13.4−10)</td><td>2.455</td></tr>
+        <tr><td>E</td><td>0.842² × 2.455</td><td>1.741</td></tr>
+        <tr><td><strong>q</strong></td><td>0.6 × 1.741 × 34²</td><td><strong>1,207 → 1,210 N/m²</strong></td></tr>
+      </table>
+      <p>最後は設計用に10N/m²単位で切り上げています。</p>
+
+      <h3>手順2｜風力係数と風圧力</h3>
+      <p>風上側の外圧係数は C<sub>pe</sub>＝0.8k<sub>z</sub> で、<strong>k<sub>z</sub> は高さによって変わります</strong>（k<sub>z</sub>＝(Z／H)<sup>2α</sup>、Z≦Z<sub>b</sub> なら Z<sub>b</sub> を使う）。風下側は高さによらず C<sub>pe</sub>＝−0.4 です。</p>
+      <table class="data">
+        <tr><th>階</th><th>Z</th><th>k<sub>z</sub></th><th>C<sub>pe</sub>＝0.8k<sub>z</sub></th><th>C<sub>f</sub>（C<sub>pi</sub>＝−0.2 で最大）</th><th>風圧力 w</th></tr>
+        <tr><td>2F</td><td>13.40 m</td><td>1.00</td><td>0.800</td><td>0.800−(−0.2) ＝ <strong>1.000</strong></td><td>1,210 × 1.000 ＝ <strong>1,210 N/m²</strong></td></tr>
+        <tr><td>1F</td><td>7.45 m</td><td>0.79</td><td>0.632</td><td>0.632−(−0.2) ＝ <strong>0.832</strong></td><td>1,210 × 0.832 ≒ <strong>1,007 N/m²</strong></td></tr>
+      </table>
+      <p><strong>同じ建物でも、下の階ほど風圧力が小さくなる</strong>のがわかります。k<sub>z</sub> が 1.00 → 0.79 と下がるためです。</p>
+
+      <h3>手順3｜建物全体に働く水平力</h3>
+      <p>架構に入れる水平力は、先ほどのとおり<strong>内圧が消える</strong>ので、風上と風下の外圧係数の差で計算します。</p>
+      <table class="data">
+        <tr><th>階</th><th>C<sub>f</sub>＝C<sub>pe,風上</sub>−C<sub>pe,風下</sub></th><th>風圧力 w</th></tr>
+        <tr><td>2F</td><td>0.800 − (−0.4) ＝ <strong>1.200</strong></td><td>1,210 × 1.200 ＝ <strong>1,452 N/m²</strong></td></tr>
+        <tr><td>1F</td><td>0.632 − (−0.4) ＝ <strong>1.032</strong></td><td>1,210 × 1.032 ≒ <strong>1,249 N/m²</strong></td></tr>
+      </table>
+      <p>壁1枚の設計に使う1,210N/m²に対し、<strong>架構用は1,452N/m²</strong>。風下側の引っぱりを足すぶん、2割ほど大きくなります。<strong>ここを取り違えると架構が過小評価になります。</strong></p>
+
+      <h2 id="jishin">風と地震、どちらで決まるか</h2>
+      <p>水平力には<a href="jishin-santei.html">地震力</a>もあります。設計では<strong>両方を計算して、大きいほうで設計</strong>します。</p>
+      <table class="data">
+        <tr><th>風が支配しやすい</th><th>地震が支配しやすい</th></tr>
+        <tr><td>軽量な鉄骨造・木造</td><td>重量の大きいRC造・SRC造</td></tr>
+        <tr><td>見付面積が大きい（高く・広い）</td><td>見付面積が小さい</td></tr>
+        <tr><td>高層建物、基準風速の大きい地域</td><td>中低層、地震地域係数の大きい地域</td></tr>
+      </table>
+      <p>方向によっても入れ替わります。<strong>桁行方向は風、張間方向は地震</strong>——こういう結果は珍しくありません。配布Excelには<strong>階ごと・方向ごとに風荷重 Q<sub>w</sub> と地震力 Q<sub>E</sub> を並べて、どちらで決まるかを自動判定する表</strong>を入れてあります。</p>
+
+      <h2 id="excel">風荷重計算Excelの無料ダウンロード</h2>
+      <div class="cta-box">
+        <span class="cta-label">無料ダウンロード</span>
+        <h3>風荷重の計算 Excel（建築基準法準拠）</h3>
+        <p>この記事の計算をそのまま実装したExcelです。<strong>最高高さ・軒高・地表面粗度区分・基準風速・各階の高さ</strong>を入力すると、H から E<sub>r</sub>・G<sub>f</sub>・E・速度圧 q を求め、<strong>各階の風圧力と設計用風荷重</strong>までを自動で計算します。</p>
+        <ul>
+          <li><strong>1枚目が計算結果表</strong>——速度圧、壁面（風上側）、建物全体、庇（吹上げ）の風圧力が階別に並びます。</li>
+          <li><strong>G<sub>f</sub> は自動で直線補間</strong>——10&lt;H&lt;40 の範囲を表から補間するので、手計算の補間ミスが出ません。</li>
+          <li><strong>k<sub>z</sub> も階ごとに自動計算</strong>——Z≦Z<sub>b</sub> の判定も式に入っています。</li>
+          <li><strong>内圧係数は2ケース同時に</strong>——C<sub>pi</sub>＝0 と −0.2 の両方を計算し、<strong>不利なほうを自動で採用</strong>します。</li>
+          <li><strong>庇の吹上げも検討</strong>——積雪時（DL＋SL）と吹上げ時（ω＋DL）を比較し、<strong>どちらで設計すべきかを文章で判定</strong>します。</li>
+          <li><strong>2枚目は参考シート</strong>——風荷重と地震力を階ごと・方向ごとに比較する表と、屋根面の風荷重（閉鎖型・開放型）が入っています。不要ならシートごと削除できます。</li>
+        </ul>
+        <div class="cta-actions">
+          <a class="cta-btn" href="../assets/fuukajuu.xlsx" download>📥 風荷重計算Excelをダウンロード（無料）</a>
+        </div>
+        <p class="cta-note">※ Microsoft Excel（.xlsx）。入力されている数値は記載例です。基準風速 V<sub>0</sub> は平12建告第1454号で市町村ごとに定められています。計算結果は設計者ご自身の責任でご確認のうえご使用ください。</p>
+        <p class="cta-note">📂 <a href="../downloads.html">その他の無料Excel一覧はこちら ›</a></p>
+      </div>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 風圧力と風荷重の違いは何ですか？</h3>
+      <p><strong>単位が違います。</strong> 風圧力 w は速度圧 q × 風力係数 C<sub>f</sub> で求める<strong>単位面積あたりの圧力</strong>で、単位は N/m² です。これに受圧面積（見付面積）を掛けたものが<strong>風荷重</strong>で、単位は kN や N になります。つまり風圧力は「1m²あたりどれだけの力で押されるか」、風荷重は「建物全体に何kNの力が働くか」です。構造計算では各階の床位置に風荷重を作用させて応力を求めます。</p>
+      <h3>Q2. 速度圧の式 q＝0.6·E·V<sub>0</sub>² の E とは何ですか？</h3>
+      <p>E は<strong>速度圧の高さ方向の分布係数</strong>で、<strong>E＝E<sub>r</sub>²×G<sub>f</sub></strong> で求めます。E<sub>r</sub> は平均風速の高さ方向の分布係数、G<sub>f</sub> はガスト影響係数です。<strong>E そのものが G<sub>f</sub> だと誤解されがち</strong>ですが、G<sub>f</sub> は2つある要素のうちの1つにすぎません。E<sub>r</sub> は建物高さ H が大きいほど大きくなり、G<sub>f</sub> は逆に H が大きいほど小さくなりますが、E<sub>r</sub> が2乗で効くため E は全体として高い建物ほど大きくなります。</p>
+      <h3>Q3. ガスト影響係数 G<sub>f</sub> は建物が高いほど大きくなりますか？</h3>
+      <p><strong>逆です。小さくなります。</strong> 地表面粗度区分Ⅲなら、H≦10m で 2.5、H≧40m で 2.1 です。G<sub>f</sub> は突風（ガスト）による変動の影響を表す係数で、低い建物ほど地表付近の乱れを受けやすいため大きくなります。ただし E＝E<sub>r</sub>²·G<sub>f</sub> の E<sub>r</sub> が H とともに増えるため、<strong>E 全体は高い建物ほど大きくなります</strong>。粗度区分Ⅲの例では H＝10m で E＝1.58、H＝40m で E＝2.30 です。</p>
+      <h3>Q4. 風力係数の外圧係数と内圧係数はなぜ引き算するのですか？</h3>
+      <p>壁は外側と内側の両方から圧力を受けており、<strong>実際に壁が受けるのはその差</strong>だからです。C<sub>f</sub>＝C<sub>pe</sub>−C<sub>pi</sub> の形になります。風上の壁を外から押す力があっても、室内側からも同じだけ押されていれば壁に作用する正味の力は小さくなります。なお<strong>建物全体に働く水平力を求める場合は、風上側と風下側で内圧が打ち消し合う</strong>ため、内圧係数は結果に影響しません。</p>
+      <h3>Q5. 風荷重と地震力はどちらで設計しますか？</h3>
+      <p><strong>両方を計算して大きいほうで設計します。</strong> 一般に、重量の大きいRC造の中低層では地震力が、軽量な鉄骨造や見付面積の大きい建物、高層建物では風荷重が支配しやすくなります。方向によっても変わり、<strong>桁行方向は風、張間方向は地震</strong>ということも珍しくありません。どちらが効いているかを階ごと・方向ごとに比較しておくと、断面を決めるときの判断が早くなります。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li><strong>風圧力 w＝q×C<sub>f</sub>（N/m²）</strong>、<strong>風荷重＝w×受圧面積（kN）</strong>。単位が違う別物。</li>
+        <li>速度圧 <strong>q＝0.6·E·V<sub>0</sub>²</strong>。V<sub>0</sub> は2乗で効くので、1.13倍の風速が1.28倍の圧力になる。</li>
+        <li><strong>E はガスト影響係数ではない。</strong> E＝E<sub>r</sub>²×G<sub>f</sub> の組み合わせ。</li>
+        <li>Z<sub>b</sub> は「風速を一定とみなす高さ」、Z<sub>G</sub> は「地表の影響が消える高さ」。意味のある数字。</li>
+        <li><strong>G<sub>f</sub> は高い建物ほど小さくなる</strong>（粗度Ⅲで2.5→2.1）。それでも E<sub>r</sub>² が勝って E は増える。</li>
+        <li>風力係数 <strong>C<sub>f</sub>＝C<sub>pe</sub>−C<sub>pi</sub></strong>。<strong>建物全体の水平力では内圧が打ち消し合う。</strong></li>
+        <li><strong>構造骨組用と外装材用は別</strong>。外装材用（ピーク風力係数）のほうが大きい。</li>
+        <li>風は押すだけでなく<strong>引っぱる</strong>。屋根・庇の吹上げを忘れない。</li>
+        <li>計算例では架構用の風圧力が壁面用より<strong>2割大きい</strong>（1,210 → 1,452 N/m²）。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <p>もうひとつの水平力は「<a href="jishin-santei.html">地震力の算定方法とは？Z・Rt・Ai・C0の意味</a>」、荷重全体の拾い方は「<a href="kajuu.html">固定荷重・積載荷重の拾い方</a>」、屋上設備などの検討は「<a href="tosshutsubu-shindo.html">突出部の水平震度とは？</a>」、水平力を伝える床は「<a href="goushou.html">剛床とは？床面内せん断力の検討</a>」、外装の風圧を躯体に伝える部分は「<a href="tesuri-umekomi.html">手すり支柱の埋込部の強度計算</a>」をどうぞ。</p>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>建築基準法施行令 第87条（風圧力）</li>
+        <li>平成12年建設省告示第1454号（Eの算出方法・基準風速 V<sub>0</sub>・風力係数）</li>
+        <li>国土交通省住宅局建築指導課ほか監修「建築物の構造関係技術基準解説書」</li>
+        <li>日本建築学会「建築物荷重指針・同解説」</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>本記事は風圧力の考え方を理解するための解説です。基準風速 V<sub>0</sub>、地表面粗度区分、風力係数の値は、建設地と建物形状によって異なります。実際の設計にあたっては、施行令および告示の原文で、式・記号の定義・適用条件を必ずご確認ください。記事中の計算例は特定の条件下のものであり、そのまま他の物件に当てはめることはできません。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>荷重・構造計算の記事</h4>
+        <ul>
+          <li><a href="kajuu.html">固定荷重・積載荷重の拾い方</a></li>
+          <li><a href="jishin-santei.html">地震力の算定方法｜Z・Rt・Ai・C0</a></li>
+          <li><a href="tosshutsubu-shindo.html">突出部の水平震度とは？</a></li>
+          <li><a href="goushou.html">剛床とは？床面内せん断力の検討</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
