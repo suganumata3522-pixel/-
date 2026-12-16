@@ -330,7 +330,8 @@ document.addEventListener('DOMContentLoaded', function () {
     { title: 'テルツァーギの支持力公式とは？地耐力の計算と3つの項を解説【無料Excel】', url: 'articles/terzaghi-shijiryoku.html', keywords: 'テルツァーギ Terzaghi 支持力公式 地耐力 計算 求め方 極限支持力度 許容応力度 支持力係数 Nc Nγ Nq 内部摩擦角 粘着力 根入れ Df効果 土かぶり圧 寸法効果 形状係数 直接基礎 独立基礎 告示1113号 建築基礎構造設計指針 N値 沈下 地盤調査' },
     { title: '耐震壁の柱型・梁型の断面と配筋｜RC規準の規定を解説【無料Excel】', url: 'articles/taishinheki-hashira-hari.html', keywords: '耐震壁 柱型 梁型 柱型拘束域 梁型拘束域 枠柱 枠梁 付帯ラーメン RC規準 19条 壁部材 断面 配筋 推奨断面 最小径 Acc 帯筋比 主筋比 中子筋 連層耐震壁 ピロティ 下枠梁 基礎梁 壁厚 せん断補強筋比 複筋 開口補強筋 袖壁付き柱 開口に近接する柱 曲げ降伏型' },
     { title: '図心とは？求め方と断面一次モーメントの関係をわかりやすく解説', url: 'articles/zushin.html', keywords: '図心 ずしん 求め方 断面一次モーメント S=Ay 面積 重心 違い 中立軸 中心 長方形 直角三角形 半円 1/3 4r/3π L形 T形 分割 基準軸 検算 ゼロ 断面二次モーメント 断面係数 せん断応力度 QS/Ib 換算断面 軸力 RC ひび割れ' },
-    { title: '風圧力とは？速度圧・風力係数と風荷重の違いをわかりやすく解説', url: 'articles/fuuatsuryoku.html', keywords: '風圧力 風荷重 違い 速度圧 風力係数 受圧面積 見付面積 基準風速 V0 0.6EV0² E Er Gf ガスト影響係数 地表面粗度区分 Zb ZG α kz 外圧係数 Cpe 内圧係数 Cpi 正圧 負圧 吹上げ 庇 屋根 構造骨組用 外装材用 ピーク風力係数 施行令87条 告示1454号 地震力 比較 無料Excel' }
+    { title: '風圧力とは？速度圧・風力係数と風荷重の違いをわかりやすく解説', url: 'articles/fuuatsuryoku.html', keywords: '風圧力 風荷重 違い 速度圧 風力係数 受圧面積 見付面積 基準風速 V0 0.6EV0² E Er Gf ガスト影響係数 地表面粗度区分 Zb ZG α kz 外圧係数 Cpe 内圧係数 Cpi 正圧 負圧 吹上げ 庇 屋根 構造骨組用 外装材用 ピーク風力係数 施行令87条 告示1454号 地震力 比較 無料Excel' },
+    { title: '積雪荷重とは？計算方法と地域による違いをわかりやすく解説', url: 'articles/sekisetsu-kajuu.html', keywords: '積雪荷重 計算方法 垂直積雪量 積雪の単位荷重 20N 30N 屋根形状係数 μb √cos(1.5β) 屋根勾配 60度 雪止め 多雪区域 一般区域 0.7S 0.35S 荷重の組み合わせ 施行令86条 施行令82条 告示1455号 雪下ろし 1mまで 表示義務 特定緩勾配屋根 割増係数 α dr 直線補間 2019年施行 平成30年告示改正 積雪後の降雨 体育館 折板屋根 無料Excel' }
   ];
 
   var input = document.getElementById('site-search');
