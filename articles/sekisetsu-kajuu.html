@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>積雪荷重とは？計算方法と地域による違いを解説【無料Excel】｜構造設計ナビ</title>
+<meta name="description" content="積雪荷重は「垂直積雪量d×積雪の単位荷重ρ×屋根形状係数μb」で求めます。この記事では1cmあたり20N/m²の意味、多雪区域と一般区域で荷重の組み合わせがどう変わるか（0.7S・0.35S）、勾配60度超で0にできる理由、雪下ろしで1mまで減らせる条件と表示義務、2019年施行の特定緩勾配屋根の割増係数αまでを図解します。d＝30cm・L＝28mの計算例つき。割増係数まで自動計算する無料Excelも配布しています。">
+<meta property="og:title" content="積雪荷重とは？計算方法と地域による違いを解説【無料Excel】｜構造設計ナビ">
+<meta property="og:description" content="積雪荷重＝垂直積雪量×積雪の単位荷重×屋根形状係数。多雪区域の0.7S・0.35S、勾配による低減、2019年施行の割増係数αまで計算例つきで解説。無料Excelつき。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/sekisetsu-kajuu.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-sekisetsu-kajuu.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-sekisetsu-kajuu.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/sekisetsu-kajuu.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "積雪荷重とは？計算方法と地域による違いをわかりやすく解説",
+   "description": "積雪荷重＝垂直積雪量×積雪の単位荷重×屋根形状係数。多雪区域の0.7S・0.35S、勾配による低減、2019年施行の割増係数αまで計算例つきで解説。無料Excelつき。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/sekisetsu-kajuu.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/sekisetsu-kajuu.html",
+   "datePublished": "2026-12-16",
+   "dateModified": "2026-12-16",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-sekisetsu-kajuu.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造計算の実務",
+     "item": "https://www.kouzou-navi.com/articles.html#jitsumu"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "積雪荷重とは？計算方法と地域による違いをわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/sekisetsu-kajuu.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "積雪荷重は長期荷重ですか、短期荷重ですか？", "acceptedAnswer": {"@type": "Answer", "text": "区域によって違います。多雪区域以外（一般区域）では短期荷重として扱い、長期の組み合わせG＋Pには積雪を含めません。一方、多雪区域では長期の組み合わせにもG＋P＋0.7Sとして積雪の7割を含めます。さらに多雪区域では、地震時と暴風時の組み合わせにもG＋P＋0.35S＋KやG＋P＋0.35S＋Wとして積雪の35%を加えます。雪が長期間屋根の上に残る地域では、雪が載った状態が常態に近いという考え方です。"}},
+ {"@type": "Question", "name": "屋根勾配が急なら積雪荷重は0にできますか？", "acceptedAnswer": {"@type": "Answer", "text": "勾配が60度を超える場合は0とすることができます。令86条4項の規定で、60度以下の場合は屋根形状係数μb＝√cos(1.5β)を乗じて低減し、60度を超えると式の値そのものが0になります。ただし屋根に雪止めがある場合は、雪が滑り落ちない前提になるため、この低減は適用できません。雪止めを後から付けるリフォームは、構造的には積雪荷重の前提を変える行為になるので注意が必要です。"}},
+ {"@type": "Question", "name": "多雪区域かどうかはどこで分かりますか？", "acceptedAnswer": {"@type": "Answer", "text": "建設地の特定行政庁（都道府県または建築主事を置く市区町村）が規則で指定しています。指定の基準は平成12年建設省告示第1455号で定められており、垂直積雪量が1m以上の区域、または積雪の初終間日数の平年値が30日以上の区域のいずれかに該当する区域です。同じ県内でも市町村ごとに多雪区域かどうかが分かれることがあるため、必ず建設地を所管する特定行政庁の規則や建築指導課の公開資料で確認してください。"}},
+ {"@type": "Question", "name": "特定緩勾配屋根の割増係数αはどんな建物に必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "2019年1月15日から、次のすべてに該当する建物に必要です。①多雪区域以外の区域にある（垂直積雪量15cm以上の区域に限る）、②屋根勾配が15度以下、③棟から軒までの水平投影長さが10m以上、④屋根版が鉄筋コンクリート造または鉄骨鉄筋コンクリート造でない。体育館や工場、倉庫、大型の車庫など、軽い屋根で大スパン・緩勾配のものが該当します。2014年2月の大雪で、積雪の後に雨が降り屋根が崩落した被害を受けた改正です。"}},
+ {"@type": "Question", "name": "雪下ろしを見込んで積雪荷重を減らせますか？", "acceptedAnswer": {"@type": "Answer", "text": "雪下ろしを行う慣習のある地方では、垂直積雪量を1mまで減らして計算できます（令86条6項）。1m未満にはできません。例えば垂直積雪量1.5mの地域なら、1.5mを1mまで、つまり0.5m分だけ減らせるという意味です。またこの低減を使った建物には、出入口や主要な居室など見やすい場所に、軽減の実況などを表示する義務があります（令86条7項）。雪下ろしをしなければ建物がもたない設計になっているため、居住者への告知が法律で求められています。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#jitsumu">構造計算の実務</a> › 積雪荷重</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造計算の実務</span>
+        <span>公開日：2026年12月16日</span>
+      </div>
+      <h1>積雪荷重とは？計算方法と地域による違いをわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-sekisetsu-kajuu.jpg" alt="積雪荷重とは？計算方法と地域による違いをわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>積雪荷重</strong>（せきせつかじゅう）とは、屋根に積もった雪の重さのことです。固定荷重・積載荷重・地震力・風圧力と並ぶ、建築基準法が定める<strong>5つの荷重・外力のひとつ</strong>です。</p>
+      <p>式そのものは「雪の深さ × 単位重量」と単純なのですが、実務でつまずくのは<strong>そこから先</strong>です。<strong>多雪区域かどうかで荷重の組み合わせが変わる</strong>、<strong>屋根勾配で減らせる</strong>、<strong>雪下ろしを見込める地域とそうでない地域がある</strong>——そして2019年からは<strong>緩勾配の大きな屋根に割増係数が必要</strong>になりました。この記事では、この「式の先」をひとつずつ図解します。記事末では<strong>割増係数まで自動計算するExcel</strong>を無料配布しています。</p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li><strong>積雪荷重 ＝ 垂直積雪量 d × 積雪の単位荷重 ρ × 屋根形状係数 μ<sub>b</sub></strong>（屋根の水平投影面積あたり）。</li>
+          <li>単位荷重は<strong>積雪量1cmごとに1m²につき20N以上</strong>。多雪区域では30N以上とされることが多い。</li>
+          <li><strong>一般区域は短期のみ、多雪区域は長期にも0.7S</strong>、地震・暴風時にも0.35Sを加える。</li>
+          <li>屋根形状係数 μ<sub>b</sub>＝√cos(1.5β)。<strong>勾配60度超なら0</strong>。ただし<strong>雪止めがあれば低減できない</strong>。</li>
+          <li>雪下ろしによる低減は<strong>1mまで</strong>。使った場合は<strong>建物に表示する義務</strong>がある。</li>
+          <li><strong>2019年施行</strong>：緩勾配・大スパンの軽い屋根には<strong>割増係数 α</strong>（積雪後の降雨を考慮）。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#towa">積雪荷重とは｜屋根に積もった雪の重さ</a></li>
+          <li><a href="#shiki">積雪荷重の計算式</a></li>
+          <li><a href="#tani">積雪の単位荷重 ρ｜1cmあたり20N/m²</a></li>
+          <li><a href="#suichoku">垂直積雪量 d｜地域で決まる数値</a></li>
+          <li><a href="#keijou">屋根形状係数 μ<sub>b</sub>｜勾配で雪は減らせる</a></li>
+          <li><a href="#kuiki">一般区域と多雪区域｜組み合わせが変わる</a></li>
+          <li><a href="#yukioroshi">雪下ろしによる低減｜1mまで、表示義務あり</a></li>
+          <li><a href="#alpha">【2019年施行】特定緩勾配屋根の割増係数 α</a></li>
+          <li><a href="#rei">計算例｜d＝30cm・L＝28mの緩勾配屋根</a></li>
+          <li><a href="#excel">積雪荷重計算Excelの無料ダウンロード</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="towa">積雪荷重とは｜屋根に積もった雪の重さ</h2>
+      <p>積雪荷重とは、<strong>屋根の上に積もった雪が建物に加える鉛直方向の荷重</strong>です。建築基準法施行令第86条に定められています。</p>
+      <figure class="article-fig">
+        <img src="../assets/sekisetsu-model.webp" alt="屋根の上に雪が積もり、その重さが積雪荷重として建物に作用することを示したモデル図" width="1254" height="1254" loading="lazy" style="max-width:360px;">
+        <figcaption>屋根に積もった雪の重さが、そのまま鉛直荷重として小屋組・柱・基礎へ流れていく。</figcaption>
+      </figure>
+      <p>「雪くらいで建物が壊れるのか」と思われがちですが、雪は想像よりずっと重い荷重です。法律が想定する雪の重さは<strong>およそ200kg/m³</strong>——水の5分の1程度の密度があります。</p>
+      <table class="data">
+        <tr><th>条件</th><th>積雪荷重 S</th><th>重さの感覚</th><th>コンクリート換算</th></tr>
+        <tr><td>垂直積雪量 30cm（一般区域）</td><td>600 N/m²</td><td>約61 kg/m²</td><td>厚さ2.5cmのRCスラブ</td></tr>
+        <tr><td>垂直積雪量 1m（一般区域）</td><td>2,000 N/m²</td><td>約204 kg/m²</td><td>厚さ8.3cmのRCスラブ</td></tr>
+        <tr><td>垂直積雪量 1.5m（多雪区域）</td><td>4,500 N/m²</td><td>約459 kg/m²</td><td>厚さ19cmのRCスラブ</td></tr>
+        <tr><td>垂直積雪量 2m（多雪区域）</td><td>6,000 N/m²</td><td>約612 kg/m²</td><td>厚さ25cmのRCスラブ</td></tr>
+      </table>
+      <p>比較のために挙げると、<strong>事務室の積載荷重（床用）は2,900 N/m²</strong>です。多雪区域の1.5mの雪は、<strong>屋根の上に事務室が1.5フロア分載っているのと同じ</strong>ということになります。木造や鉄骨造の軽い屋根であれば、<strong>屋根の自重より積雪荷重のほうが何倍も大きい</strong>という状況は珍しくありません。</p>
+      <div class="note-box">
+        <span class="label">雪は「屋根の自重」ではない</span>
+        <p>積雪荷重は固定荷重Gではなく、<strong>独立した荷重Sとして扱います</strong>。載るときと載らないときがあり、組み合わせ方が区域によって変わるためです。荷重の全体像は「<a href="kajuu.html">固定荷重・積載荷重の拾い方｜荷重の種類と組み合わせ</a>」で整理しています。</p>
+      </div>
+
+      <h2 id="shiki">積雪荷重の計算式</h2>
+      <p>令86条1項は、積雪荷重を次のように定めています。</p>
+      <div class="formula">
+        積雪荷重 ＝ 積雪の単位荷重 ρ × 屋根の水平投影面積 A × 垂直積雪量 d
+      </div>
+      <p>単位面積（1m²）あたりで考えると、次のシンプルな形になります。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sekisetsu-motomekata.webp" alt="積雪荷重＝垂直積雪量×積雪の単位荷重。垂直積雪量30cm、単位荷重20N/cm/m²で600N/m²になることを示した図" width="1672" height="941" loading="lazy">
+        <figcaption>1m²の屋根に30cmの雪が積もった場合、S＝30×20＝600 N/m²。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="formula">
+        S ＝ d × ρ × μ<sub>b</sub>　（N/m²）
+        <span class="note">d：垂直積雪量（cm）／ρ：積雪の単位荷重（N/cm/m²）／μ<sub>b</sub>：屋根形状係数</span>
+      </div>
+      <p>押さえておきたいのは、<strong>面積は「水平投影面積」で拾う</strong>という点です。勾配屋根の実際の面（斜めの面）ではありません。雪は鉛直に積もるので、真上から見た面積で数えるのが自然だからです。</p>
+      <p>この式には3つの変数しかありません。<strong>ρ・d・μ<sub>b</sub></strong>——この3つを順番に見ていきます。</p>
+
+      <h2 id="tani">積雪の単位荷重 ρ｜1cmあたり20N/m²</h2>
+      <p>令86条2項は、積雪の単位荷重を<strong>「積雪量1cmごとに1m²につき20N以上」</strong>と定めています。</p>
+      <table class="data">
+        <tr><th>区域</th><th>積雪の単位荷重 ρ</th><th>想定している雪の密度</th></tr>
+        <tr><td>多雪区域以外（一般区域）</td><td>20 N/cm/m² 以上</td><td>約204 kg/m³</td></tr>
+        <tr><td>多雪区域</td><td>特定行政庁が規則で定める（<strong>30 N/cm/m² 以上</strong>とされることが多い）</td><td>約306 kg/m³</td></tr>
+      </table>
+      <p>多雪区域で単位荷重が大きくなるのは、<strong>雪が長く残って締まるから</strong>です。降ったばかりの新雪は50〜150kg/m³程度ですが、積もったまま時間が経つと自重で圧縮され、しまり雪で200〜400kg/m³、春先のざらめ雪ではさらに重くなります。多雪区域の設計では、この「締まった雪」を前提にする必要があるわけです。</p>
+      <div class="note-box">
+        <span class="label">「以上」と書いてある意味</span>
+        <p>条文は「20N<strong>以上</strong>」です。つまり20N/cm/m²は<strong>下限値</strong>であり、特定行政庁がこれより大きい値を定めていればそちらに従います。多雪区域の単位荷重は特定行政庁の規則で定められるため、建設地の規則を必ず確認してください。</p>
+      </div>
+
+      <h2 id="suichoku">垂直積雪量 d｜地域で決まる数値</h2>
+      <p><strong>垂直積雪量</strong>とは、その地方で想定すべき雪の深さ（cm）です。設計者が決めるものではなく、<strong>建設地の特定行政庁が規則で定めています</strong>（令86条3項）。</p>
+      <p>定め方の基準は平成12年建設省告示第1455号にあり、市町村の区域ごと、あるいは標高や海からの距離を変数とする式で与えられます。実務では次の順で調べるのが確実です。</p>
+      <ol>
+        <li>建設地を所管する<strong>特定行政庁（都道府県・建築主事を置く市区町村）の建築指導課</strong>のウェブサイトを見る</li>
+        <li><strong>建築基準法施行細則</strong>や「垂直積雪量一覧」といった告示・規則を確認する</li>
+        <li>同じ市町村内でも<strong>標高で値が変わる</strong>地域があるため、敷地の標高まで確認する</li>
+      </ol>
+      <p>値の幅は非常に大きく、多雪区域以外では数十cm程度ですが、豪雪地帯では<strong>2mを超える</strong>地域もあります。<strong>垂直積雪量が倍になれば積雪荷重も倍</strong>になるため、設計の前提として最初に押さえるべき数値です。</p>
+      <div class="note-box">
+        <span class="label">「最深積雪」とは別物</span>
+        <p>垂直積雪量は、気象台が観測した過去の最深積雪そのものではありません。観測データをもとに<strong>再現期間50年に相当する値</strong>として統計処理された、設計用の数値です。「去年は20cmしか降らなかったから」という理由で下げることはできません。</p>
+      </div>
+
+      <h2 id="keijou">屋根形状係数 μ<sub>b</sub>｜勾配で雪は減らせる</h2>
+      <p>屋根に勾配があれば、雪は滑り落ちて全部は残りません。これを評価するのが<strong>屋根形状係数 μ<sub>b</sub></strong> です（令86条4項）。</p>
+      <div class="formula">
+        μ<sub>b</sub> ＝ √cos(1.5β)
+        <span class="note">β：屋根勾配（度）／勾配が60度を超える場合は μ<sub>b</sub>＝0 とすることができる</span>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sekisetsu-koubai60.webp" alt="屋根勾配が60度を超える場合と60度以下の場合を比較した図。60度超では積雪荷重を0にできる" width="2000" height="1275" loading="lazy">
+        <figcaption>勾配60度超は雪が留まらないとみなして0にできる。60度以下はβに応じて低減する。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>式のかたちを見ると、β＝60度のとき cos(1.5×60°)＝cos90°＝0 となり、<strong>ちょうど0でつながる</strong>ように作られていることが分かります。グラフにすると次のようになります。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sekisetsu-keijou-keisu.webp" alt="屋根勾配βと屋根形状係数μbの関係を示したグラフ。0度で1.0、30度で0.84、45度で0.62、60度で0になる" width="2000" height="1094" loading="lazy">
+        <figcaption>μ<sub>b</sub>＝√cos(1.5β)。緩勾配ではほとんど下がらず、45度を超えると急激に落ちる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>屋根勾配 β</th><th>μ<sub>b</sub></th><th>低減率</th><th>実務での位置づけ</th></tr>
+        <tr><td>0度（陸屋根）</td><td><strong>1.000</strong></td><td>0%</td><td>低減なし</td></tr>
+        <tr><td>5度（約1/11）</td><td>0.996</td><td>0.4%</td><td>折板屋根など。ほぼ低減なし</td></tr>
+        <tr><td>10度（約2/11）</td><td>0.983</td><td>1.7%</td><td>緩勾配。割増係数αの対象になりうる</td></tr>
+        <tr><td>15度（約3/11）</td><td>0.961</td><td>3.9%</td><td>割増係数αの適用上限</td></tr>
+        <tr><td>20度（約4/11）</td><td>0.931</td><td>6.9%</td><td>一般的な金属屋根</td></tr>
+        <tr><td>30度（約6/11）</td><td>0.841</td><td>15.9%</td><td>和瓦の急勾配屋根</td></tr>
+        <tr><td>45度（10/10）</td><td>0.619</td><td>38.1%</td><td>相当な急勾配</td></tr>
+        <tr><td>60度超</td><td><strong>0</strong></td><td>100%</td><td>積雪荷重を考えなくてよい</td></tr>
+      </table>
+      <p>表を見て気づくのは、<strong>よくある勾配ではほとんど減らない</strong>ということです。10度で1.7%、20度でも7%程度。「勾配屋根だから雪は減る」と期待すると肩透かしを食います。本当に効いてくるのは45度を超えてからです。</p>
+      <div class="note-box">
+        <span class="label">雪止めがあると低減できない</span>
+        <p>令86条4項は<strong>「屋根に雪止めがある場合を除き」</strong>と明記しています。雪止めは雪を落とさないための金物ですから、<strong>雪が滑り落ちる前提の低減とは両立しません</strong>。落雪事故を防ぐために雪止めを付けるのであれば、積雪荷重は μ<sub>b</sub>＝1.0 で計算することになります。なお、既存建物に後から雪止めを追加する行為は、構造的には<strong>荷重の前提を変える</strong>改修であることも覚えておいてください。</p>
+      </div>
+      <div class="note-box">
+        <span class="label">屋根面で積雪が偏るとき</span>
+        <p>令86条5項は、屋根面における積雪量が<strong>不均等となるおそれのある場合</strong>は、その影響を考慮して計算するよう求めています。段差屋根の低いほうに雪が吹きだまる、谷部に集中する、といったケースです。一様に載せるだけでは不足することがあります。</p>
+      </div>
+
+      <h2 id="kuiki">一般区域と多雪区域｜組み合わせが変わる</h2>
+      <p>積雪荷重で<strong>いちばん実務的に重要</strong>なのがここです。区域によって、荷重の組み合わせがまったく変わります。</p>
+
+      <h3>多雪区域とは</h3>
+      <p>多雪区域は特定行政庁が規則で指定します。指定の基準は平成12年建設省告示第1455号第一に定められており、<strong>次のいずれかに該当する区域</strong>です。</p>
+      <ul>
+        <li><strong>垂直積雪量が1m以上</strong>の区域</li>
+        <li><strong>積雪の初終間日数の平年値が30日以上</strong>の区域（積雪部分の割合が1/2を超える期間が年間30日以上ある区域）</li>
+      </ul>
+      <p>2つ目の基準があることがポイントです。<strong>雪が深くなくても、長く残る地域は多雪区域になりうる</strong>——「ずっと雪が載っている」という状態こそが、組み合わせを変える理由だからです。</p>
+
+      <h3>荷重および外力の組み合わせ</h3>
+      <p>令82条に定められた組み合わせを、積雪に着目して整理すると次のとおりです。</p>
+      <table class="data">
+        <tr><th>力の種類</th><th>状態</th><th>一般区域（多雪区域以外）</th><th>多雪区域</th></tr>
+        <tr><td rowspan="2"><strong>長期</strong></td><td>常時</td><td>G＋P</td><td>G＋P</td></tr>
+        <tr><td>積雪時</td><td>G＋P</td><td>G＋P＋<strong>0.7S</strong></td></tr>
+        <tr><td rowspan="3"><strong>短期</strong></td><td>積雪時</td><td>G＋P＋<strong>S</strong></td><td>G＋P＋<strong>S</strong></td></tr>
+        <tr><td>暴風時</td><td>G＋P＋W</td><td>G＋P＋W<br>G＋P＋<strong>0.35S</strong>＋W</td></tr>
+        <tr><td>地震時</td><td>G＋P＋K</td><td>G＋P＋<strong>0.35S</strong>＋K</td></tr>
+      </table>
+      <p>読み取るべき違いは3つです。</p>
+      <ol>
+        <li><strong>一般区域では、積雪は短期だけ。</strong> 長期の組み合わせ（G＋P）に積雪は入りません。たまにしか積もらないからです。</li>
+        <li><strong>多雪区域では、長期にも0.7Sが入る。</strong> 雪が常時載っているとみなすので、<strong>たわみやクリープの検討にも効いてきます</strong>。</li>
+        <li><strong>多雪区域では、地震時・暴風時にも0.35Sが入る。</strong> 雪が載った状態で地震が来る可能性を見込みます。屋根に雪が載ると<strong>地震時の建物重量が増える</strong>ことにもつながります。</li>
+      </ol>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sekisetsu-tasetsu.webp" alt="多雪区域で加える積雪荷重。S=4500N/m²に対し、長期は0.7Sの3150N/m²、地震時・暴風時は0.35Sの1575N/m²となる" width="2000" height="814" loading="lazy">
+        <figcaption>垂直積雪量1.5m・単位荷重30N/cm/m²の場合（S＝4,500 N/m²）の例。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>上の例では、<strong>長期荷重に3,150 N/m²が常時加わります</strong>。木造や鉄骨造の屋根なら自重の数倍です。多雪区域で小屋組の断面が大きくなるのは、この0.7Sが効いているからにほかなりません。</p>
+      <div class="note-box">
+        <span class="label">地震力との関係</span>
+        <p>多雪区域では0.35Sが地震時の重量に加算されるため、<strong>建物重量Wが増え、層せん断力も増えます</strong>。地震力の求め方は「<a href="jishin-santei.html">地震力の算定方法とは？Z・Rt・Ai・C0の意味と層せん断力係数</a>」で解説しています。暴風時の組み合わせについては「<a href="fuuatsuryoku.html">風圧力とは？速度圧・風力係数と風荷重の違い</a>」もあわせてどうぞ。</p>
+      </div>
+
+      <h2 id="yukioroshi">雪下ろしによる低減｜1mまで、表示義務あり</h2>
+      <p>雪下ろしの習慣がある地方では、垂直積雪量を減らして計算できます。ただし<strong>条件と義務</strong>がセットです。</p>
+      <div class="formula">
+        垂直積雪量は <strong>1m</strong> まで減らすことができる
+        <span class="note">令86条6項／雪下ろしを行う慣習のある地方に限る</span>
+      </div>
+      <p>ここは<strong>読み間違いが多いところ</strong>です。「1mまで減らせる」であって「1m分減らせる」ではありません。</p>
+      <table class="data">
+        <tr><th>その地方の垂直積雪量</th><th>低減後に使える値</th><th>減らせる量</th></tr>
+        <tr><td>1.5 m</td><td>1.0 m</td><td>0.5 m</td></tr>
+        <tr><td>2.0 m</td><td>1.0 m</td><td>1.0 m</td></tr>
+        <tr><td>3.0 m</td><td>1.0 m</td><td>2.0 m</td></tr>
+        <tr><td>0.8 m</td><td>0.8 m（低減できない）</td><td>—</td></tr>
+      </table>
+      <p>つまり<strong>どれだけ雪が深い地域でも、1m未満では設計できません</strong>。雪下ろしをしても1mは残る、という前提です。</p>
+      <div class="note-box">
+        <span class="label">見落としやすい：表示義務（令86条7項）</span>
+        <p>この低減を使った建物には、<strong>出入口、主要な居室、その他の見やすい場所に、軽減の実況その他必要な事項を表示する義務</strong>があります。雪下ろしをしなければ安全が成り立たない設計だからです。確認申請では通っても、竣工時の表示を忘れると<strong>法令違反の状態</strong>になります。設計図書に表示板の仕様まで落とし込んでおきましょう。</p>
+      </div>
+
+      <h2 id="alpha">【2019年施行】特定緩勾配屋根の割増係数 α</h2>
+      <p>2014年（平成26年）2月、関東甲信地方を中心とした大雪で、体育館などの<strong>勾配の緩い大きな屋根が崩落</strong>する被害が相次ぎました。原因は雪そのものではなく、<strong>積もった雪の直後に降った雨</strong>でした。</p>
+      <p>緩勾配の大屋根では、雪が水を含んでも流れ落ちず、屋根の上に<strong>水を含んだ重い雪として滞留</strong>します。これを評価するために告示が改正され、<strong>平成30年1月15日公布・平成31年（2019年）1月15日施行</strong>で、割増係数αが導入されました。</p>
+
+      <h3>対象となる建物（すべてに該当するもの）</h3>
+      <table class="data">
+        <tr><th>条件</th><th>内容</th></tr>
+        <tr><td>区域</td><td><strong>多雪区域以外</strong>の区域（垂直積雪量15cm以上の区域に限る）</td></tr>
+        <tr><td>屋根勾配</td><td><strong>15度以下</strong>の緩勾配</td></tr>
+        <tr><td>スパン</td><td>棟から軒までの<strong>水平投影長さが10m以上</strong></td></tr>
+        <tr><td>屋根版</td><td>鉄筋コンクリート造・鉄骨鉄筋コンクリート造<strong>でない</strong>（＝軽い屋根）</td></tr>
+      </table>
+      <p>体育館、工場、倉庫、大型の車庫、アーケードなど、<strong>軽くて大きくて平らな屋根</strong>が対象です。逆に言えば、RC造の屋根スラブや、勾配のきつい屋根、小さな屋根は対象外です。</p>
+
+      <h3>割増係数 α の式</h3>
+      <div class="formula">
+        α ＝ 0.7 ＋ √{ d<sub>r</sub> ／ ( μ<sub>b</sub> × d ) }
+        <span class="note">d<sub>r</sub>：屋根勾配と水平投影長さに応じた数値（m）／μ<sub>b</sub>：屋根形状係数／d：垂直積雪量（<strong>m単位</strong>）<br><strong>α が1.0未満となる場合は α＝1.0 とする</strong></span>
+      </div>
+      <p>d<sub>r</sub> は次の表から求め、中間の値は直線補間します。</p>
+      <table class="data">
+        <caption style="caption-side:top;text-align:left;font-weight:700;padding-bottom:6px;">d<sub>r</sub> の値（m）</caption>
+        <tr><th>棟から軒までの水平投影長さ</th><th>勾配 2度以下</th><th>勾配 15度</th></tr>
+        <tr><td>10 m</td><td>0.05</td><td>0.01</td></tr>
+        <tr><td>50 m 以上</td><td>0.14</td><td>0.03</td></tr>
+      </table>
+      <div class="note-box">
+        <span class="label">αの下限1.0を忘れない</span>
+        <p>式をそのまま計算すると、<strong>1.0を下回ることがあります</strong>。たとえば勾配2度以下・水平投影長さ10m（d<sub>r</sub>＝0.05）の屋根で垂直積雪量が60cmなら、α＝0.7＋√(0.05÷0.60)＝0.989 となります。この場合に0.989を掛けてしまうと<strong>積雪荷重を減らす</strong>ことになり、法の趣旨に反します。<strong>α＜1.0 のときは必ず1.0</strong>としてください。目安として、勾配2度以下では次の垂直積雪量を超えると1.0を下回ります。</p>
+      </div>
+      <table class="data">
+        <tr><th>水平投影長さ L</th><th>d<sub>r</sub></th><th>α＜1.0 となる垂直積雪量</th></tr>
+        <tr><td>10 m</td><td>0.050</td><td>d &gt; 約56 cm</td></tr>
+        <tr><td>20 m</td><td>0.0725</td><td>d &gt; 約81 cm</td></tr>
+        <tr><td>30 m</td><td>0.095</td><td>d &gt; 約106 cm</td></tr>
+        <tr><td>50 m</td><td>0.140</td><td>d &gt; 約156 cm</td></tr>
+      </table>
+      <p>多雪区域以外でも垂直積雪量が1m近い地域はあるので、<strong>チェックは必須</strong>です。後述のExcelでは、この下限を自動で判定しています。</p>
+
+      <h2 id="rei">計算例｜d＝30cm・L＝28mの緩勾配屋根</h2>
+      <p>実際に手を動かしてみます。条件は次のとおりです。</p>
+      <table class="data">
+        <tr><th>項目</th><th>記号</th><th>値</th></tr>
+        <tr><td>垂直積雪量</td><td>d</td><td>30 cm</td></tr>
+        <tr><td>積雪の単位荷重</td><td>ρ</td><td>20 N/cm/m²（多雪区域以外）</td></tr>
+        <tr><td>棟から軒までの水平投影長さ</td><td>L</td><td>28 m</td></tr>
+        <tr><td>梁天端の高低差（水上−水下）</td><td>Δh</td><td>0.9 m</td></tr>
+      </table>
+
+      <h3>① 積雪荷重 S</h3>
+      <div class="formula">
+        S ＝ d × ρ ＝ 30 × 20 ＝ <strong>600 N/m²</strong>
+      </div>
+
+      <h3>② 屋根勾配 β と屋根形状係数 μ<sub>b</sub></h3>
+      <div class="formula">
+        β ＝ tan<sup>−1</sup>(Δh ／ L) ＝ tan<sup>−1</sup>(0.9 ／ 28) ＝ <strong>1.84度</strong><br>
+        μ<sub>b</sub> ＝ √cos(1.5 × 1.84°) ＝ <strong>0.999</strong>
+      </div>
+      <p>勾配15度以下・水平投影長さ10m以上なので、<strong>割増係数αの対象</strong>です。</p>
+
+      <h3>③ d<sub>r</sub> の直線補間</h3>
+      <p>勾配は2度以下なので、表の「勾配2度以下」の列を L＝28m について補間します。</p>
+      <div class="formula">
+        d<sub>r</sub> ＝ 0.05 ＋ (0.14 − 0.05) ／ 40 × (28 − 10) ＝ <strong>0.0905 m</strong>
+      </div>
+
+      <h3>④ 割増係数 α</h3>
+      <div class="formula">
+        α ＝ 0.7 ＋ √{ 0.0905 ／ (0.999 × 0.30) } ＝ 0.7 ＋ 0.549 ＝ <strong>1.249</strong>
+        <span class="note">1.0以上なので、そのまま採用する（d は m 単位＝0.30 m で計算する点に注意）</span>
+      </div>
+
+      <h3>⑤ 設計用積雪荷重 S′</h3>
+      <div class="formula">
+        S′ ＝ S × α ＝ 600 × 1.249 ＝ 749.6 → <strong>750 N/m²</strong>
+        <span class="note">10 N/m² 単位で切り上げ</span>
+      </div>
+      <p>結果として、<strong>割増前600 N/m²が750 N/m²に、25%増えました</strong>。緩勾配の大屋根では、この2割5分が断面を左右します。</p>
+      <div class="note-box">
+        <span class="label">一貫計算への入力</span>
+        <p>一貫計算プログラムでは積雪荷重を「垂直積雪量（cm）」で入力することが多いため、割増後の荷重を単位荷重で割り戻します。750 ÷ 20 ＝ <strong>37.5cm</strong>。つまり「垂直積雪量37.5cm」として入力すれば、割増後の荷重と一致します。</p>
+      </div>
+
+      <h2 id="excel">積雪荷重計算Excelの無料ダウンロード</h2>
+      <div class="cta-box">
+        <span class="cta-label">無料ダウンロード</span>
+        <h3>積雪荷重の計算 Excel（割増係数α対応）</h3>
+        <p>この記事の計算例をそのまま実装したExcelです。<strong>垂直積雪量・積雪の単位荷重・水平投影長さ・梁天端の高低差</strong>の4つを入力するだけで、設計用積雪荷重と一貫計算への入力値までが自動で出ます。</p>
+        <ul>
+          <li><strong>A4タテ1枚で完結</strong>——そのまま計算書に綴じられるレイアウトです。</li>
+          <li><strong>屋根勾配βを高低差から自動算出</strong>——Δh/L から tan<sup>−1</sup> で求めるので、勾配の換算ミスがありません。</li>
+          <li><strong>d<sub>r</sub>を表から自動で直線補間</strong>——手計算の補間ミスが出ません。</li>
+          <li><strong>α＜1.0 の下限を自動判定</strong>——1.0を下回る場合は α＝1.0 を採用し、<strong>「0.967 ＜ 1.0 のため α ＝ 1.0 とする」と画面に明記</strong>します。</li>
+          <li><strong>適用範囲外の警告つき</strong>——勾配が2度を超える場合や、水平投影長さが10〜50mの範囲外の場合は、d<sub>r</sub>を確認するよう注意文が自動表示されます。</li>
+          <li><strong>一貫計算への入力値まで出力</strong>——S′/ρ を計算し、「37.5cm × 20 N/cm/m²」の形で表示します。</li>
+        </ul>
+        <div class="cta-actions">
+          <a class="cta-btn" href="../assets/sekisetsu-kajuu.xlsx" download>📥 積雪荷重計算Excelをダウンロード（無料）</a>
+        </div>
+        <p class="cta-note">※ Microsoft Excel（.xlsx）。入力されている数値は記載例です。<strong>積雪荷重Sには屋根形状係数μ<sub>b</sub>を乗じていません</strong>（緩勾配ではμ<sub>b</sub>≒1.0のため安全側の扱いです）。勾配が大きい屋根に使う場合は、別途μ<sub>b</sub>を乗じてください。垂直積雪量と多雪区域の指定は特定行政庁の規則によります。計算結果は設計者ご自身の責任でご確認のうえご使用ください。</p>
+        <p class="cta-note">📂 <a href="../downloads.html">その他の無料Excel一覧はこちら ›</a></p>
+      </div>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 積雪荷重は長期荷重ですか、短期荷重ですか？</h3>
+      <p><strong>区域によって違います。</strong> 多雪区域以外（一般区域）では<strong>短期荷重</strong>として扱い、長期の組み合わせG＋Pには積雪を含めません。一方、多雪区域では長期の組み合わせにも<strong>G＋P＋0.7S</strong>として積雪の7割を含めます。さらに多雪区域では、地震時と暴風時の組み合わせにも<strong>G＋P＋0.35S＋K</strong>、<strong>G＋P＋0.35S＋W</strong>として積雪の35%を加えます。雪が長期間屋根の上に残る地域では、雪が載った状態が常態に近いという考え方です。</p>
+      <h3>Q2. 屋根勾配が急なら積雪荷重は0にできますか？</h3>
+      <p><strong>勾配が60度を超える場合は0とすることができます。</strong> 令86条4項の規定で、60度以下の場合は屋根形状係数 μ<sub>b</sub>＝√cos(1.5β) を乗じて低減し、60度を超えると式の値そのものが0になります。ただし<strong>屋根に雪止めがある場合は、雪が滑り落ちない前提になるためこの低減は適用できません</strong>。雪止めを後から付けるリフォームは、構造的には積雪荷重の前提を変える行為になるので注意が必要です。</p>
+      <h3>Q3. 多雪区域かどうかはどこで分かりますか？</h3>
+      <p><strong>建設地の特定行政庁（都道府県または建築主事を置く市区町村）が規則で指定しています。</strong> 指定の基準は平成12年建設省告示第1455号で定められており、<strong>垂直積雪量が1m以上の区域</strong>、または<strong>積雪の初終間日数の平年値が30日以上の区域</strong>のいずれかに該当する区域です。同じ県内でも市町村ごとに多雪区域かどうかが分かれることがあるため、必ず建設地を所管する特定行政庁の規則や建築指導課の公開資料で確認してください。</p>
+      <h3>Q4. 特定緩勾配屋根の割増係数αはどんな建物に必要ですか？</h3>
+      <p><strong>2019年1月15日から、次のすべてに該当する建物に必要です。</strong> ①多雪区域以外の区域にある（垂直積雪量15cm以上の区域に限る）、②屋根勾配が15度以下、③棟から軒までの水平投影長さが10m以上、④屋根版が鉄筋コンクリート造または鉄骨鉄筋コンクリート造でない。<strong>体育館や工場、倉庫、大型の車庫</strong>など、軽い屋根で大スパン・緩勾配のものが該当します。2014年2月の大雪で、積雪の後に雨が降り屋根が崩落した被害を受けた改正です。</p>
+      <h3>Q5. 雪下ろしを見込んで積雪荷重を減らせますか？</h3>
+      <p><strong>雪下ろしを行う慣習のある地方では、垂直積雪量を1mまで減らして計算できます</strong>（令86条6項）。1m未満にはできません。例えば垂直積雪量1.5mの地域なら、1.5mを1mまで、つまり<strong>0.5m分だけ</strong>減らせるという意味です。またこの低減を使った建物には、出入口や主要な居室など見やすい場所に、<strong>軽減の実況などを表示する義務</strong>があります（令86条7項）。雪下ろしをしなければ建物がもたない設計になっているため、居住者への告知が法律で求められています。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li><strong>積雪荷重 ＝ 垂直積雪量 d × 積雪の単位荷重 ρ × 屋根形状係数 μ<sub>b</sub></strong>。面積は<strong>水平投影面積</strong>で拾う。</li>
+        <li>単位荷重は<strong>1cmにつき20N/m²以上</strong>。多雪区域では30N/m²以上とされることが多い（雪が締まるため）。</li>
+        <li><strong>垂直積雪量は特定行政庁が決める</strong>。再現期間50年相当の設計値で、設計者が下げることはできない。</li>
+        <li>屋根形状係数 <strong>μ<sub>b</sub>＝√cos(1.5β)</strong>。20度で7%しか減らない。<strong>60度超で0</strong>。<strong>雪止めがあれば低減不可</strong>。</li>
+        <li><strong>一般区域は短期のみ。多雪区域は長期に0.7S、地震・暴風時に0.35S</strong>。断面を支配するのはたいてい長期の0.7S。</li>
+        <li>雪下ろしによる低減は<strong>「1mまで」であって「1m分」ではない</strong>。使ったら<strong>建物への表示が義務</strong>。</li>
+        <li><strong>2019年施行の割増係数α</strong>は、多雪区域以外・勾配15度以下・水平投影長さ10m以上・軽い屋根版の4条件すべてに該当する建物が対象。</li>
+        <li>α＝0.7＋√{d<sub>r</sub>/(μ<sub>b</sub>·d)}。<strong>d は m 単位</strong>。<strong>1.0未満なら1.0</strong>。</li>
+        <li>計算例では割増により<strong>600 → 750 N/m²（25%増）</strong>。緩勾配の大屋根では無視できない差になる。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <p>荷重全体の拾い方は「<a href="kajuu.html">固定荷重・積載荷重の拾い方</a>」、もうひとつの外力は「<a href="fuuatsuryoku.html">風圧力とは？速度圧・風力係数と風荷重の違い</a>」と「<a href="jishin-santei.html">地震力の算定方法とは？Z・Rt・Ai・C0の意味</a>」、雪を受ける部材は「<a href="koyabari.html">小屋梁とは？役割と妻梁・軒桁との違い</a>」「<a href="taruki-neda.html">垂木と根太の違い</a>」、緩勾配屋根でよく使われる屋根材は「<a href="seppan-yane.html">折板屋根とは？意味・特徴・メリット</a>」をどうぞ。</p>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>建築基準法施行令 第82条（荷重および外力の組み合わせ）、第86条（積雪荷重）</li>
+        <li>平成12年建設省告示第1455号（多雪区域を指定する基準・垂直積雪量を定める基準・屋根形状係数）</li>
+        <li>国土交通省住宅局建築指導課「一定規模の緩勾配屋根について、積雪後の降雨も考慮し積雪荷重を強化します」（平成29年12月25日）</li>
+        <li>国土交通省住宅局建築指導課ほか監修「建築物の構造関係技術基準解説書」</li>
+        <li>日本建築学会「建築物荷重指針・同解説」</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>本記事は積雪荷重の考え方を理解するための解説です。垂直積雪量、積雪の単位荷重、多雪区域の指定は<strong>建設地の特定行政庁の規則</strong>によって定められており、地域ごとに異なります。実際の設計にあたっては、施行令・告示の原文および建設地の規則で、式・記号の定義・適用条件を必ずご確認ください。記事中の計算例は特定の条件下のものであり、そのまま他の物件に当てはめることはできません。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>荷重・構造計算の記事</h4>
+        <ul>
+          <li><a href="kajuu.html">固定荷重・積載荷重の拾い方</a></li>
+          <li><a href="fuuatsuryoku.html">風圧力とは？速度圧・風力係数と風荷重の違い</a></li>
+          <li><a href="jishin-santei.html">地震力の算定方法｜Z・Rt・Ai・C0</a></li>
+          <li><a href="tosshutsubu-shindo.html">突出部の水平震度とは？</a></li>
+          <li><a href="goushou.html">剛床とは？床面内せん断力の検討</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
