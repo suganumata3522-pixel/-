@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>露出柱脚の設計｜アンカーボルト・ベースプレートを図解｜構造設計ナビ</title>
+<meta name="description" content="露出柱脚はベースプレートとアンカーボルトで鉄骨柱を基礎に固定する形式です。この記事では力の流れ（圧縮・引張・せん断）から、告示1456号の規定とただし書きによる適用除外のしくみ、偏心距離e＝M／NによるABの引張の有無、BPLの板厚の決め方、コーン状破壊、せん断の3経路、回転剛性Kbsまでを図解します。「アンカーボルト4本以上」が告示には書かれていないこと、告示ニ（断面積20％）を実際に計算するとM30で7本必要になることも示します。">
+<meta property="og:title" content="露出柱脚の設計｜アンカーボルト・ベースプレートを図解｜構造設計ナビ">
+<meta property="og:description" content="力の流れ、告示1456号の適用除外、e＝M／Nによる場合分け、BPLの板厚、コーン状破壊、回転剛性まで図解。「AB4本以上」は告示の規定ではありません。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/rosyutsu-chuukyaku.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-rosyutsu-chuukyaku.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-rosyutsu-chuukyaku.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/rosyutsu-chuukyaku.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "露出柱脚の設計｜アンカーボルト・ベースプレートをわかりやすく解説",
+   "description": "力の流れ、告示1456号の適用除外、e＝M／Nによる場合分け、BPLの板厚、コーン状破壊、回転剛性まで図解。「AB4本以上」は告示の規定ではありません。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/rosyutsu-chuukyaku.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/rosyutsu-chuukyaku.html",
+   "datePublished": "2026-12-20",
+   "dateModified": "2026-12-20",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-rosyutsu-chuukyaku.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "鉄骨造（S造）",
+     "item": "https://www.kouzou-navi.com/articles.html#s-zou"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "露出柱脚の設計｜アンカーボルト・ベースプレートをわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/rosyutsu-chuukyaku.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "露出柱脚のアンカーボルトは4本以上必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "平成12年建設省告示第1456号の第一号には本数の規定はありません。告示が求めているのは「アンカーボルトが、当該柱の中心に対して均等に配置されていること」だけです。「4本以上」という数字は、同じ告示の第二号（根巻き形式の立上り主筋）の規定が混同されたものと思われます。ただし実務では、2方向の曲げに抵抗させるため4本以上とするのが標準です。"}},
+ {"@type": "Question", "name": "構造計算をすれば告示1456号は守らなくてよいのですか？", "acceptedAnswer": {"@type": "Answer", "text": "一部だけです。許容応力度計算（令82条一号から三号）を行った場合、第一号のうちイ・ニ・ホ・ヘは適用除外になりますが、ロ（座金と戻り止め）とハ（定着長さ20d以上かつ先端かぎ状または定着金物）は適用除外になりません。計算しても必ず守る必要があります。"}},
+ {"@type": "Question", "name": "露出柱脚はピンとしてモデル化してよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "安全側になる場合が多いですが、常にそうとは限りません。ピンとすると柱脚の曲げを無視することになるので、柱脚自体の検討は別途必要です。実態にいちばん近いのは回転剛性KBSを入力した半剛接モデルです。ピンとして上部を設計し、柱脚は実際に流れる曲げで別途確認する、という二段構えもよく使われます。"}},
+ {"@type": "Question", "name": "ベースプレートを大きくすれば板厚を薄くできますか？", "acceptedAnswer": {"@type": "Answer", "text": "必ずしもそうなりません。ベースプレートを大きくすると支圧応力は下がりますが、柱からの張り出し長さL1が長くなります。曲げはL1の2乗で効くため、かえって板厚が必要になることがあります。厚くなりすぎる場合はリブプレートを入れて張り出し長さを短くする方法もあります。"}},
+ {"@type": "Question", "name": "アンカーボルトの定着長さ20dはどこからどこまでですか？", "acceptedAnswer": {"@type": "Answer", "text": "基礎コンクリートに対する定着長さです。加えて先端をかぎ状に折り曲げるか、定着金物を設けることが求められます。ただし、アンカーボルトの付着力を考慮して抜け出しおよびコンクリートの破壊が生じないことが確かめられた場合は、この限りではありません。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#s-zou">鉄骨造（S造）</a> › 露出柱脚の設計</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">鉄骨造（S造）</span>
+        <span>公開日：2026年12月20日</span>
+      </div>
+      <h1>露出柱脚の設計｜アンカーボルト・ベースプレートをわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-rosyutsu-chuukyaku.jpg" alt="露出柱脚の設計｜アンカーボルト・ベースプレートをわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>露出柱脚</strong>（ろしゅつちゅうきゃく）とは、鉄骨柱の脚部を<strong>ベースプレートとアンカーボルトで基礎に固定する形式</strong>のことです。基礎の上に柱脚が「見えている」ので露出形式と呼ばれます。施工が容易で、鉄骨造でもっとも多く使われる柱脚です。</p>
+      <p>ただし、設計しようとすると途端に論点が増えます。<strong>アンカーボルトは何本必要なのか</strong>、<strong>ベースプレートの板厚はどう決めるのか</strong>、<strong>ピンと固定のどちらでモデル化するのか</strong>——そして何より、<strong>告示の規定と構造計算の関係がわかりにくい</strong>。この記事では、露出柱脚の設計を「力の流れ → 法規 → 計算」の順に、図で追いかけます。</p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>柱脚は3形式。<strong>露出形式は固定度がいちばん小さい</strong>が、施工が容易で最も多い。</li>
+          <li><strong>引張を受け持てるのはアンカーボルトだけ。</strong> 曲げが大きければ必ず効いてくる。</li>
+          <li><strong>e＝M／N ≦ D／6 ならABに引張は生じない。</strong> 超えると浮き上がる。</li>
+          <li>告示1456号は<strong>許容応力度計算でイ・ニ・ホ・ヘが適用除外</strong>。<strong>ロとハは外れない。</strong></li>
+          <li><strong>「アンカーボルト4本以上」は告示の規定ではない。</strong></li>
+          <li>露出柱脚は<strong>半剛接</strong>。ピン・固定・回転剛性入力のどれを選ぶかを意識する。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#keishiki">柱脚の3形式と固定度</a></li>
+          <li><a href="#meisho">露出柱脚の各部名称</a></li>
+          <li><a href="#nagare">柱脚を通る力の流れ</a></li>
+          <li><a href="#kokuji">法規｜令66条と告示1456号</a></li>
+          <li><a href="#henshin">軸力と曲げ｜偏心距離 e＝M／N</a></li>
+          <li><a href="#bpl">ベースプレートの板厚</a></li>
+          <li><a href="#hippari">アンカーボルトの引張</a></li>
+          <li><a href="#sendan">せん断の伝達</a></li>
+          <li><a href="#kaiten">回転剛性｜ピンでも固定でもない</a></li>
+          <li><a href="#rei">計算例｜□-400×400×16・BPL 600×600・M30</a></li>
+          <li><a href="#hoyuu">保有耐力接合の考え方</a></li>
+          <li><a href="#jitsumu">実務での注意点</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="keishiki">柱脚の3形式と固定度</h2>
+      <p>柱脚には3つの形式があります。<strong>基礎にどれだけがっちり固定されるか（固定度）が違う</strong>のがいちばんの違いです。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/chuukyaku-3keishiki.webp" alt="柱脚の3形式。露出形式・根巻き形式・埋込み形式の構造と固定度の比較図" width="2000" height="1125" loading="lazy">
+        <figcaption>右にいくほど固定度が高いが、手間も増える。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>形式</th><th>固定度</th><th>施工性</th><th>告示1456号の主な規定</th></tr>
+        <tr><td><strong>露出形式</strong></td><td>小（半剛接）</td><td>容易</td><td>定着長さ20d以上、BPL厚1.3d以上 ほか</td></tr>
+        <tr><td><strong>根巻き形式</strong></td><td>中</td><td>やや手間</td><td>根巻き高さ <strong>柱幅の2.5倍以上</strong>、立上り主筋4本以上</td></tr>
+        <tr><td><strong>埋込み形式</strong></td><td>大（ほぼ固定）</td><td>手間が大きい</td><td>埋込み深さ <strong>柱幅の2倍以上</strong>、かぶり厚さ柱幅以上</td></tr>
+      </table>
+      <p>露出柱脚は<strong>固定度がいちばん小さい</strong>ので、柱脚に曲げを負担させにくいという弱点があります。その代わり、基礎の工事が単純で、鉄骨の建方も早い。この「<strong>設計の不利を施工の有利で埋める</strong>」という割り切りが、露出柱脚が選ばれる理由です。</p>
+
+      <h2 id="meisho">露出柱脚の各部名称</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/chuukyaku-meisho.webp" alt="露出柱脚の各部名称。ベースプレート・アンカーボルト・座金とナット・敷モルタル・リブプレート・定着部" width="2000" height="1125" loading="lazy">
+        <figcaption>固定する部材は意外と少ない。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>ベースプレート（BPL）</strong>：柱の力を広い面積に散らして、コンクリートに渡す板。</li>
+        <li><strong>アンカーボルト（AB）</strong>：基礎に埋め込まれたボルト。引張とせん断を受け持つ。</li>
+        <li><strong>座金とナット</strong>：ABをBPLに留める。<strong>緩み止め（戻り止め）が告示で必須</strong>。</li>
+        <li><strong>敷モルタル</strong>：BPLと基礎の間を埋めて、圧縮力を均等に伝える。<a href="mortar-grout.html">無収縮モルタル</a>を使う。</li>
+        <li><strong>リブプレート</strong>：BPLの曲げが厳しいときに追加する補強板。必須ではない。</li>
+      </ul>
+      <div class="note-box">
+        <span class="label">敷モルタルは「ただの充填材」ではない</span>
+        <p>圧縮力はすべてモルタルを通ります。隙間や充填不良があると、その部分だけ応力が集中します。無収縮モルタルを使う理由は、普通モルタルだと硬化収縮で隙間ができてしまうからです。詳しくは「<a href="shiki-mortar.html">敷モルタルとは？厚さ・目的・施工方法</a>」をどうぞ。</p>
+      </div>
+
+      <h2 id="nagare">柱脚を通る力の流れ</h2>
+      <p>柱脚には<strong>軸力 N・曲げ M・せん断 Q</strong> の3つが来ます。これを「圧縮」「引張」「せん断」に分解すると、どの部材が何を受け持つのかがはっきりします。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/chuukyaku-nagare.webp" alt="露出柱脚を通る力の流れ。圧縮・引張・せん断それぞれの伝達経路を示した図" width="2000" height="1125" loading="lazy">
+        <figcaption>引張はアンカーボルトだけが受け持つ。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>力</th><th>伝わる経路</th><th>効く部材</th></tr>
+        <tr><td>圧縮</td><td>柱 → BPL → 敷モルタル → 基礎コンクリート（支圧）</td><td>BPLの板厚、コンクリートの支圧強度</td></tr>
+        <tr><td>引張</td><td>柱 → BPL → アンカーボルト → 基礎（定着）</td><td>ABの本数と径、定着長さ</td></tr>
+        <tr><td>せん断</td><td>摩擦 ／ アンカーボルト ／ せん断キー</td><td>N の大きさ、ABのせん断耐力</td></tr>
+      </table>
+      <p>ポイントは、<strong>引張を受け持てるのはアンカーボルトだけ</strong>だという点です。柱脚に曲げが作用すると、必ず片側が引っ張られます。その引張をアンカーボルトが負担できるかどうかが、露出柱脚の設計の中心になります。</p>
+
+      <h2 id="kokuji">法規｜令66条と告示1456号</h2>
+      <p>柱脚の根拠条文は<strong>建築基準法施行令第66条</strong>です。</p>
+      <div class="formula">
+        鉄骨造の柱の脚部は、国土交通大臣が定める基準に従った<br>アンカーボルトによる緊結その他の構造方法により基礎に緊結しなければならない
+        <span class="note">建築基準法施行令 第66条（柱の脚部）</span>
+      </div>
+      <p>この「大臣が定める基準」が、<strong>平成12年建設省告示第1456号</strong>です。露出形式についてはイ〜ヘの6項目が定められています。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/chuukyaku-kokuji.webp" alt="告示1456号第一号の規定イからヘと、許容応力度計算を行った場合の適用除外を整理した表" width="2000" height="1125" loading="lazy">
+        <figcaption>ロ（戻り止め）とハ（定着長さ20d）だけは、計算しても適用される。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+
+      <h3>ここが最大のポイント｜「ただし書き」で半分は適用除外になる</h3>
+      <p>告示の本文には、次のただし書きがあります。</p>
+      <div class="formula">
+        ただし、第一号（ロ及びハを除く。）…の規定は、令第82条第一号から第三号までに<br>規定する構造計算を行った場合においては、適用しない。
+        <span class="note">平成12年建設省告示第1456号 本文ただし書き</span>
+      </div>
+      <p>つまり、<strong><a href="kyoyo-oryokudo.html">許容応力度計算</a>を行えば、イ・ニ・ホ・ヘは適用されません</strong>。逆に言えば、<strong>ロ（戻り止め）とハ（定着長さ20d）は、どんなに計算しても外れません</strong>。</p>
+      <div class="note-box">
+        <span class="label">実務での意味</span>
+        <p>多くの物件では構造計算を行うので、告示の仕様規定（イ・ニ・ホ・ヘ）は<strong>適用除外</strong>になり、計算で安全性を確かめることになります。だから「告示どおりにしていないのに適合している」という図面が存在します。これは違反ではなく、<strong>計算ルートを選んだ</strong>ということです。一方で、<strong>戻り止めと定着長さ20d は計算では免除されない</strong>ので、必ず図面に反映してください。</p>
+      </div>
+
+      <h3>「アンカーボルトは4本以上」は告示には書かれていない</h3>
+      <p>よく「露出柱脚のアンカーボルトは4本以上」と説明されますが、<strong>告示1456号の第一号には本数の規定はありません</strong>。告示が求めているのは「イ　アンカーボルトが、当該柱の中心に対して均等に配置されていること」だけです。</p>
+      <p>「4本以上」という数字が出てくるのは、告示の<strong>第二号（根巻き形式）の立上り主筋</strong>についてです（「立上り主筋は四本以上とし」）。これが混同されて広まっているようです。</p>
+      <p>もちろん実務では、<strong>2方向の曲げに抵抗させるため、露出柱脚でも4本以上とするのが標準</strong>です。ただしそれは告示の要求ではなく、設計上の判断であることは区別しておきたいところです。</p>
+
+      <h3>縁端距離の規定（告示 ヘ）</h3>
+      <p>アンカーボルト孔の径は<strong>d＋5mm以下</strong>、縁端距離（ボルト中心からBPL縁までの最短距離）は次の表の値以上とされています。</p>
+      <table class="data">
+        <tr><th>アンカーボルトの径 d（mm）</th><th>せん断縁・手動ガス切断縁</th><th>圧延縁・自動ガス切断縁・のこ引き縁・機械仕上げ縁等</th></tr>
+        <tr><td>10 以下</td><td>18</td><td>16</td></tr>
+        <tr><td>10 を超え 12 以下</td><td>22</td><td>18</td></tr>
+        <tr><td>12 を超え 16 以下</td><td>28</td><td>22</td></tr>
+        <tr><td>16 を超え 20 以下</td><td>34</td><td>26</td></tr>
+        <tr><td>20 を超え 22 以下</td><td>38</td><td>28</td></tr>
+        <tr><td>22 を超え 24 以下</td><td>44</td><td>32</td></tr>
+        <tr><td>24 を超え 27 以下</td><td>49</td><td>36</td></tr>
+        <tr><td>27 を超え 30 以下</td><td>54</td><td>40</td></tr>
+        <tr><td>30 を超える場合</td><td>9d／5</td><td>4d／3</td></tr>
+      </table>
+      <p>単位はmm。実務でよく使うM24なら44mm（せん断縁）、M30なら54mm（せん断縁）です。<strong>BPLの寸法を決めるときの下限値</strong>として効いてきます。</p>
+
+      <h2 id="henshin">軸力と曲げ｜偏心距離 e＝M／N</h2>
+      <p>露出柱脚の計算は、<strong>「ベースプレートの下にどんな応力分布ができるか」</strong>を求めることから始まります。考え方は鉄筋コンクリートの柱や、基礎の接地圧とまったく同じです。</p>
+      <div class="formula">
+        e ＝ M ／ N
+        <span class="note">e：偏心距離／N：軸力／M：曲げモーメント</span>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/chuukyaku-e.webp" alt="偏心距離e＝M／Nによるベースプレート下面の応力分布の場合分け。e≦D/6、e＝D/6、e＞D/6の3パターン" width="2000" height="1125" loading="lazy">
+        <figcaption>D はベースプレートの（曲げを受ける方向の）長さ。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>条件</th><th>応力分布</th><th>アンカーボルトの引張</th></tr>
+        <tr><td>e ≦ D／6</td><td>全面が圧縮（台形）</td><td><strong>生じない</strong></td></tr>
+        <tr><td>e ＝ D／6</td><td>三角形（一端が 0）</td><td>ちょうど 0</td></tr>
+        <tr><td>e ＞ D／6</td><td>一部が浮き上がる（三角形）</td><td><strong>生じる → 検討が必要</strong></td></tr>
+      </table>
+      <p><strong>e ≦ D／6 であればアンカーボルトに引張は生じません</strong>。この場合、ABは「位置を決める金物」に近い役割になります（せん断の検討は別途必要）。</p>
+      <p>逆に <strong>e ＞ D／6 だと引張が発生</strong>し、アンカーボルトの本数・径・定着が効いてきます。地震時の柱脚はほぼこちらです。</p>
+      <div class="note-box">
+        <span class="label">基礎の接地圧とまったく同じ話</span>
+        <p>D／6 という数字は、基礎の接地圧で出てくる B／6（核・ミドルサード）と同じものです。「長方形断面を偏心した圧縮力が押すとどうなるか」という、ひとつの力学の2つの応用にすぎません。詳しくは「<a href="setchiatsu-henshin.html">基礎の接地圧と偏心｜e＞B／6 の三角形分布</a>」をどうぞ。</p>
+      </div>
+
+      <h2 id="bpl">ベースプレートの板厚</h2>
+      <p>ベースプレートは、<strong>コンクリートからの支圧応力を受ける板</strong>です。柱から張り出した部分を片持ち梁とみなし、その根元の曲げで板厚を決めます。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/chuukyaku-bpl.webp" alt="ベースプレートの張り出し部を片持ち梁に置き換えて必要板厚を求める考え方の図" width="2000" height="1125" loading="lazy">
+        <figcaption>張り出し部の根元に生じる曲げから、必要な板厚を決める。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="formula">
+        M ＝ σ・L₁² ／ 2　　　t ≧ √( 6M ／ f<sub>b</sub> )
+        <span class="note">σ：コンクリートの支圧応力（N/mm²）／L₁：張り出し長さ（mm）／f<sub>b</sub>：鋼材の許容曲げ応力度（単位幅あたりで計算）</span>
+      </div>
+      <p>張り出し長さ L₁ は<strong>2乗で効く</strong>ので、<strong>BPLを大きくしすぎると板厚が厚くなります</strong>。BPLを大きくすれば支圧応力は下がりますが、張り出しが増えて曲げが大きくなる——このバランスをとるのが設計です。</p>
+      <p>厚くなりすぎる場合は<strong>リブプレートを入れて張り出し長さを短く</strong>します。ただしリブが増えると溶接が増えるので、板厚で解決するか、リブで解決するかはコスト比較になります。</p>
+      <div class="note-box">
+        <span class="label">告示のホ（1.3d）との関係</span>
+        <p>告示ホは「BPL厚 ≧ アンカーボルト径 d の1.3倍」。M30なら39mm以上です。許容応力度計算を行えばこの規定は適用除外ですが、<strong>計算結果がこれより薄くなることは少ない</strong>ので、実質的には目安として機能します。設計の最初に 1.3d で当たりをつけると早いです。</p>
+      </div>
+
+      <h2 id="hippari">アンカーボルトの引張</h2>
+      <p>引張を受けるアンカーボルトは、<strong>3つの壊れ方</strong>をすべてチェックします。どれか1つでも足りなければ、柱脚は引張を伝えられません。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/chuukyaku-koware.webp" alt="アンカーボルトの引張で起こる3つの壊れ方。ボルトの降伏・破断、コーン状破壊、付着（抜け出し）" width="2000" height="1125" loading="lazy">
+        <figcaption>3つの壊れ方をすべて確認する。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ol>
+        <li><strong>ボルトの降伏・破断</strong>：軸部の断面積と材料強度で決まる。もっとも基本。</li>
+        <li><strong>コーン状破壊</strong>：コンクリートが円錐状に抜ける。ボルト間隔が近いとコーンが重なり、有効面積が減って不利になる。<strong>縁に近い場合も不利</strong>。</li>
+        <li><strong>付着（抜け出し）</strong>：定着長さが足りないと滑り抜ける。告示ハの<strong>20d以上＋かぎ状または定着金物</strong>は、これを防ぐための規定。</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">コーン状破壊は見落としやすい</span>
+        <p>ボルト単体の強度だけを確認して終わりにすると、コンクリート側で先に壊れます。とくに<strong>基礎が小さい・ボルトが縁に近い・ボルト同士が近い</strong>ときは要注意です。考え方は手すり支柱の埋込部とまったく同じなので、「<a href="tesuri-umekomi.html">手すり支柱の埋込部の強度計算｜縁応力度とコーン状破壊</a>」もあわせてどうぞ。</p>
+      </div>
+
+      <h2 id="sendan">せん断の伝達</h2>
+      <p>せん断力は3つの経路のどれか（または組合せ）で基礎に伝えます。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/chuukyaku-sendan.webp" alt="せん断力の3つの伝達経路。摩擦、アンカーボルト、せん断キー" width="2000" height="1125" loading="lazy">
+        <figcaption>摩擦・アンカーボルト・せん断キーの役割を分けて確認する。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>経路</th><th>考え方</th><th>注意点</th></tr>
+        <tr><td>摩擦</td><td>BPL下面とモルタルの摩擦。μ・N で評価</td><td><strong>N が小さいと期待できない</strong>（地震時の引抜側）</td></tr>
+        <tr><td>アンカーボルト</td><td>ABのせん断耐力で負担</td><td>引張と同時に働くときは<strong>組合せ応力</strong>で検討</td></tr>
+        <tr><td>せん断キー</td><td>BPL下面の突起で直接伝える</td><td>大きなせん断のとき。施工（はつり・充填）に手間</td></tr>
+      </table>
+      <p>実務では<strong>摩擦に頼りすぎない</strong>のが安全側です。地震時に柱が引き抜かれる側では N が小さくなり、摩擦力も同時に小さくなります。もっとも不利な組合せで確認してください。</p>
+
+      <h2 id="kaiten">回転剛性｜ピンでも固定でもない</h2>
+      <p>露出柱脚は、<strong>ピンでも固定でもない「半剛接」</strong>です。アンカーボルトが伸びる分だけ柱脚が回転します。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/chuukyaku-kaiten.webp" alt="柱脚の回転剛性KBSの記号図と、モーメント−回転角の関係。ピン・半剛接・固定の比較" width="2000" height="1125" loading="lazy">
+        <figcaption>露出柱脚は、アンカーボルトの伸びを考慮した半剛接として扱う。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>一貫計算プログラムでは、この回転剛性を入力して実際の固定度でモデル化できます。</p>
+      <div class="formula">
+        K<sub>BS</sub> ＝ E・n<sub>t</sub>・A<sub>b</sub>・( d<sub>t</sub> ＋ d<sub>c</sub> )² ／ ( 2・L<sub>b</sub> )
+        <span class="note">E：ABのヤング係数／n<sub>t</sub>：引張側ABの本数／A<sub>b</sub>：AB1本の軸断面積／d<sub>t</sub>：柱断面図心から引張側AB群の図心までの距離／d<sub>c</sub>：図心から圧縮側柱フランジ外縁までの距離／L<sub>b</sub>：アンカーボルト長さ</span>
+      </div>
+      <div class="note-box">
+        <span class="label">モデル化の選び方</span>
+        <p><strong>ピンとする</strong>：柱脚に曲げを期待しない。安全側だが、上階の柱梁が大きくなる。<br>
+        <strong>固定とする</strong>：柱脚に大きな曲げが流れる。実際の回転剛性より固く評価してしまうと<strong>危険側</strong>。<br>
+        <strong>回転剛性を入力する</strong>：実態にいちばん近い。ただし K<sub>BS</sub> の根拠と適用範囲を確認すること。<br>
+        ピンとして上部を設計し、柱脚は実際に流れる曲げで別途確認する——という二段構えもよく使われます。</p>
+      </div>
+
+      <h2 id="rei">計算例｜□-400×400×16・BPL 600×600・M30</h2>
+      <p>告示ニ（アンカーボルトの全断面積 ≧ 柱の最下端断面積の20％）を実際に計算してみます。</p>
+      <table class="data">
+        <tr><th>項目</th><th>計算</th><th>結果</th></tr>
+        <tr><td>柱の断面積</td><td>400² − 368²（隅Rは無視）</td><td>24,576 mm²</td></tr>
+        <tr><td>必要なAB全断面積</td><td>24,576 × 20％</td><td><strong>4,915 mm²</strong></td></tr>
+        <tr><td>M30 の軸部断面積</td><td>π × 30² ／ 4</td><td>706.9 mm²</td></tr>
+        <tr><td>必要本数</td><td>4,915 ÷ 706.9 ＝ 6.95</td><td><strong>7 本以上</strong></td></tr>
+        <tr><td>BPL厚（告示ホ）</td><td>1.3 × 30</td><td><strong>39 mm 以上</strong></td></tr>
+        <tr><td>定着長さ（告示ハ）</td><td>20 × 30</td><td><strong>600 mm 以上</strong></td></tr>
+        <tr><td>縁端距離（告示ヘ・せん断縁）</td><td>表より（27＜d≦30）</td><td><strong>54 mm 以上</strong></td></tr>
+      </table>
+      <p>4本では全然足りません。<strong>M36にしても5本</strong>です。つまり告示ニをそのまま満たそうとすると、実務で使われている柱脚よりかなり大きなアンカーボルトが必要になります。</p>
+      <div class="note-box">
+        <span class="label">これが「計算ルート」を使う理由</span>
+        <p>だから実務では、許容応力度計算を行って<strong>告示ニ・ホ・ヘを適用除外</strong>にし、実際に生じる応力に対してアンカーボルトとBPLを検討します。「告示どおり＝安全、計算＝手抜き」ではありません。<strong>告示の仕様規定は計算を省くための代替ルート</strong>であり、計算するほうがむしろ実態に即した設計になります。</p>
+      </div>
+      <p>続いて e の判定です。</p>
+      <table class="data">
+        <tr><th>項目</th><th>計算</th><th>結果</th></tr>
+        <tr><td>偏心距離</td><td>e ＝ M／N ＝ 120×10⁶／400×10³</td><td>300 mm</td></tr>
+        <tr><td>核の大きさ</td><td>D／6 ＝ 600／6</td><td>100 mm</td></tr>
+        <tr><td>判定</td><td>300 ＞ 100</td><td><strong>e ＞ D／6 → ABに引張が生じる</strong></td></tr>
+      </table>
+
+      <h2 id="hoyuu">保有耐力接合の考え方</h2>
+      <p><a href="niji-sekkei.html">二次設計（保有水平耐力計算）</a>では、<strong>柱脚が柱より先に壊れないこと</strong>が求められます。柱脚が先に降伏すると、建物全体が変形能力を発揮する前に壊れてしまうためです。</p>
+      <p>考え方は<a href="hoyuu-tairyoku-setsugou.html">ブレース接合部の保有耐力接合</a>と同じで、<strong>接続する部材の全塑性モーメントに割増係数を掛けた値以上の終局耐力を、柱脚がもっていること</strong>を確かめます。</p>
+      <div class="note-box">
+        <span class="label">露出柱脚では満たしにくい</span>
+        <p>露出柱脚は耐力も剛性も小さいので、保有耐力接合を満たすのが難しいことがよくあります。満たせない場合は、<strong>柱脚の塑性化を考慮した設計</strong>（D<sub>s</sub> の割増など）が必要になります。具体的な係数や式は基準書の原文で確認してください。</p>
+      </div>
+
+      <h2 id="jitsumu">実務での注意点</h2>
+      <ul>
+        <li><strong>アンカーボルトの位置ずれ</strong>は現場でよく起こる。テンプレートで固定し、コンクリート打設中の移動を防ぐ。ずれた場合の是正方法（孔の拡大の可否）は事前に決めておく。</li>
+        <li><strong>戻り止めは必須</strong>（告示ロ）。二重ナット、ナット部分の溶接などを図面に明記する。</li>
+        <li><strong>無収縮モルタルの充填確認。</strong> 隙間があると圧縮力が局部に集中する。</li>
+        <li><strong>アンカーボルトのねじ部が降伏する前に軸部が降伏する</strong>ように、転造ねじか切削ねじかも含めて確認する。</li>
+        <li><strong>基礎梁との取合い。</strong> アンカーボルトの定着長さを確保しようとすると基礎梁の主筋とぶつかることがある。早い段階で納まりを確認する。</li>
+      </ul>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 露出柱脚のアンカーボルトは4本以上必要ですか？</h3>
+      <p><strong>告示1456号の第一号には本数の規定はありません。</strong> 告示が求めているのは「アンカーボルトが、当該柱の中心に対して均等に配置されていること」だけです。「4本以上」という数字は、同じ告示の<strong>第二号（根巻き形式の立上り主筋）</strong>の規定が混同されたものと思われます。ただし実務では、2方向の曲げに抵抗させるため4本以上とするのが標準です。</p>
+      <h3>Q2. 構造計算をすれば告示1456号は守らなくてよいのですか？</h3>
+      <p><strong>一部だけです。</strong> 許容応力度計算（令82条一号から三号）を行った場合、第一号のうち<strong>イ・ニ・ホ・ヘは適用除外</strong>になりますが、<strong>ロ（座金と戻り止め）とハ（定着長さ20d以上かつ先端かぎ状または定着金物）は適用除外になりません</strong>。計算しても必ず守る必要があります。</p>
+      <h3>Q3. 露出柱脚はピンとしてモデル化してよいですか？</h3>
+      <p>安全側になる場合が多いですが、常にそうとは限りません。ピンとすると柱脚の曲げを無視することになるので、<strong>柱脚自体の検討は別途必要</strong>です。実態にいちばん近いのは回転剛性 K<sub>BS</sub> を入力した半剛接モデルです。ピンとして上部を設計し、柱脚は実際に流れる曲げで別途確認する、という二段構えもよく使われます。</p>
+      <h3>Q4. ベースプレートを大きくすれば板厚を薄くできますか？</h3>
+      <p><strong>必ずしもそうなりません。</strong> ベースプレートを大きくすると支圧応力は下がりますが、柱からの張り出し長さ L₁ が長くなります。<strong>曲げは L₁ の2乗で効く</strong>ため、かえって板厚が必要になることがあります。厚くなりすぎる場合はリブプレートを入れて張り出し長さを短くする方法もあります。</p>
+      <h3>Q5. アンカーボルトの定着長さ20dはどこからどこまでですか？</h3>
+      <p><strong>基礎コンクリートに対する定着長さ</strong>です。加えて先端をかぎ状に折り曲げるか、定着金物を設けることが求められます。ただし、アンカーボルトの付着力を考慮して抜け出しおよびコンクリートの破壊が生じないことが確かめられた場合は、この限りではありません。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>露出柱脚は<strong>固定度がいちばん小さい</strong>が、施工が容易で最も多く使われる。</li>
+        <li><strong>引張を受け持てるのはアンカーボルトだけ。</strong> 曲げが大きければ必ずABが効く。</li>
+        <li><strong>e ＝ M／N ≦ D／6 なら引張は生じない。</strong> 超えると浮き上がりとABの引張が発生する。</li>
+        <li>BPLの板厚は<strong>張り出し部の片持ち曲げ</strong>で決まる。L₁ は2乗で効く。</li>
+        <li>ABの引張は<strong>降伏・コーン状破壊・付着</strong>の3つをすべて確認する。</li>
+        <li>せん断は<strong>摩擦に頼りすぎない</strong>。引抜側はNが小さく摩擦も小さい。</li>
+        <li>告示1456号は<strong>許容応力度計算でイ・ニ・ホ・ヘが適用除外</strong>になるが、<strong>ロとハは外れない</strong>。</li>
+        <li><strong>「アンカーボルト4本以上」は告示の規定ではない。</strong></li>
+        <li>露出柱脚は<strong>半剛接</strong>。ピン・固定・回転剛性入力のどれを選ぶかを意識する。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <p>柱脚の指針そのものは「<a href="setsugoubu-shishin.html">鋼構造接合部設計指針とは？</a>」、敷モルタルは「<a href="mortar-grout.html">モルタルとグラウトの違い</a>」「<a href="shiki-mortar.html">敷モルタルとは？</a>」、コーン状破壊の考え方は「<a href="tesuri-umekomi.html">手すり支柱の埋込部の強度計算</a>」、同じ力学の基礎側は「<a href="setchiatsu-henshin.html">基礎の接地圧と偏心</a>」、鉄骨造の全体像は「<a href="s-zou.html">鉄骨造（S造）とは？</a>」をどうぞ。</p>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>建築基準法施行令 第66条（柱の脚部）</li>
+        <li>平成12年建設省告示第1456号「鉄骨造の柱の脚部を基礎に緊結する構造方法の基準を定める件」（平成19年9月27日国土交通省告示第1229号 改正）</li>
+        <li>日本建築学会「鋼構造接合部設計指針」</li>
+        <li>日本建築学会「鋼構造設計規準—許容応力度設計法—」</li>
+        <li>国土交通省住宅局建築指導課ほか監修「建築物の構造関係技術基準解説書」</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>本記事は露出柱脚の設計の考え方を理解するための解説です。<strong>回転剛性 K<sub>BS</sub> の式や保有耐力接合の割増係数、コーン状破壊の有効投影面積の算定式は、採用する基準書によって扱いが異なります。</strong>実際の設計にあたっては、告示の原文および鋼構造接合部設計指針で、式・記号の定義・適用条件を必ずご確認ください。記事中の計算例は特定の条件下のものであり、そのまま他の物件に当てはめることはできません。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>鉄骨造の記事</h4>
+        <ul>
+          <li><a href="s-zou.html">鉄骨造（S造）とは？特徴・架構・接合</a></li>
+          <li><a href="setsugoubu-shishin.html">鋼構造接合部設計指針とは？</a></li>
+          <li><a href="yokozakutsu-yokohogou.html">横座屈と横補剛｜補剛間隔の検討</a></li>
+          <li><a href="hoyuu-tairyoku-setsugou.html">保有耐力接合とは？</a></li>
+          <li><a href="reikan-kakukei.html">冷間成形角形鋼管マニュアル</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

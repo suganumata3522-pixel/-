@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>基礎の接地圧と偏心｜e＞B／6 の三角形分布を図解｜構造設計ナビ</title>
+<meta name="description" content="基礎の接地圧は偏心距離e＝M／Nで分布が変わります。e≦B／6なら全面接地で σ＝N／A±M／Z、e＞B／6では一部が浮き上がり三角形分布になります。この記事では接地長さX＝3(B／2−e)がなぜそうなるのかを三角形の重心から導き、σmax＝2N／(L・X)まで図解します。核（ミドルサード）の意味、台形式を誤用すると危険側になる理由、接地率と最大接地圧の関係、B＝2.0m・N＝300kN・M＝150kN・mの計算例つき。">
+<meta property="og:title" content="基礎の接地圧と偏心｜e＞B／6 の三角形分布を図解｜構造設計ナビ">
+<meta property="og:description" content="X＝3(B／2−e)を三角形の重心から導出。核（ミドルサード）の意味、台形式の誤用が危険側になる理由、接地率と σmax の関係まで計算例つきで解説。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/setchiatsu-henshin.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-setchiatsu-henshin.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-setchiatsu-henshin.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/setchiatsu-henshin.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "基礎の接地圧と偏心｜e＞B／6 の三角形分布をわかりやすく解説",
+   "description": "X＝3(B／2−e)を三角形の重心から導出。核（ミドルサード）の意味、台形式の誤用が危険側になる理由、接地率と σmax の関係まで計算例つきで解説。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/setchiatsu-henshin.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/setchiatsu-henshin.html",
+   "datePublished": "2026-12-20",
+   "dateModified": "2026-12-20",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-setchiatsu-henshin.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "基礎構造",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso-kouzou"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "基礎の接地圧と偏心｜e＞B／6 の三角形分布をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/setchiatsu-henshin.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "なぜ B／6 が浮き上がりの境目になるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "全面接地のときの接地圧は σ＝(N／A)×(1±6e／B) で表せます。ここで最小値 σmin がゼロになる条件は 1−6e／B＝0、すなわち e＝B／6 です。幾何学的には、底面の中央1／3（ミドルサード）に軸力Nの作用点が入っていれば全面が圧縮になる、という意味になります。"}},
+ {"@type": "Question", "name": "X＝3(B／2−e) はどこから出てくるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "三角形分布の合力の位置が、底辺の端から X／3 にあることから導かれます。軸力Nの作用位置は接地端から B／2−e の距離なので、この2つが一致する条件として B／2−e＝X／3、つまり X＝3(B／2−e) が得られます。暗記する必要はありません。"}},
+ {"@type": "Question", "name": "e＞B／6 でも台形分布の式（N／A±M／Z）を使ってはいけませんか？", "acceptedAnswer": {"@type": "Answer", "text": "使えません。σmin が負（引張）になりますが、地盤は引張を負担できないためです。そのまま計算すると σmax を小さく見積もってしまい、危険側の誤りになります。たとえば B＝2.0m・N＝300kN・M＝150kN・m では、台形式だと187.5kN/m²ですが、正しくは200kN/m²で、約6％小さく出てしまいます。"}},
+ {"@type": "Question", "name": "長期でも基礎が浮き上がってよいのですか？", "acceptedAnswer": {"@type": "Answer", "text": "通常は避けます。長期的に片側だけに応力が集中すると、不同沈下や基礎の回転が進行するおそれがあるためです。長期は全面接地（e≦B／6）を基本とし、短期（地震時・暴風時）については三角形分布を許容するのが一般的です。"}},
+ {"@type": "Question", "name": "接地率はどのくらい必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "法令で一律に定められた数値はありません。事務所の設計方針や、建築主・審査機関との協議で決めることになります。ただし接地率が小さくなるほど σmax は急激に大きくなるため、数値以前に σmax が地盤の許容応力度を満たせなくなることが多くなります。どこまで許容したのかを計算書に明示しておくとよいでしょう。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso-kouzou">基礎構造</a> › 接地圧と偏心</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">基礎構造</span>
+        <span>公開日：2026年12月20日</span>
+      </div>
+      <h1>基礎の接地圧と偏心｜e＞B／6 の三角形分布をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-setchiatsu-henshin.jpg" alt="基礎の接地圧と偏心｜e＞B／6 の三角形分布をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>接地圧</strong>（せっちあつ）とは、基礎の底面が地盤を押す圧力のことです。この接地圧が地盤の許容応力度（<a href="terzaghi-shijiryoku.html">地耐力</a>）以下であることを確かめるのが、直接基礎の基本的な検討です。</p>
+      <p>ところが基礎には軸力 N だけでなく<strong>曲げモーメント M も作用します</strong>。すると接地圧は一様ではなくなり、片側が大きく、反対側が小さくなる。そして <strong>M が大きくなると、ついには基礎の一部が浮き上がります</strong>。この記事では、浮き上がりが起きる境目 <strong>e ＝ B／6</strong> と、その先の<strong>三角形分布の計算方法</strong>を、式の導出から図で追いかけます。</p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li><strong>e ＝ M／N。</strong> N と M は「偏心した N 1つ」に置き換えられる。</li>
+          <li><strong>e ≦ B／6 なら全面接地</strong>（台形分布）。σ ＝ N／A ± M／Z が使える。</li>
+          <li><strong>e ＝ B／6 が浮上りの境目。</strong> 底面の中央1／3が「核（ミドルサード）」。</li>
+          <li><strong>e ＞ B／6 では三角形分布。</strong> X ＝ 3( B／2 − e )、σ<sub>max</sub> ＝ 2N／( L・X )。</li>
+          <li>X ＝ 3( B／2 − e ) は<strong>三角形の重心が端から X／3</strong> であることから導かれる。暗記不要。</li>
+          <li><strong>e ＞ B／6 で台形の式を使うと σ<sub>max</sub> を小さく見積もる危険側の誤り</strong>になる。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#e">偏心距離 e ＝ M／N とは</a></li>
+          <li><a href="#bunpu">接地圧の分布は4パターン</a></li>
+          <li><a href="#core">核（ミドルサード）｜なぜ B／6 なのか</a></li>
+          <li><a href="#sankaku">e ＞ B／6 のとき｜三角形分布の求め方</a></li>
+          <li><a href="#flow">検討の流れ</a></li>
+          <li><a href="#rei">計算例｜B＝2.0m・N＝300kN・M＝150kN・m</a></li>
+          <li><a href="#suii">偏心が大きくなるとどうなるか</a></li>
+          <li><a href="#chouki">長期と短期の扱い</a></li>
+          <li><a href="#jitsumu">実務での注意点</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="e">偏心距離 e ＝ M／N とは</h2>
+      <p>N と M が同時に作用する状態は、<strong>「底面の中心から e だけずれた位置に N が載っている」</strong>と読み替えることができます。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/setchiatsu-e.webp" alt="軸力NとモーメントMの組合せは、中心からeだけ偏心した軸力N1つに置き換えられることを示す図" width="2000" height="1125" loading="lazy">
+        <figcaption>N と M の組合せは、偏心した N 1つに置き換えられる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="formula">
+        e ＝ M ／ N
+        <span class="note">e：偏心距離（m）／M：曲げモーメント（kN・m）／N：軸力（kN）</span>
+      </div>
+      <p>この置き換えが、接地圧の検討の出発点です。<strong>e が小さければ中心に近く、e が大きければ端に寄っている</strong>——それだけのことですが、ここから先の場合分けがすべて e で決まります。</p>
+      <div class="note-box">
+        <span class="label">N と M はどこの値を使うか</span>
+        <p>基礎底面位置での N と M を使います。柱脚位置の M に、基礎梁からの応力、基礎の自重・土被り重量などを加えた値になります。<strong>基礎自重を N に含めるかどうか</strong>で e が変わるので、計算書で明示しておくこと。一般に基礎自重を含めると N が増えて e は小さくなり、安全側ではない方向に働きます。</p>
+      </div>
+
+      <h2 id="bunpu">接地圧の分布は4パターン</h2>
+      <p>偏心距離 e の大きさによって、接地圧の分布は次の4つに分かれます。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/setchiatsu-bunpu.webp" alt="偏心距離による接地圧分布の4パターン。等分布・台形分布・三角形分布・一部浮上り" width="2000" height="1125" loading="lazy">
+        <figcaption>B は検討方向の基礎幅、L は紙面直交方向の奥行き。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>条件</th><th>分布</th><th>式</th><th>浮上り</th></tr>
+        <tr><td>e ＝ 0</td><td>等分布</td><td>σ ＝ N／A</td><td>なし</td></tr>
+        <tr><td>0 ＜ e ＜ B／6</td><td>台形分布</td><td>σ ＝ N／A ± M／Z</td><td>なし</td></tr>
+        <tr><td>e ＝ B／6</td><td>三角形（端が 0）</td><td>σ<sub>max</sub> ＝ 2N／A</td><td>ちょうど 0</td></tr>
+        <tr><td>B／6 ＜ e ＜ B／2</td><td>三角形（接地幅が縮む）</td><td>σ<sub>max</sub> ＝ 2N／( L・X )</td><td><strong>あり</strong></td></tr>
+      </table>
+      <p><strong>e ≦ B／6 なら底面全体が接地</strong>しており、材料力学でおなじみの「軸力＋曲げ」の式がそのまま使えます。</p>
+      <div class="formula">
+        σ ＝ N／A ± M／Z ＝ ( N ／ (B・L) ) × ( 1 ± 6e／B )
+        <span class="note">A ＝ B・L（底面積）／Z ＝ L・B² ／ 6（断面係数）</span>
+      </div>
+      <p>この式で σ<sub>min</sub> が負（引張）になったら、それは<strong>地盤が引っ張られている</strong>という意味になります。しかし地盤は引張を負担できません。そこで分布を描き直す必要が出てきます。</p>
+
+      <h2 id="core">核（ミドルサード）｜なぜ B／6 なのか</h2>
+      <p>σ<sub>min</sub> ＝ 0 になる条件を上の式から求めると、答えはすぐに出ます。</p>
+      <div class="formula">
+        1 − 6e／B ＝ 0　　→　　e ＝ B／6
+      </div>
+      <p>つまり <strong>e ＝ B／6 が、浮き上がりが始まる境目</strong>です。中心から左右に B／6 ずつ、合わせて<strong>底面の中央 1／3 の範囲</strong>が、「ここに N が載っていれば全面接地する」という範囲になります。これを<strong>核（コア）</strong>、あるいは<strong>ミドルサードの法則</strong>と呼びます。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/setchiatsu-core.webp" alt="核（ミドルサード）の図。底面の中央1／3の範囲に軸力の作用点が入れば全面接地する" width="2000" height="1125" loading="lazy">
+        <figcaption>長方形断面では、核の幅は底面の中央1／3。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="note-box">
+        <span class="label">同じ話がいろいろな場面に出てくる</span>
+        <p><strong>露出柱脚</strong>：ベースプレートの D／6 を超えるとアンカーボルトに引張が生じる（「<a href="rosyutsu-chuukyaku.html">露出柱脚の設計</a>」）。<br>
+        <strong>擁壁</strong>：底版の B／6 を超えると前趾側に応力が集中する。<br>
+        <strong>組積造</strong>：引張に弱いので、合力が核の中に入るように設計する。<br>
+        どれも「引張を負担できない材料を、偏心した圧縮力が押す」という同じ問題です。</p>
+      </div>
+
+      <h2 id="sankaku">e ＞ B／6 のとき｜三角形分布の求め方</h2>
+      <p>e が B／6 を超えると、底面の一部が地盤から離れます。離れた部分の接地圧は 0 です。残った<strong>接地している範囲 X</strong> の中だけで、三角形の分布をつくって N と釣り合います。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/setchiatsu-sankaku.webp" alt="接地長さXと最大接地圧σmaxを釣り合いから求める導出図。三角形の重心が端からX／3の位置にある" width="2000" height="1125" loading="lazy">
+        <figcaption>三角形分布の合力は、圧力が最大となる端から X／3 の位置に作用する。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+
+      <h3>① 接地長さ X ＝ 3( B／2 − e )</h3>
+      <p>三角形分布の<strong>合力の位置は、三角形の重心</strong>です。三角形の重心は底辺の端から X／3 の位置にあります。この合力の位置が、N の作用位置と一致していなければ釣り合いません。</p>
+      <p>N の作用位置は、接地側の端から見ると <strong>B／2 − e</strong> の距離です。したがって、</p>
+      <div class="formula">
+        B／2 − e ＝ X／3　　→　　X ＝ 3 ( B／2 − e )
+        <span class="note">X：接地長さ（m）／B：基礎幅（m）／e：偏心距離（m）</span>
+      </div>
+      <p>これが「暗記するしかない」と思われがちな式の正体です。<strong>三角形の重心が端から1／3</strong>という、それだけのことから出てきます。</p>
+
+      <h3>② 最大接地圧 σ<sub>max</sub> ＝ 2N ／ ( L・X )</h3>
+      <p>次に鉛直方向の釣り合いです。三角形分布の「体積」が N と等しくなります。</p>
+      <div class="formula">
+        N ＝ σ<sub>max</sub> × X × L ／ 2　　→　　σ<sub>max</sub> ＝ 2N ／ ( L・X )
+        <span class="note">L：奥行き（検討方向と直交する基礎の長さ、m）</span>
+      </div>
+      <p>あとは σ<sub>max</sub> が地盤の許容応力度以下であることを確かめるだけです。</p>
+
+      <h2 id="flow">検討の流れ</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/setchiatsu-flow.webp" alt="接地圧の検討フロー。e≦B／6かどうかで全面接地と一部浮上りに分岐する" width="2000" height="1125" loading="lazy">
+        <figcaption>e と B／6 の比較で道が分かれる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ol>
+        <li>基礎底面位置の <strong>N と M</strong> を求める（基礎自重・土被りを含めるかを決めておく）</li>
+        <li><strong>e ＝ M／N</strong> を計算する</li>
+        <li><strong>e と B／6 を比較</strong>する</li>
+        <li>e ≦ B／6 なら<strong>台形分布</strong>：σ ＝ N／A ± M／Z</li>
+        <li>e ＞ B／6 なら<strong>三角形分布</strong>：X ＝ 3( B／2 − e )、σ<sub>max</sub> ＝ 2N／( L・X )</li>
+        <li><strong>σ<sub>max</sub> ≦ 地盤の許容応力度</strong>（長期／短期）を確認する</li>
+        <li>必要に応じて<strong>接地率 X／B</strong> を確認する</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">2方向の偏心がある場合</span>
+        <p>X方向とY方向の両方に M が作用する場合、本来は2軸偏心の問題になります。核の形も長方形ではなく<strong>ひし形</strong>になります。一般には各方向で独立に検討し、隅角部の応力は σ ＝ N／A ± M<sub>x</sub>／Z<sub>x</sub> ± M<sub>y</sub>／Z<sub>y</sub> で確認します。2方向同時に浮き上がる場合の厳密解は複雑なので、<strong>基礎を大きくして回避する</strong>のが実務的です。</p>
+      </div>
+
+      <h2 id="rei">計算例｜B＝2.0m・L＝2.0m・N＝300kN・M＝150kN・m</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/setchiatsu-rei.webp" alt="接地圧の計算例。e＝0.50mでB／6＝0.333mを超えるため三角形分布となり、σmax＝200kN/m²となる" width="2000" height="1125" loading="lazy">
+        <figcaption>e＝0.50m で B／6＝0.333m を超えるので三角形分布になる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>手順</th><th>計算</th><th>結果</th></tr>
+        <tr><td>① 偏心距離</td><td>e ＝ M／N ＝ 150 ／ 300</td><td><strong>0.50 m</strong></td></tr>
+        <tr><td>② 核の大きさ</td><td>B／6 ＝ 2.00 ／ 6</td><td>0.333 m</td></tr>
+        <tr><td>③ 判定</td><td>0.50 ＞ 0.333</td><td><strong>e ＞ B／6 → 三角形分布</strong></td></tr>
+        <tr><td>④ 接地長さ</td><td>X ＝ 3 × ( 2.00／2 − 0.50 ) ＝ 3 × 0.50</td><td><strong>1.50 m</strong></td></tr>
+        <tr><td>⑤ 接地率</td><td>X ／ B ＝ 1.50 ／ 2.00</td><td><strong>75 ％</strong>（0.50m が浮く）</td></tr>
+        <tr><td>⑥ 最大接地圧</td><td>σ<sub>max</sub> ＝ 2 × 300 ／ ( 2.0 × 1.5 )</td><td><strong>200 kN/m²</strong></td></tr>
+      </table>
+      <p>参考までに、もし全面接地だと誤って台形分布の式を使うと、</p>
+      <div class="formula">
+        σ ＝ ( 300／4.0 ) × ( 1 ＋ 6×0.50／2.0 ) ＝ 75 × 2.5 ＝ 187.5 kN/m²
+        <span class="note">（誤り。σ<sub>min</sub> が −37.5 kN/m² となり、地盤が引っ張られることになってしまう）</span>
+      </div>
+      <p><strong>正しい 200 kN/m² より 6％ほど小さく出てしまいます</strong>。危険側の誤りなので注意してください。</p>
+
+      <h2 id="suii">偏心が大きくなるとどうなるか</h2>
+      <p>偏心が増えると接地範囲が急速に縮み、σ<sub>max</sub> が跳ね上がります。先ほどと同じ B＝2.0m・L＝2.0m・N＝300kN で、e だけを変えて並べてみます。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/setchiatsu-suii.webp" alt="偏心が大きくなるほど接地範囲が縮み、最大接地圧が増加することを同一縮尺で比較した図" width="2000" height="1125" loading="lazy">
+        <figcaption>接地範囲が縮むほど、最大接地圧は急激に増加する。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>偏心距離 e</th><th>接地長さ X</th><th>接地率 X／B</th><th>σ<sub>max</sub></th><th>σ<sub>max</sub> の比</th></tr>
+        <tr><td>0 （中心）</td><td>2.00 m</td><td>100 ％</td><td>75 kN/m²</td><td>1.00</td></tr>
+        <tr><td>0.333 m（＝B／6）</td><td>2.00 m</td><td>100 ％</td><td>150 kN/m²</td><td>2.00</td></tr>
+        <tr><td>0.50 m</td><td>1.50 m</td><td>75 ％</td><td>200 kN/m²</td><td>2.67</td></tr>
+        <tr><td>0.75 m</td><td>0.75 m</td><td>37.5 ％</td><td><strong>400 kN/m²</strong></td><td><strong>5.33</strong></td></tr>
+        <tr><td>0.90 m</td><td>0.30 m</td><td>15 ％</td><td><strong>1,000 kN/m²</strong></td><td><strong>13.3</strong></td></tr>
+      </table>
+      <p><strong>e が B／2 に近づくと σ<sub>max</sub> は発散します</strong>。e ＝ B／2 は N が基礎の端にかかる状態なので、これは当然といえば当然です。接地率が 50％ を切るあたりから数値が急に悪化することが表からもわかります。</p>
+
+      <h2 id="chouki">長期と短期の扱い</h2>
+      <table class="data">
+        <tr><th></th><th>長期</th><th>短期（地震時・暴風時）</th></tr>
+        <tr><td>主な荷重</td><td>G＋P（＋多雪区域は0.7S）</td><td>G＋P＋K、G＋P＋W</td></tr>
+        <tr><td>M の大きさ</td><td>小さい（鉛直荷重の偏りのみ）</td><td>大きい（水平力による転倒モーメント）</td></tr>
+        <tr><td>基本の考え方</td><td><strong>全面接地（e ≦ B／6）とする</strong></td><td>三角形分布（浮上り）を許容することが多い</td></tr>
+        <tr><td>許容応力度</td><td>長期許容応力度</td><td>短期許容応力度（長期の2倍）</td></tr>
+      </table>
+      <p>長期で浮き上がる設計は、<strong>不同沈下や基礎の回転が進行する</strong>おそれがあるため、通常は避けます。一方、短期（地震時）については、一時的な浮き上がりを許容し、三角形分布で σ<sub>max</sub> を確認するのが一般的です。荷重の組み合わせは「<a href="kajuu.html">固定荷重・積載荷重の拾い方｜荷重の種類と組み合わせ</a>」で整理しています。</p>
+      <div class="note-box">
+        <span class="label">接地率の扱いは設計方針で決める</span>
+        <p>「短期の接地率を何％以上とするか」は、法令で一律に定められた数値ではありません。事務所の設計方針や、建築主・審査機関との協議で決めることになります。<strong>どこまで許容したのかを計算書に明示</strong>しておくと、後で説明しやすくなります。</p>
+      </div>
+
+      <h2 id="jitsumu">実務での注意点</h2>
+      <ul>
+        <li><strong>基礎の自重と土被りを N に入れるか</strong>を最初に決める。入れると e が小さくなるので、浮上りの判定が甘くなる方向に働く。計算書に明記する。</li>
+        <li><strong>接地圧の検討と、基礎の配筋の検討は別。</strong> 三角形分布になった場合、フーチングの曲げも三角形分布から求める必要がある。等分布として配筋すると危険側になる。</li>
+        <li><strong>独立基礎で偏心が大きいときは、基礎梁で曲げを処理する</strong>のが定石。基礎梁に曲げを負担させれば、基礎底面の M を減らせる。</li>
+        <li><strong>隣地境界で基礎を偏心させた場合</strong>（偏心基礎）は、最初から大きな e が生じる。基礎梁との一体性を前提に検討する。</li>
+        <li><strong>転倒の検討とは別物。</strong> 接地圧は「地盤がもつか」、転倒は「建物がひっくり返らないか」。混同しないこと。</li>
+      </ul>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. なぜ B／6 が境目になるのですか？</h3>
+      <p>全面接地のときの接地圧は σ ＝ (N／A)×(1 ± 6e／B) で表せます。ここで最小値 σ<sub>min</sub> がゼロになる条件は 1 − 6e／B ＝ 0、すなわち <strong>e ＝ B／6</strong> です。幾何学的には、<strong>底面の中央1／3（ミドルサード）に N の作用点が入っていれば全面が圧縮になる</strong>、という意味になります。</p>
+      <h3>Q2. X ＝ 3( B／2 − e ) はどこから出てくるのですか？</h3>
+      <p>三角形分布の<strong>合力（重心）の位置が、底辺の端から X／3</strong> にあることから導かれます。N の作用位置は接地端から B／2 − e なので、この2つが一致する条件として B／2 − e ＝ X／3、つまり X ＝ 3( B／2 − e ) が得られます。暗記する必要はありません。</p>
+      <h3>Q3. e ＞ B／6 でも台形分布の式（N／A ± M／Z）を使ってはいけませんか？</h3>
+      <p><strong>使えません。</strong> σ<sub>min</sub> が負（引張）になりますが、地盤は引張を負担できないためです。そのまま計算すると σ<sub>max</sub> を小さく見積もってしまい、<strong>危険側の誤り</strong>になります。上の計算例では、台形式だと187.5 kN/m² ですが、正しくは200 kN/m² で、約6％小さく出てしまいます。</p>
+      <h3>Q4. 長期でも浮き上がってよいのですか？</h3>
+      <p><strong>通常は避けます。</strong> 長期的に片側だけに応力が集中すると、不同沈下や基礎の回転が進行するおそれがあるためです。長期は全面接地（e ≦ B／6）を基本とし、短期については三角形分布を許容するのが一般的です。</p>
+      <h3>Q5. 接地率はどのくらい必要ですか？</h3>
+      <p><strong>法令で一律に定められた数値はありません。</strong> 事務所の設計方針や協議で決めることになります。ただし接地率が小さくなるほど σ<sub>max</sub> は急激に大きくなる（接地率37.5％で5.3倍）ので、数値以前に σ<sub>max</sub> が許容応力度を満たせなくなることが多いです。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li><strong>e ＝ M／N。</strong> N と M は「偏心した N 1つ」に置き換えられる。</li>
+        <li><strong>e ≦ B／6 なら全面接地</strong>（台形分布）。σ ＝ N／A ± M／Z が使える。</li>
+        <li><strong>e ＝ B／6 が浮上りの境目。</strong> 底面の中央1／3が「核（ミドルサード）」。</li>
+        <li><strong>e ＞ B／6 では三角形分布。</strong> X ＝ 3( B／2 − e )、σ<sub>max</sub> ＝ 2N／( L・X )。</li>
+        <li>X ＝ 3( B／2 − e ) は、<strong>三角形の重心が端から X／3</strong> であることから導かれる。</li>
+        <li>e ＞ B／6 で台形の式を使うと <strong>σ<sub>max</sub> を小さく見積もる危険側の誤り</strong>になる。</li>
+        <li><strong>長期は全面接地を基本</strong>、短期は三角形分布を許容するのが一般的。</li>
+        <li>接地率が下がると σ<sub>max</sub> は急に跳ね上がる（37.5％で5.3倍）。</li>
+        <li><strong>露出柱脚の D／6 とまったく同じ力学。</strong> 擁壁や組積造にも同じ考え方が出てくる。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <p>基礎の種類は「<a href="chokusetsu-kiso.html">基礎とは？べた基礎・布基礎・独立基礎の種類</a>」、許容応力度の出し方は「<a href="terzaghi-shijiryoku.html">テルツァーギの支持力公式とは？地耐力の計算</a>」、同じ力学の鉄骨側は「<a href="rosyutsu-chuukyaku.html">露出柱脚の設計｜アンカーボルト・ベースプレート</a>」、短期の M がどこから来るかは「<a href="jishin-santei.html">地震力の算定方法とは？</a>」、偏心基礎の検討は「<a href="strut-tie.html">ストラット・タイモデルとは？偏心基礎フーチングの検討</a>」をどうぞ。</p>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「建築基礎構造設計指針」</li>
+        <li>建築基準法施行令 第93条（地盤及び基礎ぐい）</li>
+        <li>平成13年国土交通省告示第1113号（地盤の許容応力度及び基礎ぐいの許容支持力を求めるための地盤調査の方法 ほか）</li>
+        <li>国土交通省住宅局建築指導課ほか監修「建築物の構造関係技術基準解説書」</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>本記事は接地圧と偏心の考え方を理解するための解説です。<strong>接地率の許容値や、2方向偏心の扱いは、採用する基準書や設計方針によって異なります。</strong>実際の設計にあたっては、建築基礎構造設計指針および施行令・告示の原文で、式・記号の定義・適用条件を必ずご確認ください。記事中の計算例は特定の条件下のものであり、そのまま他の物件に当てはめることはできません。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>基礎構造の記事</h4>
+        <ul>
+          <li><a href="kiso-kouzou.html">基礎構造とは？直接基礎と杭基礎の違い</a></li>
+          <li><a href="chokusetsu-kiso.html">基礎とは？べた基礎・布基礎・独立基礎</a></li>
+          <li><a href="terzaghi-shijiryoku.html">テルツァーギの支持力公式｜地耐力の計算</a></li>
+          <li><a href="strut-tie.html">ストラット・タイモデル｜偏心基礎の検討</a></li>
+          <li><a href="n-chi.html">N値と支持層｜ボーリング調査の読み方</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
