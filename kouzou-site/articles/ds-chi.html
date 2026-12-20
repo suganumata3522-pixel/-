@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>Ds値（構造特性係数）とは？必要保有水平耐力との関係を解説｜構造設計ナビ</title>
+<meta name="description" content="Ds値は建物の粘り強さ（靭性）に応じて必要保有水平耐力を決める係数で、Qun＝Ds×Fes×Qudの形で使います。この記事では「Dsは割引率ではなく必要度」という誤解を正面から扱い、なぜ靭性があると必要な耐力が小さくてよいのかをエネルギー吸収の図で説明。部材種別FA〜FDの決まり方（S造は幅厚比、RC造は破壊形式）、鉄骨造の筋かい分担率βuによる表、RC造の表、Fesとの違い、Dsを下げる4つの方向まで図解します。">
+<meta property="og:title" content="Ds値（構造特性係数）とは？必要保有水平耐力との関係を解説｜構造設計ナビ">
+<meta property="og:description" content="Qun＝Ds×Fes×Qud。「Dsは割引率ではなく必要度」。部材種別FA〜FDの決まり方、S造の筋かい分担率βuによる表、RC造の表、Fesとの違いまで図解。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/ds-chi.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-ds-chi.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-ds-chi.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/ds-chi.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "Ds値（構造特性係数）とは？必要保有水平耐力との関係をわかりやすく解説",
+   "description": "Qun＝Ds×Fes×Qud。「Dsは割引率ではなく必要度」。部材種別FA〜FDの決まり方、S造の筋かい分担率βuによる表、RC造の表、Fesとの違いまで図解。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/ds-chi.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/ds-chi.html",
+   "datePublished": "2026-12-21",
+   "dateModified": "2026-12-21",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-ds-chi.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造計算の実務",
+     "item": "https://www.kouzou-navi.com/articles.html#jitsumu"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Ds値（構造特性係数）とは？必要保有水平耐力との関係をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/ds-chi.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "Ds値とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "建物の粘り強さ（靭性）に応じて、必要な保有水平耐力を決める係数です。Qun＝Ds×Fes×Qud の Ds にあたり、おおむね0.25から0.55の値をとります。粘り強い構造ほど小さく、脆い構造ほど大きくなります。建築基準法施行令第82条の3に定められ、具体的な数値は昭和55年建設省告示第1792号で決まります。"}},
+ {"@type": "Question", "name": "なぜ粘り強いと必要な耐力が小さくてよいのですか？", "acceptedAnswer": {"@type": "Answer", "text": "変形しながら地震のエネルギーを吸収できるからです。建物が吸収できるエネルギーは「力×変形」なので、大きく変形できる建物は耐力が低くても同じだけのエネルギーを吸収できます。逆に変形できない脆い建物は、高い耐力で持たせるしかありません。"}},
+ {"@type": "Question", "name": "Dsを掛けると地震力が小さくなるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "違います。地震力そのもの（Qud）は変わりません。変わるのは「必要な耐力 Qun」のほうです。Dsは割引率ではなく、どれだけの耐力が必要かを表す必要度だと考えてください。粘り強い建物は低い耐力でも変形で吸収できるからQunが小さくなり、脆い建物は変形できないぶん耐力で持たせる必要があるからQunが大きくなります。"}},
+ {"@type": "Question", "name": "DsとFesの違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "Dsは「粘り強さ」、Fesは「バランスの悪さ」です。Dsは部材の変形能力から決まり、Fesは偏心率（平面のねじれやすさ）と剛性率（立面のかたより）から決まります。Fes＝Fe×Fsで、バランスが良ければFes＝1.0となり割増はありません。"}},
+ {"@type": "Question", "name": "ブレース構造はDsが大きくなるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "筋かいの水平力分担率βuが大きいほどDsは大きくなります。筋かいは圧縮側で座屈すると急激に耐力を失うのに対し、ラーメンの梁は曲げ降伏後も粘り強く抵抗するためです。ブレースを使うなということではなく、ラーメンにも水平力を分担させる設計が有利になります。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#jitsumu">構造計算の実務</a> › Ds値（構造特性係数）</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造計算の実務</span>
+        <span>公開日：2026年12月21日</span>
+      </div>
+      <h1>Ds値（構造特性係数）とは？必要保有水平耐力との関係をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-ds-chi.jpg" alt="Ds値（構造特性係数）とは？必要保有水平耐力との関係をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>Ds値</strong>（構造特性係数）とは、<strong>建物の粘り強さ（靭性）に応じて、必要な保有水平耐力を増減させる係数</strong>です。建築基準法施行令第82条の3に定められ、具体的な数値は昭和55年建設省告示第1792号で決まります。</p>
+      <p><a href="niji-sekkei.html">保有水平耐力計算</a>をすると必ず出てくる数字ですが、<strong>「なぜ粘り強いと必要な耐力が小さくてよいのか」</strong>がわからないまま、一貫計算が出した数字をそのまま使っている——ということが起きがちです。この記事では、Ds の意味から決まり方、そして下げ方までを図で追いかけます。</p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li><strong>Q<sub>un</sub> ＝ D<sub>s</sub> × F<sub>es</sub> × Q<sub>ud</sub>。</strong> Ds は必要保有水平耐力を決める係数。</li>
+          <li><strong>粘り強い（靭性がある）建物ほど Ds は小さい。</strong> おおむね 0.25〜0.55。</li>
+          <li>理由は、<strong>変形しながら地震のエネルギーを吸収できる</strong>から。</li>
+          <li>S造は<strong>幅厚比</strong>、RC造は<strong>破壊形式と各種条件</strong>で部材種別 FA〜FD が決まる。</li>
+          <li>S造では<strong>筋かいの分担率 β<sub>u</sub></strong> も効く。筋かいに頼るほど Ds は大きくなる。</li>
+          <li><strong>F<sub>es</sub> は「バランスの悪さ」の割増。</strong> Ds とは別物。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#ichizuke">Ds はどこで使う係数か</a></li>
+          <li><a href="#naze">なぜ靭性があると必要な耐力が小さくてよいのか</a></li>
+          <li><a href="#shubetsu">部材種別 FA〜FD｜何で決まるか</a></li>
+          <li><a href="#s">鉄骨造の Ds</a></li>
+          <li><a href="#rc">鉄筋コンクリート造の Ds</a></li>
+          <li><a href="#fes">F<sub>es</sub>｜Ds とは別の係数</a></li>
+          <li><a href="#sageru">Ds を小さくするには</a></li>
+          <li><a href="#jitsumu">実務での注意点</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="ichizuke">Ds はどこで使う係数か</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ds-ichizuke.webp" alt="必要保有水平耐力の式 Qun＝Ds×Fes×Qud と、各記号の意味を整理した図" width="2000" height="1125" loading="lazy">
+        <figcaption>構造特性係数 Ds と形状係数 Fes を、層せん断力 Qud に掛けて求める。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="formula">
+        Q<sub>un</sub> ＝ D<sub>s</sub> × F<sub>es</sub> × Q<sub>ud</sub>
+        <span class="note">Q<sub>un</sub>：必要保有水平耐力／D<sub>s</sub>：構造特性係数／F<sub>es</sub>：形状係数／Q<sub>ud</sub>：地震力による層せん断力</span>
+      </div>
+      <p><a href="niji-sekkei.html">二次設計（保有水平耐力計算）</a>では、建物が実際にもっている<strong>保有水平耐力 Q<sub>u</sub></strong> が、この<strong>必要保有水平耐力 Q<sub>un</sub> 以上</strong>であることを確かめます。</p>
+      <div class="formula">
+        Q<sub>u</sub> ≧ Q<sub>un</sub>
+        <span class="note">保有水平耐力が、必要保有水平耐力以上であること</span>
+      </div>
+      <table class="data">
+        <tr><th>記号</th><th>意味</th><th>性格</th></tr>
+        <tr><td><strong>Q<sub>ud</sub></strong></td><td>地震力による層せん断力（C<sub>0</sub>＝1.0 で計算）</td><td>大地震レベルの外力</td></tr>
+        <tr><td><strong>D<sub>s</sub></strong></td><td>構造特性係数。建物の粘り強さを表す</td><td><strong>0.25〜0.55 程度。小さいほど有利</strong></td></tr>
+        <tr><td><strong>F<sub>es</sub></strong></td><td>形状係数。偏心率・剛性率による割増</td><td><strong>1.0 以上。バランスが悪いと大きくなる</strong></td></tr>
+        <tr><td><strong>Q<sub>un</sub></strong></td><td>必要保有水平耐力</td><td>この値以上の耐力が要る</td></tr>
+      </table>
+      <p>Q<sub>ud</sub> は <a href="jishin-santei.html">C<sub>0</sub>＝1.0</a> で計算した層せん断力、つまり<strong>大地震を想定した外力</strong>です。一次設計の C<sub>0</sub>＝0.2 の5倍にあたります。</p>
+
+      <h2 id="naze">なぜ靭性があると必要な耐力が小さくてよいのか</h2>
+      <p>ここが Ds のいちばん大事なところです。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ds-naze.webp" alt="同じ地震エネルギーを、大きな力で耐えるか変形しながら吸収するかを荷重変形曲線で比較した図" width="2000" height="1125" loading="lazy">
+        <figcaption>面積（＝吸収できるエネルギー）はどちらも同じくらい。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>地震は建物に<strong>エネルギー</strong>を与えます。建物はそのエネルギーを、<strong>力 × 変形</strong>（荷重変形曲線が囲む面積）として吸収します。</p>
+      <ul>
+        <li><strong>脆い建物</strong>：大きな力に耐えられるが、少し変形すると壊れる。→ <strong>高い耐力がないとエネルギーを吸収しきれない</strong>。</li>
+        <li><strong>粘り強い建物</strong>：耐力はそこそこでも、大きく変形しながら吸収し続けられる。→ <strong>耐力が低くてもエネルギーを吸収できる</strong>。</li>
+      </ul>
+      <p>つまり <strong>Ds は「粘り強さに応じて、必要な耐力をどこまで下げてよいか」を表す係数</strong>です。</p>
+      <div class="note-box">
+        <span class="label">よくある誤解｜Ds は「割引率」ではない</span>
+        <p>「Ds を掛けると地震力が小さくなる」と理解すると、本質を見誤ります。<strong>地震力そのもの（Q<sub>ud</sub>）は変わりません。</strong> 変わるのは「必要な耐力」のほうです。粘り強い建物は、<strong>低い耐力でも変形で吸収できる</strong>から Q<sub>un</sub> が小さくなる。逆に脆い建物は、<strong>変形できないぶん耐力で持たせる必要がある</strong>から Q<sub>un</sub> が大きくなる。Ds は値引きではなく、<strong>「どれだけの耐力が必要か」を表す必要度</strong>だと考えてください。</p>
+      </div>
+
+      <h2 id="shubetsu">部材種別 FA〜FD｜何で決まるか</h2>
+      <p>Ds は、<strong>部材（柱・梁）がどれくらい粘り強いか</strong>から決まります。その評価が<strong>部材種別</strong>です。FA がもっとも粘り強く、FD がもっとも脆い。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ds-shubetsu.webp" alt="部材種別FA〜FDの決まり方。S造は幅厚比、RC造は破壊形式と各種条件" width="2000" height="1125" loading="lazy">
+        <figcaption>柱・梁それぞれの種別から、「部材群としての種別」を決める。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+
+      <h3>鉄骨造｜決め手は幅厚比</h3>
+      <p>S造で部材の粘り強さを決めるのは<a href="h-habaatsuhi.html">幅厚比</a>です。フランジやウェブが薄いと、曲げ降伏する前に<strong>局部座屈</strong>してしまい、変形能力を発揮できません。</p>
+      <table class="data">
+        <tr><th>種別</th><th>幅厚比</th><th>意味</th></tr>
+        <tr><td><strong>FA</strong></td><td>小さい（厚い）</td><td>局部座屈しにくく、十分に塑性変形できる</td></tr>
+        <tr><td><strong>FB</strong></td><td>やや大きい</td><td>—</td></tr>
+        <tr><td><strong>FC</strong></td><td>大きい</td><td>—</td></tr>
+        <tr><td><strong>FD</strong></td><td>FA・FB・FC のいずれにも該当しない</td><td>変形能力が期待できない</td></tr>
+      </table>
+
+      <h3>鉄筋コンクリート造｜決め手は破壊形式と各種条件</h3>
+      <p>RC造では<strong>せん断破壊させないこと</strong>が大前提です。そのうえで、柱の内法高さ比、軸力比、引張鉄筋比、せん断応力度比といった条件を判定します。</p>
+      <ul>
+        <li><strong>せん断破壊しないこと</strong>（曲げ降伏が先行すること）</li>
+        <li><strong>h<sub>0</sub> ／ D</strong>（柱の内法高さ／せい）— 短柱はせん断破壊しやすい</li>
+        <li><strong>σ<sub>0</sub> ／ F<sub>c</sub></strong>（軸力比）— 軸力が大きいと脆くなる</li>
+        <li><strong>p<sub>t</sub></strong>（引張鉄筋比）— 多すぎると脆性的になる</li>
+        <li><strong>τ<sub>u</sub> ／ F<sub>c</sub></strong>（せん断応力度比）</li>
+      </ul>
+      <p><strong>これらを すべて満たして はじめて FA</strong> です。ひとつでも外れると格下げになります。</p>
+
+      <h2 id="s">鉄骨造の Ds</h2>
+      <p>S造の Ds は、<strong>部材群の種別</strong>に加えて、<strong>筋かいが水平力をどれだけ負担しているか（β<sub>u</sub>）</strong>でも変わります。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ds-s.webp" alt="鉄骨造のDs値の表。筋かいの分担率βuと部材群の種別FA〜FDで決まる" width="2000" height="1125" loading="lazy">
+        <figcaption>筋かいに頼るほど、また幅厚比が大きいほど Ds は大きくなる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>架構・筋かいの条件</th><th>FA</th><th>FB</th><th>FC</th><th>FD</th></tr>
+        <tr><td>剛節架構（筋かいなし）、または BA で β<sub>u</sub> ≦ 0.3</td><td><strong>0.25</strong></td><td>0.30</td><td>0.35</td><td>0.40</td></tr>
+        <tr><td>BB で 0.3 ＜ β<sub>u</sub> ≦ 0.7、BC で 0.3 ＜ β<sub>u</sub> ≦ 0.5</td><td>0.30</td><td>0.35</td><td>0.40</td><td>0.45</td></tr>
+        <tr><td>BB で β<sub>u</sub> ＞ 0.7</td><td>0.35</td><td>0.40</td><td>0.45</td><td><strong>0.50</strong></td></tr>
+      </table>
+      <ul>
+        <li><strong>β<sub>u</sub></strong>：筋かいが負担する水平力の割合。大きいほど「筋かい頼み」の構造。</li>
+        <li><strong>BA・BB・BC</strong>：筋かいの<strong>細長比</strong>による種別。細長い筋かいほど座屈後の挙動が悪い。</li>
+        <li><strong>筋かいに頼るほど Ds が大きくなる</strong>のは、筋かいが座屈すると急激に耐力を失うため。</li>
+      </ul>
+      <div class="note-box">
+        <span class="label">ブレース構造が不利に見えるのはなぜか</span>
+        <p>筋かい（ブレース）は圧縮側で座屈すると、<strong>耐力が急に落ちて元に戻らない</strong>という性質があります。一方、ラーメンの梁は曲げ降伏したあとも粘り強く抵抗し続けます。だから <strong>β<sub>u</sub> が大きい（筋かい頼みの）架構ほど Ds が大きくなり、必要耐力が増える</strong>のです。ブレースを使うなと言っているのではなく、<strong>ラーメンにも水平力を分担させる</strong>設計が有利になります。</p>
+      </div>
+
+      <h2 id="rc">鉄筋コンクリート造の Ds</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ds-rc.webp" alt="鉄筋コンクリート造のDs値の表。耐力壁のない純ラーメンで部材群の種別A〜Dに応じて0.30から0.45" width="2000" height="1125" loading="lazy">
+        <figcaption>部材群の種別は柱・梁の種別から決め、曲げ降伏を先行させる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>架構の形式</th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+        <tr><td>耐力壁を設けない剛節架構（純ラーメン）</td><td><strong>0.30</strong></td><td>0.35</td><td>0.40</td><td><strong>0.45</strong></td></tr>
+      </table>
+      <p>耐力壁がある架構では、<strong>壁がどれだけ水平力を負担するかに応じて Ds は大きくなります</strong>（おおむね 0.35〜0.55）。考え方は S造の筋かいと同じで、<strong>脆い壊れ方をする要素に頼るほど不利</strong>になります。</p>
+      <div class="note-box">
+        <span class="label">RC造で Ds を決める最大の要因は「せん断破壊させないこと」</span>
+        <p><strong>せん断破壊は脆性的</strong>で、ほとんど変形せずに耐力を失います。どんなに他の条件が良くても、せん断破壊する部材があると変形能力は期待できません。<strong>曲げ降伏を先行させる（せん断余裕度を確保する）</strong>設計が、RC造で Ds を下げる基本です。</p>
+      </div>
+
+      <h2 id="fes">F<sub>es</sub>｜Ds とは別の係数</h2>
+      <p>Q<sub>un</sub> の式にはもうひとつ <strong>F<sub>es</sub></strong> が入っています。これは Ds とはまったく別の意味をもちます。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ds-fes.webp" alt="Fes＝Fe×Fs。Feは偏心率による割増で平面のねじれ、Fsは剛性率による割増で立面のかたよりを見る" width="2000" height="1125" loading="lazy">
+        <figcaption>Fes は、偏心・剛性率によるバランスの悪さを割増で補う。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="formula">
+        F<sub>es</sub> ＝ F<sub>e</sub> × F<sub>s</sub>
+        <span class="note">F<sub>e</sub>：偏心率による割増／F<sub>s</sub>：剛性率による割増</span>
+      </div>
+      <table class="data">
+        <tr><th></th><th>何を見るか</th><th>指標</th><th>割増が始まる目安</th></tr>
+        <tr><td><strong>F<sub>e</sub></strong></td><td>平面的なバランス（ねじれやすさ）</td><td>偏心率 R<sub>e</sub></td><td><strong>R<sub>e</sub> ＞ 0.15</strong></td></tr>
+        <tr><td><strong>F<sub>s</sub></strong></td><td>立面的なバランス（層のかたより）</td><td>剛性率 R<sub>s</sub></td><td><strong>R<sub>s</sub> ＜ 0.6</strong></td></tr>
+      </table>
+      <p><strong>Ds が「粘り強さ」なら、F<sub>es</sub> は「バランスの悪さ」</strong>です。バランスが悪いと特定の部分に損傷が集中するので、そのぶん必要耐力を割り増します。バランスが良ければ F<sub>es</sub> ＝ 1.0 で、割増はありません。</p>
+      <p>偏心率・剛性率そのものについては「<a href="sokan-henkei.html">層間変形角・剛性率・偏心率とは？</a>」で詳しく扱っています。</p>
+
+      <h2 id="sageru">Ds を小さくするには</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ds-sageru.webp" alt="Dsを小さくする4つの方向。幅厚比を小さく、せん断破壊させない、筋かいに頼りすぎない、梁崩壊形にする" width="2000" height="1125" loading="lazy">
+        <figcaption>どれも「部材をしっかり作る」こと。コストとのバランスで決める。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>方向</th><th>具体的にやること</th><th>効く構造</th></tr>
+        <tr><td><strong>幅厚比を小さく</strong></td><td>フランジ・ウェブを厚くする。断面を変更する</td><td>S造</td></tr>
+        <tr><td><strong>せん断破壊させない</strong></td><td>せん断補強筋を増やす。曲げ降伏を先行させる</td><td>RC造</td></tr>
+        <tr><td><strong>筋かいに頼りすぎない</strong></td><td>β<sub>u</sub> を下げ、ラーメンにも水平力を分担させる</td><td>S造</td></tr>
+        <tr><td><strong>梁崩壊形にする</strong></td><td>柱梁耐力比を確保し、柱より梁を先に降伏させる</td><td>S造・RC造</td></tr>
+      </table>
+      <div class="note-box">
+        <span class="label">Ds を下げる＝部材をしっかり作る</span>
+        <p>4つとも、結局は<strong>部材を大きく・厚く・丈夫にする</strong>ことに帰着します。つまり <strong>Ds を下げれば必要耐力は減るが、そのために部材を増やしている</strong>わけです。「Ds を下げたほうが得か」は一概に言えません。<strong>全体のコストで比較する</strong>判断になります。ただし、<strong>せん断破壊を避ける</strong>ことだけは、コスト以前に必ず確保すべき性能です。</p>
+      </div>
+
+      <h2 id="jitsumu">実務での注意点</h2>
+      <ul>
+        <li><strong>Ds は階ごと・方向ごとに決まる。</strong> 建物全体で1つではない。一貫計算の出力で、どの階のどの方向がいくつになっているかを確認する。</li>
+        <li><strong>部材群の種別は、1つの部材で決まるわけではない。</strong> 柱・梁の種別から「部材群としての種別」を求める手順がある。どの部材が足を引っ張っているかを出力で追う。</li>
+        <li><strong>FD になると使えない計算ルートがある。</strong> 設計の早い段階で<a href="h-habaatsuhi.html">幅厚比</a>を確認しておく。</li>
+        <li><strong><a href="reikan-kakukei.html">冷間成形角形鋼管</a>を使う場合</strong>は別途の割増規定がある。Ds とは別に確認が必要。</li>
+        <li><strong>一貫計算が自動判定した Ds を鵜呑みにしない。</strong> とくに RC造では条件判定が多いので、想定と違う値が出ていないか確認する。</li>
+        <li><strong>Ds を下げるために断面を上げると、Q<sub>ud</sub> も増える</strong>（重量が増えるため）。行ったり来たりするので、収束を確認する。</li>
+      </ul>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. Ds値とは何ですか？</h3>
+      <p><strong>建物の粘り強さ（靭性）に応じて、必要な保有水平耐力を決める係数</strong>です。Q<sub>un</sub> ＝ D<sub>s</sub> × F<sub>es</sub> × Q<sub>ud</sub> の Ds にあたり、おおむね 0.25〜0.55 の値をとります。粘り強い構造ほど小さく、脆い構造ほど大きくなります。建築基準法施行令第82条の3に定められ、具体的な数値は昭和55年建設省告示第1792号で決まります。</p>
+      <h3>Q2. なぜ粘り強いと必要な耐力が小さくてよいのですか？</h3>
+      <p><strong>変形しながら地震のエネルギーを吸収できる</strong>からです。建物が吸収できるエネルギーは「力 × 変形」なので、大きく変形できる建物は、耐力が低くても同じだけのエネルギーを吸収できます。逆に変形できない脆い建物は、高い耐力で持たせるしかありません。</p>
+      <h3>Q3. Ds を掛けると地震力が小さくなるのですか？</h3>
+      <p><strong>違います。</strong> 地震力そのもの（Q<sub>ud</sub>）は変わりません。変わるのは「必要な耐力 Q<sub>un</sub>」のほうです。Ds は割引率ではなく、<strong>どれだけの耐力が必要かを表す必要度</strong>だと考えてください。</p>
+      <h3>Q4. Ds と F<sub>es</sub> の違いは何ですか？</h3>
+      <p><strong>Ds は「粘り強さ」、F<sub>es</sub> は「バランスの悪さ」</strong>です。Ds は部材の変形能力から決まり、F<sub>es</sub> は偏心率（平面のねじれやすさ）と剛性率（立面のかたより）から決まります。F<sub>es</sub> ＝ F<sub>e</sub> × F<sub>s</sub> で、バランスが良ければ F<sub>es</sub> ＝ 1.0 となり割増はありません。</p>
+      <h3>Q5. ブレース構造は Ds が大きくなるのですか？</h3>
+      <p><strong>筋かいの分担率 β<sub>u</sub> が大きいほど Ds は大きくなります。</strong> 筋かいは圧縮側で座屈すると急激に耐力を失うのに対し、ラーメンの梁は曲げ降伏後も粘り強く抵抗するためです。ブレースを使うなということではなく、<strong>ラーメンにも水平力を分担させる</strong>設計が有利になります。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li><strong>Q<sub>un</sub> ＝ D<sub>s</sub> × F<sub>es</sub> × Q<sub>ud</sub>。</strong> Ds は必要保有水平耐力を決める係数。</li>
+        <li><strong>粘り強いほど Ds は小さい</strong>（おおむね 0.25〜0.55）。変形でエネルギーを吸収できるから。</li>
+        <li><strong>Ds は割引率ではなく「必要度」。</strong> 地震力そのものは変わらない。</li>
+        <li>部材種別 FA〜FD は、<strong>S造は幅厚比、RC造は破壊形式と各種条件</strong>で決まる。</li>
+        <li><strong>S造では筋かいの分担率 β<sub>u</sub> も効く。</strong> 筋かいに頼るほど不利。</li>
+        <li><strong>RC造ではせん断破壊させないことが大前提。</strong> 曲げ降伏を先行させる。</li>
+        <li><strong>F<sub>es</sub> は Ds とは別物。</strong> 偏心率 F<sub>e</sub> と剛性率 F<sub>s</sub> によるバランスの割増。</li>
+        <li>Ds を下げる＝<strong>部材をしっかり作る</strong>こと。全体コストで判断する。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <p>上位の流れは「<a href="niji-sekkei.html">二次設計とは？保有水平耐力計算の流れ</a>」、一次設計との対比は「<a href="ichiji-sekkei.html">一次設計とは？</a>」「<a href="kyoyo-oryokudo.html">許容応力度計算とは？</a>」、F<sub>es</sub> の中身は「<a href="sokan-henkei.html">層間変形角・剛性率・偏心率とは？</a>」、S造の部材種別は「<a href="h-habaatsuhi.html">H形鋼の幅厚比とは？</a>」、同じ二次設計の考え方は「<a href="hoyuu-tairyoku-setsugou.html">保有耐力接合とは？</a>」「<a href="yokozakutsu-yokohogou.html">横座屈と横補剛｜補剛間隔の検討</a>」、ルートとの関係は「<a href="rc-keisan-route.html">RC造の構造計算ルートとは？</a>」をどうぞ。</p>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>建築基準法施行令 第82条の3（保有水平耐力）</li>
+        <li>昭和55年建設省告示第1792号（Ds 及び Fes を算出する方法を定める件）</li>
+        <li>国土交通省住宅局建築指導課ほか監修「建築物の構造関係技術基準解説書」</li>
+        <li>日本建築学会「鉄筋コンクリート構造計算規準・同解説」</li>
+        <li>日本建築学会「鋼構造塑性設計指針」</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>本記事は Ds値の考え方を理解するための解説です。<strong>記事中の Ds の表は代表的な区分を示したもので、実際の適用にあたっては昭和55年建設省告示第1792号（第3・第4）の原文で、表の全体と適用条件を必ずご確認ください。</strong>とくに RC造は架構の形式がイ〜ニに分かれており、本記事では純ラーメンの場合のみを掲載しています。部材種別の判定条件や筋かいの種別の区分についても、原文での確認が必要です。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>荷重・構造計算の記事</h4>
+        <ul>
+          <li><a href="niji-sekkei.html">二次設計とは？保有水平耐力計算の流れ</a></li>
+          <li><a href="sokan-henkei.html">層間変形角・剛性率・偏心率とは？</a></li>
+          <li><a href="jishin-santei.html">地震力の算定方法｜Z・Rt・Ai・C0</a></li>
+          <li><a href="kyoyo-oryokudo.html">許容応力度計算とは？</a></li>
+          <li><a href="hoyuu-tairyoku-setsugou.html">保有耐力接合とは？</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
