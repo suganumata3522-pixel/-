@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>横座屈と横補剛とは？補剛間隔と必要本数の求め方を解説｜構造設計ナビ</title>
+<meta name="description" content="横座屈は、曲げを受ける梁の圧縮側フランジが面外にはらみ、同時に断面がねじれる現象です。この記事では圧縮フランジが「細長い柱」と同じだという原理から、補剛間隔lbと許容曲げ応力度fbの関係、保有耐力横補剛の判定式λy＝L/iy≦170＋20n（400N級）・130＋20n（490N級）、端部集中配置のlb≦min(250Af/h, 65iy)、補剛材に必要な2％の横力までを図解します。床スラブが正曲げ区間しか効かない理由と、H-600×200×11×17・L=10mの計算例つき。">
+<meta property="og:title" content="横座屈と横補剛とは？補剛間隔と必要本数の求め方を解説｜構造設計ナビ">
+<meta property="og:description" content="圧縮側フランジは細長い柱と同じ。補剛間隔lbとfbの関係、λy≦170＋20nによる必要本数の求め方、床スラブが効かない区間まで図解。計算例つき。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/yokozakutsu-yokohogou.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-yokozakutsu-yokohogou.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-yokozakutsu-yokohogou.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/yokozakutsu-yokohogou.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "横座屈と横補剛とは？補剛間隔と必要本数の求め方をわかりやすく解説",
+   "description": "圧縮側フランジは細長い柱と同じ。補剛間隔lbとfbの関係、λy≦170＋20nによる必要本数の求め方、床スラブが効かない区間まで図解。計算例つき。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/yokozakutsu-yokohogou.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/yokozakutsu-yokohogou.html",
+   "datePublished": "2026-12-20",
+   "dateModified": "2026-12-20",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-yokozakutsu-yokohogou.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "鉄骨造（S造）",
+     "item": "https://www.kouzou-navi.com/articles.html#s-zou"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "横座屈と横補剛とは？補剛間隔と必要本数の求め方をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/yokozakutsu-yokohogou.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "床スラブがあれば横補剛は不要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "正の曲げを受ける区間だけです。梁端部のように負の曲げになる区間では圧縮されるのは下フランジで、スラブは下フランジを押さえてくれません。梁端部は保有水平耐力の検討で最初に塑性ヒンジができる場所でもあるため、むしろここをどう補剛するかが重要になります。"}},
+ {"@type": "Question", "name": "横補剛は何本必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "梁の長さLを弱軸まわりの断面二次半径iyで割った細長比λyから求めます。400N級鋼ならn≧(λy−170)÷20、490N級鋼ならn≧(λy−130)÷20です。逆にL≦170・iy（400N級）であれば横補剛そのものが不要になります。たとえばH-600×200×11×17ならiy＝41.8mmなので、7.10mまでは横補剛なしで成立します。"}},
+ {"@type": "Question", "name": "490N級の鋼材を使うと横補剛が増えるのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "強度が高いぶん大きな応力まで使えますが、ヤング係数は400N級と同じだからです。座屈は剛性（E・I）で決まるので、強度を上げても座屈耐力は上がりません。むしろ降伏するまでに大きく変形するため、より密な補剛が必要になります。判定式の定数が170から130に下がるのはこのためです。"}},
+ {"@type": "Question", "name": "許容応力度計算のfbと、保有耐力横補剛のλy式はどう使い分けますか？", "acceptedAnswer": {"@type": "Answer", "text": "別物です。fbは一次設計で「応力度が許容値以下か」を見るためのもので、補剛間隔が長いほど許容曲げ応力度そのものが小さくなります。一方λyの式は二次設計で「塑性ヒンジが十分に回転できるか」を確かめるためのものです。どちらか一方ではなく、両方を満たす必要があります。"}},
+ {"@type": "Question", "name": "横補剛材はピン接合でもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "構いません。必要なのは圧縮側フランジの横移動を止める力を伝えることであって、曲げを伝える必要はないからです。ただし、その横力（圧縮フランジの圧縮力の2％が目安）を接合部が伝えられるかは確認してください。ボルト本数や溶接サイズが足りているか、そして補剛材の反対側が何に支えられているかまで追う必要があります。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#s-zou">鉄骨造（S造）</a> › 横座屈と横補剛</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">鉄骨造（S造）</span>
+        <span>公開日：2026年12月20日</span>
+      </div>
+      <h1>横座屈と横補剛とは？補剛間隔と必要本数の求め方をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-yokozakutsu-yokohogou.jpg" alt="横座屈と横補剛とは？補剛間隔と必要本数の求め方をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>横座屈</strong>（よこざくつ）とは、曲げを受ける梁が、面内の曲げに耐えきれずに<strong>横にはらみ出しながらねじれる</strong>現象です。<strong>横倒れ座屈</strong>とも呼ばれます。</p>
+      <p>やっかいなのは、<strong>断面が持っているはずの曲げ耐力に達する前に壊れてしまう</strong>ことです。そしてそれを防ぐのが<strong>横補剛</strong>。この記事では、横座屈がなぜ起きるのかから、<strong>補剛間隔をいくつにすればよいか</strong>の計算まで、図で順に追いかけます。</p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li><strong>圧縮側フランジは「細長い柱」と同じ。</strong> 横に逃げようとするのを押さえるのが横補剛。</li>
+          <li>横補剛を入れると、座屈長さは全長ではなく<strong>補剛間隔 l<sub>b</sub></strong> になる。</li>
+          <li><strong>一次設計</strong>：許容曲げ応力度 f<sub>b</sub> が横座屈で下がる。λ<sub>b</sub> を小さくすれば f<sub>b</sub>＝f<sub>t</sub>。</li>
+          <li><strong>二次設計</strong>：λ<sub>y</sub>＝L／i<sub>y</sub> ≦ <strong>170＋20n</strong>（400N級）／<strong>130＋20n</strong>（490N級）。</li>
+          <li><strong>床スラブは正の曲げ区間しか効かない。</strong> 梁端部の下フランジは別途補剛が要る。</li>
+          <li>補剛材自体に<strong>圧縮フランジの圧縮力の2％</strong>の横力が必要。接合部まで確認する。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#towa">横座屈とは</a></li>
+          <li><a href="#naze">なぜ横座屈が起きるのか</a></li>
+          <li><a href="#slab">「床スラブがあるから大丈夫」は半分しか正しくない</a></li>
+          <li><a href="#kankaku">補剛間隔 l<sub>b</sub> を小さくすると横座屈しにくくなる</a></li>
+          <li><a href="#fb">一次設計｜許容曲げ応力度 f<sub>b</sub></a></li>
+          <li><a href="#kintou">二次設計｜保有耐力横補剛（均等配置）</a></li>
+          <li><a href="#tanbu">二次設計｜端部集中配置</a></li>
+          <li><a href="#hogouryoku">横補剛材そのものに必要な強さ</a></li>
+          <li><a href="#shurui">横補剛材として使えるもの</a></li>
+          <li><a href="#rei">計算例｜H-600×200×11×17・L＝10.0m</a></li>
+          <li><a href="#jitsumu">実務での注意点</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="towa">横座屈とは</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/yokozakutsu-towa.webp" alt="横座屈。健全な梁と、圧縮側フランジが面外にはらんで断面がねじれた梁の比較図" width="2000" height="1125" loading="lazy">
+        <figcaption>圧縮側フランジが面外にはらみ、同時に断面がねじれる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>梁に鉛直荷重が載ると、断面には曲げが生じます。ここまでは<strong>面内</strong>（紙面内）の話です。ところが荷重がある大きさを超えると、梁は突然<strong>面外</strong>（紙面に垂直な方向）へ横に逃げます。このとき<strong>同時に断面がねじれる</strong>のが横座屈の特徴です。</p>
+      <div class="note-box">
+        <span class="label">「曲げ耐力に達する前に壊れる」が怖い</span>
+        <p>断面算定で M ≦ M<sub>allow</sub> を満たしていても、横座屈を考慮していなければ意味がありません。実際には、<strong>許容曲げ応力度 f<sub>b</sub> そのものが横座屈を見込んで小さくなる</strong>しくみになっています。逆に言えば、<strong>横補剛をきちんと入れれば f<sub>b</sub> を f<sub>t</sub> まで使えます</strong>。</p>
+      </div>
+
+      <h2 id="naze">なぜ横座屈が起きるのか</h2>
+      <p>理由はシンプルで、<strong>圧縮側のフランジが「細長い柱」と同じ状態になっている</strong>からです。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/yokozakutsu-naze.webp" alt="曲げを受ける梁の断面と、圧縮フランジだけを取り出した細長い棒の座屈の比較図" width="2000" height="1125" loading="lazy">
+        <figcaption>圧縮フランジだけ取り出すと、圧縮を受ける細長い棒と同じ。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>正の曲げを受ける梁では、上フランジが圧縮されます。この圧縮フランジは、<strong>断面の弱軸まわりに見ればとても細長い</strong>。だから<a href="zakutsu.html">柱の座屈</a>とまったく同じ理屈で、横にはらみ出します。下フランジは引張なのでまっすぐのままです。その結果、<strong>断面全体がねじれる</strong>ことになります。</p>
+      <p>起きやすさを左右するのは次の3つです。</p>
+      <table class="data">
+        <tr><th>要因</th><th>横座屈しやすくなる条件</th><th>対策</th></tr>
+        <tr><td>弱軸の断面二次モーメント I<sub>y</sub></td><td><strong>小さい</strong>ほど不利（細幅のH形鋼など）</td><td><a href="h-haba.html">中幅・広幅</a>に変える</td></tr>
+        <tr><td>補剛されていない長さ l<sub>b</sub></td><td><strong>長い</strong>ほど不利</td><td>横補剛を増やす</td></tr>
+        <tr><td>曲げモーメントの分布</td><td><strong>全長で一定</strong>の曲げがいちばん不利</td><td>—（条件として与えられる）</td></tr>
+      </table>
+      <p>逆に言えば、<strong>横にはらもうとするところを押さえてしまえば横座屈は起きません</strong>。それが横補剛です。</p>
+
+      <h2 id="slab">「床スラブがあるから大丈夫」は半分しか正しくない</h2>
+      <p>ここが実務でいちばん誤解されるところです。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/yokozakutsu-slab.webp" alt="正の曲げでは上フランジが圧縮されスラブが押さえるが、負の曲げでは下フランジが圧縮されスラブが効かないことを示す比較図" width="2000" height="1125" loading="lazy">
+        <figcaption>正曲げと負曲げでは、圧縮されるフランジが入れ替わる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>梁中央部のように<strong>正の曲げ</strong>を受ける区間では、圧縮されるのは上フランジです。上フランジがスタッドでスラブと一体になっていれば横に動けないので、<strong>横補剛されていると見なせます</strong>。</p>
+      <p>ところが<strong>梁端部では負の曲げ</strong>になり、圧縮されるのは<strong>下フランジ</strong>です。下フランジはスラブとつながっていないので自由に横へ動けます。つまり<strong>スラブがあっても、梁端部の横座屈は防げません</strong>。</p>
+      <div class="note-box">
+        <span class="label">しかも梁端部は塑性化する場所</span>
+        <p>ラーメン架構では、梁端部は曲げがいちばん大きく、<a href="niji-sekkei.html">保有水平耐力の検討</a>では最初に塑性ヒンジができる場所です。<strong>変形能力を期待する場所ほど横座屈しやすい</strong>という、いちばん困る組合せになります。だから横補剛は「<strong>梁端部をどう押さえるか</strong>」が勝負になります。</p>
+      </div>
+
+      <h2 id="kankaku">補剛間隔 l<sub>b</sub> を小さくすると横座屈しにくくなる</h2>
+      <p>横補剛を入れると、梁は補剛点で区切られます。横座屈を考えるときの長さは<strong>梁の全長ではなく、補剛点と補剛点の間の距離 l<sub>b</sub></strong> になります。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/yokozakutsu-kankaku.webp" alt="横補剛なし・中間に1本・中間に3本の場合で補剛間隔lbと横座屈の形が変わることを示す図" width="2000" height="1125" loading="lazy">
+        <figcaption>補剛を増やすほど l<sub>b</sub> が短くなり、横座屈しにくくなる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>柱の座屈長さと同じで、<strong>短いほど座屈しにくい</strong>。横補剛の設計とは、つまるところ<strong>l<sub>b</sub> をいくつまで小さくすればよいか</strong>を決める作業です。</p>
+
+      <h2 id="fb">一次設計｜許容曲げ応力度 f<sub>b</sub></h2>
+      <p><a href="kyoyo-oryokudo.html">許容応力度計算</a>（一次設計）では、<strong>横座屈を考慮して許容曲げ応力度 f<sub>b</sub> が決まります</strong>。補剛間隔が長いほど f<sub>b</sub> は小さくなります。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/yokozakutsu-fb.webp" alt="補剛間隔（細長比λb）と許容曲げ応力度fbの関係を示すグラフ。横座屈しない領域・弾塑性座屈・弾性横座屈の3領域" width="2000" height="1125" loading="lazy">
+        <figcaption>補剛間隔を小さくすれば、梁は断面の性能をフルに発揮できる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>領域</th><th>状態</th><th>f<sub>b</sub></th></tr>
+        <tr><td>λ<sub>b</sub> ≦ <sub>p</sub>λ<sub>b</sub></td><td>横座屈しない</td><td><strong>f<sub>b</sub> ＝ f<sub>t</sub></strong>（断面をフルに使える）</td></tr>
+        <tr><td><sub>p</sub>λ<sub>b</sub> ＜ λ<sub>b</sub> ≦ <sub>e</sub>λ<sub>b</sub></td><td>弾塑性横座屈</td><td>λ<sub>b</sub> が大きくなるほど直線的に低下</td></tr>
+        <tr><td><sub>e</sub>λ<sub>b</sub> ＜ λ<sub>b</sub></td><td>弾性横座屈</td><td><strong>急激に低下する</strong></td></tr>
+      </table>
+      <p>目標は単純で、<strong>λ<sub>b</sub> ≦ <sub>p</sub>λ<sub>b</sub> の領域に入れること</strong>です。そこに入れば f<sub>b</sub> ＝ f<sub>t</sub> となり、梁は断面の性能をそのまま発揮できます。</p>
+      <div class="note-box">
+        <span class="label">f<sub>b</sub> の算定式について</span>
+        <p>f<sub>b</sub> は、λ<sub>b</sub> の算定、<sub>p</sub>λ<sub>b</sub>・<sub>e</sub>λ<sub>b</sub> の判定、安全率 ν、そして 89000／(l<sub>b</sub>・h／A<sub>f</sub>) との大きいほうを採る——という手順で求めます。式そのものは鋼構造設計規準および平成13年国土交通省告示第1024号に定められているので、<strong>実際の計算では必ず原文の記号定義どおりに</strong>行ってください。この記事で押さえてほしいのは、<strong>「補剛間隔が長いと許容値そのものが下がる」という構造</strong>のほうです。</p>
+      </div>
+
+      <h2 id="kintou">二次設計｜保有耐力横補剛（均等配置）</h2>
+      <p><a href="niji-sekkei.html">保有水平耐力計算</a>では、梁端部に塑性ヒンジができて<strong>十分に回転できること</strong>が前提になります。そのために必要な横補剛の量が別途定められています。これを<strong>保有耐力横補剛</strong>と呼びます。</p>
+      <div class="note-box">
+        <span class="label">f<sub>b</sub> とは別の話</span>
+        <p><strong>f<sub>b</sub> は「応力度が許容値以下か」</strong>、<strong>保有耐力横補剛は「塑性変形能力を確保できるか」</strong>の話です。目的がまったく違うので、どちらか一方で済ませることはできません。混同しないようにしてください。</p>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/yokozakutsu-kintou.webp" alt="均等間隔に横補剛を配置する場合の判定式。400N級はλy≦170＋20n、490N級は130＋20n" width="2000" height="1125" loading="lazy">
+        <figcaption>均等間隔に配置する場合の判定式。n は補剛の数。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="formula">
+        λ<sub>y</sub> ＝ L ／ i<sub>y</sub> ≦ 170 ＋ 20n　（400N級鋼）<br>
+        λ<sub>y</sub> ＝ L ／ i<sub>y</sub> ≦ 130 ＋ 20n　（490N級鋼）
+        <span class="note">L：梁の長さ／i<sub>y</sub>：弱軸まわりの<a href="danmen-niji-moment.html">断面二次モーメント</a>から求めた断面二次半径／n：横補剛の数</span>
+      </div>
+      <table class="data">
+        <tr><th></th><th>400N級（SN400・SS400）</th><th>490N級（SN490）</th></tr>
+        <tr><td>判定式</td><td>λ<sub>y</sub> ≦ 170 ＋ 20n</td><td>λ<sub>y</sub> ≦ 130 ＋ 20n</td></tr>
+        <tr><td>必要な補剛数</td><td>n ≧ ( λ<sub>y</sub> − 170 ) ／ 20</td><td>n ≧ ( λ<sub>y</sub> − 130 ) ／ 20</td></tr>
+        <tr><td>横補剛が不要な長さ</td><td><strong>L ≦ 170・i<sub>y</sub></strong></td><td><strong>L ≦ 130・i<sub>y</sub></strong></td></tr>
+      </table>
+      <p><strong>強度の高い鋼材ほど、たくさん補剛が必要</strong>な点に注意してください。490N級は400N級より強いぶん大きな応力まで使えますが、<strong>座屈に対しては不利</strong>になります。</p>
+
+      <h2 id="tanbu">二次設計｜端部集中配置</h2>
+      <p>塑性化するのは梁端部だけなので、<strong>そこだけ密に補剛して中央は粗くする</strong>という考え方もあります。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/yokozakutsu-tanbu.webp" alt="梁端部に集中して横補剛を配置する場合の図。塑性化する領域を密に補剛し、中央部は粗くする" width="2000" height="1125" loading="lazy">
+        <figcaption>梁端部の塑性化する領域を密に補剛し、中央部は粗く配置する。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="formula">
+        400N級鋼：l<sub>b</sub> ≦ min ( 250・A<sub>f</sub>／h , 65・i<sub>y</sub> )<br>
+        490N級鋼：l<sub>b</sub> ≦ min ( 200・A<sub>f</sub>／h , 50・i<sub>y</sub> )
+        <span class="note">A<sub>f</sub>：圧縮フランジの断面積／h：梁せい／i<sub>y</sub>：弱軸まわりの断面二次半径</span>
+      </div>
+      <p>この間隔で補剛を配置するのは、<strong>降伏曲げモーメント M<sub>y</sub> を超える領域</strong>です。中央部は粗くてかまいません。</p>
+      <div class="note-box">
+        <span class="label">どちらを使うか</span>
+        <p><strong>均等配置</strong>は設計も施工もわかりやすく、小梁が等間隔に入る一般的な架構に向きます。<strong>端部集中配置</strong>は補剛材の総数を減らせることがあり、小梁の位置が先に決まっている場合に有利です。どちらでもよいのですが、<strong>途中で混ぜないこと</strong>。どちらの規定で検討したかを計算書に明記しておきましょう。</p>
+      </div>
+
+      <h2 id="hogouryoku">横補剛材そのものに必要な強さ</h2>
+      <p>見落としやすいのが、<strong>横補剛材自身の検討</strong>です。「小梁が入っているから補剛されている」では不十分で、<strong>補剛材が横にはらもうとする力に抵抗できなければ意味がありません</strong>。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/yokozakutsu-hogouryoku.webp" alt="横補剛材には圧縮側フランジの圧縮力Cの2％の集中横力が必要であることを示す図" width="2000" height="1125" loading="lazy">
+        <figcaption>横補剛材は「あればよい」ではなく、力を伝えられる断面と接合部が必要。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="formula">
+        必要補剛力 ＝ 圧縮側フランジの圧縮力 C × 2％
+        <span class="note">このほかに剛性（接合部の固さ）も必要。採用する基準は計算書に明示すること</span>
+      </div>
+      <table class="data">
+        <tr><th>確認する箇所</th><th>内容</th></tr>
+        <tr><td><strong>補剛材の断面</strong></td><td>この横力に対して座屈・曲げを検討する</td></tr>
+        <tr><td><strong>接合部</strong></td><td>ボルト本数・溶接サイズがこの力を伝えられるか。<strong>ピン接合でも横力は伝えられる</strong></td></tr>
+        <tr><td><strong>補剛材の反対側</strong></td><td>小梁が片側にしかない場合、その小梁が<strong>反対側で何に支えられているか</strong>まで追う</td></tr>
+      </table>
+
+      <h2 id="shurui">横補剛材として使えるもの</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/yokozakutsu-shurui.webp" alt="横補剛材として使えるもの。直交する小梁・水平ブレース・床スラブとスタッド・デッキプレート" width="2000" height="1125" loading="lazy">
+        <figcaption>いずれも「圧縮側フランジの横移動を止められるか」で判断する。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>判断基準はひとつだけ</strong>です。<strong>圧縮側フランジの横移動を止められるかどうか</strong>。上フランジしか押さえていないものは、<strong>負曲げ区間では補剛材になりません</strong>。</p>
+
+      <h2 id="rei">計算例｜H-600×200×11×17（SN400B）・L＝10.0m</h2>
+      <h3>① 断面性能</h3>
+      <table class="data">
+        <tr><th>項目</th><th>計算</th><th>結果</th></tr>
+        <tr><td>断面積 A</td><td>2×200×17 ＋ (600−34)×11</td><td>13,026 mm²</td></tr>
+        <tr><td>弱軸の断面二次モーメント I<sub>y</sub></td><td>2×17×200³／12 ＋ 566×11³／12</td><td>22,729,446 mm⁴</td></tr>
+        <tr><td>断面二次半径 i<sub>y</sub></td><td>√( I<sub>y</sub> ／ A )</td><td><strong>41.8 mm</strong></td></tr>
+      </table>
+      <h3>② 均等配置で検討する</h3>
+      <table class="data">
+        <tr><th>項目</th><th>計算</th><th>結果</th></tr>
+        <tr><td>細長比</td><td>λ<sub>y</sub> ＝ L／i<sub>y</sub> ＝ 10,000／41.8</td><td><strong>239.4</strong></td></tr>
+        <tr><td>横補剛が不要な長さ</td><td>170 × 41.8</td><td>7,101 mm（7.10 m）→ 10m は超える</td></tr>
+        <tr><td>必要な補剛数</td><td>n ≧ ( 239.4 − 170 ) ／ 20 ＝ 3.47</td><td><strong>n ＝ 4 本</strong></td></tr>
+        <tr><td>検定</td><td>170 ＋ 20×4 ＝ 250 ≧ 239.4</td><td><strong>OK</strong></td></tr>
+        <tr><td>補剛間隔</td><td>l<sub>b</sub> ＝ 10,000 ／ ( 4＋1 )</td><td><strong>2,000 mm</strong></td></tr>
+      </table>
+      <p>同じ梁を<strong>SN490</strong>でつくると、n ≧ (239.4−130)／20 ＝ 5.47 → <strong>6本</strong>になります。鋼材を強くしたのに補剛材が増える、というのが実感しにくいところです。</p>
+      <h3>③ 端部集中配置で検討する</h3>
+      <table class="data">
+        <tr><th>項目</th><th>計算</th><th>結果</th></tr>
+        <tr><td>250・A<sub>f</sub>／h</td><td>250 × (200×17) ／ 600</td><td>1,417 mm</td></tr>
+        <tr><td>65・i<sub>y</sub></td><td>65 × 41.8</td><td>2,715 mm</td></tr>
+        <tr><td>補剛間隔</td><td>小さいほうを採用</td><td><strong>l<sub>b</sub> ≦ 1,417 mm</strong></td></tr>
+      </table>
+
+      <h2 id="jitsumu">実務での注意点</h2>
+      <ul>
+        <li><strong>小梁の位置は意匠・設備で決まることが多い。</strong> 補剛間隔が足りないと分かったら、小梁を増やすか、梁断面を変える（i<sub>y</sub> の大きい断面にする）かの判断になります。</li>
+        <li><strong>i<sub>y</sub> を大きくするには、フランジ幅を広げるのがいちばん効く。</strong> <a href="h-danmen-moment.html">梁せいを上げても i<sub>y</sub> はほとんど増えません</a>。<a href="h-haba.html">中幅・広幅のH形鋼</a>に変えるだけで補剛材が減ることがあります。</li>
+        <li><strong>片持ち梁は要注意。</strong> 先端が自由で、しかも上側が引張・下側が圧縮になるため、下フランジの補剛を忘れやすいところです。</li>
+        <li><strong>屋根面など小梁が少ない部分</strong>は水平ブレースで補剛します。ブレースの剛性が足りているかを確認してください。</li>
+        <li><strong>既存建物の改修で小梁を撤去するとき</strong>、横補剛としての役割を担っていないかを必ず確認します。</li>
+      </ul>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 床スラブがあれば横補剛は不要ですか？</h3>
+      <p><strong>正の曲げを受ける区間だけ</strong>です。梁端部のように負の曲げになる区間では圧縮されるのは下フランジで、スラブは下フランジを押さえてくれません。梁端部は保有水平耐力の検討で最初に塑性ヒンジができる場所でもあるため、<strong>むしろここをどう補剛するかが重要</strong>になります。</p>
+      <h3>Q2. 横補剛は何本必要ですか？</h3>
+      <p>梁の長さ L を弱軸まわりの断面二次半径 i<sub>y</sub> で割った細長比 λ<sub>y</sub> から求めます。400N級鋼なら <strong>n ≧ ( λ<sub>y</sub> − 170 ) ／ 20</strong>、490N級鋼なら <strong>n ≧ ( λ<sub>y</sub> − 130 ) ／ 20</strong> です。逆に <strong>L ≦ 170・i<sub>y</sub></strong>（400N級）であれば横補剛そのものが不要になります。たとえば H-600×200×11×17 なら i<sub>y</sub>＝41.8mm なので、<strong>7.10m までは横補剛なしで成立</strong>します。</p>
+      <h3>Q3. 490N級の鋼材を使うと横補剛が増えるのはなぜですか？</h3>
+      <p>強度が高いぶん大きな応力まで使えますが、<strong>ヤング係数は400N級と同じ</strong>だからです。座屈は剛性（E・I）で決まるので、強度を上げても座屈耐力は上がりません。むしろ降伏するまでに大きく変形するため、より密な補剛が必要になります。判定式の定数が 170 から 130 に下がるのはこのためです。</p>
+      <h3>Q4. 許容応力度計算の f<sub>b</sub> と、保有耐力横補剛の λ<sub>y</sub> 式はどう使い分けますか？</h3>
+      <p><strong>別物です。</strong> f<sub>b</sub> は<strong>一次設計</strong>で「応力度が許容値以下か」を見るためのもので、補剛間隔が長いほど許容曲げ応力度そのものが小さくなります。一方 λ<sub>y</sub> の式は<strong>二次設計</strong>で「塑性ヒンジが十分に回転できるか」を確かめるためのものです。どちらか一方ではなく、<strong>両方を満たす必要</strong>があります。</p>
+      <h3>Q5. 横補剛材はピン接合でもよいですか？</h3>
+      <p><strong>構いません。</strong> 必要なのは圧縮側フランジの横移動を止める力を伝えることであって、曲げを伝える必要はないからです。ただし、その横力（圧縮フランジの圧縮力の2％が目安）を接合部が伝えられるかは確認してください。ボルト本数や溶接サイズが足りているか、そして<strong>補剛材の反対側が何に支えられているか</strong>まで追う必要があります。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>横座屈は、<strong>圧縮側フランジが細長い柱と同じように面外へはらむ</strong>現象。断面がねじれるのが特徴。</li>
+        <li><strong>断面の曲げ耐力に達する前に壊れる</strong>ので、必ず考慮する。</li>
+        <li>横補剛を入れると、座屈長さは全長ではなく<strong>補剛間隔 l<sub>b</sub></strong> になる。</li>
+        <li>一次設計では<strong>許容曲げ応力度 f<sub>b</sub> が横座屈で下がる</strong>。λ<sub>b</sub> ≦ <sub>p</sub>λ<sub>b</sub> にできれば f<sub>b</sub> ＝ f<sub>t</sub>。</li>
+        <li>二次設計では<strong>保有耐力横補剛</strong>。均等配置なら <strong>λ<sub>y</sub> ＝ L／i<sub>y</sub> ≦ 170＋20n</strong>（400N級）／<strong>130＋20n</strong>（490N級）。</li>
+        <li>端部集中配置なら <strong>l<sub>b</sub> ≦ min( 250・A<sub>f</sub>／h , 65・i<sub>y</sub> )</strong>（400N級）。</li>
+        <li><strong>床スラブは正の曲げ区間しか効かない。</strong> 梁端部の下フランジは別途補剛が要る。</li>
+        <li>補剛材自体に<strong>圧縮フランジの圧縮力の2％</strong>の横力が必要。接合部まで確認する。</li>
+        <li>i<sub>y</sub> を大きくするには<strong>フランジ幅を広げる</strong>のがいちばん効く。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <p>弱軸の意味は「<a href="h-jiku.html">H形鋼の強軸・弱軸</a>」、I<sub>y</sub> の求め方は「<a href="h-danmen-moment.html">H形鋼の断面二次モーメント</a>」と「<a href="danmen-niji-moment.html">断面二次モーメントとは？</a>」、断面性能の一覧は「<a href="h-danmenseinou.html">H鋼の断面性能・単位重量一覧</a>」、同じ理屈の柱の座屈は「<a href="zakutsu.html">座屈とは？</a>」、設計段階の位置づけは「<a href="ichiji-sekkei.html">一次設計</a>」「<a href="niji-sekkei.html">二次設計</a>」、二次設計の接合部側は「<a href="hoyuu-tairyoku-setsugou.html">保有耐力接合とは？</a>」をどうぞ。</p>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>国土交通省住宅局建築指導課ほか監修「建築物の構造関係技術基準解説書」（2020年版）</li>
+        <li>日本建築学会「鋼構造設計規準—許容応力度設計法—」</li>
+        <li>日本建築学会「鋼構造限界状態設計指針・同解説」</li>
+        <li>平成13年国土交通省告示第1024号（許容応力度及び材料強度の数値を定める件）</li>
+        <li>昭和55年建設省告示第1791号（構造計算の基準を定める件）</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>本記事は横座屈と横補剛の考え方を理解するための解説です。<strong>保有耐力横補剛の判定式（170＋20n など）や端部集中配置の数値は、採用する基準書の版によって扱いが異なる場合があります。</strong>実際の設計にあたっては、「建築物の構造関係技術基準解説書」および鋼構造設計規準の原文で、式・記号の定義・適用条件を必ずご確認ください。記事中の計算例は特定の条件下のものであり、そのまま他の物件に当てはめることはできません。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>鉄骨造の記事</h4>
+        <ul>
+          <li><a href="s-zou.html">鉄骨造（S造）とは？特徴・架構・接合</a></li>
+          <li><a href="h-jiku.html">H形鋼の強軸・弱軸</a></li>
+          <li><a href="h-danmen-moment.html">H形鋼の断面二次モーメント</a></li>
+          <li><a href="h-habaatsuhi.html">H形鋼の幅厚比とは？</a></li>
+          <li><a href="hoyuu-tairyoku-setsugou.html">保有耐力接合とは？</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
