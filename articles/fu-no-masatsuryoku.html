@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>負の摩擦力（ネガティブフリクション）とは？中立点と設計での扱い｜構造設計ナビ</title>
+<meta name="description" content="負の摩擦力（ネガティブフリクション・NF）とは、地盤が杭より速く沈むことで周面摩擦が下向きに変わり、杭が引きずり下ろされる現象です。この記事では、きっかけとなる盛土・地下水位低下・圧密の継続、負と正が入れ替わる「中立点」の意味、軸力が中立点で最大（N＋NF）になる理由、杭体と支持力の2つの確認、群杭で1本あたりが小さくなる理由、SL杭などの対策までを図解します。">
+<meta property="og:title" content="負の摩擦力（ネガティブフリクション）とは？中立点と設計での扱い｜構造設計ナビ">
+<meta property="og:description" content="地盤が杭より速く沈むと、周面摩擦は味方から荷重に変わる。中立点で軸力が最大（N＋NF）になる理由と、設計で確認する2つのことを図解。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/fu-no-masatsuryoku.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-fu-no-masatsuryoku.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-fu-no-masatsuryoku.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/fu-no-masatsuryoku.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "負の摩擦力（ネガティブフリクション）とは？中立点と設計上の扱いをわかりやすく解説",
+   "description": "地盤が杭より速く沈むと、周面摩擦は味方から荷重に変わる。中立点で軸力が最大（N＋NF）になる理由と、設計で確認する2つのことを図解。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/fu-no-masatsuryoku.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/fu-no-masatsuryoku.html",
+   "datePublished": "2026-12-21",
+   "dateModified": "2026-12-21",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-fu-no-masatsuryoku.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "基礎構造",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso-kouzou"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "負の摩擦力（ネガティブフリクション）とは？中立点と設計上の扱いをわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/fu-no-masatsuryoku.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "負の摩擦力はどんな地盤で起きますか？", "acceptedAnswer": {"@type": "Answer", "text": "圧密沈下する軟弱な粘性土層がある敷地です。とくに盛土や埋立てをした直後、地下水位が低下している地域、埋立てから年数が浅く沈下が続いている地盤で問題になります。逆に、支持層が浅く沈下する層がなければ生じません。杭だから一律に見込むのではなく、土質柱状図と圧密試験の結果から判断します。"}},
+ {"@type": "Question", "name": "中立点とは何ですか？どうやって決めるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "地盤の沈下量と杭の沈下量が等しくなる深さです。ここより浅いところは地盤のほうが速く沈むので摩擦が下向き（負）、深いところは杭のほうが沈もうとするので上向き（正）に戻ります。原理的には両者の沈下量を深さ方向に描いて交点を求めますが、実務では簡便な仮定を使うことが多く、支持杭では圧密層の下端付近に取るのが安全側で簡明です。採用した仮定は計算書に明記してください。"}},
+ {"@type": "Question", "name": "負の摩擦力は支持力が減ることですか？", "acceptedAnswer": {"@type": "Answer", "text": "違います。荷重が増えることです。杭に載る軸力そのものが N から N＋NF に増えます。そのうえで、支持力側では中立点より下の周面摩擦しか期待できなくなるので、結果として荷重と支持力の両側から厳しくなります。"}},
+ {"@type": "Question", "name": "杭の軸力はどこで最大になりますか？", "acceptedAnswer": {"@type": "Answer", "text": "中立点で最大になります。ふつうの杭は深くなるほど周面摩擦で軸力が減りますが、負の摩擦力があると杭頭から中立点に向かって逆に増えていき、中立点で N＋NF になります。杭体の断面や杭頭接合部を決めるのはこの最大値であり、杭頭の軸力だけを見て断面を決めると足りなくなります。"}},
+ {"@type": "Question", "name": "群杭だと負の摩擦力は減るのですか？", "acceptedAnswer": {"@type": "Answer", "text": "1本あたりで見れば小さくなります。杭群が囲む地盤のかたまりの重さを超えて杭を引きずることはできないためです。単杭で求めた値を単純に本数倍すると過大になります。ただし外周の杭は不利になるので、個々の杭で見るときは注意してください。具体的な評価方法は採用する基準によって異なります。"}},
+ {"@type": "Question", "name": "地震時にも負の摩擦力を考えるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "一般には組み合わせません。負の摩擦力は圧密沈下とともに何年もかけて作用する長期的な現象で、短時間の地震と最も厳しい状態が同時に起こるとは考えにくいためです。長期荷重として扱うのが一般的ですが、これは慣行であり、採用する基準の考え方と審査機関の判断を確認してください。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso-kouzou">基礎構造</a> › 負の摩擦力</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">基礎構造</span>
+        <span>公開日：2026年12月21日</span>
+      </div>
+      <h1>負の摩擦力（ネガティブフリクション）とは？中立点と設計上の扱いをわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-fu-no-masatsuryoku.jpg" alt="負の摩擦力（ネガティブフリクション）とは？中立点と設計上の扱いをわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>負の摩擦力</strong>（ふのまさつりょく）とは、<strong>地盤が杭より速く沈むことで、杭が下向きに引きずられる力</strong>のことです。<strong>ネガティブフリクション</strong>、略して <strong>NF</strong> とも呼ばれます。</p>
+      <p>ふつう、杭の<a href="bashouchi-kui-shijiryoku.html">周面摩擦力</a>は杭を上向きに支えてくれる味方です。ところが条件がそろうと、これが<strong>下向きの荷重に変わります</strong>。しかもやっかいなことに、地震のように短時間で終わらず、<strong>何年もかけてじわじわ効き続けます</strong>。この記事では、なぜ起きるのか、どこまで効くのか（中立点）、設計で何を確認するのかを図で追いかけます。</p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>地盤のほうが速く沈むと、<strong>周面摩擦の向きが逆転する</strong>。これが負の摩擦力。</li>
+          <li>きっかけは <strong>盛土・埋立て／地下水位の低下／圧密の継続</strong> など。<strong>地盤で決まる</strong>。</li>
+          <li><strong>中立点</strong>＝地盤と杭の沈下量が等しくなる深さ。<strong>ここより上が負、下が正</strong>。</li>
+          <li>杭の軸力は<strong>中立点で最大（N＋NF）</strong>。杭体の検討はこの値で行う。</li>
+          <li>支持力の検討では、<strong>中立点より下の周面摩擦しか期待できない</strong>。</li>
+          <li><strong>群杭では1本あたりのNFは小さくなる</strong>（地盤のかたまりの重さが上限）。</li>
+          <li>NF は<strong>長期的な荷重</strong>。地震時とは組み合わせないのが一般的。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#muki">正の摩擦力と負の摩擦力</a></li>
+          <li><a href="#naze">なぜ地盤が沈むのか</a></li>
+          <li><a href="#chuuritsuten">中立点｜負と正が入れ替わる深さ</a></li>
+          <li><a href="#jikuryoku">杭の軸力は中立点で最大になる</a></li>
+          <li><a href="#kakunin">設計で確認する2つのこと</a></li>
+          <li><a href="#gunkui">群杭なら1本あたりは小さくなる</a></li>
+          <li><a href="#taisaku">負の摩擦力への対策</a></li>
+          <li><a href="#jitsumu">実務での注意点</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="muki">正の摩擦力と負の摩擦力</h2>
+      <p>まず<strong>向きの話</strong>から整理します。杭と地盤の<strong>どちらが速く沈むか</strong>で、周面摩擦の向きが決まります。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/nf-muki.webp" alt="正の摩擦力と負の摩擦力の比較。杭が沈もうとすれば地盤が上向きに支え、地盤が沈めば杭を下向きに引きずる" width="2000" height="1125" loading="lazy">
+        <figcaption>杭が沈もうとすれば地盤が支える（正）。地盤が沈めば杭を引きずる（負）。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th></th><th>正の摩擦力（ふつう）</th><th>負の摩擦力（NF）</th></tr>
+        <tr><td>どちらが速く沈むか</td><td>杭のほう</td><td><strong>地盤のほう</strong></td></tr>
+        <tr><td>摩擦の向き</td><td>上向き（杭を支える）</td><td><strong>下向き（杭を押し下げる）</strong></td></tr>
+        <tr><td>杭にとって</td><td>支持力の一部</td><td><strong>荷重</strong></td></tr>
+        <tr><td>効く時間</td><td>荷重が載っている間</td><td>圧密が終わるまで数年〜数十年</td></tr>
+      </table>
+      <p>ポイントは、負の摩擦力は<strong>「支持力が減る」話ではなく「荷重が増える」話</strong>だということです。杭に載る軸力そのものが大きくなります。</p>
+
+      <h2 id="naze">なぜ地盤が沈むのか</h2>
+      <p>負の摩擦力が問題になるのは、<strong>軟弱な粘性土層がある敷地</strong>です。きっかけは主に次の3つです。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/nf-kikkake.webp" alt="地盤が沈む3つのきっかけ。盛土・埋立て、地下水位の低下、近接施工や圧密の継続" width="2000" height="1125" loading="lazy">
+        <figcaption>盛土・地下水位の低下・圧密の継続。杭より地盤が大きく沈むと負の摩擦力が生じる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>（1）盛土・埋立て</strong>：新しく土を載せると、その重さで下の軟弱層が圧密沈下する。造成地や埋立地でもっとも多いパターン。</li>
+        <li><strong>（2）地下水位の低下</strong>：揚水や近接工事で水位が下がると、土の<strong>有効応力が増えて</strong>沈下する。</li>
+        <li><strong>（3）圧密の継続</strong>：埋立てからまだ年数が経っておらず、沈下が進行中の地盤。</li>
+      </ul>
+      <div class="note-box">
+        <span class="label">逆に言えば、どこでも起きるわけではない</span>
+        <p>支持層が浅く、沈下するような軟弱層がない敷地では NF は生じません。<strong>「杭だから一応 NF を見ておく」のではなく、地盤調査の結果から、沈下する層があるかどうかを判断するのが先</strong>です。土質柱状図と圧密試験の結果を確認してください。<a href="n-chi.html">N値</a>の小さい粘性土層が厚く堆積していれば要注意です。</p>
+      </div>
+
+      <h2 id="chuuritsuten">中立点｜負と正が入れ替わる深さ</h2>
+      <p>負の摩擦力は<strong>杭の全長に効くわけではありません</strong>。ある深さから下は、いつもどおりの正の摩擦力に戻ります。その境目が<strong>中立点（中立面）</strong>です。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/nf-chuuritsuten.webp" alt="中立点の説明図。地盤の沈下量と杭の沈下量のグラフが交わる深さが中立点で、ここより上が負、下が正の摩擦力" width="2000" height="1125" loading="lazy">
+        <figcaption>地盤の沈下量と杭の沈下量が等しくなる深さが中立点。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>考え方はシンプルです。<strong>地盤の沈下量と杭の沈下量を深さ方向にグラフに描き、2本が交わるところ</strong>が中立点になります。</p>
+      <ul>
+        <li><strong>中立点より浅いところ</strong>：地盤のほうが速く沈む → 杭を引きずり下ろす（<strong>負</strong>）</li>
+        <li><strong>中立点</strong>：どちらも同じだけ沈む → 相対変位がないので摩擦は <strong>0</strong></li>
+        <li><strong>中立点より深いところ</strong>：杭のほうが沈もうとする → 地盤が支える（<strong>正</strong>）</li>
+      </ul>
+      <div class="note-box">
+        <span class="label">中立点はどこに置くか</span>
+        <p>厳密には地盤と杭の沈下量を計算して求めますが、実務では<strong>簡便な仮定</strong>を使うことが多くあります。<a href="kui-kiso-shurui.html">支持杭</a>では、<strong>圧密層の下端付近に中立点を取る</strong>（＝圧密層のほぼ全長で NF を見込む）のが安全側で簡明です。摩擦杭では中立点はもっと浅くなります。<strong>採用する基準と仮定を計算書に明記しておくこと。</strong>ここは設計者の判断が入る部分です。</p>
+      </div>
+
+      <h2 id="jikuryoku">杭の軸力は中立点で最大になる</h2>
+      <p>負の摩擦力が加わると、杭の<strong>軸力分布</strong>は次のように変わります。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/nf-jikuryoku.webp" alt="杭の軸力図。杭頭から中立点に向かって軸力が増え、中立点でN＋NFの最大値になる" width="2000" height="1125" loading="lazy">
+        <figcaption>杭頭から中立点に向かって軸力が増え、中立点で最大になる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="formula">
+        最大軸力 ＝ N ＋ NF
+        <span class="note">N：杭頭に作用する軸力／NF：中立点までの負の摩擦力の合計</span>
+      </div>
+      <p>ふつうの杭なら、軸力は深くなるほど周面摩擦で<strong>減って</strong>いきます。ところが NF があると逆に<strong>増えて</strong>いき、<strong>中立点で最大</strong>になります。そこから下は正の摩擦力で減り、残りを先端支持力で受けます。</p>
+      <p><strong>杭体の断面を決めるのは、この中立点の軸力です。</strong>杭頭の軸力だけを見て断面を決めると足りなくなります。</p>
+
+      <h2 id="kakunin">設計で確認する2つのこと</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/nf-kakunin.webp" alt="負の摩擦力で確認する2つのこと。杭体がもつか（N＋NF≦断面耐力）と、支持力が足りるか（NFを荷重として扱う）" width="2000" height="1125" loading="lazy">
+        <figcaption>杭体の断面耐力と、地盤の支持力。この2つを分けて確認する。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <h3>① 杭体がもつか</h3>
+      <p><strong>N ＋ NF が、杭体の断面耐力以下</strong>であることを確認します。NF は長期的に作用するので、<strong>長期の扱いで確認する</strong>のが基本です。既製杭では杭体の許容応力度、場所打ち杭ではコンクリートと鉄筋の断面で決まります。</p>
+      <h3>② 支持力が足りるか</h3>
+      <p>NF は<strong>「荷重」として扱います</strong>。つまり、<strong>N ＋ NF を支えられる支持力があるか</strong>を確認します。このとき、<strong>周面摩擦力として期待できるのは中立点より下だけ</strong>である点に注意してください。中立点より上は、支持力ではなく荷重側に回っています。</p>
+      <div class="note-box">
+        <span class="label">地震時とは組み合わせない</span>
+        <p>NF は圧密沈下が進む過程で、<strong>何年もかけてじわじわ作用</strong>します。一方、地震は短時間の現象です。両方が最も厳しい状態で同時に起こるとは考えにくいため、<strong>NF は長期荷重として扱い、地震時の検討には加えない組合せが一般的</strong>です。ただしこれは慣行なので、採用する基準の考え方を確認し、計算書に明記してください。</p>
+      </div>
+
+      <h2 id="gunkui">群杭なら1本あたりは小さくなる</h2>
+      <p>杭を何本もまとめて打つと、1本あたりの NF は<strong>単杭より小さくなります</strong>。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/nf-gunkui.webp" alt="単杭と群杭の負の摩擦力の比較。群杭では杭群が囲む地盤のかたまりの重さが上限になる" width="2000" height="1125" loading="lazy">
+        <figcaption>杭群が囲む地盤のかたまりの重さが上限になる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>理由は単純です。<strong>杭群が囲んでいる地盤のかたまり全体の重さを超えて、杭を引きずることはできない</strong>からです。単杭なら周面全部が負の摩擦力を受けますが、群杭では内側の杭は<strong>まわりの地盤と一緒に沈む</strong>ので、相対変位が小さくなります。</p>
+      <ul>
+        <li>単杭として計算した NF の合計と、<strong>杭群が囲む地盤のかたまりの重量</strong>を比べ、<strong>小さいほうを採る</strong>。</li>
+        <li>杭間隔が狭いほど群杭効果が効く。</li>
+        <li><strong>外周の杭は不利になる</strong>ので、個々の杭で見るときは注意する。</li>
+      </ul>
+      <p>単杭の値をそのまま本数倍すると、実際よりかなり大きな NF になることがあります。<strong>群杭としての検討を忘れないでください。</strong></p>
+
+      <h2 id="taisaku">負の摩擦力への対策</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/nf-taisaku.webp" alt="負の摩擦力への対策。SL杭（スリップレイヤー）、二重管工法、断面を大きくする方法" width="2000" height="1125" loading="lazy">
+        <figcaption>摩擦を減らす方法と、杭体の耐力を高める方法に分かれる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>対策</th><th>考え方</th><th>注意点</th></tr>
+        <tr><td><strong>SL杭（スリップレイヤー）</strong></td><td>杭の表面に滑りやすい層を設けて摩擦を切る</td><td>既製杭で用いる。施工時に層を傷めないこと</td></tr>
+        <tr><td><strong>二重管工法</strong></td><td>外管と内管に分け、外管だけに摩擦を負わせる</td><td>コストが上がる</td></tr>
+        <tr><td><strong>断面を大きくする</strong></td><td>NF を見込んだうえで杭体がもつ断面にする</td><td>もっとも素直。支持力も要確認</td></tr>
+        <tr><td><strong>杭長・本数の見直し</strong></td><td>中立点を浅くする、群杭効果を活かす</td><td>配置の自由度があるとき</td></tr>
+      </table>
+      <div class="note-box">
+        <span class="label">まず「本当に生じる地盤か」を確かめる</span>
+        <p>対策はどれもコストがかかります。<strong>NF の有無は地盤で決まる</strong>ので、圧密沈下が生じる層があるのか、どれくらい沈むのかを<strong>地盤調査で確かめるのが先決</strong>です。沈下が収束している埋立地であれば、NF を見込む必要がない場合もあります。</p>
+      </div>
+
+      <h2 id="jitsumu">実務での注意点</h2>
+      <ul>
+        <li><strong>造成直後の敷地は要注意。</strong> 盛土してすぐに建てる場合、圧密はこれから進む。盛土の時期と建物の着工時期を確認する。</li>
+        <li><strong>既存建物の増築では、増築部の杭にだけ NF が効くことがある。</strong> 既存と新設で沈下履歴が違う。</li>
+        <li><strong>地下外壁にも同じことが起きる。</strong> 杭だけでなく、地下躯体の側面にも下向きの摩擦が働く。</li>
+        <li><strong>杭頭の接合部も N＋NF で検討する。</strong> 杭頭だけ細いと、そこで決まってしまう。</li>
+        <li><strong>摩擦杭では NF の扱いが難しい。</strong> そもそも周面摩擦で支えているので、中立点の設定が結果を大きく左右する。地盤調査と沈下計算をていねいに行う。</li>
+        <li><strong><a href="ekijouka-hantei.html">液状化</a>とは別の現象。</strong> 液状化は地震時に短時間で起こり、NF は圧密で長期間かけて進む。ただし液状化後の沈下が NF のきっかけになることはある。</li>
+      </ul>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 負の摩擦力はどんな地盤で起きますか？</h3>
+      <p><strong>圧密沈下する軟弱な粘性土層がある敷地</strong>です。とくに盛土や埋立てをした直後、地下水位が低下している地域、埋立てから年数が浅く沈下が続いている地盤で問題になります。逆に、支持層が浅く沈下する層がなければ生じません。杭だから一律に見込むのではなく、<strong>土質柱状図と圧密試験の結果から判断</strong>します。</p>
+      <h3>Q2. 中立点とは何ですか？どうやって決めるのですか？</h3>
+      <p><strong>地盤の沈下量と杭の沈下量が等しくなる深さ</strong>です。ここより浅いところは地盤のほうが速く沈むので摩擦が下向き（負）、深いところは杭のほうが沈もうとするので上向き（正）に戻ります。原理的には両者の沈下量を深さ方向に描いて交点を求めますが、実務では簡便な仮定を使うことが多く、支持杭では<strong>圧密層の下端付近</strong>に取るのが安全側で簡明です。採用した仮定は計算書に明記してください。</p>
+      <h3>Q3. 負の摩擦力は支持力が減ることですか？</h3>
+      <p>違います。<strong>荷重が増えることです。</strong> 杭に載る軸力そのものが N から N＋NF に増えます。そのうえで、支持力側では<strong>中立点より下の周面摩擦しか期待できなくなる</strong>ので、結果として荷重と支持力の両側から厳しくなります。</p>
+      <h3>Q4. 杭の軸力はどこで最大になりますか？</h3>
+      <p><strong>中立点で最大</strong>になります。ふつうの杭は深くなるほど周面摩擦で軸力が減りますが、負の摩擦力があると杭頭から中立点に向かって逆に増えていき、中立点で <strong>N＋NF</strong> になります。杭体の断面や杭頭接合部を決めるのはこの最大値であり、<strong>杭頭の軸力だけを見て断面を決めると足りなくなります。</strong></p>
+      <h3>Q5. 群杭だと負の摩擦力は減るのですか？</h3>
+      <p><strong>1本あたりで見れば小さくなります。</strong> 杭群が囲む地盤のかたまりの重さを超えて杭を引きずることはできないためです。単杭で求めた値を単純に本数倍すると過大になります。ただし<strong>外周の杭は不利</strong>になるので、個々の杭で見るときは注意してください。具体的な評価方法は採用する基準によって異なります。</p>
+      <h3>Q6. 地震時にも負の摩擦力を考えるのですか？</h3>
+      <p><strong>一般には組み合わせません。</strong> NF は圧密沈下とともに何年もかけて作用する長期的な現象で、短時間の地震と最も厳しい状態が同時に起こるとは考えにくいためです。長期荷重として扱うのが一般的ですが、<strong>これは慣行</strong>であり、採用する基準の考え方と審査機関の判断を確認してください。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>負の摩擦力は、<strong>地盤が杭より速く沈む</strong>ことで周面摩擦が下向きに変わる現象。</li>
+        <li>きっかけは <strong>盛土・埋立て／地下水位の低下／圧密の継続</strong>。<strong>地盤で決まる</strong>。</li>
+        <li><strong>中立点</strong>＝地盤と杭の沈下量が等しくなる深さ。ここより上が負、下が正。</li>
+        <li>杭の軸力は<strong>中立点で最大（N＋NF）</strong>。杭体の検討はこの値で行う。</li>
+        <li>支持力の検討では、<strong>中立点より下の周面摩擦しか期待できない</strong>。</li>
+        <li>群杭では1本あたりの NF は小さくなる。<strong>地盤のかたまりの重さが上限</strong>。</li>
+        <li>NF は<strong>長期荷重</strong>。地震時とは組み合わせないのが一般的。</li>
+        <li>対策は <strong>SL杭・二重管・断面増</strong>。ただし<strong>まず地盤調査で有無を確かめる</strong>。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <p>周面摩擦力の基本は「<a href="bashouchi-kui-shijiryoku.html">場所打ち杭の支持力｜先端支持力と周面摩擦力</a>」、軟弱層の判断は「<a href="n-chi.html">N値と支持層｜ボーリング調査の読み方</a>」、杭の選び方は「<a href="kui-kiso-shurui.html">杭基礎の種類と選び方</a>」、地震時の地盤の問題は「<a href="ekijouka-hantei.html">液状化判定とは？FL値とPL値の意味と求め方</a>」、全体像は「<a href="kiso-kouzou.html">基礎構造とは？直接基礎と杭基礎の違い</a>」をどうぞ。</p>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「建築基礎構造設計指針」</li>
+        <li>日本建築学会「建築基礎設計のための地盤調査計画指針」</li>
+        <li>国土交通省住宅局建築指導課ほか監修「建築物の構造関係技術基準解説書」</li>
+        <li>日本道路協会「道路橋示方書・同解説 IV 下部構造編」</li>
+        <li>建築基準法施行令 第93条（地盤及び基礎ぐい）</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>本記事は負の摩擦力の考え方を理解するための解説です。<strong>NF の具体的な算定式（周面摩擦力度の与え方）は、採用する基準によって考え方も記号も異なるため、この記事では意図的に記載していません。</strong>また、<strong>中立点の位置の決め方、群杭としての上限の評価方法、杭体の検討を長期・短期のどちらで行うか、地震時と組み合わせない扱い</strong>は、いずれも基準や審査機関の判断によって変わります。実際の設計にあたっては、採用する基準の原文をご確認のうえ、仮定と根拠を計算書に明記してください。記事中の図は説明用に作成したもので、実際の地盤調査結果や計算結果ではありません。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>基礎構造の記事</h4>
+        <ul>
+          <li><a href="kiso-kouzou.html">基礎構造とは？直接基礎と杭基礎の違い</a></li>
+          <li><a href="kui-kiso-shurui.html">杭基礎の種類と選び方</a></li>
+          <li><a href="bashouchi-kui-shijiryoku.html">場所打ち杭の支持力｜先端支持力と周面摩擦力</a></li>
+          <li><a href="ekijouka-hantei.html">液状化判定とは？FL値とPL値の意味と求め方</a></li>
+          <li><a href="n-chi.html">N値と支持層｜ボーリング調査の読み方</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
