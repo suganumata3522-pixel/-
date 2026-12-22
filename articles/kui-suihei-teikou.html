@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>杭の水平抵抗と杭頭曲げ｜Chang式の計算方法を解説【無料Excel】｜構造設計ナビ</title>
+<meta name="description" content="杭の水平抵抗はChang（チャン）の式で計算します。この記事では、地盤を水平ばねに置き換える「弾性床上の梁」モデルから特性値β＝⁴√(kh・B／4EI)を導き、1／βが「杭が効く深さ」を表す意味、杭頭ピンと固定で変位が1／2・曲げが約1.55倍になるトレードオフ、khの精度が曲げには鈍く変位には効く理由までを図解。φ1000の計算例つき。Chang式の計算Excelを無料ダウンロードできます。">
+<meta property="og:title" content="杭の水平抵抗と杭頭曲げ｜Chang式の計算方法を解説【無料Excel】">
+<meta property="og:description" content="β＝⁴√(kh・B／4EI) の意味から。杭頭を固定にすると変位は1／2、でも曲げは約1.55倍。計算例とChang式の無料Excelつき。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/kui-suihei-teikou.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-kui-suihei-teikou.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-kui-suihei-teikou.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/kui-suihei-teikou.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "杭の水平抵抗と杭頭曲げ｜Chang式による計算をわかりやすく解説",
+   "description": "β＝⁴√(kh・B／4EI) の意味から。杭頭を固定にすると変位は1／2、でも曲げは約1.55倍。計算例とChang式の無料Excelつき。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/kui-suihei-teikou.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/kui-suihei-teikou.html",
+   "datePublished": "2026-12-22",
+   "dateModified": "2026-12-22",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-kui-suihei-teikou.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "基礎構造",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso-kouzou"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "杭の水平抵抗と杭頭曲げ｜Chang式による計算をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/kui-suihei-teikou.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "特性値βとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "杭と地盤の相対的な硬さを表す量で、β＝⁴√(kh・B／4EI)で求めます。長さをmmで統一すると単位は1／mmになります。逆数の1／βは特性長さと呼ばれ、杭の変形が深さ方向に減衰していく目安を表します。地盤が軟らかいほど、また杭が硬いほど1／βは大きくなります。"}},
+ {"@type": "Question", "name": "杭頭は固定とピン、どちらで計算すればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "杭頭とフーチングの接合方法によります。杭主筋をフーチングに十分定着していれば固定に近く、差し込み量が浅ければ回転拘束が小さくなります。注意したいのは、固定にすると杭頭変位は1／2になる一方で、杭体の最大曲げは約1.55倍になり、その位置が杭頭に移ることです。「固定のほうが安全」ではありません。"}},
+ {"@type": "Question", "name": "地盤が軟らかいほうが杭には有利ですか？", "acceptedAnswer": {"@type": "Answer", "text": "逆です。軟らかい地盤ではkhが小さく、1／βが大きくなります。すると杭は深くまで曲げられ、曲げモーメントが大きくなります。硬い地盤は浅いところで水平力を受け止めてくれるので、杭体に生じる曲げは小さくなります。"}},
+ {"@type": "Question", "name": "khの値が正確にわからないのですが、どのくらい影響しますか？", "acceptedAnswer": {"@type": "Answer", "text": "曲げにはあまり効きませんが、変位には大きく効きます。βはkhの4乗根なので、khが8倍になってもβは約1.68倍にしかならず、最大曲げは約0.60倍にとどまります。一方、変位はβ³に反比例するため約0.21倍（約1／4.8）まで下がります。断面算定は比較的鈍感、変位の検討は敏感、と覚えてください。"}},
+ {"@type": "Question", "name": "Chang式はどんな杭にも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "「長い杭」に限ります。草案で用いた目安は杭長L≧3／βです。これより短い杭は杭全体の変形が効いてくるため、別途の検討が必要になります。またkhが深さ方向に一定という前提があるので、地層が大きく変わる場合はばねモデル等の数値計算に切り替えます。"}},
+ {"@type": "Question", "name": "水平力は杭の本数で割ってよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "同じ杭が同じ地盤に同じ条件で入っていて、剛なフーチングで結ばれている場合の略算としてなら使えます。杭径や杭長が異なる場合、地層が場所によって変わる場合は、杭の剛性に応じて分配する必要があります。また杭間隔が狭いときは群杭としての相互作用も考えます。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso-kouzou">基礎構造</a> › 杭の水平抵抗とChang式</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">基礎構造</span>
+        <span>公開日：2026年12月22日</span>
+      </div>
+      <h1>杭の水平抵抗と杭頭曲げ｜Chang式による計算をわかりやすく解説【無料Excel】</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-kui-suihei-teikou.jpg" alt="杭の水平抵抗と杭頭曲げ｜Chang式による計算をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p>杭の設計というと<a href="bashouchi-kui-shijiryoku.html">鉛直方向の支持力</a>が真っ先に浮かびますが、それだけでは終わりません。<strong>地震のときに建物に働く水平力は、最後は杭が曲がって受け止めます。</strong>このとき杭体に生じる曲げモーメントを求めないと、杭の配筋も板厚も決まりません。</p>
+      <p>杭の水平抵抗の計算では <strong>Chang（チャン）の式</strong>がよく使われます。式自体は簡単なのですが、<strong>β（ベータ）とは何なのか、杭頭を固定とピンのどちらにするのか、k<sub>h</sub> はどう決めるのか</strong>——ここでつまずきやすい。この記事では、モデルの考え方から計算例まで、図で順に追いかけます。記事の計算をそのまま実装した<strong>Excelも無料でダウンロード</strong>できます。</p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>杭の設計は鉛直の支持力だけでは終わらない。<strong>水平力による曲げの検討</strong>が要る。</li>
+          <li>杭を<strong>「ばねに支えられた梁」</strong>に置き換えて解いたものが Chang の式。</li>
+          <li><strong>β ＝ ⁴√( k<sub>h</sub>・B ／ 4EI )。</strong>逆数の <strong>1／β が「杭が効く深さ」</strong>の目安。</li>
+          <li>杭頭ピン：δ<sub>0</sub> ＝ H／(2EIβ³)、<strong>M<sub>max</sub> ≒ 0.322 H／β</strong>（深さ π／4β）。</li>
+          <li>杭頭固定：δ<sub>0</sub> ＝ H／(4EIβ³)、<strong>|M<sub>0</sub>| ＝ 0.500 H／β</strong>（杭頭）。</li>
+          <li>固定にすると<strong>変位は1／2、曲げは約1.55倍</strong>。トレードオフであることを意識する。</li>
+          <li><strong>軟らかい地盤ほど曲げは大きくなる。</strong>直感と逆。</li>
+          <li>k<sub>h</sub> の精度は<strong>曲げには鈍く、変位には敏感</strong>。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#naze">なぜ杭の水平抵抗を検討するのか</a></li>
+          <li><a href="#model">杭を「ばねに支えられた梁」に置き換える</a></li>
+          <li><a href="#beta">特性値 β と「杭が効く深さ」</a></li>
+          <li><a href="#pin-kotei">杭頭ピンと固定｜変位は半分、曲げは1.55倍</a></li>
+          <li><a href="#kh">水平地盤反力係数 k<sub>h</sub> の決め方</a></li>
+          <li><a href="#kando">k<sub>h</sub> の精度はどこまで必要か</a></li>
+          <li><a href="#rei">計算例｜場所打ちコンクリート杭 φ1000</a></li>
+          <li><a href="#excel">Chang式の計算Excel（無料ダウンロード）</a></li>
+          <li><a href="#gunkui">群杭｜杭が近いと1本あたりの抵抗は落ちる</a></li>
+          <li><a href="#kuitou">杭頭接合部｜「固定」は接合部で担保する</a></li>
+          <li><a href="#jitsumu">実務での注意点</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="naze">なぜ杭の水平抵抗を検討するのか</h2>
+      <p><a href="jishin-santei.html">地震力</a>は建物に水平力として作用し、基礎を通って杭に伝わります。杭は地中で曲げられ、<strong>周囲の地盤がそれを押し返すことで釣り合います</strong>。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kuisui-dentatsu.webp" alt="水平力の伝達。地震の水平力は建物から基礎（フーチング）を通って杭へ伝わり、杭の曲げと周辺地盤の反力で釣り合う" width="2000" height="1250" loading="lazy">
+        <figcaption>水平力は建物 → 基礎 → 杭と伝わり、最後は杭が曲がって受け止める。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>検討しなければならないのは次の2つです。</p>
+      <table class="data">
+        <tr><th>検討項目</th><th>見るもの</th><th>効いてくる場面</th></tr>
+        <tr><td><strong>杭体の応力</strong></td><td>最大曲げモーメント M<sub>max</sub></td><td>杭の配筋・板厚が決まる</td></tr>
+        <tr><td><strong>水平変位</strong></td><td>杭頭変位 δ<sub>0</sub></td><td>上部構造の変形や設備配管への影響</td></tr>
+      </table>
+      <div class="note-box">
+        <span class="label">鉛直の支持力とは別の検討</span>
+        <p>鉛直の支持力（先端支持力＋周面摩擦力）は<strong>「沈まないか」</strong>の話。水平抵抗は<strong>「曲げで壊れないか・動きすぎないか」</strong>の話です。まったく別の検討なので、どちらか一方で済ませることはできません。鉛直側は「<a href="bashouchi-kui-shijiryoku.html">場所打ち杭の支持力の求め方</a>」で解説しています。</p>
+      </div>
+
+      <h2 id="model">杭を「ばねに支えられた梁」に置き換える</h2>
+      <p>地中の杭をそのまま解くのは大変なので、<strong>地盤を無数の水平ばねに置き換えて</strong>考えます。これを<strong>「弾性床上の梁（Beam on Elastic Foundation）」</strong>モデルといいます。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kuisui-model.webp" alt="弾性床上の梁モデル。地盤を深さ方向に並ぶ水平ばねに置き換え、杭を曲げ剛性EIをもつ梁として扱う" width="2000" height="1250" loading="lazy">
+        <figcaption>ばねの固さを表すのが水平地盤反力係数 k<sub>h</sub>。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>ばねの固さを表すのが<strong>水平地盤反力係数 k<sub>h</sub></strong> です。「1m² あたり 1m 押し込むのに必要な力」なので、単位は <strong>kN/m³</strong> になります。</p>
+      <div class="formula">
+        EI ・ d⁴y／dz⁴ ＋ k<sub>h</sub>・B・y ＝ 0
+        <span class="note">EI：杭の曲げ剛性／k<sub>h</sub>：水平地盤反力係数／B：杭径／y：水平変位／z：深さ</span>
+      </div>
+      <p>この微分方程式を、<strong>k<sub>h</sub> が深さ方向に一定</strong>という条件で解いたものが Chang の解です。解は指数関数と三角関数の積になり、<strong>深くなるほど急速に減衰する</strong>形をしています。</p>
+
+      <h2 id="beta">特性値 β と「杭が効く深さ」</h2>
+      <p>Chang の解にはかならず <strong>β（特性値）</strong>という量が出てきます。</p>
+      <div class="formula">
+        β ＝ ⁴√( k<sub>h</sub> ・ B ／ 4EI )
+        <span class="note">長さを mm で統一すると、β の単位は 1／mm になる</span>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kuisui-beta.webp" alt="特性値βと特性長さ1／β。1／βは杭の変形が深さ方向に減衰する目安で、3／βは長い杭を判別する目安" width="2000" height="1250" loading="lazy">
+        <figcaption>1／β は杭の変形が深さ方向に減衰する目安。長い杭・短い杭の区分は本記事で用いた目安。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>β は長さの逆数なので、<strong>1／β が長さの単位</strong>になります。これを<strong>特性長さ</strong>と呼び、「杭の変形が深さ方向に減衰していく目安」を表します。</p>
+      <ul>
+        <li><strong>1／β が小さい</strong>（地盤が硬い・杭が柔らかい）→ 浅いところだけで抵抗する。<strong>曲げは小さい。</strong></li>
+        <li><strong>1／β が大きい</strong>（地盤が軟らかい・杭が硬い）→ 深くまで曲がる。<strong>曲げは大きい。</strong></li>
+        <li>杭長 <strong>L ≧ 3／β</strong> なら「長い杭」として扱い、Chang の式を適用する。</li>
+        <li><strong>L ＜ 3／β の「短い杭」</strong>は杭全体の変形が効いてくるので、別途の検討が必要。</li>
+      </ul>
+      <div class="note-box">
+        <span class="label">ここが直感に反するところ</span>
+        <p>「地盤が軟らかいほうが杭にやさしい」と思いがちですが、<strong>逆です。</strong>軟らかい地盤ほど 1／β が大きくなり、杭は深くまで曲げられて曲げモーメントが大きくなります。硬い地盤は浅いところで受け止めてくれるので、杭体に生じる曲げは小さくなります。なお <strong>1／β はあくまで減衰の目安</strong>で、その深さで地盤の抵抗が途切れるわけではありません。</p>
+      </div>
+
+      <h2 id="pin-kotei">杭頭ピンと固定｜変位は半分、曲げは1.55倍</h2>
+      <p>Chang の式では、<strong>杭頭の境界条件</strong>を2通りに分けて考えます。ここが設計上いちばん大きな分かれ道です。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kuisui-pin-kotei.webp" alt="杭頭ピンと杭頭固定の比較。φ1000・Ec2.5×10⁴・kh30MN/m³・H200kNのとき、ピンは変位3.73mm曲げ231kN・m、固定は変位1.86mm曲げ358kN・m" width="2000" height="1250" loading="lazy">
+        <figcaption>同じ条件でも、杭頭を固定にすると変位は半分、曲げは約1.55倍になる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kuisui-ichiran.webp" alt="Chang式の一覧。杭頭ピンと杭頭固定の杭頭変位・最大曲げ・発生深さ・地中の逆向き曲げの比較表" width="2000" height="1250" loading="lazy">
+        <figcaption>Chang の式のまとめ。曲げの大きさは絶対値で比較している。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th></th><th>杭頭ピン（回転自由）</th><th>杭頭固定（回転拘束）</th></tr>
+        <tr><td>杭頭変位 δ<sub>0</sub></td><td>H ／ ( 2・EI・β³ )</td><td><strong>H ／ ( 4・EI・β³ )　← 1／2</strong></td></tr>
+        <tr><td>最大曲げの大きさ</td><td>M<sub>max</sub> ≒ 0.322・H ／ β</td><td><strong>|M<sub>0</sub>| ＝ 0.500・H ／ β　← 約1.55倍</strong></td></tr>
+        <tr><td>最大曲げの位置</td><td>地中 深さ π／4β</td><td><strong>杭頭（z ＝ 0）</strong></td></tr>
+        <tr><td>もう一方の曲げ</td><td>—</td><td>地中に逆向き 0.104・H／β（深さ π／2β）</td></tr>
+      </table>
+      <div class="note-box">
+        <span class="label">トレードオフになっている</span>
+        <p>杭頭を固定すると、<strong>変位は半分に減ります</strong>。上部構造にはありがたい。しかしそのぶん杭頭に大きな曲げが出て、<strong>杭体の最大曲げは約1.55倍</strong>になります。「固定にすれば安全」ではありません。何を有利にして何を不利にしたかを意識してください。</p>
+        <p>また、杭頭固定では<strong>最大曲げの位置が杭頭（＝フーチングとの接合部）に移ります</strong>。この位置は配筋が込み合うところなので、納まりの面でも注意が要ります。</p>
+      </div>
+      <p>どちらを採用するかは、<strong>杭頭とフーチングの接合方法で決まります</strong>。詳しくは後述の「<a href="#kuitou">杭頭接合部</a>」を参照してください。</p>
+
+      <h2 id="kh">水平地盤反力係数 k<sub>h</sub> の決め方</h2>
+      <p>計算の精度を左右するのが k<sub>h</sub> です。基本的な流れは次のとおりです。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kuisui-kh.webp" alt="水平地盤反力係数khの設定の流れ。N値から変形係数E0、基準の係数kh0、幅による補正を経てkhを求める" width="2000" height="1250" loading="lazy">
+        <figcaption>N値から換算するのが一般的。記号・係数・幅の定義は、採用する基準の原典で確認する。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ol>
+        <li>ボーリング調査の <a href="n-chi.html">N値</a>を読む</li>
+        <li>N値から地盤の<strong>変形係数 E<sub>0</sub></strong> に換算する</li>
+        <li>E<sub>0</sub> から、基準載荷幅 0.3m に対応する<strong>基準の係数 k<sub>h0</sub></strong> を求める</li>
+        <li><strong>幅で補正する</strong>（幅が大きいほど k<sub>h</sub> は小さくなる）</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">2つの「B」を混同しない</span>
+        <p>幅補正に使う <strong>B は換算載荷幅（m）</strong>で、<strong>Chang の式で杭径を表す B とは記号の定義が別</strong>です。同じ文字を使っているため、計算書で取り違えやすいところです。本記事と配布Excelでは、<strong>β の式の B は杭径</strong>として扱っています。</p>
+      </div>
+      <div class="note-box">
+        <span class="label">採用する基準を必ず確認する</span>
+        <p>k<sub>h</sub> の算定式は、<strong>建築基礎構造設計指針と道路橋示方書で記号も係数も異なります。</strong>E<sub>0</sub> の換算係数（N値の何倍か）も資料によって差があります。<strong>地盤調査報告書に k<sub>h</sub> が記載されていれば、それを使うのがいちばん確実</strong>です。どの基準で計算したかは計算書に明記してください。</p>
+      </div>
+
+      <h2 id="kando">k<sub>h</sub> の精度はどこまで必要か</h2>
+      <p>k<sub>h</sub> は地盤のばらつきが大きく、「本当にこの値でいいのか」と不安になる量です。ところが <strong>β は k<sub>h</sub> の4乗根</strong>なので、k<sub>h</sub> の誤差はそれほど増幅されません。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kuisui-kando.webp" alt="地盤反力係数khと杭の応答。khを15から120MN/m³まで変えたときの特性長さ・杭頭変位・最大曲げの比較表" width="2000" height="1250" loading="lazy">
+        <figcaption>k<sub>h</sub> だけを変えた比較（杭頭ピン・φ1000・H＝200kN）。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>k<sub>h</sub>（MN/m³）</th><th>特性長さ 1／β</th><th>杭頭変位 δ<sub>0</sub></th><th>M<sub>max</sub></th></tr>
+        <tr><td>15</td><td>4.25 m</td><td>6.27 mm</td><td>274 kN・m</td></tr>
+        <tr><td><strong>30</strong></td><td><strong>3.58 m</strong></td><td><strong>3.73 mm</strong></td><td><strong>231 kN・m</strong></td></tr>
+        <tr><td>60</td><td>3.01 m</td><td>2.22 mm</td><td>194 kN・m</td></tr>
+        <tr><td>120</td><td>2.53 m</td><td>1.32 mm</td><td>163 kN・m</td></tr>
+      </table>
+      <p>k<sub>h</sub> を <strong>8倍（15 → 120）</strong>にしても、β は約1.68倍にしかなりません。その結果、</p>
+      <ul>
+        <li><strong>変位は約0.21倍（約1／4.8）</strong>になる。δ は β³ に反比例するので敏感。</li>
+        <li><strong>曲げは約0.60倍にしかならない。</strong>M は β に反比例するだけ。</li>
+      </ul>
+      <p>つまり <strong>断面を決めるための曲げモーメントは、k<sub>h</sub> の精度にそれほど敏感ではありません。</strong>一方で変位の検討は k<sub>h</sub> に大きく左右されるので、<strong>変位が設計を支配する場合は k<sub>h</sub> の設定を慎重に</strong>する必要があります。</p>
+
+      <h2 id="rei">計算例｜場所打ちコンクリート杭 φ1000</h2>
+      <table class="data">
+        <tr><th>項目</th><th>記号</th><th>値</th></tr>
+        <tr><td>杭径</td><td>D</td><td>1,000 mm</td></tr>
+        <tr><td>杭長</td><td>L</td><td>20,000 mm</td></tr>
+        <tr><td>コンクリート</td><td>F<sub>c</sub></td><td>30 N/mm²（E<sub>c</sub> ＝ 2.5×10⁴ N/mm²）</td></tr>
+        <tr><td>水平地盤反力係数</td><td>k<sub>h</sub></td><td>30,000 kN/m³（＝ 0.03 N/mm³）</td></tr>
+        <tr><td>杭1本あたりの水平力</td><td>H</td><td>200 kN</td></tr>
+      </table>
+
+      <h3>① 断面性能</h3>
+      <div class="formula">
+        I ＝ π D⁴／64 ＝ π × 1,000⁴ ／ 64 ＝ 4.909 × 10¹⁰ mm⁴
+        <span class="note">EI ＝ 2.5×10⁴ × 4.909×10¹⁰ ＝ 1.227 × 10¹⁵ N・mm²</span>
+      </div>
+
+      <h3>② 特性値 β と特性長さ</h3>
+      <div class="formula">
+        β ＝ ⁴√( 0.03 × 1,000 ／ ( 4 × 1.227×10¹⁵ ) ) ＝ 2.796 × 10⁻⁴ ／mm
+        <span class="note">1／β ＝ 3,577 mm ＝ 3.58 m　／　3／β ＝ 10.73 m ＜ 杭長 20 m → 長い杭として扱える</span>
+      </div>
+
+      <h3>③ 杭頭ピンの場合</h3>
+      <table class="data">
+        <tr><th>項目</th><th>計算</th><th>結果</th></tr>
+        <tr><td>杭頭変位</td><td>δ<sub>0</sub> ＝ 200×10³ ／ ( 2 × 1.227×10¹⁵ × (2.796×10⁻⁴)³ )</td><td><strong>3.73 mm</strong></td></tr>
+        <tr><td>最大曲げ</td><td>M<sub>max</sub> ＝ 0.322 × 200×10³ ／ 2.796×10⁻⁴</td><td><strong>231 kN・m</strong></td></tr>
+        <tr><td>発生位置</td><td>z ＝ π ／ ( 4β )</td><td>2.81 m</td></tr>
+      </table>
+
+      <h3>④ 杭頭固定の場合</h3>
+      <table class="data">
+        <tr><th>項目</th><th>計算</th><th>結果</th></tr>
+        <tr><td>杭頭変位</td><td>δ<sub>0</sub> ＝ 200×10³ ／ ( 4 × 1.227×10¹⁵ × (2.796×10⁻⁴)³ )</td><td><strong>1.86 mm</strong></td></tr>
+        <tr><td>杭頭曲げ</td><td>|M<sub>0</sub>| ＝ 0.500 × 200×10³ ／ 2.796×10⁻⁴</td><td><strong>358 kN・m</strong></td></tr>
+        <tr><td>地中の逆向き曲げ</td><td>0.104 × 200×10³ ／ 2.796×10⁻⁴</td><td>74 kN・m（深さ 5.62 m）</td></tr>
+      </table>
+      <p>同じ条件でも、杭頭を固定にすると曲げが <strong>231 → 358 kN・m と約1.55倍</strong>になります。一方で変位は <strong>3.73 → 1.86 mm と半分</strong>。どちらを重視するかで設計が変わります。</p>
+
+      <h2 id="excel">Chang式の計算Excel（無料ダウンロード）</h2>
+      <div class="cta-box">
+        <span class="cta-label">無料ダウンロード</span>
+        <h3>杭の水平抵抗（Chang の式）検討シート</h3>
+        <p>この記事の計算例をそのまま実装したExcelです。<strong>杭径・杭長・ヤング係数・k<sub>h</sub>・水平力</strong>を入力するだけで、β から杭頭変位・最大曲げ・発生深さまでが自動で出ます。</p>
+        <ul>
+          <li><strong>杭頭ピンと固定を同時に出力</strong>——どちらか選ぶのではなく両方並べて表示するので、変位1／2・曲げ約1.55倍のトレードオフがその場で見えます。</li>
+          <li><strong>中実／中空を切り替え可能</strong>——場所打ち杭は πD⁴/64、鋼管杭・PHC杭は板厚から内径を出して π(D⁴−d⁴)/64 を自動計算します。</li>
+          <li><strong>「長い杭」の判定つき</strong>——3／β と杭長を比べ、<strong>L ＜ 3／β のときだけ「Chang の式の適用範囲外」という警告</strong>が出ます。気づかずに使ってしまうのを防ぐためです。</li>
+          <li><strong>係数の出どころが見える</strong>——0.322 と 0.104 を定数で埋め込まず、e<sup>−π/4</sup>・sin(π/4)、e<sup>−π/2</sup>／2 としてシート内で計算しています。</li>
+          <li><strong>許容曲げとの検定比つき</strong>——杭の許容曲げモーメントを入れると検定比と OK／NG が出ます。</li>
+          <li><strong>深さ方向の M 図・たわみ図</strong>——別シートに41点の分布表と、深さを縦軸にしたグラフを2枚用意しました。</li>
+          <li><strong>A4タテ1枚で完結</strong>——そのまま計算書に綴じられるレイアウトです。</li>
+        </ul>
+        <div class="cta-actions">
+          <a class="cta-btn" href="../assets/kui-suihei-chang.xlsx" download>📥 Chang式の計算Excelをダウンロード（無料）</a>
+        </div>
+        <p class="cta-note">※ Microsoft Excel（.xlsx）。入力されている数値は記載例です。<strong>k<sub>h</sub> は直接入力する方式</strong>としています（算定式が基準によって異なるため）。地盤調査報告書の値、または採用する基準の式で算定した値を入力してください。<strong>群杭としての低減は見込んでいません。</strong>計算結果は設計者ご自身の責任でご確認のうえご使用ください。</p>
+        <p class="cta-note">📂 <a href="../downloads.html">その他の無料Excel一覧はこちら ›</a></p>
+      </div>
+
+      <h2 id="gunkui">群杭｜杭が近いと1本あたりの抵抗は落ちる</h2>
+      <p>ここまでは<strong>杭1本</strong>の話でした。実際には杭は何本かまとめて打たれます。杭が近いと、<strong>それぞれが押す地盤の範囲が重なり</strong>、1本あたりの抵抗は単杭より小さくなります。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kuisui-gunkui.webp" alt="群杭と杭間隔の関係。杭間隔が広いと地盤の影響範囲が離れているが、狭いと範囲が重なり相互作用を考慮する必要がある" width="2000" height="1250" loading="lazy">
+        <figcaption>破線の着色域は地盤の影響範囲を示す模式表現（実際の境界・縮尺ではない）。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li>杭芯間隔が<strong>杭径の5〜6倍程度より狭い</strong>と、群杭としての低減を考えるのが一般的（本記事で用いた目安）。</li>
+        <li>低減の方法は<strong>基準によって異なる</strong>（k<sub>h</sub> を低減する／抵抗を低減する など）。</li>
+        <li><strong>水平力の作用方向に並んだ杭</strong>のほうが影響が大きい。直交方向はそれほどでもない。</li>
+        <li><strong>後列の杭</strong>は前列の杭が乱した地盤を押すことになるので、より不利になる。</li>
+      </ul>
+      <div class="note-box">
+        <span class="label">まず杭間隔を確保できないか考える</span>
+        <p>低減係数を使って成立させるより、<strong>杭間隔を広げて単杭として扱えるようにする</strong>ほうが設計も施工もすっきりします。基礎の大きさに余裕があるなら、まず配置を検討してください。</p>
+      </div>
+
+      <h2 id="kuitou">杭頭接合部｜「固定」は接合部で担保する</h2>
+      <p>計算で「杭頭固定」としたなら、<strong>実際にその固定度を接合部が確保できているか</strong>を確認しなければなりません。計算上の仮定と、実物の納まりが一致していなければ意味がありません。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kuisui-kuitou.webp" alt="杭頭接合部と計算上の固定度。杭主筋をフーチングに定着して曲げを伝える場合と、回転拘束が小さい場合の比較" width="2000" height="1250" loading="lazy">
+        <figcaption>接合部の仕様と、計算上の固定度を一致させる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>接合方法</th><th>固定度</th><th>注意点</th></tr>
+        <tr><td>杭主筋をフーチングに定着（剛接合）</td><td>固定に近い</td><td>定着長さが確保できているか。配筋が込み合う</td></tr>
+        <tr><td>差し込み量が浅い／定着が不十分</td><td>回転拘束が小さい</td><td>計算で固定としていると危険側になる</td></tr>
+        <tr><td>意図的にピンとする（杭頭半剛接工法など）</td><td>ピン〜半剛接</td><td>工法の評定内容に従う</td></tr>
+      </table>
+      <div class="note-box">
+        <span class="label">固定かピンかの二択ではない</span>
+        <p>実際の杭頭はどちらの極端でもありません。固定とピンの中間を<strong>「杭頭固定度」という係数で連続的に扱う方法</strong>があり、こちらのほうが実態に近い評価ができます。採用する場合は、適用する基準の式と適用範囲を原典で確認してください。</p>
+      </div>
+
+      <h2 id="jitsumu">実務での注意点</h2>
+      <ul>
+        <li><strong>水平力をどう各杭に分配するか。</strong> 剛なフーチングで結ばれていれば、杭の剛性に応じて分配する。本数で単純に割れるのは、同じ杭が同じ地盤に同じ条件で入っている場合だけ。</li>
+        <li><strong><a href="ekijouka-hantei.html">液状化</a>のおそれがある地盤では、液状化層の k<sub>h</sub> を大幅に低減する（あるいは0とする）。</strong> この場合 1／β が一気に大きくなり、曲げも大きくなる。</li>
+        <li><strong>地層が変われば k<sub>h</sub> も変わる。</strong> Chang の式は k<sub>h</sub> 一定が前提なので、成層地盤では層ごとに解く数値計算（ばねモデル等）に切り替える判断もいる。</li>
+        <li><strong>杭頭曲げと軸力の組合せで断面を検討する。</strong> 引抜きが生じる杭では軸力が小さくなり、曲げに対して不利になることがある。<a href="fu-no-masatsuryoku.html">負の摩擦力</a>が効く地盤では逆に軸力が増える。</li>
+        <li><strong>水平変位の許容値は、法令に一律の数値がない。</strong> 設計方針で決め、計算書に明記する。</li>
+        <li><strong>既製杭（PHC杭・鋼管杭）では、継手位置の曲げ耐力が本体より小さいことがある。</strong> M<sub>max</sub> の発生深さと継手位置の関係を確認する。</li>
+      </ul>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 特性値 β とは何ですか？</h3>
+      <p>杭と地盤の<strong>相対的な硬さ</strong>を表す量で、<strong>β ＝ ⁴√( k<sub>h</sub>・B ／ 4EI )</strong> で求めます。長さを mm で統一すると単位は 1／mm です。逆数の <strong>1／β は特性長さ</strong>と呼ばれ、杭の変形が深さ方向に減衰していく目安を表します。地盤が軟らかいほど、また杭が硬いほど 1／β は大きくなります。</p>
+      <h3>Q2. 杭頭は固定とピン、どちらで計算すればよいですか？</h3>
+      <p><strong>杭頭とフーチングの接合方法によります。</strong> 杭主筋をフーチングに十分定着していれば固定に近く、差し込み量が浅ければ回転拘束が小さくなります。注意したいのは、固定にすると<strong>杭頭変位は1／2になる一方で、杭体の最大曲げは約1.55倍になり、その位置が杭頭に移る</strong>ことです。「固定のほうが安全」ではありません。</p>
+      <h3>Q3. 地盤が軟らかいほうが杭には有利ですか？</h3>
+      <p><strong>逆です。</strong> 軟らかい地盤では k<sub>h</sub> が小さく、1／β が大きくなります。すると杭は深くまで曲げられ、曲げモーメントが大きくなります。硬い地盤は浅いところで水平力を受け止めてくれるので、杭体に生じる曲げは小さくなります。</p>
+      <h3>Q4. k<sub>h</sub> の値が正確にわからないのですが、どのくらい影響しますか？</h3>
+      <p><strong>曲げにはあまり効きませんが、変位には大きく効きます。</strong> β は k<sub>h</sub> の4乗根なので、k<sub>h</sub> が8倍になっても β は約1.68倍にしかならず、最大曲げは<strong>約0.60倍</strong>にとどまります。一方、変位は β³ に反比例するため<strong>約0.21倍（約1／4.8）</strong>まで下がります。断面算定は比較的鈍感、変位の検討は敏感、と覚えてください。</p>
+      <h3>Q5. Chang の式はどんな杭にも使えますか？</h3>
+      <p><strong>「長い杭」に限ります。</strong> 本記事で用いた目安は<strong>杭長 L ≧ 3／β</strong> です。これより短い杭は杭全体の変形が効いてくるため、別途の検討が必要になります。また <strong>k<sub>h</sub> が深さ方向に一定</strong>という前提があるので、地層が大きく変わる場合はばねモデル等の数値計算に切り替えます。</p>
+      <h3>Q6. 水平力は杭の本数で割ってよいですか？</h3>
+      <p><strong>同じ杭が同じ地盤に同じ条件で入っていて、剛なフーチングで結ばれている場合の略算</strong>としてなら使えます。杭径や杭長が異なる場合、地層が場所によって変わる場合は、<strong>杭の剛性に応じて分配</strong>する必要があります。また杭間隔が狭いときは群杭としての相互作用も考えます。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>杭の設計は鉛直の支持力だけでは終わらない。<strong>水平力による曲げの検討</strong>が要る。</li>
+        <li>杭を<strong>「ばねに支えられた梁」</strong>に置き換えて解いたものが Chang の式。</li>
+        <li><strong>β ＝ ⁴√( k<sub>h</sub>・B ／ 4EI )。</strong>逆数の 1／β が「杭が効く深さ」の目安。</li>
+        <li>杭長 <strong>L ≧ 3／β</strong> なら「長い杭」。それ以下では別途の検討が必要。</li>
+        <li>杭頭ピン：δ<sub>0</sub> ＝ H／(2EIβ³)、<strong>M<sub>max</sub> ≒ 0.322 H／β</strong>（深さ π／4β）。</li>
+        <li>杭頭固定：δ<sub>0</sub> ＝ H／(4EIβ³)、<strong>|M<sub>0</sub>| ＝ 0.500 H／β</strong>（杭頭）。</li>
+        <li>固定にすると<strong>変位は1／2、曲げは約1.55倍</strong>。トレードオフであることを意識する。</li>
+        <li><strong>軟らかい地盤ほど曲げは大きくなる。</strong>直感と逆。</li>
+        <li>k<sub>h</sub> の精度は<strong>曲げには鈍く、変位には敏感</strong>。</li>
+        <li>杭芯間隔が杭径の5〜6倍より狭ければ<strong>群杭の低減</strong>を考える。</li>
+        <li>計算で「固定」としたなら、<strong>接合部の定着がそれを担保しているか</strong>を必ず確認する。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <p>鉛直方向の検討は「<a href="bashouchi-kui-shijiryoku.html">場所打ち杭の支持力の求め方｜告示式と学会式の違い</a>」、杭種や工法の選び方は「<a href="kui-kiso-shurui.html">杭基礎の種類と選び方</a>」、k<sub>h</sub> の算定に使う N値は「<a href="n-chi.html">N値と支持層｜ボーリング調査の読み方</a>」、水平力がどこから来るかは「<a href="jishin-santei.html">地震力の算定方法とは？Z・Rt・Ai・C0の意味</a>」、液状化層の扱いは「<a href="ekijouka-hantei.html">液状化判定とは？FL値とPL値の意味と求め方</a>」、全体像は「<a href="kiso-kouzou.html">基礎構造とは？直接基礎と杭基礎の違い</a>」をどうぞ。</p>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「建築基礎構造設計指針」</li>
+        <li>国土交通省住宅局建築指導課ほか監修「建築物の構造関係技術基準解説書」</li>
+        <li>日本道路協会「道路橋示方書・同解説 IV 下部構造編」</li>
+        <li>Chang, Y. L.「Lateral Pile Loading Tests」Transactions, ASCE, 1937</li>
+        <li>建築基準法施行令 第93条（地盤及び基礎ぐい）</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>本記事は杭の水平抵抗の考え方を理解するための解説です。<strong>Chang の解の係数（0.322、0.500、0.104、π／4β、π／2β）と変位の式は、弾性床上の梁モデルから導かれる数学的な結果であり、数値計算で検証しています。</strong>一方で、<strong>k<sub>h</sub> の算定式、換算載荷幅の定義、群杭としての低減方法、杭頭固定度の扱い、液状化層の k<sub>h</sub> の低減率、水平変位の許容値</strong>は、いずれも採用する基準や審査機関の判断によって変わります。「長い杭」の目安（L ≧ 3／β）と群杭の目安（杭芯間隔 5〜6D）も、本記事で用いた目安です。実際の設計にあたっては、採用する基準の原文をご確認のうえ、仮定と根拠を計算書に明記してください。記事中の計算例と図は説明用に作成したもので、実案件の数値ではありません。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>基礎構造の記事</h4>
+        <ul>
+          <li><a href="kiso-kouzou.html">基礎構造とは？直接基礎と杭基礎の違い</a></li>
+          <li><a href="kui-kiso-shurui.html">杭基礎の種類と選び方</a></li>
+          <li><a href="bashouchi-kui-shijiryoku.html">場所打ち杭の支持力｜先端支持力と周面摩擦力</a></li>
+          <li><a href="fu-no-masatsuryoku.html">負の摩擦力（ネガティブフリクション）とは？</a></li>
+          <li><a href="ekijouka-hantei.html">液状化判定とは？FL値とPL値の意味と求め方</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
