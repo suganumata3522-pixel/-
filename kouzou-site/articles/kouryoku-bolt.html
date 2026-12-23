@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>高力ボルト摩擦接合とは？すべり係数とボルト本数の決め方｜構造設計ナビ</title>
+<meta name="description" content="高力ボルト摩擦接合では、ボルト自体はせん断を受け持っていません。ボルトの役割は鋼板を締め付けることで、力を伝えているのは接触面の摩擦です。この記事では、1本あたりのすべり耐力＝μ×m×N₀の意味、2面摩擦で耐力が2倍になる理由、すべり係数が接触面の処理で決まること、ピッチ・ゲージ・縁端距離、すべり／母材の破断／端あき破断の3つの確認、本数の決め方、締付け管理までを図解します。">
+<meta property="og:title" content="高力ボルト摩擦接合とは？すべり係数とボルト本数の決め方">
+<meta property="og:description" content="ボルトはせん断を受け持っていない。力を伝えているのは接触面の摩擦。μ×m×N₀の意味から本数の決め方まで図解。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/kouryoku-bolt.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-kouryoku-bolt.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-kouryoku-bolt.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/kouryoku-bolt.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "高力ボルト摩擦接合とは？すべり係数とボルト本数の決め方をわかりやすく解説",
+   "description": "ボルトはせん断を受け持っていない。力を伝えているのは接触面の摩擦。μ×m×N₀の意味から本数の決め方まで図解。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/kouryoku-bolt.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/kouryoku-bolt.html",
+   "datePublished": "2026-12-23",
+   "dateModified": "2026-12-23",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-kouryoku-bolt.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "鉄骨造（S造）",
+     "item": "https://www.kouzou-navi.com/articles.html#s-zou"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "高力ボルト摩擦接合とは？すべり係数とボルト本数の決め方をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/kouryoku-bolt.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "高力ボルト摩擦接合とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "高力ボルトで鋼板どうしを強く締め付け、接触面の摩擦で応力を伝える接合方法です。ボルト自体がせん断を受け持つのではなく、ボルトの役割は鋼板を締め付けることです。建築の鉄骨造では現場接合の標準的な方法になっています。"}},
+ {"@type": "Question", "name": "摩擦接合と支圧接合は何が違うのですか？", "acceptedAnswer": {"@type": "Answer", "text": "力の伝え方が違います。摩擦接合は鋼板どうしの摩擦で伝えるので、すべるまで変形がほとんど出ません。支圧接合はボルト軸が孔壁に当たって伝えるので、変形が大きくなります。建築ではほとんどの場合、摩擦接合を使います。"}},
+ {"@type": "Question", "name": "すべり係数とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "接触面のすべりにくさを表す係数です。ボルト1本あたりのすべり耐力は、すべり係数μ×摩擦面の数m×ボルト張力N₀で決まります。値は接触面の処理方法によって変わり、赤錆を発生させた面やブラスト処理した面では大きく、黒皮のままや塗装された面では小さくなります。採用する値は規準・仕様によります。"}},
+ {"@type": "Question", "name": "2面摩擦にすると何が変わりますか？", "acceptedAnswer": {"@type": "Answer", "text": "すべり係数とボルト張力が同じなら、ボルト1本あたりのすべり耐力が2倍になります。摩擦している面が2つになるためです。継手では母材の両側に添え板（スプライスプレート）を入れて2面摩擦にするのが一般的で、同じ本数で2倍の力を伝えられます。片側にしか添え板を入れられない場合は1面摩擦になるので、本数は倍必要になります。"}},
+ {"@type": "Question", "name": "ボルトの本数はどうやって決めるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "接合部に伝える力を、ボルト1本あたりの許容せん断力で割って切り上げます。ただしそれで終わりではなく、ピッチ・ゲージ・縁端距離が最小値を満たすか、ボルト孔を除いた母材の有効断面がもつかを、あわせて確認する必要があります。1本あたりの許容せん断力は採用する規準の値を使います。"}},
+ {"@type": "Question", "name": "摩擦面に塗装してはいけないのですか？", "acceptedAnswer": {"@type": "Answer", "text": "摩擦面には塗装しません。塗料がすべりやすい層になり、設計で見込んだ摩擦が得られなくなるためです。錆止めが回り込みやすい部分なので、図面で塗装しない範囲を明示しておくのが確実です。黒皮（ミルスケール）のままも不可で、赤錆の発生やブラスト処理など所定の処理が必要です。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#s-zou">鉄骨造（S造）</a> › 高力ボルト摩擦接合</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">鉄骨造（S造）</span>
+        <span>公開日：2026年12月23日</span>
+      </div>
+      <h1>高力ボルト摩擦接合とは？すべり係数とボルト本数の決め方をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-kouryoku-bolt.jpg" alt="高力ボルト摩擦接合とは？すべり係数とボルト本数の決め方をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>高力ボルト摩擦接合</strong>とは、高力ボルトで鋼板どうしを強く締め付け、<strong>その接触面に生じる摩擦力で応力を伝える</strong>接合方法です。<a href="s-zou.html">鉄骨造</a>の現場接合では、ほぼ標準といってよい方法になっています。</p>
+      <p>ここで最初につまずきやすいのが、<strong>ボルト自体はせん断を受け持っていない</strong>という点です。ボルトの役割は「鋼板を締め付けること」。力を伝えているのは<strong>鋼板と鋼板のあいだの摩擦</strong>です。この記事では、そのしくみから本数の決め方までを図で追いかけます。</p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>摩擦接合では、<strong>ボルトは鋼板を締め付けるだけ</strong>。力は<strong>接触面の摩擦</strong>が伝える。</li>
+          <li>1本あたりのすべり耐力 ＝ <strong>すべり係数 μ × 摩擦面の数 m × ボルト張力 N<sub>0</sub></strong>。</li>
+          <li><strong>2面摩擦なら1本あたりの耐力は2倍。</strong>継手で両側に添え板を入れるのはこのため。</li>
+          <li><strong>すべり係数は接触面の処理で決まる。</strong>塗装・油・黒皮が残っていては成立しない。</li>
+          <li>確認するのは <strong>すべり／母材の破断／端あき破断</strong> の3つ。</li>
+          <li>本数だけでなく、<strong>ピッチ・ゲージ・縁端距離</strong>と<strong>母材の有効断面</strong>も確かめる。</li>
+          <li><strong>摩擦接合は施工で性能が決まる。</strong>締付け管理まで図面で指示する。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#shikumi">摩擦接合のしくみ</a></li>
+          <li><a href="#shurui">高力ボルトの3つの使い方</a></li>
+          <li><a href="#menmasatsu">1面摩擦と2面摩擦</a></li>
+          <li><a href="#suberi">すべり係数 μ と摩擦面の処理</a></li>
+          <li><a href="#haichi">ボルトの配置と縁端距離</a></li>
+          <li><a href="#hakai">接合部で確認する3つの状態</a></li>
+          <li><a href="#honsuu">ボルト本数の決め方</a></li>
+          <li><a href="#sekou">施工で確認する4項目</a></li>
+          <li><a href="#jitsumu">実務での注意点</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="shikumi">摩擦接合のしくみ</h2>
+      <p>まず、いちばん大事なところから。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/bolt-shikumi.webp" alt="摩擦接合のしくみ。ボルトの締付けで鋼板どうしを押し付け、接触面の摩擦で力を伝える。ボルト軸と孔にはすきまがある" width="1880" height="840" loading="lazy">
+        <figcaption>すべる前は、ボルト軸が孔に当たっていない。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>ボルトを強く締め付けると、鋼板どうしが押し付けられます。この状態で鋼板を引っ張ると、<strong>接触面の摩擦が抵抗します</strong>。摩擦で足りているあいだ、ボルト軸は孔の内面に触れてすらいません。</p>
+      <div class="formula">
+        1本あたりのすべり耐力 ＝ μ × m × N<sub>0</sub>
+        <span class="note">μ：すべり係数／m：摩擦面の数／N<sub>0</sub>：ボルト1本の張力</span>
+      </div>
+      <p>この力を超えると<strong>すべり</strong>が生じ、すきまがなくなったところで初めてボルト軸が孔に当たります。摩擦接合の設計では、<strong>すべらせないこと</strong>を前提にします。</p>
+      <div class="note-box">
+        <span class="label">よくある誤解</span>
+        <p><strong>「ボルトが太いほどせん断に強い」</strong>——摩擦接合では、太さが効くのは<strong>張力 N<sub>0</sub> を大きくできる</strong>からです。ボルト軸のせん断強度が直接効くわけではありません（それは支圧接合の考え方）。</p>
+        <p><strong>「とりあえず本数を増やせばよい」</strong>——母材の有効断面が足りなければ、ボルトを増やしても接合部の耐力は上がりません。</p>
+      </div>
+
+      <h2 id="shurui">高力ボルトの3つの使い方</h2>
+      <p>同じ高力ボルトでも、力の伝わり方で接合方法を区別します。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/bolt-3shurui.webp" alt="高力ボルトの3つの使い方。摩擦接合・支圧接合・引張接合の違い" width="1920" height="744" loading="lazy">
+        <figcaption>建築では摩擦接合が一般的。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th></th><th>力の伝わり方</th><th>特徴</th><th>使われ方</th></tr>
+        <tr><td><strong>摩擦接合</strong></td><td>鋼板どうしの摩擦</td><td>すべるまで変形が小さい</td><td><strong>建築で一般的</strong></td></tr>
+        <tr><td><strong>支圧接合</strong></td><td>ボルト軸が孔壁に当たる</td><td>摩擦接合に比べて変形が大きい</td><td>限定的</td></tr>
+        <tr><td><strong>引張接合</strong></td><td>ボルトの軸方向</td><td>こじりに注意が要る</td><td>端部プレートの接合など</td></tr>
+      </table>
+      <p>摩擦接合が選ばれるのは、<strong>すべるまでは変形がほとんど出ない</strong>からです。変形が小さいということは、架構の剛性が設計どおりに出るということでもあります。</p>
+
+      <h2 id="menmasatsu">1面摩擦と2面摩擦</h2>
+      <p>ボルト1本あたりのすべり耐力は、<strong>摩擦している面の数 m に比例します</strong>。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/bolt-menmasatsu.webp" alt="1面摩擦と2面摩擦の違い。母材の片側に添え板を配置すると摩擦面は1つ、両側に配置すると2つになる" width="1880" height="800" loading="lazy">
+        <figcaption>すべり係数とボルト張力が同じなら、2面摩擦のすべり耐力は1面摩擦の2倍。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>1面摩擦（m ＝ 1）</strong>：母材の片側に添え板を配置。摩擦面は1つ。</li>
+        <li><strong>2面摩擦（m ＝ 2）</strong>：母材の両側に添え板を配置。摩擦面は2つ。<strong>耐力は2倍</strong>。</li>
+      </ul>
+      <p>梁や柱の継手では、ウェブ・フランジの<strong>両側に添え板（スプライスプレート）</strong>を入れて2面摩擦にするのが一般的です。同じ本数で2倍の力を伝えられるので、接合部を短くできます。</p>
+      <div class="note-box">
+        <span class="label">片側にしか添え板を入れられないとき</span>
+        <p>納まりの都合で片側にしか添え板を入れられないことがあります。このとき<strong>1面摩擦になるので本数は倍必要</strong>です。「両側のつもりで本数を決めていた」が起きやすいところです。さらに片側だけだと<strong>偏心</strong>が生じ、こじりの影響も出ます。やむを得ない場合は影響を確認してください。</p>
+      </div>
+
+      <h2 id="suberi">すべり係数 μ と摩擦面の処理</h2>
+      <p>ここが摩擦接合のいちばんの特徴です。<strong>同じボルト・同じ本数でも、接触面の状態が悪ければ性能は出ません。</strong></p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/bolt-suberi.webp" alt="すべり係数と摩擦面の処理。赤錆処理・ブラスト処理は有効だが、未処理や塗料の付着があるとすべりやすくなる" width="1880" height="808" loading="lazy">
+        <figcaption>摩擦面は「粗い素地」であることが前提。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>接触面の状態</th><th>摩擦</th><th>備考</th></tr>
+        <tr><td><strong>赤錆を発生させた面</strong></td><td>期待できる</td><td>屋外で一定期間、自然に発錆させる</td></tr>
+        <tr><td><strong>ブラスト処理した面</strong></td><td>期待できる</td><td>ショットブラストなどで表面を粗くする</td></tr>
+        <tr><td>黒皮（ミルスケール）のまま</td><td><strong>不足する</strong></td><td>表面が滑らかですべりやすい</td></tr>
+        <tr><td>塗装された面</td><td><strong>不足する</strong></td><td>塗料がすべりやすい層になる</td></tr>
+        <tr><td>油・グリスが付いた面</td><td><strong>不足する</strong></td><td>脱脂が必要</td></tr>
+      </table>
+      <div class="note-box">
+        <span class="label">設計者が図面で指示すること</span>
+        <p><strong>摩擦面の処理方法</strong>（赤錆・ブラストなど）を明記する。<strong>摩擦面に塗装しない範囲</strong>を図示する——錆止めが回り込みやすいので、範囲を図で示すのが確実です。なお<strong>すべり係数の値そのものは、採用する規準・仕様に従います</strong>。試験によることもあります。</p>
+      </div>
+
+      <h2 id="haichi">ボルトの配置と縁端距離</h2>
+      <p>本数を確保しても、<strong>ボルトの間隔や板端からの距離が小さいと、母材が先に破断するおそれがあります</strong>。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/bolt-haichi.webp" alt="ボルトの配置と縁端距離。ピッチp、ゲージg、縁端距離eの定義" width="1880" height="800" loading="lazy">
+        <figcaption>p・g・e の3つ。それぞれに最小値がある。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>記号</th><th>名称</th><th>意味</th></tr>
+        <tr><td><strong>p</strong></td><td>ピッチ</td><td>力の方向のボルト中心間距離</td></tr>
+        <tr><td><strong>g</strong></td><td>ゲージ</td><td>力と直交する方向のボルト中心間距離</td></tr>
+        <tr><td><strong>e</strong></td><td>縁端距離（へりあき）</td><td>板の端から最寄りのボルト中心まで</td></tr>
+      </table>
+      <ul>
+        <li><strong>ピッチが狭すぎる</strong>：ボルト孔が近づき、母材の有効断面が不足する。施工（レンチが入らない）にも影響する。</li>
+        <li><strong>縁端距離が不足する</strong>：ボルトが板端を押し破る（<strong>端あき破断</strong>）。</li>
+        <li><strong>縁端距離が大きすぎる</strong>：板が浮き、密着しない。上限も意識する。</li>
+      </ul>
+      <p>最小値は<strong>ボルト径と板端の加工方法</strong>に応じて、採用する規準の表で確認します。</p>
+
+      <h2 id="hakai">接合部で確認する3つの状態</h2>
+      <p>ボルト本数だけでなく、<strong>母材側の壊れ方</strong>も確かめます。接合部の耐力は、もっとも弱い部分で決まります。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/bolt-hakai.webp" alt="接合部で確認する3つの状態。すべり、母材の破断、端あき破断" width="1920" height="752" loading="lazy">
+        <figcaption>母材の耐力が不足していると、ボルトの本数を増やしても接合部の耐力は上がらない。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>状態</th><th>何で決まるか</th><th>対策</th></tr>
+        <tr><td><strong>すべり</strong></td><td>ボルト本数・μ・N<sub>0</sub>・摩擦面の数</td><td>本数を増やす／2面摩擦にする</td></tr>
+        <tr><td><strong>母材の破断</strong></td><td>板厚・板幅・孔径（有効断面）</td><td>板厚を増す／板幅を広げる</td></tr>
+        <tr><td><strong>端あき破断</strong></td><td>縁端距離</td><td>縁端距離を確保する</td></tr>
+      </table>
+      <p>とくに見落としやすいのが<strong>母材の有効断面</strong>です。ボルト孔のぶんだけ断面が欠けるので、<strong>孔を除いた断面</strong>で検討します。ボルトを増やすために孔を増やすと、かえって有効断面が減る——ということも起こります。</p>
+
+      <h2 id="honsuu">ボルト本数の決め方</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/bolt-honsuu.webp" alt="ボルト本数の決め方。伝達力の設定、1本あたりの耐力、必要本数の算定、ボルトの配置、母材の有効断面の5ステップ" width="1840" height="800" loading="lazy">
+        <figcaption>必要本数を求めてから、配置と母材を確認する。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ol>
+        <li><strong>伝達力の設定。</strong>部材の応力、または<a href="hoyuu-tairyoku-setsugou.html">保有耐力接合</a>の要求値から伝達力 P を決める。</li>
+        <li><strong>1本あたりの耐力。</strong>ボルト径・等級と摩擦面の数 m をもとに求める。</li>
+        <li><strong>必要本数の算定。</strong>n ＝ P ／（1本あたりの耐力）。端数があれば整数に切り上げる。</li>
+        <li><strong>ボルトの配置。</strong>ピッチ・ゲージ・縁端距離が最小値を満たすか確認する。</li>
+        <li><strong>母材の有効断面。</strong>ボルト孔を除いた断面で必要な耐力を満たすか確認する。</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">1本あたりの許容せん断力について</span>
+        <p>本記事では、<strong>ボルト径・等級ごとの設計ボルト張力 N<sub>0</sub> と許容せん断力の数値を記載していません。</strong>Web上で確認できる資料には等級の異なる表が混在していたり、脚注の式と表の値が整合しないものがあり、<strong>一次資料で確認できなかった</strong>ためです。</p>
+        <p>実際の設計では、<strong>日本建築学会「鋼構造設計規準」や「高力ボルト接合設計施工ガイドブック」などの表の値</strong>を使ってください。</p>
+      </div>
+
+      <h2 id="sekou">施工で確認する4項目</h2>
+      <p>図面どおりの本数でも、<strong>摩擦面の処理や締付けが不十分だと、設計どおりの耐力を発揮できません</strong>。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/bolt-sekou.webp" alt="摩擦接合の施工で確認する4項目。摩擦面の処理、締付け管理、マーキング、ボルト長さ" width="1880" height="688" loading="lazy">
+        <figcaption>設計図にはボルトの本数とあわせて、締付け方法も明記する。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>確認項目</th><th>見るところ</th></tr>
+        <tr><td><strong>摩擦面の処理</strong></td><td>塗料や油が付着していないか。黒皮が残っていないか</td></tr>
+        <tr><td><strong>締付け管理</strong></td><td>ナット回転法やトルク法など、所定の方法で管理しているか</td></tr>
+        <tr><td><strong>マーキング</strong></td><td>マークのずれから、共回りや軸回りの有無を確認できるか</td></tr>
+        <tr><td><strong>ボルト長さ</strong></td><td>ナットからねじ山が出て、必要な余長を確保しているか</td></tr>
+        <tr><td><strong>締付けの順序</strong></td><td>一次締めから本締めまで、中央から外側へ所定の順序で行っているか</td></tr>
+      </table>
+      <p>マーキングは、一次締めのあとにボルト・ナット・座金・母材へ一直線の線を引いておくものです。本締め後に線がずれていれば、<strong>ナットだけが回った（正常）か、ボルトごと回った（共回り・異常）か</strong>が目で分かります。</p>
+
+      <h2 id="jitsumu">実務での注意点</h2>
+      <ul>
+        <li><strong>保有耐力接合の要求がある接合部では、部材の応力ではなく部材の耐力から必要耐力を決める。</strong> 詳しくは「<a href="hoyuu-tairyoku-setsugou.html">保有耐力接合とは？</a>」をどうぞ。</li>
+        <li><strong>添え板の板厚・材質</strong>も母材と合わせて確認する。添え板が先に壊れては意味がない。</li>
+        <li><strong>異種金属・溶融亜鉛めっき面</strong>では摩擦の扱いが変わる。採用する仕様を確認する。</li>
+        <li><strong>現場で本数を減らさない。</strong> 「入らないから1本抜く」は設計耐力を直接削る行為。</li>
+        <li><strong>孔径はボルト径より大きい。</strong> 有効断面の計算では、ボルト径ではなく孔径で引く。</li>
+        <li><strong>長い継手では端のボルトに力が集中する。</strong> 本数が多いときは影響を確認する。</li>
+        <li><strong>すべり後の挙動も頭に入れておく。</strong> 大地震時にすべりが生じると、支圧状態に移行して変形が増える。</li>
+      </ul>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 高力ボルト摩擦接合とは何ですか？</h3>
+      <p><strong>高力ボルトで鋼板どうしを強く締め付け、接触面の摩擦で応力を伝える接合方法</strong>です。ボルト自体がせん断を受け持つのではなく、ボルトの役割は「鋼板を締め付けること」です。建築の鉄骨造では現場接合の標準的な方法になっています。</p>
+      <h3>Q2. 摩擦接合と支圧接合は何が違うのですか？</h3>
+      <p><strong>力の伝え方が違います。</strong>摩擦接合は鋼板どうしの摩擦で伝えるので、すべるまで変形がほとんど出ません。支圧接合はボルト軸が孔壁に当たって伝えるので、変形が大きくなります。建築ではほとんどの場合、摩擦接合を使います。</p>
+      <h3>Q3. すべり係数とは何ですか？</h3>
+      <p><strong>接触面のすべりにくさを表す係数</strong>です。ボルト1本あたりのすべり耐力は <strong>μ × m × N<sub>0</sub></strong> で決まります。値は<strong>接触面の処理方法</strong>によって変わり、赤錆を発生させた面やブラスト処理した面では大きく、黒皮のままや塗装された面では小さくなります。採用する値は規準・仕様によります。</p>
+      <h3>Q4. 2面摩擦にすると何が変わりますか？</h3>
+      <p>すべり係数とボルト張力が同じなら、<strong>ボルト1本あたりのすべり耐力が2倍</strong>になります。摩擦している面が2つになるためです。継手では母材の両側に添え板を入れて2面摩擦にするのが一般的で、同じ本数で2倍の力を伝えられます。片側にしか添え板を入れられない場合は1面摩擦になるので、本数は倍必要になります。</p>
+      <h3>Q5. ボルトの本数はどうやって決めるのですか？</h3>
+      <p><strong>接合部に伝える力を、ボルト1本あたりの許容せん断力で割って切り上げます。</strong>ただしそれで終わりではなく、ピッチ・ゲージ・縁端距離が最小値を満たすか、ボルト孔を除いた<strong>母材の有効断面</strong>がもつかを、あわせて確認する必要があります。1本あたりの許容せん断力は採用する規準の値を使います。</p>
+      <h3>Q6. 摩擦面に塗装してはいけないのですか？</h3>
+      <p><strong>摩擦面には塗装しません。</strong>塗料がすべりやすい層になり、設計で見込んだ摩擦が得られなくなるためです。錆止めが回り込みやすい部分なので、<strong>図面で塗装しない範囲を明示</strong>しておくのが確実です。黒皮（ミルスケール）のままも不可で、赤錆の発生やブラスト処理など所定の処理が必要です。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>摩擦接合では、<strong>ボルトは鋼板を締め付けるだけ</strong>。力は<strong>接触面の摩擦</strong>が伝える。</li>
+        <li>1本あたりのすべり耐力 ＝ <strong>μ × m × N<sub>0</sub></strong>。</li>
+        <li><strong>2面摩擦なら1本あたり2倍。</strong>継手で両側に添え板を入れるのはこのため。</li>
+        <li><strong>すべり係数は接触面の処理で決まる。</strong>塗装・油・黒皮では成立しない。</li>
+        <li>確認するのは <strong>すべり／母材の破断／端あき破断</strong> の3つ。</li>
+        <li><strong>本数だけでなく、配置（p・g・e）と母材の有効断面</strong>も確かめる。</li>
+        <li><strong>摩擦接合は施工で性能が決まる。</strong>締付け管理とマーキングまで図面で指示する。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <p>接合部に伝える力の決め方は「<a href="hoyuu-tairyoku-setsugou.html">保有耐力接合とは？ブレース接合部の計算方法</a>」、鉄骨造の全体像は「<a href="s-zou.html">鉄骨造（S造）とは？特徴・架構・接合・耐火被覆</a>」、用語は「<a href="s-yougo.html">鉄骨造の基礎用語まとめ</a>」、材料は「<a href="s-zairyo.html">鉄骨の材料｜性質・種類と耐火被覆の関係</a>」、施工側の規準は「<a href="jass6.html">JASS6（鉄骨工事）</a>」、接合部の指針は「<a href="setsugoubu-shishin.html">鋼構造接合部設計指針</a>」をどうぞ。</p>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「鋼構造設計規準」</li>
+        <li>日本建築学会「鋼構造接合部設計指針」</li>
+        <li>日本建築学会「高力ボルト接合設計施工ガイドブック」</li>
+        <li>日本建築学会「建築工事標準仕様書 JASS 6 鉄骨工事」</li>
+        <li>国土交通省住宅局建築指導課ほか監修「建築物の構造関係技術基準解説書」</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>本記事は高力ボルト摩擦接合の考え方を理解するための解説です。<strong>ボルト径・等級ごとの設計ボルト張力 N<sub>0</sub> と許容せん断力、すべり係数 μ の値、ピッチ・ゲージ・縁端距離の最小値、孔径は、この記事では意図的に記載していません。</strong>これらは採用する規準によって値も前提条件も異なり、一次資料で確認できたもの以外を載せないためです。実際の設計にあたっては、採用する規準の原文をご確認のうえ、どの規準によったかを計算書に明記してください。記事中の図は説明用に作成したもので、特定の製品や工法を示すものではありません。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>鉄骨造の記事</h4>
+        <ul>
+          <li><a href="s-zou.html">鉄骨造（S造）とは？特徴・架構・接合</a></li>
+          <li><a href="hoyuu-tairyoku-setsugou.html">保有耐力接合とは？ブレース接合部の計算</a></li>
+          <li><a href="yokozakutsu-yokohogou.html">横座屈と横補剛｜補剛間隔の求め方</a></li>
+          <li><a href="rosyutsu-chuukyaku.html">露出柱脚の設計｜アンカーボルト</a></li>
+          <li><a href="s-yougo.html">鉄骨造の基礎用語まとめ</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
