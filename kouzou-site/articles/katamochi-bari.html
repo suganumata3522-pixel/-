@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>片持ち梁と跳ね出しスラブ｜付け根の曲げとたわみを解説｜構造設計ナビ</title>
+<meta name="description" content="片持ち梁は曲げもせん断も付け根で最大になります。等分布荷重ではM＝wL²／2、先端たわみはδ＝wL⁴／(8EI)。同じ荷重と剛性でも、スパンが2倍になると曲げは4倍、たわみは16倍です。この記事では、下向き荷重で主筋が上端になる理由、上端筋を背後へ伸ばして定着させる納まり、手すりの水平力や施工時荷重の拾い方、たわみと振動の確認までを図で解説します。">
+<meta property="og:title" content="片持ち梁と跳ね出しスラブ｜付け根の曲げとたわみを解説">
+<meta property="og:description" content="M＝wL²/2、δ＝wL⁴/(8EI)。スパン2倍で曲げ4倍・たわみ16倍。主筋が上端になる理由と背後への定着まで図解。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/katamochi-bari.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-katamochi-bari.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-katamochi-bari.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/katamochi-bari.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "片持ち梁と跳ね出しスラブとは？付け根の曲げとたわみをわかりやすく解説",
+   "description": "M＝wL²/2、δ＝wL⁴/(8EI)。スパン2倍で曲げ4倍・たわみ16倍。主筋が上端になる理由と背後への定着まで図解。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/katamochi-bari.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/katamochi-bari.html",
+   "datePublished": "2026-12-23",
+   "dateModified": "2026-12-23",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-katamochi-bari.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造計算の実務",
+     "item": "https://www.kouzou-navi.com/articles.html#jitsumu"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "片持ち梁と跳ね出しスラブとは？付け根の曲げとたわみをわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/katamochi-bari.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "片持ち梁の曲げモーメントはどう求めますか？", "acceptedAnswer": {"@type": "Answer", "text": "等分布荷重wを受ける長さLの片持ち梁では、付け根の曲げモーメントはM＝wL²／2です。先端に集中荷重Pが載る場合はM＝PLになります。どちらも付け根で最大、先端でゼロです。"}},
+ {"@type": "Question", "name": "片持ち梁のたわみはどう求めますか？", "acceptedAnswer": {"@type": "Answer", "text": "等分布荷重では先端たわみδ＝wL⁴／(8EI)、先端集中荷重ではδ＝PL³／(3EI)です。等分布荷重の場合、同じwとEIならたわみはスパンの4乗に比例するので、スパンが2倍になるとたわみは16倍になります。"}},
+ {"@type": "Question", "name": "なぜ片持ち梁の主筋は上端に配置するのですか？", "acceptedAnswer": {"@type": "Answer", "text": "下向きの荷重を受ける片持ちでは、付け根の上側が引張になるからです。コンクリートは引張に弱いので、引張側である上側に主筋を入れます。両端支持の梁と引張側が逆になるため、配筋ミスが起きやすい部分です。"}},
+ {"@type": "Question", "name": "上端筋はどこまで伸ばせばよいのですか？", "acceptedAnswer": {"@type": "Answer", "text": "付け根で止めず、反対側（背後）の床や梁まで連続させます。引張を受けている鉄筋は、背後の部材の中で引き留めてもらう必要があるためです。必要な定着長さは採用する規準の表によります。背後にスパンがない場合は、壁内に折り込む、梁せいを使うなど、定着の納まりを先に検討してください。"}},
+ {"@type": "Question", "name": "片持ちスパンを2倍にすると何倍きびしくなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "等分布荷重でwとEIが同じなら、付け根の曲げは4倍、たわみは16倍になります。せん断力は2倍です。スパンがわずかに伸びただけでも、たわみへの影響は大きくなります。"}},
+ {"@type": "Question", "name": "片持ちで見落としやすい荷重は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "手すりの水平力、先端の立ち上がりや笠木の重量、防水・押えコンクリートの重量、そして施工時の支保工や資材の仮置きです。とくに手すりの水平力は付け根にモーメントとして効き、先端に載る重量はモーメントの腕が長いぶん付け根への影響が大きくなります。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#jitsumu">構造計算の実務</a> › 片持ち梁と跳ね出しスラブ</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造計算の実務</span>
+        <span>公開日：2026年12月23日</span>
+      </div>
+      <h1>片持ち梁と跳ね出しスラブとは？付け根の曲げとたわみをわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-katamochi-bari.jpg" alt="片持ち梁と跳ね出しスラブとは？付け根の曲げとたわみをわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>片持ち</strong>とは、片側だけで支えられ、もう一方の端が自由になっている部材のことです。バルコニー、庇、跳ね出しスラブ、外部廊下の先端など、建物のあちこちに出てきます。</p>
+      <p>片持ちは、<strong>すべてが付け根の1か所に集中する</strong>という点で特殊です。曲げもせん断も付け根で最大になり、鉄筋の引張側は普通の梁と逆になり、定着は反対側まで伸ばさなければなりません。<strong>ひとつ落とすと、それを肩代わりしてくれる経路がない</strong>——この記事では、片持ちで確かめるべきことを図で順に追いかけます。</p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>片持ちは<strong>付け根で荷重と曲げの両方を受ける</strong>。曲げもせん断も付け根で最大。</li>
+          <li>等分布荷重では <strong>M ＝ wL²／2</strong>、せん断力は <strong>Q ＝ wL</strong>。</li>
+          <li>先端たわみは <strong>δ ＝ wL⁴／(8EI)</strong>。<strong>スパンの4乗</strong>に比例する。</li>
+          <li><strong>スパンが2倍 → 曲げは4倍、たわみは16倍。</strong></li>
+          <li>下向き荷重では<strong>付け根の上側が引張</strong>。だから<strong>主筋は上端</strong>。</li>
+          <li>上端筋は付け根で止めず、<strong>背後の床・梁まで伸ばして定着</strong>させる。</li>
+          <li><strong>手すりの水平力・先端の重量・施工時荷重</strong>を取りこぼさない。</li>
+          <li>強度だけでなく、<strong>たわみと振動</strong>も確認する。クリープで長期たわみは増大する。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#tsukene">片持ちは「付け根」で支える</a></li>
+          <li><a href="#ouryoku">曲げもせん断も、付け根で最大になる</a></li>
+          <li><a href="#tawami">たわみはスパンの4乗に比例</a></li>
+          <li><a href="#joutankin">下向き荷重では、主筋は上端に配置</a></li>
+          <li><a href="#teichaku">上端筋は「背後」へ伸ばして定着する</a></li>
+          <li><a href="#kajuu">片持ちに載る荷重を取りこぼさない</a></li>
+          <li><a href="#shindou">強度だけでなく、たわみ・振動も確認</a></li>
+          <li><a href="#jitsumu">片持ちで確かめること</a></li>
+          <li><a href="#chuui">実務での注意点</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="tsukene">片持ちは「付け根」で支える</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/km-tsukene.webp" alt="両端支持（単純梁）と片持ちの比較。単純梁は左右の支点で荷重を受け、片持ちは付け根で荷重と曲げを受ける" width="1942" height="809" loading="lazy">
+        <figcaption>片持ちは、付け根の曲げ・せん断・定着を確実に確認する。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>両端支持の梁（単純梁）は、<strong>左右2か所の支点</strong>で荷重を受けます。片持ちは<strong>付け根1か所だけ</strong>で、しかも<strong>荷重と曲げの両方</strong>を受け止めます。</p>
+      <p>どちらも<strong>静定構造</strong>です。違いは力学的な複雑さではなく、<strong>受け持つ場所が1点に集中しているか</strong>という点です。片持ちでは、付け根の曲げ耐力・せん断耐力・鉄筋の定着のどれが欠けても、代わりに持ってくれる場所がありません。</p>
+      <div class="note-box">
+        <span class="label">「跳ね出し」とは</span>
+        <p>梁や床が支点より外へ張り出している部分を<strong>跳ね出し</strong>といいます。バルコニーや庇のように独立した片持ち部材のこともあれば、<strong>連続梁の端部が外側へ少し出ている</strong>という形のこともあります。後者は図面上は連続梁の一部に見えますが、張り出し部分は片持ちとして働くので、同じように付け根の検討が必要です。</p>
+      </div>
+
+      <h2 id="ouryoku">曲げもせん断も、付け根で最大になる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/km-ouryoku.webp" alt="等分布荷重を受ける片持ち梁の曲げモーメント図とせん断力図。どちらも付け根で最大、先端でゼロ" width="1933" height="814" loading="lazy">
+        <figcaption>同じ w でスパンが2倍になると、付け根の曲げは4倍になる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="formula">
+        M ＝ w L² ／ 2　　　　Q ＝ w L
+        <span class="note">等分布荷重 w を受ける長さ L の片持ち梁（付け根の値・絶対値）</span>
+      </div>
+      <p>先端に集中荷重 P が載る場合は <strong>M ＝ P L</strong>、<strong>Q ＝ P</strong> です。いずれも<strong>付け根で最大、先端でゼロ</strong>。曲げモーメント図は付け根から先端へ向かって放物線状に落ちていきます。</p>
+      <p>注目すべきは <strong>L の2乗</strong>です。スパンが2倍になると、荷重が同じでも付け根の曲げは<strong>4倍</strong>になります。せん断力は2倍です。</p>
+      <table class="data">
+        <tr><th>荷重</th><th>付け根の曲げ M</th><th>付け根のせん断 Q</th><th>先端たわみ δ</th></tr>
+        <tr><td>等分布荷重 w</td><td>w L² ／ 2</td><td>w L</td><td>w L⁴ ／ (8EI)</td></tr>
+        <tr><td>先端集中荷重 P</td><td>P L</td><td>P</td><td>P L³ ／ (3EI)</td></tr>
+      </table>
+      <p>応力図の読み方そのものは「<a href="hari-koushiki.html">はりの公式一覧</a>」にまとめています。</p>
+
+      <h2 id="tawami">たわみはスパンの4乗に比例</h2>
+      <p>片持ちで強度以上に効いてくるのが <strong>たわみ</strong> です。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/km-tawami.webp" alt="たわみはスパンの4乗に比例。スパンLと2Lの片持ち梁を比べると、たわみは16倍になる" width="1920" height="819" loading="lazy">
+        <figcaption>荷重と剛性が同じでも、スパンの増加でたわみは大きくなる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="formula">
+        δ ＝ w L⁴ ／ (8 E I)
+        <span class="note">等分布荷重を受ける片持ち梁の先端たわみ／先端集中荷重のとき δ ＝ P L³ ／ (3 E I)</span>
+      </div>
+      <p>等分布荷重では、<strong>たわみはスパンの4乗に比例</strong>します。w と EI が同じなら——</p>
+      <table class="data">
+        <tr><th>スパン</th><th>付け根の曲げ</th><th>せん断力</th><th>先端たわみ</th></tr>
+        <tr><td>L</td><td>1倍</td><td>1倍</td><td>1倍</td></tr>
+        <tr><td>1.5 L</td><td>2.25倍</td><td>1.5倍</td><td><strong>約5.1倍</strong></td></tr>
+        <tr><td>2 L</td><td>4倍</td><td>2倍</td><td><strong>16倍</strong></td></tr>
+      </table>
+      <p>「バルコニーをあと50cm出したい」という要望は、<strong>曲げより先にたわみで効いてきます</strong>。スパンが1.5倍になるだけで、たわみは5倍です。</p>
+
+      <h2 id="joutankin">下向き荷重では、主筋は上端に配置</h2>
+      <p>ここが、片持ちでもっとも事故につながりやすいところです。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/km-joutankin.webp" alt="下向き荷重では主筋は上端に配置する。正しい配置と、下端だけに主筋を入れた誤った配置の比較" width="1942" height="810" loading="lazy">
+        <figcaption>上端筋の欠落・沈下に注意。配筋検査では、バーサポートで上端筋の高さが保持されているか確認する。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>下向きの荷重を受ける片持ちでは、<strong>付け根の上側が引張</strong>になります。コンクリートは引張に弱いので、<strong>引張側である上側に主筋を入れます</strong>。</p>
+      <p>両端支持の梁は中央下側が引張なので、<strong>引張側が逆</strong>です。この違いが、配筋ミスの温床になります。</p>
+      <div class="note-box">
+        <span class="label">図面に描いてあっても、現場で下がる</span>
+        <p>上端筋は<strong>宙に浮いた位置</strong>に保持しなければなりません。バーサポート（スペーサー）が足りない、作業員が上を歩いた、コンクリート打設で押し下げられた——こうした理由で<strong>上端筋が設計位置より下がる</strong>ことがあります。有効せいが減れば耐力も落ちます。</p>
+        <p>図面には<strong>「上端筋」であることを明記</strong>し、<strong>バーサポートの配置も指示</strong>してください。配筋検査では、<strong>上端筋の高さが保持されているか</strong>を必ず見てください。</p>
+      </div>
+
+      <h2 id="teichaku">上端筋は「背後」へ伸ばして定着する</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/km-teichaku.webp" alt="上端筋は背後へ伸ばして定着する。付け根で止めず、反対側の床・梁まで連続させる" width="1983" height="793" loading="lazy">
+        <figcaption>背後にスパンがない場合は、定着の納まりを先に検討する。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>上端筋を<strong>付け根で止めてはいけません</strong>。付け根は引張力が最大の位置です。そこで鉄筋が終わっていたら、力の行き場がありません。</p>
+      <p>上端筋は<strong>付け根をまたいで、反対側（背後）の床や梁まで連続</strong>させます。背後の部材の中で<a href="fuchaku-teichaku.html">付着</a>によって引き留めてもらう、という考え方です。</p>
+      <div class="note-box">
+        <span class="label">背後にスパンがないとき</span>
+        <p>片持ちの背後がすぐ外壁や妻面で、<strong>伸ばす先がない</strong>ことがあります。この場合は<strong>壁の中に折り込む</strong>、<strong>梁せいを使って縦方向に定着する</strong>など、別の納め方を考える必要があります。</p>
+        <p>これは<strong>設計段階で検討しておくべきこと</strong>です。施工図の段階で「入らない」と分かると、部材寸法の変更になりかねません。必要な定着長さは採用する規準の表によります（「<a href="fuchaku-teichaku.html">鉄筋の付着と定着</a>」参照）。</p>
+      </div>
+
+      <h2 id="kajuu">片持ちに載る荷重を取りこぼさない</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/km-kajuu.webp" alt="片持ちに載る荷重。床の鉛直荷重、端部の重量、手すりの水平力、積雪荷重、施工時荷重" width="1922" height="818" loading="lazy">
+        <figcaption>先端ほどモーメントの腕が長く、付け根への影響が大きい。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>片持ちでは、<strong>同じ重さでも先端に載るほど付け根の曲げに大きく効きます</strong>。モーメントの腕が長くなるからです。だから、荷重の拾い漏れが効きやすい。</p>
+      <ul>
+        <li><strong>自重・仕上げ</strong>：防水層、押えコンクリート、タイル。バルコニーは仕上げが厚くなりがち。</li>
+        <li><strong>積載荷重</strong>：<a href="kajuu.html">用途に応じた値</a>を確認する。</li>
+        <li><strong>積雪荷重</strong>：屋外なので当然かかる（「<a href="sekisetsu-kajuu.html">積雪荷重</a>」参照）。</li>
+        <li><strong>端部の重量</strong>：先端の立ち上がり、笠木、手すり基礎。<strong>いちばん腕が長い位置</strong>に載る。</li>
+        <li><strong>手すりの水平力</strong>：付け根に<strong>モーメントとして</strong>作用する。見落としやすい。</li>
+        <li><strong>施工時荷重</strong>：支保工、作業員、資材の仮置き。</li>
+      </ul>
+      <div class="note-box">
+        <span class="label">施工時がいちばん厳しいことがある</span>
+        <p>片持ちは、<strong>支保工を外した瞬間</strong>にはじめて自分で自分を支えます。このとき<strong>コンクリートがまだ若い</strong>と、設計で想定した強度に達していません。</p>
+        <p>さらに、支保工を外した直後の床に<strong>資材を仮置き</strong>したり、上階の型枠支保工を<strong>片持ち部分に乗せたり</strong>すると、完成時より厳しい状態になります。<strong>支保工の撤去時期</strong>と<strong>若材齢での載荷</strong>は、施工計画で確認してください。</p>
+      </div>
+
+      <h2 id="shindou">強度だけでなく、たわみ・振動も確認</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/km-shindou.webp" alt="片持ちのたわみと振動。排水不良・建具の不具合・クリープによる長期たわみの増大と、歩行時の揺れ" width="2000" height="775" loading="lazy">
+        <figcaption>用途・仕上げ・使用条件に応じて許容たわみを設定する。クリープによる長期たわみの増大も考慮する。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <h3>たわみ</h3>
+      <p>片持ちのたわみは、<strong>強度が足りていても使用上の支障</strong>を生みます。</p>
+      <ul>
+        <li><strong>排水不良</strong>：バルコニーの先端が下がると、水が外側に溜まる。</li>
+        <li><strong>建具の不具合</strong>：サッシの建付けが狂う、ガラスに無理がかかる。</li>
+        <li><strong>見た目</strong>：庇が垂れて見える。これだけでクレームになる。</li>
+        <li><strong>クリープ</strong>：コンクリートは長期荷重でじわじわ変形が進む。<strong>竣工直後より数年後のほうが垂れている</strong>。</li>
+      </ul>
+      <p><a href="rc-slab-tawami.html">スラブのたわみ</a>と同じく、<strong>クリープによる長期たわみの増大</strong>を考慮しておく必要があります。</p>
+      <h3>振動</h3>
+      <p>長い片持ちは<strong>歩くと揺れる</strong>ことがあります。同じ断面・材料なら、<strong>スパンが長いほど周期が長くなる</strong>傾向があります。構造的に壊れなくても、<strong>使っていて不安を感じる</strong>という問題は残ります。</p>
+
+      <h2 id="jitsumu">片持ちで確かめること</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/km-jitsumu.webp" alt="片持ちで確かめること。付け根の曲げ・たわみ・上端筋の位置・背後への定着・施工時" width="2000" height="770" loading="lazy">
+        <figcaption>強度・使用性・配筋・施工を、まとめて確認する。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>付け根の曲げ</strong>：等分布荷重では M ＝ wL²／2。先端荷重・手すり水平力も確認する。</li>
+        <li><strong>たわみ</strong>：同じ w・EI の等分布荷重では L⁴ に比例。クリープによる増大も考慮する。</li>
+        <li><strong>上端筋の位置</strong>：図面で上端と明記し、バーサポートも指示する。</li>
+        <li><strong>背後への定着</strong>：付け根をまたいで連続させる長さを確保する。</li>
+        <li><strong>施工時</strong>：支保工の撤去時期・若材齢での載荷を確認する。</li>
+      </ul>
+
+      <h2 id="chuui">実務での注意点</h2>
+      <ul>
+        <li><strong>かぶりが厚いぶん有効せいが減る。</strong> 屋外はかぶり厚さが大きく、上端筋の位置が下がる。</li>
+        <li><strong>先端を薄くする（ハンチ）と自重とたわみは減る</strong>が、付け根の断面は確保する。</li>
+        <li><strong>手すりの取り付け方で荷重の入り方が変わる。</strong> 先端に立てるか、少し内側に寄せるかで腕の長さが違う。</li>
+        <li><strong>片持ちスラブは一方向に働く。</strong> 配力筋も必要だが、主筋は跳ね出し方向。</li>
+        <li><strong>開口を設けるなら位置に注意。</strong> 付け根付近の開口は致命的になりうる。</li>
+        <li><strong>S造の片持ちは横座屈にも注意。</strong> 上フランジが引張側になるため、<a href="yokozakutsu-yokohogou.html">横補剛</a>の考え方が通常の梁と異なる。</li>
+        <li><strong>既存建物の増し出しは特に慎重に。</strong> 背後の定着が取れるか、既存部材が受けられるかを確認する。</li>
+      </ul>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 片持ち梁の曲げモーメントはどう求めますか？</h3>
+      <p>等分布荷重 w を受ける長さ L の片持ち梁では、付け根の曲げモーメントは <strong>M ＝ wL²／2</strong> です。先端に集中荷重 P が載る場合は <strong>M ＝ PL</strong> になります。どちらも<strong>付け根で最大、先端でゼロ</strong>です。</p>
+      <h3>Q2. 片持ち梁のたわみはどう求めますか？</h3>
+      <p>等分布荷重では先端たわみ <strong>δ ＝ wL⁴／(8EI)</strong>、先端集中荷重では <strong>δ ＝ PL³／(3EI)</strong> です。等分布荷重の場合、同じ w と EI ならたわみは<strong>スパンの4乗に比例</strong>するので、スパンが2倍になるとたわみは<strong>16倍</strong>になります。</p>
+      <h3>Q3. なぜ片持ち梁の主筋は上端に配置するのですか？</h3>
+      <p><strong>下向きの荷重を受ける片持ちでは、付け根の上側が引張になるから</strong>です。コンクリートは引張に弱いので、引張側である上側に主筋を入れます。両端支持の梁と引張側が逆になるため、配筋ミスが起きやすい部分です。</p>
+      <h3>Q4. 上端筋はどこまで伸ばせばよいのですか？</h3>
+      <p><strong>付け根で止めず、反対側（背後）の床や梁まで連続させます。</strong>引張を受けている鉄筋は、背後の部材の中で引き留めてもらう必要があるためです。必要な定着長さは採用する規準の表によります。背後にスパンがない場合は、壁内に折り込む、梁せいを使うなど、定着の納まりを先に検討してください。</p>
+      <h3>Q5. 片持ちスパンを2倍にすると何倍きびしくなりますか？</h3>
+      <p>等分布荷重で w と EI が同じなら、<strong>付け根の曲げは4倍、たわみは16倍</strong>になります。せん断力は2倍です。スパンがわずかに伸びただけでも、たわみへの影響は大きくなります。</p>
+      <h3>Q6. 片持ちで見落としやすい荷重は何ですか？</h3>
+      <p><strong>手すりの水平力、先端の立ち上がりや笠木の重量、防水・押えコンクリートの重量、そして施工時の支保工や資材の仮置き</strong>です。とくに手すりの水平力は付け根に<strong>モーメントとして</strong>効き、先端に載る重量はモーメントの腕が長いぶん付け根への影響が大きくなります。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>片持ちは<strong>付け根1か所</strong>で荷重と曲げの両方を受ける。代わりに持ってくれる経路がない。</li>
+        <li>等分布荷重では <strong>M ＝ wL²／2</strong>、<strong>Q ＝ wL</strong>。どちらも付け根で最大。</li>
+        <li>先端たわみ <strong>δ ＝ wL⁴／(8EI)</strong>。<strong>スパンの4乗</strong>に比例する。</li>
+        <li><strong>スパン2倍 → 曲げ4倍・たわみ16倍。</strong> 「あと少し出したい」はたわみで効く。</li>
+        <li>下向き荷重では<strong>上側が引張</strong>。<strong>主筋は上端</strong>。普通の梁と逆。</li>
+        <li>上端筋は<strong>背後まで伸ばして定着</strong>。付け根で止めない。</li>
+        <li><strong>手すりの水平力・先端の重量・施工時荷重</strong>を拾い切る。</li>
+        <li><strong>たわみと振動</strong>も確認する。クリープで長期たわみは増大する。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <p>公式そのものは「<a href="hari-koushiki.html">はりの公式一覧｜反力・せん断力・曲げモーメント・たわみ</a>」「<a href="tawami.html">梁のたわみの計算方法｜公式一覧と覚え方のコツ</a>」、EI の I は「<a href="danmen-niji-moment.html">断面二次モーメントとは？</a>」、定着は「<a href="fuchaku-teichaku.html">鉄筋の付着と定着</a>」、スラブのたわみは「<a href="rc-slab-tawami.html">RCスラブのたわみ</a>」をどうぞ。</p>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「鉄筋コンクリート構造計算規準・同解説」</li>
+        <li>日本建築学会「建築工事標準仕様書 JASS 5 鉄筋コンクリート工事」</li>
+        <li>国土交通省住宅局建築指導課ほか監修「建築物の構造関係技術基準解説書」</li>
+        <li>建築基準法施行令 第85条（積載荷重）・第86条（積雪荷重）</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>本記事は片持ち部材の設計の考え方を理解するための解説です。記載した応力・たわみの式は、<strong>等質・等断面の弾性部材に等分布荷重または先端集中荷重が作用する場合</strong>の基本式です。実際のRC部材ではひび割れによる剛性低下やクリープの影響があるため、たわみの算定は採用する規準の方法によってください。<strong>許容たわみの値、必要な定着長さ、積載荷重の値、かぶり厚さ、支保工の存置期間</strong>は、用途・地域・採用する規準によって異なるため、この記事では具体の数値を記載していません。実際の設計にあたっては、採用する規準の原文をご確認ください。記事中の図は説明用の模式図で、変形は誇張して表示しています。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>梁とたわみの記事</h4>
+        <ul>
+          <li><a href="hari-koushiki.html">はりの公式一覧</a></li>
+          <li><a href="tawami.html">梁のたわみの計算方法</a></li>
+          <li><a href="danmen-niji-moment.html">断面二次モーメントとは？</a></li>
+          <li><a href="rc-slab-tawami.html">RCスラブのたわみ</a></li>
+          <li><a href="fuchaku-teichaku.html">鉄筋の付着と定着</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
