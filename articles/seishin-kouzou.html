@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>制振構造とダンパーとは？種類と効果をわかりやすく解説｜構造設計ナビ</title>
+<meta name="description" content="制振（制震）構造は、ダンパーで地震のエネルギーを吸収し、柱や梁の損傷を抑える構造です。この記事では耐震・制振・免震の違いから、変位依存型（鋼材ダンパー・座屈拘束ブレース・摩擦ダンパー）と速度依存型（オイル・粘性・粘弾性ダンパー）の使い分け、履歴ループの面積が吸収エネルギーを表すこと、取付部の剛性が効果を左右する理由までを図で解説します。">
+<meta property="og:title" content="制振構造とダンパーとは？種類と効果をわかりやすく解説">
+<meta property="og:description" content="ダンパーがエネルギーを吸収する分、柱や梁の負担が軽くなる。変位依存型と速度依存型の違い、履歴ループの読み方まで図解。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/seishin-kouzou.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-seishin-kouzou.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-seishin-kouzou.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/seishin-kouzou.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "制振構造とダンパーとは？種類と効果をわかりやすく解説",
+   "description": "ダンパーがエネルギーを吸収する分、柱や梁の負担が軽くなる。変位依存型と速度依存型の違い、履歴ループの読み方まで図解。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/seishin-kouzou.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/seishin-kouzou.html",
+   "datePublished": "2026-12-23",
+   "dateModified": "2026-12-23",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-seishin-kouzou.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造形式と耐震",
+     "item": "https://www.kouzou-navi.com/articles.html#keishiki"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "制振構造とダンパーとは？種類と効果をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/seishin-kouzou.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "制振構造とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ダンパーで地震のエネルギーを吸収し、建物の揺れと柱・梁の損傷を抑える構造です。耐震が柱・梁や壁の強さと粘りで耐えるのに対し、制振は建物に入ったエネルギーの一部をダンパーに引き受けさせます。その分だけ柱や梁の負担が軽くなります。"}},
+ {"@type": "Question", "name": "「制振」と「制震」はどちらが正しいのですか？", "acceptedAnswer": {"@type": "Answer", "text": "どちらも使われており、意味に違いはありません。学会や協会の資料では「制振」が使われることが多く、住宅や一般向けの説明では「制震」もよく見られます。検索するときはどちらの表記も試してみてください。"}},
+ {"@type": "Question", "name": "変位依存型と速度依存型は何が違うのですか？", "acceptedAnswer": {"@type": "Answer", "text": "抵抗力が何で決まるかが違います。変位依存型（鋼材ダンパー・座屈拘束ブレース・摩擦ダンパー）はどれだけ動いたかで決まり、降伏や滑りが生じるまでは吸収量が小さいので、大きな揺れで効果を発揮します。速度依存型（オイル・粘性・粘弾性ダンパー）はどれだけ速く動いたかで決まり、変形が小さくても抵抗力が生じるので、風などによる小さな揺れにも有効です。"}},
+ {"@type": "Question", "name": "履歴ループの面積は何を表しますか？", "acceptedAnswer": {"@type": "Answer", "text": "力と変形の関係を1サイクル分描いたとき、ループが囲む面積が、その間に吸収したエネルギーを表します。同じ目盛りで比べると、面積が大きいほど1サイクルの吸収量が大きくなります。鋼材ダンパーは角のあるループ、オイルダンパーは楕円形のループを描きます。"}},
+ {"@type": "Question", "name": "座屈拘束ブレース（BRB）とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "芯材のまわりを拘束材で囲み、圧縮力が加わったときに芯材が横にたわむ（座屈する）のを抑えたブレースです。一般のブレースは圧縮時に座屈して耐力が低下し、引張時と圧縮時で発揮できる耐力に差が生じますが、BRBは引張時も圧縮時も芯材が安定して降伏するため、ほぼ対称で安定した履歴ループを描きます。"}},
+ {"@type": "Question", "name": "制振を入れれば耐震等級が上がりますか？", "acceptedAnswer": {"@type": "Answer", "text": "別の軸の話なので、そう単純ではありません。耐震等級は建物の強さを示す指標で、制振は揺れや損傷を抑えて地震後の継続使用を目指すものです。制振装置の効果をどのように評価できるかは、採用する制度・評価方法・装置の評定や認定の条件によって変わります。"}},
+ {"@type": "Question", "name": "ダンパーは地震のあと交換が必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "種類と受けた地震の大きさによります。鋼材ダンパーのように材料を降伏させてエネルギーを吸収するものは、大きな地震のあとに点検や交換が必要になることがあります。だからこそ、設計段階で点検・交換ができる位置に設けておくことが大切です。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#keishiki">構造形式と耐震</a> › 制振構造とダンパー</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造形式と耐震</span>
+        <span>公開日：2026年12月23日</span>
+      </div>
+      <h1>制振構造とダンパーとは？種類と効果をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-seishin-kouzou.jpg" alt="制振構造とダンパーとは？種類と効果をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>制振構造</strong>とは、建物に<strong>ダンパー</strong>を組み込み、地震のエネルギーを吸収させることで、揺れと柱・梁の損傷を抑える構造です。</p>
+      <p>耐震が「柱・梁や壁の<strong>強さと粘り</strong>で耐える」のに対し、制振は「建物に入ったエネルギーの<strong>一部をダンパーに引き受けさせる</strong>」という考え方です。<strong>ダンパーが吸収する分だけ、柱や梁の負担が軽くなる</strong>——この一点を押さえれば、種類も配置も理解しやすくなります。</p>
+
+      <div class="note-box">
+        <span class="label">「制振」と「制震」</span>
+        <p>どちらの表記も使われており、<strong>意味に違いはありません</strong>。学会や協会の資料では「制振」が使われることが多く、住宅や一般向けの説明では「制震」もよく見られます。この記事では図とあわせて<strong>「制振」</strong>で統一しています。3方式の比較は「<a href="taishin-menshin.html">耐震・制震・免震の違いとは？</a>」でも解説しています。</p>
+      </div>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>耐震＝<strong>耐える</strong>／制振＝<strong>吸収する</strong>／免震＝<strong>伝わりにくくする</strong>。</li>
+          <li>制振は<strong>ダンパーが吸収する分だけ、柱や梁の負担が軽くなる</strong>。</li>
+          <li>ダンパーは<strong>変位依存型</strong>（どれだけ動いたか）と<strong>速度依存型</strong>（どれだけ速く動いたか）。</li>
+          <li><strong>履歴ループが囲む面積</strong>＝1サイクルで吸収したエネルギー。</li>
+          <li><strong>座屈拘束ブレース（BRB）</strong>は引張・圧縮の両方で安定して降伏する。</li>
+          <li>配置は<strong>ブレース型・間柱型・壁型・方杖型</strong>。<strong>層間変形が大きい階</strong>に設ける。</li>
+          <li><strong>取付部が柔らかいとダンパーに変形が伝わらず、効果が落ちる。</strong></li>
+          <li>ダンパーからの<strong>反力を周囲の柱・梁が受けられるか</strong>も確認する。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#chigai">耐震・制振・免震の違い</a></li>
+          <li><a href="#genri">制振の原理とエネルギーの流れ</a></li>
+          <li><a href="#shurui">ダンパーの種類と働き方</a></li>
+          <li><a href="#loop">履歴ループとエネルギー吸収量</a></li>
+          <li><a href="#brb">座屈拘束ブレース（BRB）の仕組み</a></li>
+          <li><a href="#haichi">ダンパーの配置と取付方法</a></li>
+          <li><a href="#kouka">制振で建物の揺れはどう変わる？</a></li>
+          <li><a href="#jitsumu">制振設計で確認する5つのポイント</a></li>
+          <li><a href="#chuui">実務での注意点</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="chigai">耐震・制振・免震の違い</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sn-3shurui.webp" alt="耐震・制振・免震の違い。耐震は揺れに耐え、制振はエネルギーを吸収し、免震は揺れを伝わりにくくする" width="1920" height="792" loading="lazy">
+        <figcaption>ダンパーが地震のエネルギーを吸収し、柱や梁の損傷を抑える。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th></th><th>耐震</th><th>制振</th><th>免震</th></tr>
+        <tr><td>考え方</td><td>揺れに<strong>耐える</strong></td><td>エネルギーを<strong>吸収する</strong></td><td>揺れを<strong>伝わりにくくする</strong></td></tr>
+        <tr><td>仕組み</td><td>柱・梁や壁の強さと粘り</td><td>ダンパーで揺れを抑える</td><td>免震層が変形して上部の揺れを抑える</td></tr>
+        <tr><td>主な設置位置</td><td>架構全体</td><td>各階の構面</td><td>建物の下（免震層）</td></tr>
+      </table>
+      <p>3つは<strong>排他的ではありません</strong>。制振構造も、基本となる骨組みは耐震構造として設計されています。そのうえで<strong>ダンパーを加える</strong>、という関係です。</p>
+
+      <h2 id="genri">制振の原理とエネルギーの流れ</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sn-genri.webp" alt="制振の原理とエネルギーの流れ。地震による入力を、柱梁の塑性変形とダンパーが吸収し、建物の損傷を抑制する" width="1880" height="776" loading="lazy">
+        <figcaption>柱や梁の損傷を抑えると、地震後も建物を使い続けやすくなる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>地面が揺れると、建物には<strong>エネルギーが入ってきます</strong>。このエネルギーは、どこかで消費されなければなりません。</p>
+      <ul>
+        <li><strong>耐震構造だけの場合</strong>：柱や梁が大きく変形（塑性変形）して吸収する。ただし<strong>損傷が残ることがある</strong>。</li>
+        <li><strong>制振構造の場合</strong>：<strong>ダンパー</strong>が鋼材の降伏や油の流れの抵抗でエネルギーを吸収する。</li>
+      </ul>
+      <p>ダンパーが引き受けた分だけ、<strong>柱や梁の負担が軽くなります</strong>。柱や梁の損傷を抑えられれば、<strong>地震後も建物を使い続けやすくなる</strong>——これが制振の狙いです。</p>
+      <div class="note-box">
+        <span class="label">「壊れる部材」を決めておく</span>
+        <p>制振は、<strong>ダンパーを「壊れてもよい部材」として先に差し出す</strong>設計とも言えます。<a href="houkaikei.html">崩壊形</a>でヒンジの出る場所を決めるのと、考え方は同じです。</p>
+        <p>だからこそ<strong>交換できることが前提</strong>になります。地震後に点検・取り替えが必要になるダンパーは、<strong>そこへ行けて、外せる位置</strong>に設けておかなければなりません。天井裏や壁の中に埋め殺しにしてしまうと、せっかくの思想が機能しません。</p>
+      </div>
+
+      <h2 id="shurui">ダンパーの種類と働き方</h2>
+      <p>ダンパーは、<strong>抵抗力が主に何で決まるか</strong>で2つに分かれます。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sn-shurui.webp" alt="ダンパーの種類。変位依存型は鋼材ダンパー・座屈拘束ブレース・摩擦ダンパー、速度依存型はオイル・粘性・粘弾性ダンパー" width="1920" height="784" loading="lazy">
+        <figcaption>抵抗力が主に「変形の大きさ」で決まるものと、「動く速さ」で決まるものがある。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th></th><th>変位依存型</th><th>速度依存型</th></tr>
+        <tr><td>抵抗力が決まる要因</td><td><strong>どれだけ動いたか</strong></td><td><strong>どれだけ速く動いたか</strong></td></tr>
+        <tr><td>種類</td><td>鋼材ダンパー／座屈拘束ブレース（BRB）／摩擦ダンパー</td><td>オイルダンパー／粘性ダンパー／粘弾性ダンパー</td></tr>
+        <tr><td>得意な揺れ</td><td><strong>大きな揺れ</strong>で効果を発揮</td><td>風などによる<strong>小さな揺れ</strong>にも有効</td></tr>
+        <tr><td>特徴</td><td>降伏や滑りが生じるまでは吸収量が小さい</td><td>変形が小さくても、動く速さに応じて抵抗力が生じる</td></tr>
+      </table>
+      <ul>
+        <li><strong>鋼材ダンパー</strong>：鋼材が降伏し、繰り返し変形してエネルギーを吸収する。</li>
+        <li><strong>座屈拘束ブレース（BRB）</strong>：芯材の座屈を抑え、引張・圧縮の両方で降伏させる。</li>
+        <li><strong>摩擦ダンパー</strong>：接触面が滑るときの摩擦でエネルギーを吸収する。</li>
+        <li><strong>オイルダンパー</strong>：油が狭い流路を通るときの抵抗を利用する。</li>
+        <li><strong>粘性ダンパー</strong>：粘性体がせん断変形するときの抵抗を利用する。</li>
+        <li><strong>粘弾性ダンパー</strong>：粘性と弾性を併せ持ち、変形の速さと大きさに応じて働く。</li>
+      </ul>
+      <div class="note-box">
+        <span class="label">どちらを選ぶかは「何を抑えたいか」で決まる</span>
+        <p><strong>大地震での損傷を抑えたい</strong>なら変位依存型が候補になります。一方、<strong>強風時の居住性</strong>や<strong>中小地震での揺れ</strong>まで抑えたいなら、小さな変形でも働く速度依存型が向きます。両方を組み合わせることもあります。</p>
+      </div>
+
+      <h2 id="loop">履歴ループとエネルギー吸収量</h2>
+      <p>ダンパーの性能は、<strong>力と変形の関係</strong>を見れば読み取れます。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sn-loop.webp" alt="履歴ループとエネルギー吸収量。鋼材ダンパーは角のあるループ、オイルダンパーは楕円形のループを描く" width="1880" height="800" loading="lazy">
+        <figcaption>同じ目盛りで比べると、色の付いた面積が大きいほど、1サイクルの吸収量が大きくなる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>力と変形の関係を1サイクル分描くと、<strong>ループが囲む面積が、その間に吸収したエネルギー</strong>を表します。往復したときに戻ってこなかったエネルギー——それが熱などになって消えた分です。</p>
+      <ul>
+        <li><strong>鋼材ダンパー（変位依存型）</strong>：<strong>角のあるループ</strong>。鋼材が降伏すると、ループが広がる。</li>
+        <li><strong>オイルダンパー（速度依存型）</strong>：<strong>楕円形のループ</strong>。変形が小さくても、動く速さに応じて抵抗力が生じる。</li>
+      </ul>
+      <p>ループの形が違うのは、<strong>力が生じるタイミングが違う</strong>からです。変位依存型は変形が最大のときに力も最大になりますが、速度依存型は<strong>速度が最大になる変形ゼロの付近</strong>で力が最大になります。楕円が縦に膨らんでいるのはそのためです。</p>
+
+      <h2 id="brb">座屈拘束ブレース（BRB）の仕組み</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sn-brb.webp" alt="座屈拘束ブレースの仕組み。一般のブレースは圧縮時に座屈するが、BRBは拘束材が座屈を抑える" width="1880" height="784" loading="lazy">
+        <figcaption>引張・圧縮の両方向でエネルギーを吸収し、ほぼ対称で安定した履歴ループを描く。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>一般の<a href="rahmen-brace.html">ブレース</a>には弱点があります。<strong>圧縮を受けると横にたわんでしまう</strong>（<a href="zakutsu.html">座屈</a>）のです。座屈すると耐力が低下するため、<strong>引張時と圧縮時で発揮できる耐力に差</strong>が生じます。</p>
+      <p><strong>座屈拘束ブレース（BRB）</strong>は、<strong>芯材のまわりを拘束材で囲む</strong>ことでこれを解決します。</p>
+      <ul>
+        <li><strong>芯材</strong>が軸力を負担する。</li>
+        <li><strong>拘束材</strong>が、芯材が横にたわむのを抑える。</li>
+        <li>結果として、<strong>引張時も圧縮時も芯材が安定して降伏</strong>する。</li>
+      </ul>
+      <p>引張・圧縮の両方向でエネルギーを吸収できるので、<strong>ほぼ対称で安定した履歴ループ</strong>を描きます。制振部材としても、<a href="hoyuu-tairyoku-setsugou.html">耐震要素</a>としても使えるのが特徴です。</p>
+
+      <h2 id="haichi">ダンパーの配置と取付方法</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sn-haichi.webp" alt="ダンパーの配置と取付方法。ブレース型・間柱型・壁型・方杖型の4種類" width="1920" height="752" loading="lazy">
+        <figcaption>層間変形が大きい階を把握し、その変形がダンパーに伝わる位置に設ける。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>型式</th><th>取り付け方</th></tr>
+        <tr><td><strong>ブレース型</strong></td><td>柱と梁で囲まれた構面の対角線上に取り付ける</td></tr>
+        <tr><td><strong>間柱型</strong></td><td>上下の梁をつなぐ間柱の途中に組み込む</td></tr>
+        <tr><td><strong>壁型</strong></td><td>上下の梁の間に壁状の装置を設ける</td></tr>
+        <tr><td><strong>方杖型</strong></td><td>柱と梁が交わる隅に斜めに取り付ける</td></tr>
+      </table>
+      <div class="note-box">
+        <span class="label">取付部が柔らかいと効果が出ない</span>
+        <p>ダンパーは<strong>変形してはじめて働きます</strong>。ところが、<strong>取付架構や接合部が柔らかい</strong>と、層間変形がそちらに吸われてしまい、<strong>ダンパーまで変形が伝わりません</strong>。</p>
+        <p>カタログ上の性能が出ている装置でも、<strong>取り付け方が悪ければ効果は落ちます</strong>。装置の選定と同じくらい、<strong>取付部の剛性</strong>が重要です。</p>
+      </div>
+      <p>設置する階の選び方も重要です。<strong><a href="sokan-henkei.html">層間変形</a>が大きい階</strong>に配置しないと、ダンパーが十分に動きません。「とりあえず各階に均等に」ではなく、<strong>解析で変形の大きい階を把握してから</strong>決めます。</p>
+
+      <h2 id="kouka">制振で建物の揺れはどう変わる？</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sn-kouka.webp" alt="制振で建物の揺れはどう変わるか。制振があると揺れが小さくなり早く収まる。層間変形角・床の加速度・柱梁の損傷・補修範囲が減る" width="1880" height="820" loading="lazy">
+        <figcaption>耐震等級は建物の強さを示す指標。制振は揺れや損傷を抑え、地震後の継続使用を目指す。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>制振があると、<strong>揺れが小さくなり、早く収まります</strong>。低減が期待できるのは次のようなものです。</p>
+      <table class="data">
+        <tr><th>項目</th><th>内容</th></tr>
+        <tr><td>↓ 層間変形角</td><td>上下階の水平変位差 ÷ 階高</td></tr>
+        <tr><td>↓ 床の加速度</td><td>家具の転倒につながる揺れ</td></tr>
+        <tr><td>↓ 柱・梁の損傷</td><td>地震後に残るひび割れや変形</td></tr>
+        <tr><td>↓ 地震後の補修範囲</td><td>補修が必要な箇所</td></tr>
+        <tr><td>↑ 追加費用</td><td>ダンパーと接合部の費用</td></tr>
+      </table>
+      <div class="note-box">
+        <span class="label">耐震等級とは別の軸</span>
+        <p><strong>耐震等級は「建物の強さ」を示す指標</strong>です。一方、<strong>制振は「揺れや損傷を抑え、地震後も使い続けられること」を目指す</strong>ものです。方向が違います。</p>
+        <p>「制振を入れたから等級が上がる」と単純には言えません。制振装置の効果をどのように評価できるかは、<strong>採用する制度・評価方法・装置の評定や認定の条件</strong>によって変わります。採用を検討する際は、装置ごとの資料で確認してください。</p>
+      </div>
+      <p>なお、どれだけ低減できるかは<strong>建物の規模・骨組みの特性・装置の種類と量・想定する地震動</strong>によって大きく変わります。「制振を入れれば何割減る」という一般的な数字はありません。<strong>個別に解析して確かめるもの</strong>です。</p>
+
+      <h2 id="jitsumu">制振設計で確認する5つのポイント</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sn-jitsumu.webp" alt="制振設計で確認する5つのポイント。設置する階・取付部の剛性・想定する地震動・柱梁への反力・維持管理" width="1880" height="700" loading="lazy">
+        <figcaption>ダンパーが想定どおりに働くか、設置位置から地震後の維持管理までを確認する。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>設置する階</strong>：層間変形が大きい階に配置しているか。</li>
+        <li><strong>取付部の剛性</strong>：取付架構や接合部の剛性は十分か。ダンパーに変形が伝わるか。</li>
+        <li><strong>想定する地震動</strong>：小さな揺れから大きな揺れまで、想定した効果が得られるか。</li>
+        <li><strong>柱・梁への反力</strong>：ダンパーから伝わる力に、周囲の柱や梁が耐えられるか。</li>
+        <li><strong>維持管理</strong>：点検・交換ができる位置か。評定・認定の条件を満たしているか。</li>
+      </ul>
+      <div class="note-box">
+        <span class="label">見落としやすいのは「反力」</span>
+        <p>ダンパーが力を吸収するということは、<strong>その力が周囲の柱や梁に伝わる</strong>ということでもあります。ダンパーを入れたことで、<strong>取り付いた柱・梁に想定外の応力が生じる</strong>ことがあります。</p>
+        <p>とくにブレース型は、<strong>柱に大きな軸力変動</strong>をもたらします。装置を入れれば安全になる、という単純な話ではありません。<strong>周囲の部材もセットで検討</strong>してください。</p>
+      </div>
+
+      <h2 id="chuui">実務での注意点</h2>
+      <ul>
+        <li><strong>方向ごとに検討する。</strong> X方向だけ入れてY方向は耐震のみ、という計画もありうる。</li>
+        <li><strong>偏心に注意。</strong> ダンパーを偏って配置すると<a href="sokan-henkei.html">偏心率</a>が悪化することがある。</li>
+        <li><strong>温度依存性のある装置がある。</strong> 粘性・粘弾性系は温度で性能が変わるものがある。</li>
+        <li><strong>装置の寸法と納まり。</strong> 設備配管・開口・サッシとの取り合いが実務では問題になる。</li>
+        <li><strong>解析方法は装置によって変わる。</strong> 速度依存型は時刻歴応答解析が前提になることが多い。</li>
+        <li><strong>既存建物の耐震補強にも使える。</strong> 居ながら施工がしやすい、という利点がある。</li>
+        <li><strong>評定・認定の条件を確認する。</strong> 適用範囲外の使い方をしていないか。</li>
+      </ul>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 制振構造とは何ですか？</h3>
+      <p><strong>ダンパーで地震のエネルギーを吸収し、建物の揺れと柱・梁の損傷を抑える構造</strong>です。耐震が柱・梁や壁の強さと粘りで耐えるのに対し、制振は建物に入ったエネルギーの一部をダンパーに引き受けさせます。その分だけ柱や梁の負担が軽くなります。</p>
+      <h3>Q2. 「制振」と「制震」はどちらが正しいのですか？</h3>
+      <p><strong>どちらも使われており、意味に違いはありません。</strong>学会や協会の資料では「制振」が使われることが多く、住宅や一般向けの説明では「制震」もよく見られます。検索するときはどちらの表記も試してみてください。</p>
+      <h3>Q3. 変位依存型と速度依存型は何が違うのですか？</h3>
+      <p><strong>抵抗力が何で決まるか</strong>が違います。変位依存型（鋼材ダンパー・座屈拘束ブレース・摩擦ダンパー）は<strong>どれだけ動いたか</strong>で決まり、降伏や滑りが生じるまでは吸収量が小さいので、大きな揺れで効果を発揮します。速度依存型（オイル・粘性・粘弾性ダンパー）は<strong>どれだけ速く動いたか</strong>で決まり、変形が小さくても抵抗力が生じるので、風などによる小さな揺れにも有効です。</p>
+      <h3>Q4. 履歴ループの面積は何を表しますか？</h3>
+      <p>力と変形の関係を1サイクル分描いたとき、<strong>ループが囲む面積が、その間に吸収したエネルギー</strong>を表します。同じ目盛りで比べると、面積が大きいほど1サイクルの吸収量が大きくなります。鋼材ダンパーは角のあるループ、オイルダンパーは楕円形のループを描きます。</p>
+      <h3>Q5. 座屈拘束ブレース（BRB）とは何ですか？</h3>
+      <p><strong>芯材のまわりを拘束材で囲み、圧縮力が加わったときに芯材が横にたわむ（座屈する）のを抑えたブレース</strong>です。一般のブレースは圧縮時に座屈して耐力が低下し、引張時と圧縮時で発揮できる耐力に差が生じますが、BRBは<strong>引張時も圧縮時も芯材が安定して降伏する</strong>ため、ほぼ対称で安定した履歴ループを描きます。</p>
+      <h3>Q6. 制振を入れれば耐震等級が上がりますか？</h3>
+      <p><strong>別の軸の話なので、そう単純ではありません。</strong>耐震等級は建物の強さを示す指標で、制振は揺れや損傷を抑えて地震後の継続使用を目指すものです。制振装置の効果をどのように評価できるかは、採用する制度・評価方法・装置の評定や認定の条件によって変わります。</p>
+      <h3>Q7. ダンパーは地震のあと交換が必要ですか？</h3>
+      <p><strong>種類と受けた地震の大きさによります。</strong>鋼材ダンパーのように材料を降伏させてエネルギーを吸収するものは、大きな地震のあとに点検や交換が必要になることがあります。だからこそ、<strong>設計段階で点検・交換ができる位置に設けておく</strong>ことが大切です。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>耐震＝<strong>耐える</strong>／制振＝<strong>吸収する</strong>／免震＝<strong>伝わりにくくする</strong>。排他的ではない。</li>
+        <li>制振は<strong>ダンパーが吸収する分だけ、柱や梁の負担が軽くなる</strong>。</li>
+        <li><strong>変位依存型</strong>は大きな揺れ、<strong>速度依存型</strong>は小さな揺れにも効く。</li>
+        <li><strong>履歴ループの面積</strong>＝1サイクルの吸収エネルギー。</li>
+        <li><strong>BRB</strong>は引張・圧縮の両方で安定して降伏する。</li>
+        <li>配置は<strong>層間変形が大きい階</strong>に。<strong>取付部が柔らかいと効果が落ちる</strong>。</li>
+        <li><strong>ダンパーからの反力</strong>を周囲の柱・梁が受けられるかを確認する。</li>
+        <li><strong>点検・交換ができる位置</strong>に設ける。埋め殺しにしない。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <p>3方式の比較は「<a href="taishin-menshin.html">耐震・制震・免震の違いとは？</a>」、超高層での扱いは「<a href="choukousou.html">超高層建築物とは？高さ60m超の定義と大臣認定</a>」、エネルギー吸収と崩壊形の関係は「<a href="houkaikei.html">崩壊形と保有水平耐力</a>」、層間変形角と偏心率は「<a href="sokan-henkei.html">層間変形角・剛性率・偏心率とは？</a>」、ブレースの基本は「<a href="rahmen-brace.html">ラーメン構造とブレース構造の違いとは？</a>」をどうぞ。</p>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「建築物の耐震設計における保有水平耐力と変形性能」</li>
+        <li>日本免震構造協会「パッシブ制振構造設計・施工マニュアル」</li>
+        <li>日本建築学会「鋼構造制振設計指針」</li>
+        <li>国土交通省住宅局建築指導課ほか監修「建築物の構造関係技術基準解説書」</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>本記事は制振構造の考え方を理解するための解説です。<strong>ダンパーの性能値、低減できる応答の割合、解析方法、評定・認定の適用条件、耐震等級など各種制度における評価の扱い</strong>は、装置の種類・メーカー・建物条件・採用する制度によって大きく異なるため、この記事では具体の数値や判定基準を記載していません。実際の設計にあたっては、採用する装置の技術資料と評定・認定の内容、および採用する基準の原文をご確認ください。記事中の図は説明用の模式図で、変形や応答波形は誇張して表示しています。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>耐震・制振の記事</h4>
+        <ul>
+          <li><a href="taishin-menshin.html">耐震・制震・免震の違いとは？</a></li>
+          <li><a href="choukousou.html">超高層建築物とは？</a></li>
+          <li><a href="houkaikei.html">崩壊形と保有水平耐力</a></li>
+          <li><a href="sokan-henkei.html">層間変形角・剛性率・偏心率とは？</a></li>
+          <li><a href="rahmen-brace.html">ラーメン構造とブレース構造の違い</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
