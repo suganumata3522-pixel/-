@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>柱梁耐力比とパネルゾーン｜強柱弱梁にするための条件｜構造設計ナビ</title>
+<meta name="description" content="柱梁耐力比とは、ひとつの柱梁接合部に集まる柱の曲げ耐力の和ΣMcと梁の曲げ耐力の和ΣMbの比です。この記事では、なぜ強柱弱梁にするのかを崩壊形から説明し、パネルゾーンに大きなせん断力が生じるしくみ（左右の梁のフランジ力が重なる）、S造のダイアフラムとRC造の接合部横補強筋の違い、梁降伏・柱降伏・パネル降伏の3パターンまでを図解します。">
+<meta property="og:title" content="柱梁耐力比とパネルゾーン｜強柱弱梁にするための条件">
+<meta property="og:description" content="ΣMc／ΣMbの意味を崩壊形から説明。パネルゾーンに大きなせん断が生じる理由、S造とRC造の違いまで図解。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/chuubari-tairyokuhi.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-chuubari-tairyokuhi.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-chuubari-tairyokuhi.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/chuubari-tairyokuhi.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "柱梁耐力比とパネルゾーン｜強柱弱梁にするための条件をわかりやすく解説",
+   "description": "ΣMc／ΣMbの意味を崩壊形から説明。パネルゾーンに大きなせん断が生じる理由、S造とRC造の違いまで図解。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/chuubari-tairyokuhi.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/chuubari-tairyokuhi.html",
+   "datePublished": "2026-12-23",
+   "dateModified": "2026-12-23",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-chuubari-tairyokuhi.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造計算の実務",
+     "item": "https://www.kouzou-navi.com/articles.html#jitsumu"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "柱梁耐力比とパネルゾーン｜強柱弱梁にするための条件をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/chuubari-tairyokuhi.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "柱梁耐力比とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ひとつの柱梁接合部に集まる柱の曲げ耐力の和ΣMcを、梁の曲げ耐力の和ΣMbで割った値です。この比が大きいほど、柱より梁が先に降伏しやすくなります。必要な比の値と算定方法は対象や採用する規準によって異なるので、原典で確認してください。"}},
+ {"@type": "Question", "name": "強柱弱梁とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "柱を梁より強くしておき、地震時に梁から先に降伏させるという設計方針です。梁が降伏しても鉛直荷重は柱が支え続けますが、柱が降伏するとその層が支えを失うためです。結果として、変形が各層に分散する全体崩壊形に近づきます。"}},
+ {"@type": "Question", "name": "パネルゾーンとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "柱と梁が交差する矩形の領域、立面では柱せい×梁せいの範囲です。柱と梁の応力はすべてここを通るため、パネルのせん断力は梁のせん断力を大きく上回る場合があります。S造ではダイアフラム、RC造では接合部横補強筋で対処します。"}},
+ {"@type": "Question", "name": "なぜパネルゾーンのせん断力は大きくなるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "左右の梁から入るフランジ力が重なるからです。地震時に左右の梁が曲げられると、パネルの上縁には右向き、下縁には左向きの力が集まります。上縁と下縁で力の向きが逆になるため、矩形のパネルが平行四辺形状にゆがむようなせん断変形が生じます。"}},
+ {"@type": "Question", "name": "柱梁耐力比がNGのときはどうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "柱を大きくするのが素直です。柱せいを増やす、主筋を増やす、コンクリート強度を上げる、など。一方で梁を小さくする方向もありますが、たわみや長期応力の検討に跳ね返ります。また、袖壁・腰壁が梁の実耐力を上げている場合は、構造スリットで縁を切ることで改善することがあります。"}},
+ {"@type": "Question", "name": "スラブは柱梁耐力比に影響しますか？", "acceptedAnswer": {"@type": "Answer", "text": "影響します。梁の上にスラブが付いていると、スラブの鉄筋が梁の引張側として働き、梁の耐力が上がります。梁の耐力が上がるということは柱梁耐力比の分母が大きくなるということで、比は下がります。スラブを無視して計算すると、実際より耐力比を大きく見積もる可能性があります。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#jitsumu">構造計算の実務</a> › 柱梁耐力比とパネルゾーン</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造計算の実務</span>
+        <span>公開日：2026年12月23日</span>
+      </div>
+      <h1>柱梁耐力比とパネルゾーン｜強柱弱梁にするための条件をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-chuubari-tairyokuhi.jpg" alt="柱梁耐力比とパネルゾーン｜強柱弱梁にするための条件をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>柱梁耐力比</strong>とは、<strong>ひとつの柱梁接合部に集まる「柱の曲げ耐力の和」と「梁の曲げ耐力の和」の比</strong>のことです。この比を十分に大きくしておくことで、<strong>梁のほうが先に降伏する</strong>ようにします。これが <strong>強柱弱梁</strong> です。</p>
+      <p>そして、柱と梁が交差する<strong>接合部そのもの（パネルゾーン）</strong>にも、実は大きなせん断力が生じます。<strong>柱・梁に耐力の余裕があっても、パネルの降伏が接合部の挙動を左右する</strong>——これは珍しいことではありません。この記事では、柱梁耐力比とパネルゾーンをまとめて図で追いかけます。</p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>柱が先に降伏すると<strong>層崩壊</strong>につながる。だから<strong>梁を先に降伏させたい</strong>。</li>
+          <li><strong>柱梁耐力比 ＝ ΣM<sub>c</sub> ／ ΣM<sub>b</sub></strong>。ひとつの接合部に集まる柱と梁の曲げ耐力の比。</li>
+          <li>この比が大きいほど梁が先に降伏しやすい。<strong>必要な値は採用する規準による。</strong></li>
+          <li><strong>パネルゾーン</strong>＝柱と梁が交差する矩形の領域。ここも応力を伝える部材。</li>
+          <li>左右の梁から入る<strong>フランジ力が重なる</strong>ので、<strong>パネルには大きなせん断力</strong>が生じる。</li>
+          <li>S造は<strong>ダイアフラム</strong>、RC造は<strong>接合部横補強筋</strong>で対処する。</li>
+          <li><strong>最上層の柱頭・最下層の柱脚</strong>は、上下の柱がそろわず条件が変わる。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#naze">なぜ「強柱弱梁」にするのか</a></li>
+          <li><a href="#tairyokuhi">柱梁耐力比を接合部ごとに比べる</a></li>
+          <li><a href="#panel">パネルゾーンの位置と役割</a></li>
+          <li><a href="#sendan">パネルゾーンにせん断力が生じるしくみ</a></li>
+          <li><a href="#s-rc">S造とRC造の柱梁接合部</a></li>
+          <li><a href="#3shurui">梁・柱・パネルのどこが先に降伏するか</a></li>
+          <li><a href="#jitsumu">一貫計算の出力と構造図で確かめること</a></li>
+          <li><a href="#chuui">実務での注意点</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="naze">なぜ「強柱弱梁」にするのか</h2>
+      <p>柱と梁、どちらが先に降伏するか。これだけで建物全体の壊れ方が決まってしまいます。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/cb-naze.webp" alt="なぜ強柱弱梁にするのか。梁が先に降伏すると全体崩壊形、柱が先に降伏すると層崩壊形になる" width="1880" height="784" loading="lazy">
+        <figcaption>梁端の降伏を各層に分散させ、特定階の柱に変形が集中することを防ぐ。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th></th><th>梁が先に降伏</th><th>柱が先に降伏</th></tr>
+        <tr><td>崩壊形</td><td><strong>全体崩壊形</strong>に近づく</td><td><strong>層崩壊形</strong>になりやすい</td></tr>
+        <tr><td>変形</td><td>複数の層に分散する</td><td>ひとつの層に集中する</td></tr>
+        <tr><td>鉛直荷重</td><td>柱が支え続ける</td><td><strong>支える部材が壊れる</strong></td></tr>
+        <tr><td>評価</td><td>ねらいどおり</td><td>避けたい</td></tr>
+      </table>
+      <p>梁は<strong>鉛直荷重を柱に渡す</strong>部材、柱は<strong>鉛直荷重を支える</strong>部材です。梁が曲がっても床が少し垂れるだけですが、柱が曲がるとその層が支えを失います。この役割の違いが、強柱弱梁という方針の根拠です。崩壊形そのものについては「<a href="houkaikei.html">崩壊形と保有水平耐力</a>」で詳しく扱っています。</p>
+
+      <h2 id="tairyokuhi">柱梁耐力比を接合部ごとに比べる</h2>
+      <p>では「柱のほうが強い」をどう確かめるか。<strong>ひとつの接合部</strong>を取り出して比べます。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/cb-tairyokuhi.webp" alt="柱梁耐力比を接合部ごとに比べる。十字形接合部では上柱・下柱と左梁・右梁の曲げ耐力を合計する" width="1920" height="808" loading="lazy">
+        <figcaption>接合部に集まる上下の柱と左右の梁について、それぞれの曲げ耐力を合計する。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="formula">
+        柱梁耐力比 ＝ Σ M<sub>c</sub> ／ Σ M<sub>b</sub>
+        <span class="note">ΣM<sub>c</sub>：上柱と下柱の曲げ耐力の和／ΣM<sub>b</sub>：左梁と右梁の曲げ耐力の和</span>
+      </div>
+      <p>十字形の接合部なら、<strong>柱は上下の2本、梁は左右の2本</strong>。それぞれの曲げ耐力を足して比をとります。この比が大きいほど、梁のほうが先に降伏しやすくなります。</p>
+      <div class="note-box">
+        <span class="label">必要な比の値は規準によって違う</span>
+        <p>特定の数値を見聞きすることがありますが、<strong>対象（RC造／S造）や採用する規準、考慮する条件（軸力・スラブの効果・材料のばらつきなど）によって、要求される値も算定方法も異なります</strong>。この記事では具体の数値を示していません。<strong>採用する規準の原典で確認してください。</strong></p>
+      </div>
+      <div class="note-box">
+        <span class="label">スラブの効果を忘れない</span>
+        <p>梁の上にスラブが付いていると、<strong>スラブの鉄筋が梁の引張側として働き、梁の耐力が上がります</strong>。梁の耐力が上がるということは、<strong>柱梁耐力比の分母が大きくなる</strong>ということ。比は下がります。スラブを無視して計算すると、<strong>実際より耐力比を大きく見積もってしまう</strong>可能性があります。採用する規準でスラブ筋の考慮範囲（協力幅）がどう定められているかを確認してください。</p>
+      </div>
+
+      <h2 id="panel">パネルゾーンの位置と役割</h2>
+      <p>柱梁耐力比を満たしても、まだ終わりではありません。<strong>柱と梁が交差している領域そのもの</strong>——これを <strong>パネルゾーン</strong> といいます。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/cb-panel.webp" alt="パネルゾーンの位置と役割。柱と梁が交差する矩形の領域で、梁から柱へ力が伝わる" width="1880" height="780" loading="lazy">
+        <figcaption>立面では柱せい×梁せいの範囲。柱・梁に耐力の余裕があっても、パネルの降伏が接合部の挙動を左右する。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>パネルゾーンは図面上では「ただの交点」に見えますが、<strong>構造的にはれっきとした部材</strong>です。柱の応力と梁の応力が、すべてここを通って受け渡されます。</p>
+      <ol>
+        <li><strong>梁フランジから力が伝わる</strong>：上フランジと下フランジがパネルに逆向きの力を伝える。</li>
+        <li><strong>パネルにせん断力が生じる</strong>：左右の梁端モーメントがパネルのせん断に寄与する。</li>
+        <li><strong>接合部がせん断変形する</strong>：変形が進むと、矩形のパネルが平行四辺形状にゆがむ。</li>
+      </ol>
+
+      <h2 id="sendan">パネルゾーンにせん断力が生じるしくみ</h2>
+      <p>地震時、接合部の左右の梁は曲げられます。このとき梁の上下フランジに生じる力を見てください。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/cb-sendan.webp" alt="パネルゾーンにせん断力が生じるしくみ。左右の梁からパネルに伝わるフランジ力が重なり、パネルがせん断変形する" width="1880" height="800" loading="lazy">
+        <figcaption>パネルの上縁には右向き、下縁には左向きの力が重なる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>左の梁の上フランジが圧縮、右の梁の上フランジが引張——というように、<strong>左右の梁からパネルに伝わる力は同じ向きに重なります</strong>。上縁と下縁で力の向きが逆になるため、<strong>矩形のパネルは平行四辺形状にゆがもうとします</strong>。</p>
+      <p>左右の梁の力が<strong>打ち消し合うのではなく重なる</strong>ため、<strong>パネルのせん断力は梁のせん断力を大きく上回る場合があります</strong>。接合部についても耐力を確認する必要があるのは、このためです。</p>
+
+      <h2 id="s-rc">S造とRC造の柱梁接合部</h2>
+      <p>パネルゾーンをせん断に耐えさせる方法は、構造種別で変わります。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/cb-s-rc.webp" alt="S造とRC造の柱梁接合部。S造の通しダイアフラムとRC造の接合部横補強筋" width="1880" height="800" loading="lazy">
+        <figcaption>構造図では、鋼板の位置と梁フランジの高さ、接合部内の帯筋の納まりを確認する。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th></th><th>S造</th><th>RC造</th></tr>
+        <tr><td>補強する部材</td><td><strong>ダイアフラム</strong>（通しダイア・内ダイアなど）</td><td><strong>接合部横補強筋</strong>（接合部内の帯筋）</td></tr>
+        <tr><td>役割</td><td>梁フランジの力を鋼板を介して柱に伝える</td><td>柱の帯筋を接合部内にも配置する</td></tr>
+        <tr><td>確認すること</td><td>鋼板の位置と梁フランジの高さが合っているか</td><td>接合部内の帯筋の納まり</td></tr>
+      </table>
+      <div class="note-box">
+        <span class="label">現場で省略されやすいところ</span>
+        <p>RC造の<strong>接合部横補強筋</strong>は、梁主筋が集まって込み合うため、<strong>施工上もっとも入れにくい</strong>部分です。図面に描いていても、<strong>実際には入っていない／本数が減っている</strong>ということが起こります。配筋検査では接合部内を必ず見てください。鉄筋が密集して見えにくい場所ほど要注意です。</p>
+      </div>
+
+      <h2 id="3shurui">梁・柱・パネルのどこが先に降伏するか</h2>
+      <p>柱・梁・パネルの3つのうち、<strong>耐力の関係でいちばん厳しいところ</strong>が先に降伏します。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/cb-3shurui.webp" alt="梁・柱・パネルのどこが先に降伏するか。梁降伏・柱降伏・パネル降伏の3パターン" width="1920" height="752" loading="lazy">
+        <figcaption>同じ十字形接合部でも、柱・梁・パネルの耐力の関係によって、先に降伏する位置が変わる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>降伏するところ</th><th>何が起きるか</th><th>評価</th></tr>
+        <tr><td><strong>梁降伏</strong></td><td>梁端に塑性ヒンジ。全体崩壊形を目指す配置</td><td><strong>ねらいどおり</strong></td></tr>
+        <tr><td><strong>柱降伏</strong></td><td>柱頭・柱脚に塑性ヒンジ。ひとつの層に集中すると層崩壊へ</td><td>避けたい</td></tr>
+        <tr><td><strong>パネル降伏</strong></td><td>パネルがせん断変形。接合部の耐力が先に限界に達する</td><td>設計意図と変わる</td></tr>
+      </table>
+      <p>パネルゾーンが先に降伏すると、<strong>柱も梁も耐力に余裕があるのに、接合部で挙動が決まってしまう</strong>という状態になります。変形は接合部に集中し、想定した崩壊形にもなりません。</p>
+
+      <h2 id="jitsumu">一貫計算の出力と構造図で確かめること</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/cb-jitsumu.webp" alt="一貫計算の出力と構造図で確かめること。柱梁耐力比、最上層の柱頭・最下層の柱脚、パネルゾーン、ヒンジ図" width="1880" height="700" loading="lazy">
+        <figcaption>梁降伏を想定した設計では、耐力比とヒンジの発生位置を照合する。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>柱梁耐力比</strong>：検討対象の各接合部で、必要な柱梁耐力比を満たしているか。</li>
+        <li><strong>最上層の柱頭・最下層の柱脚</strong>：上下の柱がそろわない箇所の条件と、想定する降伏位置は適切か。</li>
+        <li><strong>パネルゾーン</strong>：S造のダイアフラム、RC造の接合部横補強筋が図面に反映されているか。</li>
+        <li><strong>ヒンジ図</strong>：柱頭・柱脚に想定外のヒンジが先行していないか。</li>
+      </ul>
+
+      <h2 id="chuui">実務での注意点</h2>
+      <ul>
+        <li><strong>外柱（側柱）は梁が片側にしかない。</strong> ΣM<sub>b</sub> が小さいので比は有利になるが、軸力変動が大きい。</li>
+        <li><strong>袖壁・腰壁が付くと梁の実耐力が上がる。</strong> 構造スリットを入れないと柱梁耐力比が崩れる。</li>
+        <li><strong>軸力が大きい柱は曲げ耐力が変わる。</strong> RC造では軸力に応じて M<sub>c</sub> が増減する。</li>
+        <li><strong>大梁せいを大きくすると比が下がる。</strong> たわみ対策で梁せいを上げたら耐力比がNGに、ということが起きる。</li>
+        <li><strong>S造ではパネルゾーンの降伏を積極的に使う設計もある。</strong> 採用する指針の考え方に従う。</li>
+        <li><strong>接合部の検討は一貫計算の範囲外のことがある。</strong> どこまで自動で見ているかを把握しておく。</li>
+        <li><strong>方向ごとに見る。</strong> X方向は満足でも Y方向は不足、ということがある。</li>
+      </ul>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 柱梁耐力比とは何ですか？</h3>
+      <p><strong>ひとつの柱梁接合部に集まる柱の曲げ耐力の和 ΣM<sub>c</sub> を、梁の曲げ耐力の和 ΣM<sub>b</sub> で割った値</strong>です。この比が大きいほど、柱より梁が先に降伏しやすくなります。必要な比の値と算定方法は対象や採用する規準によって異なるので、原典で確認してください。</p>
+      <h3>Q2. 強柱弱梁とは何ですか？</h3>
+      <p><strong>柱を梁より強くしておき、地震時に梁から先に降伏させる</strong>という設計方針です。梁が降伏しても鉛直荷重は柱が支え続けますが、柱が降伏するとその層が支えを失うためです。結果として、変形が各層に分散する全体崩壊形に近づきます。</p>
+      <h3>Q3. パネルゾーンとは何ですか？</h3>
+      <p><strong>柱と梁が交差する矩形の領域</strong>、立面では柱せい×梁せいの範囲です。柱と梁の応力はすべてここを通るため、<strong>パネルのせん断力は梁のせん断力を大きく上回る場合があります</strong>。S造ではダイアフラム、RC造では接合部横補強筋で対処します。</p>
+      <h3>Q4. なぜパネルゾーンのせん断力は大きくなるのですか？</h3>
+      <p><strong>左右の梁から入るフランジ力が重なるから</strong>です。地震時に左右の梁が曲げられると、パネルの上縁には右向き、下縁には左向きの力が集まります。上縁と下縁で力の向きが逆になるため、矩形のパネルが平行四辺形状にゆがむようなせん断変形が生じます。</p>
+      <h3>Q5. 柱梁耐力比がNGのときはどうすればよいですか？</h3>
+      <p><strong>柱を大きくする</strong>のが素直です。柱せいを増やす、主筋を増やす、コンクリート強度を上げる、など。一方で<strong>梁を小さくする</strong>方向もありますが、たわみや長期応力の検討に跳ね返ります。また、袖壁・腰壁が梁の実耐力を上げている場合は、<strong>構造スリットで縁を切る</strong>ことで改善することがあります。</p>
+      <h3>Q6. スラブは柱梁耐力比に影響しますか？</h3>
+      <p><strong>影響します。</strong>梁の上にスラブが付いていると、スラブの鉄筋が梁の引張側として働き、梁の耐力が上がります。梁の耐力が上がるということは柱梁耐力比の<strong>分母が大きくなる</strong>ということで、比は下がります。スラブを無視して計算すると、実際より耐力比を大きく見積もる可能性があります。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>柱が先に降伏すると層崩壊につながる。だから<strong>梁を先に降伏させたい（強柱弱梁）</strong>。</li>
+        <li><strong>柱梁耐力比 ＝ ΣM<sub>c</sub> ／ ΣM<sub>b</sub></strong>。接合部ごとに確認する。</li>
+        <li><strong>必要な比の値は採用する規準による。</strong>数値を暗記するより、何のための比かを理解する。</li>
+        <li><strong>スラブ筋は梁の耐力を上げる。</strong>無視すると耐力比を過大に見積もる。</li>
+        <li><strong>パネルゾーン</strong>にも大きなせん断力が生じる。柱・梁に余裕があっても接合部で決まることがある。</li>
+        <li>理由は、<strong>左右の梁から入るフランジ力が重なる</strong>から。</li>
+        <li>S造は<strong>ダイアフラム</strong>、RC造は<strong>接合部横補強筋</strong>で対処する。</li>
+        <li><strong>最上層の柱頭・最下層の柱脚、袖壁・腰壁つきの梁</strong>は条件が変わる。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <p>対になる記事は「<a href="houkaikei.html">崩壊形と保有水平耐力｜全体崩壊形・部分崩壊形・層崩壊の違い</a>」、部材種別と靭性は「<a href="ds-chi.html">Ds値（構造特性係数）とは？</a>」、上位の流れは「<a href="niji-sekkei.html">二次設計とは？保有水平耐力計算の流れ</a>」、同じ「順番を決める」考え方は「<a href="hoyuu-tairyoku-setsugou.html">保有耐力接合とは？</a>」、S造の接合は「<a href="setsugoubu-shishin.html">鋼構造接合部設計指針</a>」をどうぞ。</p>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「鉄筋コンクリート構造計算規準・同解説」</li>
+        <li>日本建築学会「鋼構造接合部設計指針」</li>
+        <li>日本建築学会「鉄筋コンクリート造建物の靭性保証型耐震設計指針・同解説」</li>
+        <li>国土交通省住宅局建築指導課ほか監修「建築物の構造関係技術基準解説書」</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>本記事は柱梁耐力比とパネルゾーンの考え方を理解するための解説です。<strong>必要な柱梁耐力比の値と算定式、スラブ筋の協力幅、パネルゾーンのせん断耐力の算定式、軸力による柱の曲げ耐力の評価</strong>は、対象となる構造種別や採用する規準によって異なるため、この記事では具体の数値や式を記載していません。実際の設計にあたっては、採用する規準の原文をご確認のうえ、仮定と根拠を計算書に明記してください。記事中の図は説明用に作成したものです。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>保有水平耐力の記事</h4>
+        <ul>
+          <li><a href="houkaikei.html">崩壊形と保有水平耐力</a></li>
+          <li><a href="ds-chi.html">Ds値（構造特性係数）とは？</a></li>
+          <li><a href="niji-sekkei.html">二次設計とは？保有水平耐力計算の流れ</a></li>
+          <li><a href="hoyuu-tairyoku-setsugou.html">保有耐力接合とは？</a></li>
+          <li><a href="sokan-henkei.html">層間変形角・剛性率・偏心率とは？</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
