@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>エキスパンションジョイントとは？クリアランスの考え方｜構造設計ナビ</title>
+<meta name="description" content="エキスパンションジョイントは、ひとつの建物を構造的に完全に切り離すための納まりです。この記事では、いびつな形・高さの違い・長い建物・地盤の違いという4つの理由、温度伸縮ΔL＝α・ΔT・L、隣接棟が逆向きに動いて衝突すること、必要クリアランスC≧δ1＋δ2＋余裕の考え方、切るからには基礎まで全部切ること、そして漏水と段差の納まりまでを図で解説します。">
+<meta property="og:title" content="エキスパンションジョイントとは？クリアランスの考え方">
+<meta property="og:description" content="切ってしまえば素直な建物が2つになる。温度伸縮から必要クリアランスの算定、納まりまで図解。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/expansion-joint.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-expansion-joint.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-expansion-joint.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/expansion-joint.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "エキスパンションジョイントとは？必要なクリアランスの考え方をわかりやすく解説",
+   "description": "切ってしまえば素直な建物が2つになる。温度伸縮から必要クリアランスの算定、納まりまで図解。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/expansion-joint.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/expansion-joint.html",
+   "datePublished": "2026-12-25",
+   "dateModified": "2026-12-25",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-expansion-joint.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造形式と耐震",
+     "item": "https://www.kouzou-navi.com/articles.html#keishiki"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "エキスパンションジョイントとは？必要なクリアランスの考え方をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/expansion-joint.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "エキスパンションジョイントとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ひとつの建物を構造的に完全に切り離し、ぶつからないだけのすき間をあけて納める部分です。基礎・柱・梁・スラブ・壁をすべて分けたうえで、そのすき間を仕上げや防水でふさぎます。"}},
+ {"@type": "Question", "name": "なぜわざわざ建物を切るのですか？", "acceptedAnswer": {"@type": "Answer", "text": "切ったほうが素直な形の建物になり、設計も挙動も読みやすくなるからです。いびつな形や高さの違う部分を無理にひとつの建物として扱うと、地震時にねじれたり、揺れ方の違う部分がぶつかったりします。切れば、それぞれを長方形の素直な建物として設計できます。"}},
+ {"@type": "Question", "name": "どこを切ればよいのですか？", "acceptedAnswer": {"@type": "Answer", "text": "切ったあとの一つひとつが素直な形になる位置を選びます。L型なら入隅、高さが変わるなら段差の位置、長い建物なら途中です。"}},
+ {"@type": "Question", "name": "必要なクリアランスはどう決めますか？", "acceptedAnswer": {"@type": "Answer", "text": "両棟のその高さでの水平変位を足し、余裕を加えます。C≧δ1＋δ2＋余裕です。δは上に行くほど大きくなるので、各階で確かめていちばん厳しい値で決めます。どの地震レベルの変位を使うか、余裕をどれだけ見るかは採用する基準によって変わります。"}},
+ {"@type": "Question", "name": "基礎も切るのですか？", "acceptedAnswer": {"@type": "Answer", "text": "切ります。基礎・柱・梁・スラブ・壁をすべて切り離します。どこか1か所でもつながっていると、そこに力が集中して壊れます。基礎梁だけつながっている、土間コンクリートが連続している、というのがよくある見落としです。"}},
+ {"@type": "Question", "name": "建物が長いと何が問題ですか？", "acceptedAnswer": {"@type": "Answer", "text": "温度で伸び縮みし、それが拘束されて軸力やひび割れになります。ΔL＝α・ΔT・Lで、コンクリートの線膨張係数は約1.0×10⁻⁵／℃。長さ100mの建物が30℃の温度変化を受ければ約30mm伸び縮みします。切れば1棟あたりの長さが短くなり、伸び縮み自体が小さくなります。"}},
+ {"@type": "Question", "name": "免震建物ではどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "免震層が大きく変形して建物全体がそのまま動くので、隣地や擁壁との間に大きなすき間（犬走り）が必要になります。必要な寸法は免震層の設計変位と採用する基準によって決まります。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#keishiki">構造形式と耐震</a> › エキスパンションジョイント</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造形式と耐震</span>
+        <span>公開日：2026年12月25日</span>
+      </div>
+      <h1>エキスパンションジョイントとは？必要なクリアランスの考え方をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-expansion-joint.jpg" alt="エキスパンションジョイントとは？必要なクリアランスの考え方をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>エキスパンションジョイント</strong>（EXP.J）とは、ひとつの建物を<strong>構造的に完全に切り離す</strong>ための納まりです。切り離したうえで、ぶつからないだけの<strong>すき間（クリアランス）</strong>をあけておきます。</p>
+      <p>「わざわざ切る」のは、<strong>切ったほうが素直に設計できるから</strong>です。いびつな形や、高さの違う部分を無理にひとつの建物として扱うと、設計も施工も難しくなり、地震時の挙動も読みにくくなります。</p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>切る理由は<strong>形がいびつ／高さが違う／長い／地盤が違う</strong>の4つ。</li>
+          <li>切れば、<strong>素直な形の建物が2つになる</strong>。</li>
+          <li>長い建物は<strong>温度で伸び縮みする</strong>。<strong>ΔL ＝ α ・ ΔT ・ L</strong>。</li>
+          <li>隣り合う2棟は<strong>逆向きに動く瞬間がある</strong>。だから足し合わせる。</li>
+          <li><strong>C ≧ δ1 ＋ δ2 ＋ 余裕。</strong> 各階で確かめ、いちばん厳しい値で決める。</li>
+          <li><strong>切るからには全部切る。</strong> 基礎・柱・梁・スラブ・壁すべて。</li>
+          <li><strong>漏水と段差</strong>がもっとも出やすい場所。意匠・設備と早く詰める。</li>
+          <li><strong>免震建物はすき間がさらに大きくなる。</strong></li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#naze">なぜエキスパンションジョイントを設けるのか</a></li>
+          <li><a href="#ondo">建物は温度で伸び縮みする</a></li>
+          <li><a href="#shoutotsu">すき間が足りないと、ぶつかる</a></li>
+          <li><a href="#clearance">必要なクリアランスの考え方</a></li>
+          <li><a href="#ichi">どこで切るか</a></li>
+          <li><a href="#nasumari">すき間をどう納めるか</a></li>
+          <li><a href="#menshin">免震建物では、すき間がさらに大きくなる</a></li>
+          <li><a href="#jitsumu">確かめること</a></li>
+          <li><a href="#chuui">実務での注意点</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="naze">なぜエキスパンションジョイントを設けるのか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ej-naze.webp" alt="エキスパンションジョイントを設ける4つの理由。形がいびつ・高さが違う・長い建物・地盤が違う" width="1880" height="780" loading="lazy">
+        <figcaption>切ってしまえば、それぞれを素直な形の建物として設計できる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>理由</th><th>何が起きるか</th><th>切るとどうなるか</th></tr>
+        <tr><td><strong>形がいびつ</strong></td><td>L型・コの字型は地震時にねじれやすい</td><td>長方形の建物が2つになる</td></tr>
+        <tr><td><strong>高さが違う</strong></td><td>揺れ方の違う部分がぶつかる</td><td>それぞれの高さで素直に設計できる</td></tr>
+        <tr><td><strong>長い建物</strong></td><td>温度で伸び縮みし、拘束されて応力が出る</td><td>1棟あたりの長さが短くなる</td></tr>
+        <tr><td><strong>地盤が違う</strong></td><td>切土と盛土をまたぐと<a href="chinka.html">沈下</a>に差が出る</td><td>それぞれが独立して沈める</td></tr>
+      </table>
+      <p>ただし、切れば終わりではありません。<strong>ぶつからないだけのすき間</strong>が要ります。そしてそのすき間は、<strong>仕上げや防水でふさがなければなりません。</strong>この記事の後半は、そのための話です。</p>
+
+      <h2 id="ondo">建物は温度で伸び縮みする</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ej-ondo.webp" alt="建物は温度で伸び縮みする。拘束されると軸力やひび割れになる。ΔL＝α・ΔT・L" width="1880" height="780" loading="lazy">
+        <figcaption>建物を切れば、1棟あたりの長さが短くなり、伸び縮みも小さくなる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="formula">
+        ΔL ＝ α ・ ΔT ・ L
+        <span class="note">α：線膨張係数／ΔT：温度変化／L：建物の長さ</span>
+      </div>
+      <p>コンクリートの線膨張係数は <strong>約 1.0×10⁻⁵／℃</strong>。長さ100m の建物が30℃の温度変化を受ければ、<strong>ΔL ≒ 30mm</strong> 伸び縮みします。</p>
+      <p>建物は両端が基礎で拘束されているので、<strong>この伸び縮みは自由には起きません。</strong>動けない分は<strong>軸力</strong>になり、<strong><a href="concrete-jakuten.html">ひび割れ</a></strong>として現れます。建物を切ってしまえば、1棟あたりの長さが短くなり、伸び縮み自体が小さくなります。</p>
+      <p>なお、<strong>鋼の線膨張係数はコンクリートよりやや大きい値</strong>になります。</p>
+
+      <h2 id="shoutotsu">すき間が足りないと、ぶつかる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ej-shoutotsu.webp" alt="隣り合う2棟の動き。静止時・同じ向きに動く・逆向きに動いてすき間が詰まる" width="1880" height="800" loading="lazy">
+        <figcaption>高さや構造が違う2棟は、固有周期が違うので逆向きに動く瞬間がある。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>隣り合う2棟は、<strong>同じようには揺れません。</strong>高さや構造が違えば<a href="koyu-shuki.html">固有周期</a>が違うので、<strong>逆向きに動く瞬間</strong>があります。</p>
+      <ul>
+        <li>同じ向きに動いているとき　→　すき間は保たれる。</li>
+        <li><strong>逆向きに動いているとき　→　すき間が一気に詰まる。</strong></li>
+      </ul>
+      <p>だから「同じだけ揺れるから大丈夫」とは考えません。<strong>両棟の変位を足し合わせて</strong>見ます。</p>
+
+      <h2 id="clearance">必要なクリアランスの考え方</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ej-clearance.webp" alt="必要クリアランスの考え方。両棟の水平変位δ1とδ2を足し、余裕を加える" width="1880" height="800" loading="lazy">
+        <figcaption>上ほど変位が大きいので、各階で確かめて、いちばん厳しい値で決める。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="formula">
+        C ≧ δ1 ＋ δ2 ＋ 余裕
+        <span class="note">両棟のその高さでの水平変位の和に、余裕を加える</span>
+      </div>
+      <ul>
+        <li><strong>δ1・δ2</strong> は、各棟の<strong>その高さでの</strong>水平変位。上に行くほど大きい。<a href="sokan-henkei.html">層間変形角</a>から積み上げて求める。</li>
+        <li><strong>各階で確かめて、いちばん厳しい値</strong>でクリアランスを決める。</li>
+        <li><strong>余裕</strong>には、施工誤差・仕上げ厚さ・将来の変形などを見込む。</li>
+      </ul>
+      <div class="note-box">
+        <span class="label">数値は基準によって変わる</span>
+        <p><strong>どの地震レベルの変位を使うか、余裕をどれだけ見込むか</strong>は、採用する基準によって変わります。この記事では<strong>「δ1 ＋ δ2 ＋ 余裕」という考え方の骨格</strong>だけを示しています。具体の数値は、採用する基準の原典で確認してください。</p>
+      </div>
+
+      <h2 id="ichi">どこで切るか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ej-ichi.webp" alt="エキスパンションジョイントを設ける位置。L型の入隅・高さが変わる位置・長い建物の途中" width="1880" height="740" loading="lazy">
+        <figcaption>切ったあとの一つひとつが、素直な形になる位置を選ぶ。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>切る位置は、<strong>切ったあとの一つひとつが素直な形になる</strong>ように選びます。L型なら入隅、高さが変わるなら段差の位置、長い建物なら途中です。</p>
+      <div class="note-box">
+        <span class="label">切るからには、全部切る</span>
+        <p><strong>基礎・柱・梁・スラブ・壁——構造体はすべて切り離します。</strong>どこか1か所でもつながっていると、<strong>そこに力が集中して壊れます。</strong></p>
+        <p>よくあるのは、<strong>基礎梁だけつながっている</strong>、<strong>土間コンクリートが連続している</strong>というものです。施工図と現場で、<strong>切れているかを目で確かめて</strong>ください。</p>
+      </div>
+
+      <h2 id="nasumari">すき間をどう納めるか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ej-nasumari.webp" alt="エキスパンションジョイントの納まり。構造体は完全に切り、床・壁・外壁・設備は追従させる" width="1880" height="740" loading="lazy">
+        <figcaption>構造は切り、仕上げは動けるようにふさぐ。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>部位</th><th>納まり</th><th>起きやすい不具合</th></tr>
+        <tr><td>床</td><td>可動する金物でふさぐ</td><td>段差・がたつき・つまずき</td></tr>
+        <tr><td>壁・天井</td><td>追従する目地やカバー</td><td>仕上げの割れ・はずれ</td></tr>
+        <tr><td>外壁・屋上</td><td>止水と追従を両立させる</td><td><strong>漏水</strong></td></tr>
+        <tr><td>設備配管</td><td>可とう継手でまたぐ</td><td>地震時の配管の破断</td></tr>
+      </table>
+      <p><strong>EXP.J部は、漏水と段差の不具合がもっとも出やすい場所です。</strong>構造だけで決められる話ではないので、<strong>意匠・設備と早い段階で納まりを詰めておきます。</strong></p>
+      <p>また、<strong>完成後にすき間が確保されているか</strong>も確認が必要です。型枠の残材やごみが詰まっていると、せっかくのすき間が働きません。</p>
+
+      <h2 id="menshin">免震建物では、すき間がさらに大きくなる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ej-menshin.webp" alt="免震建物のクリアランス。耐震・制振の建物は上ほど変位が大きいが、免震は建物全体がそのまま動く" width="1880" height="780" loading="lazy">
+        <figcaption>免震建物では、隣地や擁壁との間にも大きなすき間（犬走り）が要る。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>耐震・<a href="seishin-kouzou.html">制振</a>の建物では、変位は上に行くほど大きくなります。これに対して<a href="taishin-menshin.html">免震建物</a>では、<strong>免震層が大きく変形し、建物全体がそのまま動きます。</strong></p>
+      <ul>
+        <li>隣地や擁壁との間に、<strong>大きなすき間（犬走り）</strong>が要る。</li>
+        <li><strong>設備の引き込み</strong>も、その分だけ動けるようにしておく。</li>
+        <li>必要な寸法は、<strong>免震層の設計変位と採用する基準</strong>によって決まる。</li>
+      </ul>
+      <p>免震建物と一般の建物が隣り合う場合は、<strong>両者の変位を足し合わせる</strong>ことになります。</p>
+
+      <h2 id="jitsumu">確かめること</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ej-jitsumu.webp" alt="エキスパンションジョイントで確かめること。切る位置・切り方・クリアランス・納まり・施工" width="1880" height="720" loading="lazy">
+        <figcaption>寸法を決めて終わりではなく、納まりと施工まで追う。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>切る位置</strong>：切ったあとの各棟が、素直な形になっているか。</li>
+        <li><strong>切り方</strong>：基礎・柱・梁・スラブをすべて分けているか。</li>
+        <li><strong>クリアランス</strong>：両棟の変位を足し、各階で確かめたか。</li>
+        <li><strong>納まり</strong>：床・壁・外壁・設備の納まりを決めたか。</li>
+        <li><strong>施工</strong>：すき間に型枠やごみが残っていないか。</li>
+      </ul>
+
+      <h2 id="chuui">実務での注意点</h2>
+      <ul>
+        <li><strong>切ると柱が2本並ぶ。</strong> 平面計画と納まりに響くので、意匠と早めに合意しておく。</li>
+        <li><strong>切る数を増やしすぎない。</strong> EXP.J部は不具合の起点になるので、必要な箇所に絞る。</li>
+        <li><strong>各棟が独立して成立するか確かめる。</strong> 切った片方だけ耐力壁が偏る、ということが起きる。</li>
+        <li><strong>方向ごとに見る。</strong> X方向は離れていても、Y方向でぶつかることがある。</li>
+        <li><strong>地下部分は切らないこともある。</strong> その場合、上部だけを切る根拠を明確にしておく。</li>
+        <li><strong>増築で既存に寄せるときは特に慎重に。</strong> 既存棟の変位が分からないことが多い。</li>
+        <li><strong>竣工後の点検経路を考えておく。</strong> すき間に何か落ちたとき、取り出せるか。</li>
+      </ul>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. エキスパンションジョイントとは何ですか？</h3>
+      <p><strong>ひとつの建物を構造的に完全に切り離し、ぶつからないだけのすき間をあけて納める部分</strong>です。基礎・柱・梁・スラブ・壁をすべて分けたうえで、そのすき間を仕上げや防水でふさぎます。</p>
+      <h3>Q2. なぜわざわざ建物を切るのですか？</h3>
+      <p><strong>切ったほうが素直な形の建物になり、設計も挙動も読みやすくなるから</strong>です。いびつな形や高さの違う部分を無理にひとつの建物として扱うと、地震時にねじれたり、揺れ方の違う部分がぶつかったりします。切れば、それぞれを長方形の素直な建物として設計できます。</p>
+      <h3>Q3. どこを切ればよいのですか？</h3>
+      <p><strong>切ったあとの一つひとつが素直な形になる位置</strong>を選びます。L型なら入隅、高さが変わるなら段差の位置、長い建物なら途中です。</p>
+      <h3>Q4. 必要なクリアランスはどう決めますか？</h3>
+      <p><strong>両棟のその高さでの水平変位を足し、余裕を加えます（C ≧ δ1 ＋ δ2 ＋ 余裕）。</strong>δ は上に行くほど大きくなるので、各階で確かめていちばん厳しい値で決めます。どの地震レベルの変位を使うか、余裕をどれだけ見るかは採用する基準によって変わります。</p>
+      <h3>Q5. 基礎も切るのですか？</h3>
+      <p><strong>切ります。</strong>基礎・柱・梁・スラブ・壁をすべて切り離します。どこか1か所でもつながっていると、そこに力が集中して壊れます。<strong>基礎梁だけつながっている、土間コンクリートが連続している</strong>、というのがよくある見落としです。</p>
+      <h3>Q6. 建物が長いと何が問題ですか？</h3>
+      <p><strong>温度で伸び縮みし、それが拘束されて軸力やひび割れになります。</strong>ΔL ＝ α・ΔT・L で、コンクリートの線膨張係数は約 1.0×10⁻⁵／℃。長さ100m の建物が30℃の温度変化を受ければ約30mm 伸び縮みします。切れば1棟あたりの長さが短くなり、伸び縮み自体が小さくなります。</p>
+      <h3>Q7. 免震建物ではどうなりますか？</h3>
+      <p><strong>免震層が大きく変形して建物全体がそのまま動くので、隣地や擁壁との間に大きなすき間（犬走り）が必要になります。</strong>必要な寸法は免震層の設計変位と採用する基準によって決まります。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>切る理由は<strong>形がいびつ／高さが違う／長い／地盤が違う</strong>の4つ。</li>
+        <li>切れば、<strong>素直な形の建物が2つになる</strong>。それが最大の利点。</li>
+        <li>長い建物は<strong>ΔL ＝ α ・ ΔT ・ L</strong> で伸び縮みする。拘束されると応力になる。</li>
+        <li>隣り合う2棟は<strong>逆向きに動く瞬間がある</strong>。だから変位を足し合わせる。</li>
+        <li><strong>C ≧ δ1 ＋ δ2 ＋ 余裕。</strong> 各階で確かめ、いちばん厳しい値で決める。</li>
+        <li><strong>切るからには全部切る。</strong> 1か所でもつながっていると、そこが壊れる。</li>
+        <li><strong>漏水と段差</strong>がもっとも出やすい場所。意匠・設備と早く詰める。</li>
+        <li><strong>免震建物はすき間がさらに大きくなる。</strong></li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <p>3方式の比較は「<a href="taishin-menshin.html">耐震・制震・免震の違いとは？</a>」、応答を小さくする別の手は「<a href="seishin-kouzou.html">制振構造とダンパーとは？</a>」、δ の求め方は「<a href="sokan-henkei.html">層間変形角・剛性率・偏心率とは？</a>」、逆向きに動く理由は「<a href="koyu-shuki.html">固有周期とは？</a>」、不同沈下で建物を分ける判断は「<a href="chinka.html">建物の沈下とは？</a>」をどうぞ。</p>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>国土交通省住宅局建築指導課ほか監修「建築物の構造関係技術基準解説書」</li>
+        <li>日本建築学会「建築工事標準仕様書 JASS 5 鉄筋コンクリート工事」</li>
+        <li>日本免震構造協会「免震建築物の維持管理基準」</li>
+        <li>日本建築学会「鉄筋コンクリート構造計算規準・同解説」</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>本記事はエキスパンションジョイントの考え方を理解するための解説です。<strong>必要なクリアランスの具体値、採用する地震レベル、見込むべき余裕の量、建物を切るべき長さの目安、免震建物の犬走り寸法</strong>は、構造種別・用途・地域・採用する基準によって変わるため、この記事では具体の数値を記載していません。線膨張係数についても概数を示すにとどめています。実際の設計にあたっては、採用する基準の原文をご確認のうえ、意匠・設備と納まりを調整してください。記事中の図は説明用の模式図で、変形は誇張して表示しています。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>構造形式と耐震の記事</h4>
+        <ul>
+          <li><a href="taishin-menshin.html">耐震・制震・免震の違いとは？</a></li>
+          <li><a href="seishin-kouzou.html">制振構造とダンパーとは？</a></li>
+          <li><a href="sokan-henkei.html">層間変形角・剛性率・偏心率</a></li>
+          <li><a href="koyu-shuki.html">固有周期とは？</a></li>
+          <li><a href="chinka.html">建物の沈下とは？</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

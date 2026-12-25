@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>擁壁と土圧とは？主働土圧・受働土圧と安定計算を解説｜構造設計ナビ</title>
+<meta name="description" content="土圧とは土が構造物を横に押す力です。擁壁の設計は、この横向きの力に対して倒れない・すべらない・沈まないことを確かめる作業です。この記事では主働土圧と受働土圧の違い、ランキン式Ka＝tan²(45°−φ／2)と三角形分布、擁壁の種類、転倒・滑動・支持力の3つの安定計算、e＞B／6で底版が浮くこと、そして水抜き穴の重要性までを図で解説します。">
+<meta property="og:title" content="擁壁と土圧とは？主働土圧・受働土圧と安定計算を解説">
+<meta property="og:description" content="確かめるのは倒れない・すべらない・沈まないの3つ。土圧係数から接地圧まで図解。壊れる原因で多いのは水。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/youheki-doatsu.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-youheki-doatsu.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-youheki-doatsu.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/youheki-doatsu.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "擁壁と土圧とは？主働土圧・受働土圧と安定計算をわかりやすく解説",
+   "description": "確かめるのは倒れない・すべらない・沈まないの3つ。土圧係数から接地圧まで図解。壊れる原因で多いのは水。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/youheki-doatsu.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/youheki-doatsu.html",
+   "datePublished": "2026-12-25",
+   "dateModified": "2026-12-25",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-youheki-doatsu.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "基礎構造",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso-kouzou"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "擁壁と土圧とは？主働土圧・受働土圧と安定計算をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/youheki-doatsu.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "土圧とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "土が構造物を横に押す力のことです。土を鉛直に切り立たせておくには横から押さえる力が必要で、その押さえ役が擁壁です。土圧は深いほど大きくなるので、分布は三角形になり、合力は下からH／3の高さに作用します。"}},
+ {"@type": "Question", "name": "主働土圧と受働土圧の違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "壁がどちらに動こうとするかの違いです。壁が土から離れる向きに動くと土はゆるみ、土圧は小さくなります。これが主働土圧です。壁が土を押し込む向きに動くと土は締まり、土圧は大きくなります。これが受働土圧です。擁壁の設計では背面にかかる主働土圧を外力として扱います。"}},
+ {"@type": "Question", "name": "擁壁の安定計算では何を確かめますか？", "acceptedAnswer": {"@type": "Answer", "text": "転倒・滑動・支持力の3つです。転倒はつま先まわりのMr／Mo、滑動は底面のHr／Ph、支持力はq max≦許容支持力度を確かめます。いずれも必要な安全率は採用する基準によります。"}},
+ {"@type": "Question", "name": "e ＞ B／6 になるとどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "底版の一部が浮き、残った部分に応力が集中します。偏心距離eがB／6以下なら接地圧は台形分布で全面が接地しますが、B／6を超えると三角形分布になります。これは基礎の接地圧と偏心でも出てくるのと同じ力学です。"}},
+ {"@type": "Question", "name": "水抜き穴はなぜ必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "背面に水がたまると、土圧とは別に水圧が加わるからです。水圧は土圧より大きくなることがあり、擁壁が壊れる原因としてきわめて多いものです。水抜き穴・裏込め材・暗渠は設計図に明記し、現場で確かめてください。"}},
+ {"@type": "Question", "name": "背面の土は敵ですか、味方ですか？", "acceptedAnswer": {"@type": "Answer", "text": "両方です。壁を押してくる側であると同時に、L型や逆T型では底版に載って擁壁を抑えてくれる側でもあります。底版に載る土の重さは、転倒と滑動の抵抗として安定に使われます。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso-kouzou">基礎構造</a> › 擁壁と土圧</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">基礎構造</span>
+        <span>公開日：2026年12月25日</span>
+      </div>
+      <h1>擁壁と土圧とは？主働土圧・受働土圧と安定計算をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-youheki-doatsu.jpg" alt="擁壁と土圧とは？主働土圧・受働土圧と安定計算をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>土圧</strong>とは、土が構造物を横に押す力のことです。土を鉛直に切り立たせておくには、横から押し返す部材が要ります。それが<strong>擁壁</strong>です。</p>
+      <p>擁壁の設計とは、<strong>この横向きの力に対して壁が動かないことを確かめる作業</strong>にほかなりません。確かめるのは、<strong>倒れない・すべらない・沈まない</strong>の3つです。</p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li><strong>土圧</strong>＝土が構造物を横に押す力。深いほど大きく、<strong>分布は三角形</strong>。</li>
+          <li>合力の作用位置は<strong>下から H ／ 3</strong>。三角形分布の重心だから。</li>
+          <li><strong>主働土圧</strong>＝壁が土から離れる（土がゆるむ・小さい）／<strong>受働土圧</strong>＝壁が土を押す（土が締まる・大きい）。</li>
+          <li>設計では<strong>背面の主働土圧を外力</strong>として扱う。</li>
+          <li><strong>Ka ＝ tan²( 45° − φ ／ 2 )</strong>、<strong>Pa ＝ ½ ・ Ka ・ γ ・ H²</strong>。<strong>H の2乗で効く。</strong></li>
+          <li>安定計算は<strong>転倒・滑動・支持力</strong>の3つ。</li>
+          <li><strong>e ＞ B ／ 6 で底版が浮く。</strong> 接地圧と偏心とまったく同じ力学。</li>
+          <li><strong>壊れる原因で多いのは水。</strong> 水圧は土圧より大きくなることがある。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#doatsu">土は、横にも押してくる</a></li>
+          <li><a href="#shudou">主働土圧と受働土圧</a></li>
+          <li><a href="#bunpu">土圧の大きさと分布</a></li>
+          <li><a href="#shurui">擁壁の種類</a></li>
+          <li><a href="#tentou">安定計算①　転倒</a></li>
+          <li><a href="#katsudou">安定計算②　滑動</a></li>
+          <li><a href="#shijiryoku">安定計算③　支持力と接地圧</a></li>
+          <li><a href="#haisui">水を抜かないと、土圧より水圧が効く</a></li>
+          <li><a href="#chuui">実務での注意点</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="doatsu">土は、横にも押してくる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/yh-doatsu.webp" alt="擁壁がない場合は安息角までくずれ、擁壁があると土圧を受け止めて鉛直に保つ" width="1880" height="780" loading="lazy">
+        <figcaption>土圧とは、土が構造物を横に押す力のこと。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>土を山にして放っておくと、ある角度（<strong>安息角</strong>）までくずれて落ち着きます。これを鉛直のまま保とうとすれば、<strong>くずれようとする分を横から押さえる力</strong>が必要になります。</p>
+      <p>擁壁は、その押さえ役です。そして押さえている以上、<strong>土から押し返されています。</strong>この押し返す力が土圧です。</p>
+
+      <h2 id="shudou">主働土圧と受働土圧</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/yh-shudou.webp" alt="主働土圧と受働土圧の違い。壁が土から離れると土はゆるみ、押し込むと締まる" width="1880" height="800" loading="lazy">
+        <figcaption>壁がどちらに動こうとするかで、はたらく土圧が変わる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th></th><th>主働土圧</th><th>受働土圧</th></tr>
+        <tr><td>壁の動き</td><td>土から離れる向きに動く</td><td>土を押し込む向きに動く</td></tr>
+        <tr><td>土の状態</td><td>ゆるむ</td><td>締まる</td></tr>
+        <tr><td>土圧の大きさ</td><td><strong>小さくなる</strong></td><td><strong>大きくなる</strong></td></tr>
+        <tr><td>擁壁での扱い</td><td>背面に作用する<strong>外力</strong></td><td>前面で滑りを止める<strong>抵抗</strong></td></tr>
+      </table>
+      <p><strong>擁壁の設計では、背面にかかる主働土圧を外力として扱います。</strong>壁はわずかに前へ動くので、背面の土はゆるむ側になるからです。</p>
+      <div class="note-box">
+        <span class="label">受働土圧は当てにしすぎない</span>
+        <p>前面の受働土圧は、滑りを止めてくれる抵抗になります。ただし——<strong>受働土圧が十分に出るには、壁がかなり動く必要があります。</strong>前面の土が<strong>将来掘り返される</strong>かもしれません（埋設管の工事など）。<strong>凍結深度や地表面の緩み</strong>で、浅い部分は期待しにくいという問題もあります。</p>
+        <p>採用する基準と現場の条件を見て、<strong>見込むかどうかを判断してください。</strong></p>
+      </div>
+
+      <h2 id="bunpu">土圧の大きさと分布</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/yh-bunpu.webp" alt="土圧の三角形分布と、主働土圧係数Ka＝tan²(45°−φ／2)、合力Pa＝½KaγH²" width="1880" height="800" loading="lazy">
+        <figcaption>深いほど大きくなるので、分布は三角形になる。合力は下から H／3 の高さに作用する。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="formula">
+        Ka ＝ tan² ( 45° − φ ／ 2 )
+        <span class="note">主働土圧係数（壁背面が鉛直・地表面が水平・壁面摩擦を無視したランキン式）</span>
+      </div>
+      <div class="formula">
+        Pa ＝ ½ ・ Ka ・ γ ・ H²
+        <span class="note">主働土圧の合力（下から H ／ 3 の高さに作用する）</span>
+      </div>
+      <ul>
+        <li><strong>φ（内部摩擦角）が大きいほど Ka は小さい。</strong> 締まった砂利は土圧が小さく、ゆるい粘性土は大きい。</li>
+        <li><strong>H の2乗で効く。</strong> 擁壁が高くなると、土圧は急に厳しくなる。</li>
+        <li><strong>地表面に荷重が載る場合</strong>（車両・建物）は、その分の土圧（長方形分布）を足す。</li>
+      </ul>
+      <div class="note-box">
+        <span class="label">土圧係数の式は、前提によって変わる</span>
+        <p>上の式は<strong>ランキン式</strong>——壁面摩擦を無視し、壁背面が鉛直・地表面が水平という、もっとも素直な前提の場合です。</p>
+        <p>壁面摩擦角や壁背面の傾きを考慮する場合は<strong>クーロン式</strong>など別の式によります。また<strong>地震時は地震時土圧</strong>として別に扱います。<strong>前提が変われば式も変わる</strong>ので、採用する基準で確認してください。</p>
+      </div>
+
+      <h2 id="shurui">擁壁の種類</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/yh-shurui.webp" alt="擁壁の種類。重力式・L型・逆T型・控え壁式" width="1880" height="720" loading="lazy">
+        <figcaption>自分の重さで抑えるか、背面の土の重さを使うかで分かれる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>種類</th><th>特徴</th><th>向いている場面</th></tr>
+        <tr><td><strong>重力式</strong></td><td>躯体の重さだけで抑える</td><td>低い擁壁。無筋でも成立する</td></tr>
+        <tr><td><strong>L型</strong></td><td>底版が片側だけにある</td><td>敷地境界に寄せたいとき</td></tr>
+        <tr><td><strong>逆T型</strong></td><td>底版が両側にある</td><td>もっとも一般的</td></tr>
+        <tr><td><strong>控え壁式</strong></td><td>リブで立ち上がりを補強</td><td>高い擁壁</td></tr>
+      </table>
+      <p><strong>L型・逆T型は、底版に載る土の重さを安定に使います。</strong>つまり、背面の土は押してくる側であると同時に、<strong>抑えてくれる側の味方</strong>でもあります。</p>
+
+      <h2 id="tentou">安定計算①　転倒</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/yh-tentou.webp" alt="転倒の検討。つま先まわりの転倒モーメントMoと抵抗モーメントMrを比べる" width="1880" height="780" loading="lazy">
+        <figcaption>どちらのモーメントも、つま先まわりで計算する。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="formula">
+        Mr ／ Mo ≧ Fs
+        <span class="note">つま先まわりの、抵抗モーメントと転倒モーメントの比</span>
+      </div>
+      <ul>
+        <li><strong>Mo（転倒モーメント）</strong>：土圧の合力 × つま先からの高さ。</li>
+        <li><strong>Mr（抵抗モーメント）</strong>：躯体の重さ ＋ <strong>底版に載る土の重さ</strong> × つま先からの距離。</li>
+        <li><strong>底版を広げると Mr が大きくなる</strong>ので、転倒にはよく効く。</li>
+      </ul>
+
+      <h2 id="katsudou">安定計算②　滑動</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/yh-katsudou.webp" alt="滑動の検討。横に押す力Phと底面の摩擦で止める力Hrを比べる" width="1880" height="780" loading="lazy">
+        <figcaption>底面の摩擦は、底版に載る鉛直力が大きいほど大きくなる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="formula">
+        Hr ／ Ph ≧ Fs
+        <span class="note">底面の抵抗力と、すべらせる力の比</span>
+      </div>
+      <ul>
+        <li><strong>Ph（すべらせる力）</strong>：土圧の水平成分。</li>
+        <li><strong>Hr（止める力）</strong>：底面の摩擦（鉛直力 × 摩擦係数）＋ 付着。</li>
+        <li><strong>鉛直力が大きいほど摩擦も大きい</strong>ので、重い擁壁は滑動に強い。</li>
+        <li>足りないときは、底版の下に<strong>突起（キー）</strong>を設けることがある。</li>
+      </ul>
+      <p>実務では、<strong>転倒より滑動で決まることが少なくありません。</strong>転倒だけ見て安心しないでください。</p>
+
+      <h2 id="shijiryoku">安定計算③　支持力と接地圧</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/yh-shijiryoku.webp" alt="支持力と接地圧。e≦B／6なら台形分布、e＞B／6なら三角形分布になり底版の一部が浮く" width="1880" height="800" loading="lazy">
+        <figcaption>e が B／6 を超えると底版の一部が浮き、残った部分に応力が集中する。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="formula">
+        e ＝ B ／ 2 − ( Mr − Mo ) ／ ΣV
+        <span class="note">合力の作用位置から求める偏心距離</span>
+      </div>
+      <p>鉛直力の合力は底版の中心からずれるので、<strong>接地圧は一様になりません。</strong></p>
+      <ul>
+        <li><strong>e ≦ B ／ 6</strong> なら<strong>台形分布</strong>で、底版の全面が接地する。</li>
+        <li><strong>e ＞ B ／ 6</strong> なら<strong>三角形分布</strong>になり、底版の一部が浮く。</li>
+      </ul>
+      <p>浮いた分、残った部分に応力が集中します。最後に <strong>q max ≦ 許容支持力度</strong> を確かめます。</p>
+      <div class="note-box">
+        <span class="label">これは基礎でも出てくる同じ力学</span>
+        <p><strong>e ＞ B ／ 6 で底版が浮く</strong>——この話は、建物の基礎でもまったく同じように出てきます。「<a href="setchiatsu-henshin.html">基礎の接地圧と偏心｜e＞B／6 で浮く理由</a>」で扱っているのと同じ現象です。</p>
+        <p>擁壁と基礎は別物のように見えますが、<strong>底版に偏った鉛直力が載るという点では同じ</strong>です。片方を理解していれば、もう片方もそのまま読めます。</p>
+      </div>
+
+      <h2 id="haisui">水を抜かないと、土圧より水圧が効く</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/yh-haisui.webp" alt="背面に水がたまると土圧に水圧が上乗せされる。水抜き穴と裏込め材で水を抜く" width="1880" height="800" loading="lazy">
+        <figcaption>水圧は土圧より大きくなることがある。擁壁が壊れる原因として多いもの。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>背面に水がたまると、土圧とは<strong>別に水圧</strong>が加わります。そして<strong>水圧は土圧より大きくなることがあります。</strong>擁壁が壊れる原因として、これはきわめて多いものです。</p>
+      <ul>
+        <li><strong>水抜き穴</strong>：背面の水を前面へ逃がす。<strong>詰まると意味がない。</strong></li>
+        <li><strong>裏込め材</strong>：水を水抜き穴まで導く。砕石などの透水性の高い材料を使う。</li>
+        <li><strong>フィルター</strong>：細粒分が流れて水抜き穴を詰まらせるのを防ぐ。</li>
+        <li><strong>暗渠</strong>：背面下部に設けて集水する。</li>
+      </ul>
+      <p>いずれも<strong>設計図に明記し、現場で確かめる</strong>べきものです。構造計算が正しくても、水が抜けなければ前提が崩れます。</p>
+
+      <h2 id="chuui">実務での注意点</h2>
+      <ul>
+        <li><strong>擁壁自体の断面算定を忘れない。</strong> 安定計算（倒れない・すべらない・沈まない）と、立ち上がりや底版の曲げ・せん断の検討は別。</li>
+        <li><strong>擁壁の上に建物を載せない。</strong> やむを得ないときは、建物荷重を擁壁に伝えない基礎とする。</li>
+        <li><strong>地震時は別に検討する。</strong> 地震時土圧と慣性力が加わり、安全率の考え方も変わる。</li>
+        <li><strong>背面が傾いている（盛土の勾配）とKaが変わる。</strong> ランキン式の前提から外れる。</li>
+        <li><strong>二段擁壁は上の擁壁の荷重が下に載る。</strong> 上下まとめて検討する。</li>
+        <li><strong>既存擁壁がある敷地は、その安全性から確認する。</strong> 建築確認でも問われる。</li>
+        <li><strong><a href="chinka.html">沈下</a>にも注意。</strong> 擁壁が不同沈下すると、ひび割れや目地のずれになる。</li>
+      </ul>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 土圧とは何ですか？</h3>
+      <p><strong>土が構造物を横に押す力</strong>のことです。土を鉛直に切り立たせておくには横から押さえる力が必要で、その押さえ役が擁壁です。土圧は深いほど大きくなるので<strong>分布は三角形</strong>になり、合力は<strong>下から H ／ 3</strong> の高さに作用します。</p>
+      <h3>Q2. 主働土圧と受働土圧の違いは何ですか？</h3>
+      <p><strong>壁がどちらに動こうとするか</strong>の違いです。壁が土から離れる向きに動くと土はゆるみ、土圧は小さくなります（主働土圧）。壁が土を押し込む向きに動くと土は締まり、土圧は大きくなります（受働土圧）。<strong>擁壁の設計では背面にかかる主働土圧を外力として扱います。</strong></p>
+      <h3>Q3. 擁壁の安定計算では何を確かめますか？</h3>
+      <p><strong>転倒・滑動・支持力の3つ</strong>です。転倒はつま先まわりの Mr／Mo、滑動は底面の Hr／Ph、支持力は q max ≦ 許容支持力度 を確かめます。いずれも必要な安全率は採用する基準によります。</p>
+      <h3>Q4. e ＞ B ／ 6 になるとどうなりますか？</h3>
+      <p><strong>底版の一部が浮き、残った部分に応力が集中します。</strong>偏心距離 e が B ／ 6 以下なら接地圧は台形分布で全面が接地しますが、B ／ 6 を超えると三角形分布になります。これは<strong>基礎の接地圧と偏心でも出てくるのと同じ力学</strong>です。</p>
+      <h3>Q5. 水抜き穴はなぜ必要ですか？</h3>
+      <p><strong>背面に水がたまると、土圧とは別に水圧が加わるから</strong>です。水圧は土圧より大きくなることがあり、擁壁が壊れる原因としてきわめて多いものです。水抜き穴・裏込め材・暗渠は設計図に明記し、現場で確かめてください。</p>
+      <h3>Q6. 背面の土は敵ですか、味方ですか？</h3>
+      <p><strong>両方です。</strong>壁を押してくる側であると同時に、L型や逆T型では<strong>底版に載って擁壁を抑えてくれる側</strong>でもあります。底版に載る土の重さは、転倒と滑動の抵抗として安定に使われます。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li><strong>土圧</strong>＝土が構造物を横に押す力。深いほど大きく、<strong>分布は三角形</strong>。</li>
+        <li>合力は<strong>下から H ／ 3</strong> に作用する。</li>
+        <li><strong>主働土圧</strong>は小さく、<strong>受働土圧</strong>は大きい。設計では主働土圧を外力として扱う。</li>
+        <li><strong>Ka ＝ tan²( 45° − φ ／ 2 )</strong>、<strong>Pa ＝ ½ ・ Ka ・ γ ・ H²</strong>。<strong>H の2乗で効く。</strong></li>
+        <li>安定計算は<strong>転倒・滑動・支持力</strong>。実務では<strong>滑動で決まることも多い</strong>。</li>
+        <li><strong>e ＞ B ／ 6 で底版が浮く。</strong> 基礎の接地圧とまったく同じ力学。</li>
+        <li><strong>背面の土は、押す側でもあり抑える側でもある。</strong></li>
+        <li><strong>壊れる原因で多いのは水。</strong> 水抜き穴・裏込め材を必ず計画する。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <p>同じ力学が出てくるのは「<a href="setchiatsu-henshin.html">基礎の接地圧と偏心｜e＞B／6 で浮く理由</a>」、許容支持力度は「<a href="terzaghi-shijiryoku.html">テルツァーギの支持力公式とは？</a>」、底版の考え方は「<a href="chokusetsu-kiso.html">基礎とは？べた基礎・布基礎・独立基礎</a>」、地震時の地盤は「<a href="ekijouka-hantei.html">液状化判定とは？</a>」、沈下は「<a href="chinka.html">建物の沈下とは？</a>」をどうぞ。</p>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「建築基礎構造設計指針」</li>
+        <li>宅地防災マニュアルの解説（宅地造成に伴う災害の防止に関する技術基準）</li>
+        <li>地盤工学会「土質力学」関連図書</li>
+        <li>国土交通省住宅局建築指導課ほか監修「建築物の構造関係技術基準解説書」</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>本記事は擁壁と土圧の考え方を理解するための解説です。記載した土圧係数の式は<strong>ランキン式</strong>（壁背面が鉛直・地表面が水平・壁面摩擦を無視）によるもので、前提が変われば式も変わります。<strong>必要安全率の値、φ や γ の値、摩擦係数、許容支持力度、地震時土圧の算定方法</strong>は、土質と採用する基準によって異なるため、この記事では具体の数値を記載していません。また擁壁自体の断面算定（曲げ・せん断）は扱っていません。実際の設計にあたっては、地盤調査の結果と採用する基準の原文をご確認ください。記事中の図は説明用の模式図です。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>基礎と地盤の記事</h4>
+        <ul>
+          <li><a href="setchiatsu-henshin.html">基礎の接地圧と偏心</a></li>
+          <li><a href="terzaghi-shijiryoku.html">テルツァーギの支持力公式</a></li>
+          <li><a href="chinka.html">建物の沈下とは？</a></li>
+          <li><a href="chokusetsu-kiso.html">べた基礎・布基礎・独立基礎</a></li>
+          <li><a href="ekijouka-hantei.html">液状化判定とは？</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

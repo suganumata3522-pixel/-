@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>建物の沈下とは？即時沈下・圧密沈下・不同沈下を解説｜構造設計ナビ</title>
+<meta name="description" content="支持力が足りていても、沈下量が大きければ建物は使えません。この記事では、支持力と沈下が別の検討であること、即時沈下・圧密沈下・不同沈下の違い、粘土の間隙水が抜けて縮む圧密のしくみ、沈下量の式S＝Cc／(1+e0)×H×log10((p0+Δp)／p0)と時間係数Tv＝cv・t／Hd²、そして「沈下量より差」が問題になる理由までを図で解説します。">
+<meta property="og:title" content="建物の沈下とは？即時沈下・圧密沈下・不同沈下を解説">
+<meta property="og:description" content="支持力と沈下は別の検討。問題になるのは沈下量より「差」。圧密のしくみから沈下量の求め方まで図解。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/chinka.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-chinka.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-chinka.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/chinka.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "建物の沈下とは？即時沈下・圧密沈下・不同沈下をわかりやすく解説",
+   "description": "支持力と沈下は別の検討。問題になるのは沈下量より「差」。圧密のしくみから沈下量の求め方まで図解。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/chinka.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/chinka.html",
+   "datePublished": "2026-12-25",
+   "dateModified": "2026-12-25",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-chinka.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "基礎構造",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso-kouzou"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "建物の沈下とは？即時沈下・圧密沈下・不同沈下をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/chinka.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "沈下と支持力はどう違うのですか？", "acceptedAnswer": {"@type": "Answer", "text": "支持力の検討は地盤がせん断破壊しないかを見るもので、沈下の検討は地盤が壊れないとしてどれだけ縮むかを見るものです。別の現象なので、別々に確かめます。支持力に余裕があっても、軟らかい層が厚ければ大きく沈みます。"}},
+ {"@type": "Question", "name": "圧密沈下はなぜ時間がかかるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "粘土の間隙を満たしている水が押し出されるのに時間がかかるからです。載荷直後は荷重を水が受け持ち、まだほとんど沈みません。水がゆっくり抜けていくにつれて土の骨格が縮み、その分だけ沈下が進みます。"}},
+ {"@type": "Question", "name": "圧密沈下量はどう求めますか？", "acceptedAnswer": {"@type": "Answer", "text": "S＝Cc／(1+e0)×H×log10((p0+Δp)／p0) で求めます。Ccは圧縮指数、e0は初期間隙比、Hは圧密層の厚さ、p0はその深さの有効上載圧、Δpは建物によって増える応力です。地層が複数あるときは層ごとに求めて足し合わせます。"}},
+ {"@type": "Question", "name": "不同沈下はなぜ問題なのですか？", "acceptedAnswer": {"@type": "Answer", "text": "建物全体が一様に沈むだけなら建物自体に応力は生じませんが、場所によって沈下量に差が出ると、壁や床のひび割れ、建具の不具合、床の傾きが生じるからです。差の大きさは変形角θ＝δ／Lで評価します。"}},
+ {"@type": "Question", "name": "沈下はいつ終わりますか？", "acceptedAnswer": {"@type": "Answer", "text": "時間係数Tv＝cv・t／Hd²から求めます。排水距離Hdが2乗で効くので、層が厚いと沈下が終わるまでの時間が一気に長くなります。厚い粘土層では何年もかかることがあり、竣工時点でまだ沈下が終わっていないことも珍しくありません。"}},
+ {"@type": "Question", "name": "支持層に杭が届いていれば沈下しませんか？", "acceptedAnswer": {"@type": "Answer", "text": "支持層の下に軟弱な粘性土層が隠れていれば沈下します。杭先端から広がった応力がその層に届くと、建物全体がゆっくり沈みます。ボーリング調査が支持層で止まっていると、この層の存在に気づけません。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso-kouzou">基礎構造</a> › 建物の沈下</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">基礎構造</span>
+        <span>公開日：2026年12月25日</span>
+      </div>
+      <h1>建物の沈下とは？即時沈下・圧密沈下・不同沈下をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-chinka.jpg" alt="建物の沈下とは？即時沈下・圧密沈下・不同沈下をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>沈下</strong>とは、建物の重さによって地盤が縮み、基礎が下がることです。<strong>地盤が壊れなくても沈下は起こります。</strong></p>
+      <p>そして建物にとって問題になるのは、<strong>沈下量そのものより、場所によって生じる「差」</strong>であることが多いのです。この記事では、沈下の種類・しくみ・求め方・抑え方を、図で順に追いかけます。</p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li><strong>支持力と沈下は別の検討。</strong> 「支持力はOKだったから大丈夫」は成り立たない。</li>
+          <li>沈下は <strong>即時沈下／圧密沈下／不同沈下</strong> の3つ。</li>
+          <li><strong>砂は早く沈み、粘土はゆっくり沈む。</strong> 水の抜けやすさの違い。</li>
+          <li>圧密沈下は<strong>水が抜けた体積ぶんだけ地盤が縮む</strong>現象。</li>
+          <li><strong>S ＝ Cc ／ (1 + e0) × H × log10( (p0 + Δp) ／ p0 )</strong>。層ごとに求めて足す。</li>
+          <li>時間は <strong>Tv ＝ cv・t ／ Hd²</strong>。<strong>排水距離は2乗で効く。</strong></li>
+          <li><strong>問題になるのは「沈下量」より「差」。</strong> 変形角 θ ＝ δ ／ L で評価する。</li>
+          <li><strong>支持層の下に軟弱層が隠れていないか</strong>を必ず確かめる。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#chigai">支持力と沈下は、別の検討</a></li>
+          <li><a href="#shurui">沈下の3つの種類</a></li>
+          <li><a href="#shikumi">圧密沈下が起きるしくみ</a></li>
+          <li><a href="#keisan">圧密沈下量の求め方</a></li>
+          <li><a href="#jikan">圧密沈下は時間をかけて進む</a></li>
+          <li><a href="#fudou">問題になるのは「沈下量」より「差」</a></li>
+          <li><a href="#taisaku">沈下を抑える手だて</a></li>
+          <li><a href="#jitsumu">沈下について確かめること</a></li>
+          <li><a href="#chuui">実務での注意点</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="chigai">支持力と沈下は、別の検討</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ck-chigai.webp" alt="支持力の検討と沈下の検討の違い。支持力は地盤がせん断破壊しないか、沈下は地盤がどれだけ縮むかを見る" width="1880" height="800" loading="lazy">
+        <figcaption>支持力が足りていても、沈下量が大きければ建物は使えない。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>支持力の検討</strong>は、地盤がせん断破壊しないかを見るものです。一方<strong>沈下の検討</strong>は、地盤が壊れないとして、どれだけ縮むかを見るものです。</p>
+      <p><strong>この2つは別の現象で、別々に確かめます。</strong><a href="terzaghi-shijiryoku.html">支持力</a>に余裕があっても、軟らかい層が厚ければ大きく沈みます。</p>
+      <div class="note-box">
+        <span class="label">ありがちな見落とし</span>
+        <p>支持層にしっかり届いた杭でも、<strong>その下に軟弱な粘性土層が隠れている</strong>ことがあります。杭先端から広がった応力がその層に届けば、<strong>建物全体がゆっくり沈みます。</strong></p>
+        <p>ボーリング調査が支持層で止まっていると、この層の存在に気づけません。<a href="n-chi.html">N値と支持層</a>の確認では、支持層の「下」まで見ておいてください。</p>
+      </div>
+
+      <h2 id="shurui">沈下の3つの種類</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ck-shurui.webp" alt="沈下の3つの種類。即時沈下・圧密沈下・不同沈下の違い" width="1880" height="780" loading="lazy">
+        <figcaption>砂は早く沈み、粘土はゆっくり沈む。そして問題になるのは沈下量より「差」。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>種類</th><th>いつ起きるか</th><th>主な地盤</th><th>しくみ</th></tr>
+        <tr><td><strong>即時沈下</strong></td><td>載荷と同時</td><td>砂質土</td><td>地盤が弾性的に縮む</td></tr>
+        <tr><td><strong>圧密沈下</strong></td><td>時間をかけて進む</td><td>粘性土</td><td>間隙水が抜けて縮む</td></tr>
+        <tr><td><strong>不同沈下</strong></td><td>場所によって差が出る</td><td>——</td><td>上の2つが不均一に起きた結果</td></tr>
+      </table>
+      <p>砂は水が抜けやすいので載荷と同時に縮みきりますが、<strong>粘土は水が抜けるのに時間がかかる</strong>ため、何年もかけて沈下が進みます。</p>
+
+      <h2 id="shikumi">圧密沈下が起きるしくみ</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ck-shikumi.webp" alt="圧密沈下が起きるしくみ。載荷前・載荷直後・時間が経ったあとの3段階" width="1880" height="800" loading="lazy">
+        <figcaption>水が抜けるのに時間がかかるので、圧密沈下はゆっくり進む。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ol>
+        <li><strong>載荷前</strong>：粘土の間隙は水で満たされている。</li>
+        <li><strong>載荷直後</strong>：荷重は水が受け持ち、過剰間隙水圧が上がる。<strong>まだほとんど沈まない。</strong></li>
+        <li><strong>時間が経つと</strong>：水がゆっくり押し出され、その分だけ土の骨格が縮む。</li>
+      </ol>
+      <p>つまり圧密沈下とは、<strong>水が抜けた体積ぶんだけ地盤が縮む現象</strong>です。砂は水が抜けやすいので即時沈下、粘土は抜けにくいので圧密沈下が主になります。</p>
+
+      <h2 id="keisan">圧密沈下量の求め方</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ck-keisan.webp" alt="圧密沈下量の求め方。e−log p曲線の傾きCcと沈下量の式" width="1880" height="800" loading="lazy">
+        <figcaption>層が厚いほど、もとの応力が小さいほど、増える応力が大きいほど、よく沈む。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="formula">
+        S ＝ Cc ／ (1 + e0) × H × log10( (p0 + Δp) ／ p0 )
+        <span class="note">正規圧密粘土の場合</span>
+      </div>
+      <table class="data">
+        <tr><th>記号</th><th>意味</th><th>どこから得るか</th></tr>
+        <tr><td>Cc</td><td>圧縮指数（e−log p 曲線の傾き）</td><td>圧密試験</td></tr>
+        <tr><td>e0</td><td>初期間隙比</td><td>圧密試験</td></tr>
+        <tr><td>H</td><td>圧密層の厚さ</td><td>ボーリング柱状図</td></tr>
+        <tr><td>p0</td><td>その深さの有効上載圧</td><td>土の単位体積重量と深さから計算</td></tr>
+        <tr><td>Δp</td><td>建物によって増える応力</td><td><a href="setchiatsu-henshin.html">接地圧</a>と応力分散から計算</td></tr>
+      </table>
+      <p>地層が複数あるときは、<strong>層ごとに求めて足し合わせます。</strong></p>
+      <div class="note-box">
+        <span class="label">過圧密粘土は別扱い</span>
+        <p>上の式は<strong>正規圧密粘土</strong>（これまで受けた最大の荷重が現在の有効上載圧と等しい粘土）の場合です。</p>
+        <p>過去にもっと大きな荷重を受けた履歴のある<strong>過圧密粘土</strong>では、<strong>圧密降伏応力 pc 以下の沈下は小さく、式も変わります。</strong>圧密試験で pc を確認してください。</p>
+      </div>
+
+      <h2 id="jikan">圧密沈下は時間をかけて進む</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ck-jikan.webp" alt="圧密沈下の時間。時間−沈下曲線と時間係数Tv＝cv・t／Hd²" width="1880" height="800" loading="lazy">
+        <figcaption>両面排水なら排水距離は層厚の半分。片面排水なら層厚そのものになる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="formula">
+        Tv ＝ cv ・ t ／ Hd²
+        <span class="note">Tv：時間係数（圧密度 U で決まる）／cv：圧密係数／t：経過時間／Hd：排水距離</span>
+      </div>
+      <p><strong>どれだけ沈むか（沈下量）と、いつ沈み終わるか（時間）は、別に考えます。</strong></p>
+      <ul>
+        <li><strong>排水距離は2乗で効く。</strong> 層が厚いと、沈下が終わるまでの時間が一気に長くなる。</li>
+        <li><strong>両面排水</strong>（上下に砂層がある）なら、排水距離は層厚の半分。</li>
+        <li><strong>片面排水</strong>（下が不透水層）なら、排水距離は層厚そのもの。</li>
+        <li>竣工時点でまだ沈下が終わっていないことは珍しくない。<strong>引き渡し後に進む分</strong>を見ておく。</li>
+      </ul>
+
+      <h2 id="fudou">問題になるのは「沈下量」より「差」</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ck-fudou.webp" alt="一様に沈む全体沈下と、差が出る不同沈下の比較。変形角θ＝δ／L" width="1880" height="800" loading="lazy">
+        <figcaption>差が出ると、壁のひび割れ・建具の不具合・床の傾きが生じる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>建物全体が一様に沈むだけなら、建物自体に応力は生じません。問題になるのは、<strong>場所によって沈下量に差が出る</strong>ときです。</p>
+      <ul>
+        <li>壁や床に<strong>ひび割れ</strong>が入る。</li>
+        <li><strong>建具が動かなくなる</strong>、サッシの建付けが狂う。</li>
+        <li><strong>床が傾く。</strong> 居住者が体感する。</li>
+        <li>配管が引っ張られる、縁が切れる。</li>
+      </ul>
+      <p>差の大きさは、<strong>変形角 θ ＝ δ ／ L</strong>（沈下量の差を距離で割った値）で評価します。</p>
+      <div class="note-box">
+        <span class="label">差が出やすい場所</span>
+        <p><strong>切土と盛土をまたぐ</strong>位置。地盤の履歴がまったく違います。<strong>荷重が偏っている</strong>部分。高層部と低層部、塔屋の直下。<strong>既存建物に増築</strong>する部分。既存部はすでに沈下が終わっています。<strong>地層が傾いている</strong>敷地。支持層の深さが平面内で変わります。</p>
+      </div>
+
+      <h2 id="taisaku">沈下を抑える手だて</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ck-taisaku.webp" alt="沈下を抑える手だて。支持する層へ届かせる・沈下量を減らす・差を出さない" width="1880" height="780" loading="lazy">
+        <figcaption>沈ませない、沈下量を減らす、差を出さない——方向は3つ。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>方向</th><th>手だて</th><th>考え方</th></tr>
+        <tr><td>支える層へ届かせる</td><td><a href="kui-kiso-shurui.html">杭基礎</a>／<a href="chujou-kairyou.html">地盤改良</a></td><td>軟らかい層を飛ばす、または固める</td></tr>
+        <tr><td>沈下量を減らす</td><td>基礎を広げる／建物を軽くする</td><td>接地圧そのものを下げる</td></tr>
+        <tr><td>差を出さない</td><td>荷重のバランス／建物を分ける</td><td>差が出そうな位置で切ってしまう</td></tr>
+      </table>
+      <p><strong>差が避けられないときは、建物を分けるという判断</strong>もあります。<a href="expansion-joint.html">エキスパンションジョイント</a>を設け、それぞれが独立して沈めるようにします。</p>
+
+      <h2 id="jitsumu">沈下について確かめること</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ck-jitsumu.webp" alt="沈下について確かめること。軟弱層の有無・沈下量・沈下の差・時間・周辺への影響" width="1880" height="720" loading="lazy">
+        <figcaption>支持力の検討で終わりにせず、沈下量と差まで追う。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>軟弱層の有無</strong>：支持層の下に粘性土層が隠れていないか。</li>
+        <li><strong>沈下量</strong>：即時沈下と圧密沈下を分けて求めたか。</li>
+        <li><strong>沈下の差</strong>：平面内で荷重や地層が変わる位置を見たか。</li>
+        <li><strong>時間</strong>：いつ沈み終わるか。竣工後に進む分はどれだけか。</li>
+        <li><strong>周辺への影響</strong>：既存建物・埋設管・擁壁に影響しないか。</li>
+      </ul>
+
+      <h2 id="chuui">実務での注意点</h2>
+      <ul>
+        <li><strong>ボーリングは支持層の「下」まで。</strong> 支持層で止めると軟弱層を見逃す。</li>
+        <li><strong>盛土そのものも沈下する。</strong> 造成直後の敷地では、盛土の自重による圧密がまだ進行中のことがある。</li>
+        <li><strong>地下水位の低下で沈下する。</strong> 近隣の工事による揚水が原因になることもある。</li>
+        <li><strong>プレロード（先行載荷）</strong>で沈下を先に進ませておく方法もある。工期との相談になる。</li>
+        <li><strong>配管・外構は建物より遅れて動く。</strong> 建物が沈んで配管が引っ張られる、という形で表に出る。</li>
+        <li><strong><a href="ekijouka-hantei.html">液状化</a>による沈下</strong>は、ここで扱った圧密沈下とは別の現象。地震時に短時間で起きる。</li>
+        <li><strong>計測を計画しておく。</strong> 沈下が想定どおりか、竣工後も確かめられるようにしておく。</li>
+      </ul>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 沈下と支持力はどう違うのですか？</h3>
+      <p><strong>支持力の検討は地盤がせん断破壊しないかを見るもの、沈下の検討は地盤が壊れないとしてどれだけ縮むかを見るもの</strong>です。別の現象なので、別々に確かめます。支持力に余裕があっても、軟らかい層が厚ければ大きく沈みます。</p>
+      <h3>Q2. 圧密沈下はなぜ時間がかかるのですか？</h3>
+      <p><strong>粘土の間隙を満たしている水が押し出されるのに時間がかかるから</strong>です。載荷直後は荷重を水が受け持ち、まだほとんど沈みません。水がゆっくり抜けていくにつれて土の骨格が縮み、その分だけ沈下が進みます。</p>
+      <h3>Q3. 圧密沈下量はどう求めますか？</h3>
+      <p><strong>S ＝ Cc ／ (1 + e0) × H × log10( (p0 + Δp) ／ p0 )</strong> で求めます。Cc は圧縮指数、e0 は初期間隙比、H は圧密層の厚さ、p0 はその深さの有効上載圧、Δp は建物によって増える応力です。地層が複数あるときは<strong>層ごとに求めて足し合わせます。</strong></p>
+      <h3>Q4. 不同沈下はなぜ問題なのですか？</h3>
+      <p>建物全体が一様に沈むだけなら建物自体に応力は生じませんが、<strong>場所によって沈下量に差が出ると、壁や床のひび割れ、建具の不具合、床の傾きが生じる</strong>からです。差の大きさは<strong>変形角 θ ＝ δ ／ L</strong> で評価します。</p>
+      <h3>Q5. 沈下はいつ終わりますか？</h3>
+      <p><strong>時間係数 Tv ＝ cv・t ／ Hd²</strong> から求めます。<strong>排水距離 Hd が2乗で効く</strong>ので、層が厚いと沈下が終わるまでの時間が一気に長くなります。厚い粘土層では何年もかかることがあり、竣工時点でまだ沈下が終わっていないことも珍しくありません。</p>
+      <h3>Q6. 支持層に杭が届いていれば沈下しませんか？</h3>
+      <p><strong>支持層の下に軟弱な粘性土層が隠れていれば沈下します。</strong>杭先端から広がった応力がその層に届くと、建物全体がゆっくり沈みます。ボーリング調査が支持層で止まっていると、この層の存在に気づけません。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li><strong>支持力と沈下は別の検討。</strong> どちらも確かめる。</li>
+        <li>沈下は <strong>即時沈下／圧密沈下／不同沈下</strong>。砂は早く、粘土はゆっくり。</li>
+        <li>圧密沈下は<strong>水が抜けた体積ぶんだけ縮む</strong>現象。</li>
+        <li><strong>S ＝ Cc ／ (1 + e0) × H × log10( (p0 + Δp) ／ p0 )</strong>。層ごとに足す。</li>
+        <li>時間は <strong>Tv ＝ cv・t ／ Hd²</strong>。<strong>排水距離は2乗で効く。</strong></li>
+        <li><strong>問題になるのは「沈下量」より「差」。</strong> θ ＝ δ ／ L で評価する。</li>
+        <li>抑える方向は<strong>届かせる・減らす・差を出さない</strong>の3つ。</li>
+        <li><strong>支持層の下まで調べる。</strong> 隠れた軟弱層が最大の落とし穴。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <p>対になる記事は「<a href="terzaghi-shijiryoku.html">テルツァーギの支持力公式とは？</a>」、基礎形式の選択は「<a href="chokusetsu-kiso.html">基礎とは？べた基礎・布基礎・独立基礎</a>」「<a href="kui-kiso-shurui.html">杭基礎の種類と選び方</a>」、地盤の読み方は「<a href="n-chi.html">N値と支持層とは？</a>」、Δp の求め方は「<a href="setchiatsu-henshin.html">基礎の接地圧と偏心</a>」、地震時の沈下は「<a href="ekijouka-hantei.html">液状化判定とは？</a>」をどうぞ。</p>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「建築基礎構造設計指針」</li>
+        <li>日本建築学会「建築基礎設計のための地盤調査計画指針」</li>
+        <li>地盤工学会「地盤材料試験の方法と解説」</li>
+        <li>国土交通省住宅局建築指導課ほか監修「建築物の構造関係技術基準解説書」</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>本記事は沈下の考え方を理解するための解説です。記載した沈下量の式は<strong>正規圧密粘土</strong>を仮定したもので、過圧密粘土・二次圧密・側方変形の影響は含んでいません。<strong>許容沈下量と許容変形角の値、Cc・e0・cv の具体値、Δp の算定における応力分散の扱い</strong>は、構造種別・仕上げ・用途・採用する基準によって変わるため、この記事では具体の数値を記載していません。実際の設計にあたっては、地盤調査の結果と採用する基準の原文をご確認ください。記事中の図は説明用の模式図です。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>基礎と地盤の記事</h4>
+        <ul>
+          <li><a href="terzaghi-shijiryoku.html">テルツァーギの支持力公式</a></li>
+          <li><a href="chokusetsu-kiso.html">べた基礎・布基礎・独立基礎</a></li>
+          <li><a href="n-chi.html">N値と支持層とは？</a></li>
+          <li><a href="setchiatsu-henshin.html">基礎の接地圧と偏心</a></li>
+          <li><a href="youheki-doatsu.html">擁壁と土圧</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
