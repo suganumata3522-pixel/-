@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>基礎梁（地中梁）とは？4つの役割と設計のポイント｜構造設計ナビ</title>
+<meta name="description" content="基礎梁は基礎どうしをつなぐ梁で、地中にあるので地中梁とも呼ばれます。担う役割は不同沈下を抑える・柱脚を固定する・水平力を伝える・1階床を支えるの4つ。この記事では、長期と地震時で引張になる側が入れ替わること、べた基礎でも基礎梁が省けない理由、解析での柱脚の設定と実物の整合、設備配管の貫通で確認する項目までを図で解説します。">
+<meta property="og:title" content="基礎梁（地中梁）とは？4つの役割と設計のポイント">
+<meta property="og:description" content="沈下・固定度・水平力・床の4つを同時に担う部材。上端にも下端にも引張が生じる理由と、貫通孔の注意点まで図解。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/kiso-bari.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-kiso-bari.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-kiso-bari.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/kiso-bari.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "基礎梁（地中梁）とは？4つの役割と設計のポイントをわかりやすく解説",
+   "description": "沈下・固定度・水平力・床の4つを同時に担う部材。上端にも下端にも引張が生じる理由と、貫通孔の注意点まで図解。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/kiso-bari.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/kiso-bari.html",
+   "datePublished": "2026-12-27",
+   "dateModified": "2026-12-27",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-kiso-bari.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "基礎構造",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso-kouzou"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "基礎梁（地中梁）とは？4つの役割と設計のポイントをわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/kiso-bari.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "基礎梁と地中梁は違うものですか？", "acceptedAnswer": {"@type": "Answer", "text": "同じものです。基礎どうしをつなぐ梁のことで、地中にあるので地中梁とも呼ばれます。図面上の呼び方が違うだけで、担う役割は同じです。"}},
+ {"@type": "Question", "name": "基礎梁の役割は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "4つあります。不同沈下を抑える、柱脚を固定する、水平力を各基礎へ伝える、1階の床を支えるです。どれか1つのつもりで断面を決めると、別の役割で足りなくなります。"}},
+ {"@type": "Question", "name": "べた基礎なら基礎梁は不要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "必要です。べた基礎は荷重を底板全体から地盤へ伝える形式ですが、柱脚の曲げを受けるのはやはり基礎梁です。床板だけでは受けられません。住宅のべた基礎における立ち上がりも、同じ役割を担っています。"}},
+ {"@type": "Question", "name": "基礎梁の主筋は上端と下端のどちらに必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "両方です。長期の鉛直荷重では中央で下端が引張になり、地震時に柱脚から曲げが伝わると端部で上端が引張になります。引張側が入れ替わるので、上下どちらにも主筋が要ります。"}},
+ {"@type": "Question", "name": "基礎梁に配管を貫通させてよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "位置・径・間隔に制限があり、補強も必要です。梁せいの中心付近か、径が過大でないか、孔どうしが近すぎないか、柱に近すぎないかを確認してください。許容される範囲は採用する規準によります。"}},
+ {"@type": "Question", "name": "柱脚を固定として計算してよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "それを受けられる基礎梁があるかを確かめてください。基礎梁が小さいと実際にはピンに近く回ってしまい、柱の上部に想定外の応力が寄ります。解析の入力と実物が食い違っていないかが要点です。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso-kouzou">基礎構造</a> › 基礎梁（地中梁）</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">基礎構造</span>
+        <span>公開日：2026年12月27日</span>
+      </div>
+      <h1>基礎梁（地中梁）とは？4つの役割と設計のポイントをわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-kiso-bari.jpg" alt="基礎梁（地中梁）とは？4つの役割と設計のポイントをわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>基礎梁</strong>とは、基礎どうしをつなぐ梁のことです。地中に隠れているので<strong>地中梁</strong>とも呼ばれます。</p>
+      <p>完成すれば見えなくなる部材ですが、担っている役割は1つではありません。<strong>沈下・固定度・水平力・床</strong>——この4つを同時に受け持っています。<strong>どれか1つのつもりで断面を決めると、別の役割で足りなくなります。</strong></p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>基礎梁＝基礎どうしをつなぐ梁。<strong>地中梁と同じもの。</strong></li>
+          <li>役割は4つ：<strong>不同沈下を抑える／柱脚を固定する／水平力を伝える／床を支える</strong>。</li>
+          <li><strong>沈下そのものは止められないが、差を小さくできる。</strong></li>
+          <li><strong>解析で柱脚を固定と入力したなら、それを受けられる基礎梁が要る。</strong></li>
+          <li><strong>べた基礎でも基礎梁は省けない。</strong> 床板だけでは柱脚の曲げを受けられない。</li>
+          <li>長期は中央で<strong>下端</strong>が引張、地震時は端部で<strong>上端</strong>が引張。<strong>両方に主筋が要る。</strong></li>
+          <li><strong>設備配管の貫通</strong>は位置・径・間隔に制限がある。早い段階で調整する。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#toha">基礎梁とは、基礎どうしをつなぐ梁</a></li>
+          <li><a href="#chinka">役割①　不同沈下を抑える</a></li>
+          <li><a href="#koteido">役割②　柱脚を固定する</a></li>
+          <li><a href="#yakuwari">役割③　水平力を伝える／床を支える</a></li>
+          <li><a href="#keishiki">独立基礎＋基礎梁　と　べた基礎</a></li>
+          <li><a href="#ouryoku">基礎梁に生じる応力</a></li>
+          <li><a href="#kantsuu">設備配管の貫通に注意</a></li>
+          <li><a href="#jitsumu">基礎梁で確かめること</a></li>
+          <li><a href="#chuui">実務での注意点</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="toha">基礎梁とは、基礎どうしをつなぐ梁</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kb-toha.webp" alt="基礎梁がない場合は基礎がばらばらに動き、基礎梁があると一体となって動く" width="1880" height="780" loading="lazy">
+        <figcaption>地中にある基礎梁（地中梁）が、独立したフーチングどうしをつなぐ。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>独立したフーチングは、そのままでは<strong>ばらばらに動きます。</strong>これを基礎梁でつないで、建物の足元を<strong>一体にします。</strong></p>
+      <p>「基礎梁」と「地中梁」は同じものです。図面上の呼び方が違うだけで、担う役割は変わりません。</p>
+
+      <h2 id="chinka">役割①　不同沈下を抑える</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kb-chinka.webp" alt="基礎梁でつながっていれば、一方の基礎が沈もうとしても引き止められる" width="1880" height="760" loading="lazy">
+        <figcaption>沈下そのものは止められないが、差を小さくすることはできる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>一方の基礎が沈もうとしても、梁がつながっていれば<strong>引き止められます。</strong></p>
+      <p>建物にとって厄介なのは沈下量ではなく<strong>差</strong>なので、これは大きな役割です。詳しくは「<a href="chinka.html">建物の沈下</a>」で解説しています。</p>
+
+      <h2 id="koteido">役割②　柱脚を固定する</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kb-koteido.webp" alt="基礎梁が小さいと柱脚がピンに近く回ってしまい、十分なら固定に近い挙動になる" width="1880" height="760" loading="lazy">
+        <figcaption>柱脚から伝わる曲げを受け止められるかどうかで、柱の応力が変わる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>柱脚には曲げが伝わってきます。基礎梁がこれを受け止められれば<strong>固定に近い</strong>挙動になり、受け止められなければ<strong>ピンに近い</strong>挙動になります。</p>
+      <div class="note-box">
+        <span class="label">解析の入力と、実物の整合</span>
+        <p>一貫計算で<strong>柱脚を固定として入力</strong>したなら、<strong>それを受けられる基礎梁</strong>が要ります。基礎梁が小さければ実際にはピンに近く回ってしまい、<strong>柱の上部に想定外の応力が寄ります。</strong></p>
+        <p>逆にピンとして入力したのに基礎梁が大きければ、<strong>基礎梁側に想定外の応力</strong>が生じます。<strong>入力と実物が食い違っていないか</strong>を確かめてください。<a href="rosyutsu-chuukyaku.html">露出柱脚</a>でも同じ論点が出てきます。</p>
+      </div>
+
+      <h2 id="yakuwari">役割③　水平力を伝える／床を支える</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kb-yakuwari.webp" alt="基礎梁は水平力を各基礎へ配り、1階の床を支え、杭基礎では杭頭の曲げを受ける" width="1880" height="740" loading="lazy">
+        <figcaption>基礎梁は、沈下・固定度・水平力・床の4つを同時に担っている。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>水平力を配る</strong>：ある柱に集まった水平力を、基礎梁を通じて他の基礎へ流す。</li>
+        <li><strong>1階の床を支える</strong>：土間や構造スラブの支持材になる（「<a href="ikkai-yuka-shubetsu.html">1階床の種別</a>」参照）。</li>
+        <li><strong>杭頭の曲げを受ける</strong>：杭基礎では、<a href="kui-suihei-teikou.html">杭頭に生じる曲げ</a>を基礎梁が受け持つ。</li>
+      </ul>
+
+      <h2 id="keishiki">独立基礎＋基礎梁　と　べた基礎</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kb-keishiki.webp" alt="独立基礎は各フーチングから、べた基礎は底板全体から地盤へ荷重を伝える" width="1880" height="760" loading="lazy">
+        <figcaption>どちらも基礎梁は要るが、担う役割の重みが変わる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="note-box">
+        <span class="label">「べた基礎だから基礎梁は不要」は誤り</span>
+        <p><a href="chokusetsu-kiso.html">べた基礎</a>は、荷重を<strong>底板全体から地盤へ</strong>伝える形式です。独立基礎とは荷重の伝え方が違います。</p>
+        <p>しかし<strong>柱脚の曲げを受けるのは、やはり基礎梁</strong>です。床板だけでは受けられません。<strong>べた基礎でも基礎梁は省けません。</strong>住宅のべた基礎における立ち上がりも、同じ役割を担っています。</p>
+      </div>
+
+      <h2 id="ouryoku">基礎梁に生じる応力</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kb-ouryoku.webp" alt="長期は中央で下端が引張、地震時は端部で上端が引張になる" width="1880" height="780" loading="lazy">
+        <figcaption>長期と地震時で、引張になる側が入れ替わる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th></th><th>長期（鉛直荷重）</th><th>地震時（水平力）</th></tr>
+        <tr><td>何が作用するか</td><td>床や土の重さ</td><td>柱脚から伝わる曲げ</td></tr>
+        <tr><td>引張になる側</td><td>中央で<strong>下端</strong></td><td>端部で<strong>上端</strong></td></tr>
+        <tr><td>押さえるべき配筋</td><td>下端主筋</td><td>上端主筋</td></tr>
+      </table>
+      <p><strong>上端にも下端にも引張が生じる</strong>ので、どちらにも主筋が要ります。上下で本数を変える場合は、<strong>どちらがどの応力に対応しているか</strong>を押さえておいてください。</p>
+
+      <h2 id="kantsuu">設備配管の貫通に注意</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kb-kantsuu.webp" alt="貫通孔は梁せいの中心付近に小径で。上端に寄りすぎ・径が大きすぎは避ける" width="1880" height="760" loading="lazy">
+        <figcaption>位置・径・間隔のすべてに制限がある。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>基礎梁には、排水管などが<strong>よく貫通します。</strong>構造設計者が知らないうちに孔があいている、というのは実務でもっとも揉める点の1つです。</p>
+      <ul>
+        <li><strong>位置</strong>：梁せいの中心付近か。上端・下端に寄っていないか。</li>
+        <li><strong>径</strong>：梁せいに対する比が過大でないか。</li>
+        <li><strong>間隔</strong>：孔どうしが近すぎないか。</li>
+        <li><strong>端部からの距離</strong>：柱に近すぎないか（せん断力が大きい位置）。</li>
+        <li><strong>補強</strong>：補強筋が入っているか。</li>
+      </ul>
+      <p><strong>設備図と構造図を重ねて、早い段階で調整しておくこと。</strong>あとから孔をあけるのが最悪です。</p>
+
+      <h2 id="jitsumu">基礎梁で確かめること</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kb-jitsumu.webp" alt="基礎梁で確かめること。せいと幅・主筋・柱脚の固定度・貫通孔・継手と定着" width="1880" height="720" loading="lazy">
+        <figcaption>見えなくなる部材だからこそ、図面の段階で決め切る。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>せいと幅</strong>：長期と地震時の両方の応力に対応できるか。</li>
+        <li><strong>主筋</strong>：上端と下端の両方に必要な量が入っているか。</li>
+        <li><strong>柱脚の固定度</strong>：解析での設定と実際の基礎梁が整合しているか。</li>
+        <li><strong>貫通孔</strong>：孔の位置・径・間隔と補強を確認したか。</li>
+        <li><strong>継手・定着</strong>：柱内に必要な<a href="fuchaku-teichaku.html">定着長さ</a>を確保できているか。</li>
+      </ul>
+
+      <h2 id="chuui">実務での注意点</h2>
+      <ul>
+        <li><strong>基礎梁のせいは、意外と大きくできる。</strong> 地中なので、上部の梁と違って天井高の制約がない。</li>
+        <li><strong>ただし掘削量が増える。</strong> 根切り深さと残土処分のコストに跳ね返る。</li>
+        <li><strong>土間を支えるなら、その荷重も見る。</strong> 車が乗る土間では大きくなる。</li>
+        <li><strong>1階に大きな段差がある建物は注意。</strong> 基礎梁のレベルが揃わず、水平力が流れにくい。</li>
+        <li><strong>杭基礎では杭頭曲げが支配することがある。</strong> 上部からの応力だけで決めない。</li>
+        <li><strong>配筋が込み合う。</strong> 柱との接合部で主筋が集中するので、納まりを確かめる。</li>
+        <li><strong>基礎梁が偏心していないか。</strong> 柱心と梁心がずれると、ねじれが生じる。</li>
+      </ul>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 基礎梁と地中梁は違うものですか？</h3>
+      <p><strong>同じものです。</strong>基礎どうしをつなぐ梁のことで、地中にあるので地中梁とも呼ばれます。図面上の呼び方が違うだけで、担う役割は同じです。</p>
+      <h3>Q2. 基礎梁の役割は何ですか？</h3>
+      <p><strong>4つあります。</strong>不同沈下を抑える、柱脚を固定する、水平力を各基礎へ伝える、1階の床を支える——です。どれか1つのつもりで断面を決めると、別の役割で足りなくなります。</p>
+      <h3>Q3. べた基礎なら基礎梁は不要ですか？</h3>
+      <p><strong>必要です。</strong>べた基礎は荷重を底板全体から地盤へ伝える形式ですが、<strong>柱脚の曲げを受けるのはやはり基礎梁</strong>です。床板だけでは受けられません。住宅のべた基礎における立ち上がりも、同じ役割を担っています。</p>
+      <h3>Q4. 基礎梁の主筋は上端と下端のどちらに必要ですか？</h3>
+      <p><strong>両方です。</strong>長期の鉛直荷重では中央で下端が引張になり、地震時に柱脚から曲げが伝わると端部で上端が引張になります。<strong>引張側が入れ替わる</strong>ので、上下どちらにも主筋が要ります。</p>
+      <h3>Q5. 基礎梁に配管を貫通させてよいですか？</h3>
+      <p><strong>位置・径・間隔に制限があり、補強も必要です。</strong>梁せいの中心付近か、径が過大でないか、孔どうしが近すぎないか、柱に近すぎないかを確認してください。許容される範囲は採用する規準によります。</p>
+      <h3>Q6. 柱脚を固定として計算してよいですか？</h3>
+      <p><strong>それを受けられる基礎梁があるかを確かめてください。</strong>基礎梁が小さいと実際にはピンに近く回ってしまい、柱の上部に想定外の応力が寄ります。<strong>解析の入力と実物が食い違っていないか</strong>が要点です。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>基礎梁＝基礎どうしをつなぐ梁。<strong>地中梁と同じもの。</strong></li>
+        <li>役割は<strong>不同沈下・柱脚の固定度・水平力・床</strong>の4つ。</li>
+        <li><strong>沈下は止められないが、差は小さくできる。</strong></li>
+        <li><strong>解析で柱脚を固定としたなら、それを受けられる基礎梁が要る。</strong></li>
+        <li><strong>べた基礎でも基礎梁は省けない。</strong></li>
+        <li>長期は<strong>下端</strong>、地震時は<strong>上端</strong>が引張。<strong>両方に主筋を入れる。</strong></li>
+        <li><strong>貫通孔は位置・径・間隔・補強を確認。</strong> 早い段階で設備と調整する。</li>
+        <li>見えなくなる部材だからこそ、<strong>図面の段階で決め切る。</strong></li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <p>不同沈下については「<a href="chinka.html">建物の沈下とは？即時沈下・圧密沈下・不同沈下</a>」、基礎形式は「<a href="chokusetsu-kiso.html">基礎とは？べた基礎・布基礎・独立基礎</a>」、フーチングの検討は「<a href="setchiatsu-henshin.html">基礎の接地圧と偏心</a>」、杭頭曲げは「<a href="kui-suihei-teikou.html">杭の水平抵抗と杭頭曲げ</a>」、柱脚の固定度という同じ論点は「<a href="rosyutsu-chuukyaku.html">露出柱脚の設計</a>」をどうぞ。</p>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「建築基礎構造設計指針」</li>
+        <li>日本建築学会「鉄筋コンクリート構造計算規準・同解説」</li>
+        <li>日本建築学会「鉄筋コンクリート造配筋指針・同解説」</li>
+        <li>国土交通省住宅局建築指導課ほか監修「建築物の構造関係技術基準解説書」</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>本記事は基礎梁の役割と設計の考え方を理解するための解説です。<strong>梁せいの目安、貫通孔の許容される位置・径・間隔・補強方法、定着長さ、柱脚の固定度の評価方法</strong>は、採用する規準や建物条件によって異なるため、この記事では具体の数値を記載していません。実際の設計にあたっては、採用する規準の原文をご確認のうえ、設備・意匠と早い段階で調整してください。記事中の図は説明用の模式図です。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>基礎構造の記事</h4>
+        <ul>
+          <li><a href="chinka.html">建物の沈下とは？</a></li>
+          <li><a href="chokusetsu-kiso.html">べた基礎・布基礎・独立基礎</a></li>
+          <li><a href="setchiatsu-henshin.html">基礎の接地圧と偏心</a></li>
+          <li><a href="kui-suihei-teikou.html">杭の水平抵抗と杭頭曲げ</a></li>
+          <li><a href="youheki-doatsu.html">擁壁と土圧</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
