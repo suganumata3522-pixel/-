@@ -285,7 +285,7 @@ document.addEventListener('DOMContentLoaded', function () {
     { title: '在来軸組工法とは？部材の種類と役割・枠組壁工法との違い', url: 'articles/jikugumi-kouhou.html', keywords: '在来軸組工法 部材 土台 柱 通し柱 管柱 梁 桁 胴差 筋かい 火打ち 母屋 2×4 枠組壁工法' },
     { title: '軸組と枠組の違い・耐力壁の役割と軸組図の読み方', url: 'articles/jiku-waku.html', keywords: '軸組 枠組 違い 耐力壁 軸組図 読み方 たすき掛け 筋かい 2×4 木造' },
     { title: '四分割法とは？壁充足率・壁率比の計算と偏心の確認方法', url: 'articles/yonbunkatsu.html', keywords: '四分割法 壁充足率 壁率比 偏心 配置バランス 側端部分 必要壁量 存在壁量 木造' },
-    { title: '壁倍率とは？筋かい・石膏ボードの値一覧と必要壁量の計算方法', url: 'articles/kabebairitsu.html', keywords: '壁倍率 筋かい 石膏ボード 構造用合板 値 一覧 必要壁量 存在壁量 壁量計算 たすき掛け ホールダウン' },
+    { title: '壁倍率とは？値一覧と必要壁量の計算方法｜2025年改正に対応', url: 'articles/kabebairitsu.html', keywords: '壁倍率 必要壁量 存在壁量 壁量計算 2025年改正 令和7年 法改正 軽い屋根 重い屋根 廃止 荷重の実態 重量化 省エネ 太陽光 断熱材 準耐力壁 垂れ壁 腰壁 柱の小径 令43条 令46条 筋かい 構造用合板 石膏ボード 耐力壁 四分割法 N値計算 見付面積 木造 仕様規定 早見表 表計算ツール' },
     { title: '土台とは？役割・基礎との違いと樹種・サイズ', url: 'articles/dodai.html', keywords: '土台 どだい 木造 役割 基礎 違い 樹種 ヒノキ ヒバ サイズ 105 120 アンカーボルト 基礎パッキン 心材' },
     { title: '横架材とは？種類・欠き込み基準・梁との違い', url: 'articles/oukazai.html', keywords: '横架材 おうかざい 種類 梁 桁 胴差し 土台 大引 欠き込み 基準 梁との違い 1/3' },
     { title: '床組とは？木造・RC造の構造と根太・梁との関係', url: 'articles/yukagumi.html', keywords: '床組 ゆかぐみ 木造 RC造 根太 大引 床束 梁 スラブ 根太レス 剛床' },
