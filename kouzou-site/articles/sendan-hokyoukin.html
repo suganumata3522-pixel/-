@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>RC部材のせん断破壊とは？あばら筋・帯筋が効くしくみ｜構造設計ナビ</title>
+<meta name="description" content="曲げ破壊は粘ってから壊れますが、せん断破壊はほとんど粘らず予告なしに起きます。この記事では、せん断を受けた部分に斜め方向の引張が生じて斜めひび割れになること、あばら筋はひび割れを止めるのではなくまたいで引張を負担すること、トラス機構とアーチ機構、間隔が効く理由、柱の帯筋が担う3つの役割、そして曲げ先行にする設計までを図で解説します。">
+<meta property="og:title" content="RC部材のせん断破壊とは？あばら筋・帯筋が効くしくみ">
+<meta property="og:description" content="せん断破壊は予告なしに起きる。あばら筋は止めるのではなく、またいで引張を負担する部材。間隔が命。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/sendan-hokyoukin.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-sendan-hokyoukin.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-sendan-hokyoukin.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/sendan-hokyoukin.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "RC部材のせん断破壊とは？あばら筋・帯筋が効くしくみをわかりやすく解説",
+   "description": "せん断破壊は予告なしに起きる。あばら筋は止めるのではなく、またいで引張を負担する部材。間隔が命。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/sendan-hokyoukin.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/sendan-hokyoukin.html",
+   "datePublished": "2026-12-27",
+   "dateModified": "2026-12-27",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-sendan-hokyoukin.jpg",
+   "author": {"@type": "Person", "name": "ホッタ ナオト", "jobTitle": "構造設計一級建築士", "url": "https://www.kouzou-navi.com/about.html#author"},
+   "publisher": {"@type": "Organization", "name": "構造設計ナビ", "url": "https://www.kouzou-navi.com/", "logo": {"@type": "ImageObject", "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"}}
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://www.kouzou-navi.com/"},
+    {"@type": "ListItem", "position": 2, "name": "鉄筋コンクリート造（RC造）", "item": "https://www.kouzou-navi.com/articles.html#rc-zou"},
+    {"@type": "ListItem", "position": 3, "name": "RC部材のせん断破壊とは？あばら筋・帯筋が効くしくみをわかりやすく解説", "item": "https://www.kouzou-navi.com/articles/sendan-hokyoukin.html"}
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "せん断破壊とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "斜めひび割れが進んで壊れる壊れ方です。曲げ破壊が引張鉄筋の降伏から始まり、たわみが大きくなるという予兆を伴って粘ってから壊れるのに対し、せん断破壊はほとんど粘らず予告なしに起きます。"}},
+ {"@type": "Question", "name": "なぜ斜めにひび割れるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "せん断を受けた部分には、その対角線方向に引張が生じるからです。コンクリートは引張に弱いので、この引張に直角な向きに割れます。部材軸方向に入っている主筋は、この斜めひび割れを横切っていません。"}},
+ {"@type": "Question", "name": "あばら筋はひび割れを止めるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "止めません。ひび割れをまたいで引張を負担する部材です。だからひび割れが入ってからが本番で、割れる前はほとんど力が入っていません。"}},
+ {"@type": "Question", "name": "あばら筋の間隔はなぜ大事なのですか？", "acceptedAnswer": {"@type": "Answer", "text": "本数が同じでも、間隔が広いとひび割れがあばら筋の間をすり抜けてしまうからです。斜めひび割れはだいたい部材せいと同じくらいの長さで走るので、どのひび割れも必ず1本以上をまたぐように間隔を決めます。"}},
+ {"@type": "Question", "name": "柱の帯筋の役割は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "3つあります。せん断を負担する、主筋の座屈を止める、コアコンクリートを拘束して粘りを出す、です。帯筋を密に入れると柱は粘るようになり、部材種別やDs値の判定にも効いてきます。"}},
+ {"@type": "Question", "name": "短柱はなぜ危険なのですか？", "acceptedAnswer": {"@type": "Answer", "text": "腰壁や垂れ壁が付いて柱の有効な長さが短くなると、せん断スパン比が小さくなり、曲げより先にせん断で壊れやすくなるからです。構造スリットで縁を切るのが基本的な対策です。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#rc-zou">鉄筋コンクリート造（RC造）</a> › せん断破壊とせん断補強筋</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">鉄筋コンクリート造（RC造）</span>
+        <span>公開日：2026年12月27日</span>
+      </div>
+      <h1>RC部材のせん断破壊とは？あばら筋・帯筋が効くしくみをわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-sendan-hokyoukin.jpg" alt="RC部材のせん断破壊とは？あばら筋・帯筋が効くしくみをわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p>鉄筋コンクリートの部材が壊れるとき、壊れ方には2種類あります。<strong>曲げ破壊</strong>と<strong>せん断破壊</strong>です。</p>
+      <p>この2つは、まったく性質が違います。<strong>曲げ破壊は粘ってから壊れますが、せん断破壊はほとんど粘らずに壊れます。</strong>だから設計では、<strong>必ず曲げが先に壊れるようにしておきます。</strong>せん断補強筋を入れるのは、そのためです。</p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li><strong>曲げ破壊は粘る。せん断破壊は粘らない。</strong> 予兆がほとんどない。</li>
+          <li>せん断を受けた部分には<strong>斜め方向の引張</strong>が生じる。だから斜めに割れる。</li>
+          <li><strong>主筋は斜めひび割れをまたいでいない。</strong> だから別の鉄筋が要る。</li>
+          <li>あばら筋は<strong>「止める」のではなく「またいで引張を負担する」</strong>部材。</li>
+          <li>せん断には<strong>トラス機構</strong>と<strong>アーチ機構</strong>の2つが効いている。</li>
+          <li><strong>間隔が命。</strong> 広いとひび割れがすり抜ける。</li>
+          <li>柱の帯筋は<strong>せん断・主筋の座屈拘束・コアの拘束</strong>の3つを担う。</li>
+          <li>設計は <strong>せん断耐力 ＞ 曲げ降伏時のせん断力</strong>。曲げ先行にする。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#chigai">曲げ破壊と、せん断破壊</a></li>
+          <li><a href="#naname">なぜ斜めにひび割れるのか</a></li>
+          <li><a href="#abara">あばら筋は、斜めひび割れをまたぐ</a></li>
+          <li><a href="#kikou">せん断に抵抗する2つの仕組み</a></li>
+          <li><a href="#kankaku">あばら筋は、間隔が命</a></li>
+          <li><a href="#obikin">柱の帯筋は、3つの仕事をしている</a></li>
+          <li><a href="#senkou">せん断破壊を避ける設計</a></li>
+          <li><a href="#jitsumu">せん断補強で確かめること</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="chigai">曲げ破壊と、せん断破壊</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sd-chigai.webp" alt="曲げ破壊は中央に鉛直のひび割れで粘ってから壊れ、せん断破壊は支点寄りに斜めのひび割れでほとんど粘らず壊れる" width="1880" height="800" loading="lazy">
+        <figcaption>せん断破壊は予告なしに起きる。設計では必ず曲げが先に壊れるようにする。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th></th><th>曲げ破壊</th><th>せん断破壊</th></tr>
+        <tr><td>壊れ方</td><td>粘ってから壊れる（靭性的）</td><td><strong>ほとんど粘らず壊れる（脆性的）</strong></td></tr>
+        <tr><td>きっかけ</td><td>引張鉄筋が降伏する</td><td>斜めひび割れが一気に進む</td></tr>
+        <tr><td>ひび割れ</td><td>中央に鉛直のひび割れ</td><td>支点寄りに斜めのひび割れ</td></tr>
+        <tr><td>予兆</td><td>たわみが大きくなる</td><td><strong>ほとんどない</strong></td></tr>
+      </table>
+      <p>「どちらで壊れてもよい」のではありません。<strong>曲げで壊れるようにしておく</strong>必要があります。</p>
+
+      <h2 id="naname">なぜ斜めにひび割れるのか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sd-naname.webp" alt="せん断を受けた四角の対角線方向に引張が生じ、部材では斜めひび割れになる" width="1880" height="800" loading="lazy">
+        <figcaption>コンクリートは引張に弱いので、斜めの引張に耐えられず割れる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><a href="ouryoku.html">せん断</a>を受けた部分から小さな四角を取り出すと、その<strong>対角線方向に引張</strong>が生じています。<a href="rc-tetsu-kankei.html">コンクリートは引張に弱い</a>ので、この引張に直角な向きに割れます。それが<strong>斜めひび割れ</strong>です。</p>
+      <div class="note-box">
+        <span class="label">主筋は、斜めひび割れをまたいでいない</span>
+        <p>曲げに対する主筋は、<strong>部材軸の方向</strong>に入っています。斜めひび割れは軸に対して斜めに走るので、<strong>主筋はこれを横切っていません。</strong></p>
+        <p>だから、<strong>斜めひび割れをまたぐ鉄筋が別に要ります。</strong>それがあばら筋・帯筋です。</p>
+      </div>
+
+      <h2 id="abara">あばら筋は、斜めひび割れをまたぐ</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sd-abara.webp" alt="あばら筋がないと割れたら終わりだが、あればひび割れをまたいで引張を負担する" width="1880" height="800" loading="lazy">
+        <figcaption>あばら筋は、ひび割れを「止める」のではなく「またいで引張を負担する」部材。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>あばら筋（スターラップ）は、<strong>ひび割れを止める部材ではありません。</strong><strong>ひび割れをまたいで、引張を負担する部材</strong>です。</p>
+      <p>だから、<strong>ひび割れが入ってからが本番</strong>になります。ひび割れる前はほとんど力が入っていませんが、割れたあとに効き始めます。</p>
+
+      <h2 id="kikou">せん断に抵抗する2つの仕組み</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sd-kikou.webp" alt="トラス機構はあばら筋が引張の斜材・コンクリートが圧縮の斜材、アーチ機構はコンクリートの圧縮束" width="1880" height="800" loading="lazy">
+        <figcaption>あばら筋だけでなく、コンクリートのアーチも効いている。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th></th><th>トラス機構</th><th>アーチ機構</th></tr>
+        <tr><td>しくみ</td><td>あばら筋＝引張の斜材／コンクリート＝圧縮の斜材</td><td>載荷点と支点を結ぶコンクリートの圧縮束</td></tr>
+        <tr><td>引張を負担するもの</td><td>あばら筋</td><td>下端の主筋</td></tr>
+        <tr><td>効きやすい場面</td><td>長いスパン</td><td>支点に近い短いスパン</td></tr>
+      </table>
+      <p>どちらがどれだけ効くかは、<strong>せん断スパン比</strong>（支点から載荷点までの距離と部材せいの比）で変わります。短い部材ではアーチが効き、長い部材では<a href="truss.html">トラス</a>が主になります。</p>
+
+      <h2 id="kankaku">あばら筋は、間隔が命</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sd-kankaku.webp" alt="間隔が広いとひび割れがあばら筋の間を通るが、適切なら必ず1本以上をまたぐ" width="1880" height="780" loading="lazy">
+        <figcaption>斜めひび割れは、だいたい部材せいと同じくらいの長さで走る。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>本数が同じでも、<strong>間隔が広いとひび割れがあばら筋の間をすり抜けます。</strong>だから、<strong>どのひび割れも必ず1本以上をまたぐ</strong>ように間隔を決めます。</p>
+      <div class="note-box">
+        <span class="label">間隔の上限と末端の処理</span>
+        <p><strong>あばら筋・帯筋の間隔の上限は、部材せいとの関係で規準に定められています。</strong>支点付近では間隔を詰める、という規定もあります。</p>
+        <p>また<strong>末端部のフックの角度と余長</strong>にも規定があります。フックが開いていては、またいだ意味がありません（「<a href="fuchaku-teichaku.html">鉄筋の付着と定着</a>」参照）。いずれも採用する規準で確認してください。</p>
+      </div>
+
+      <h2 id="obikin">柱の帯筋は、3つの仕事をしている</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sd-obikin.webp" alt="帯筋はせん断を負担し、主筋の座屈を止め、コアコンクリートを拘束する" width="1880" height="760" loading="lazy">
+        <figcaption>帯筋を密に入れると、柱は粘るようになる。靭性を確保する基本の手段。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ol>
+        <li><strong>せん断を負担する</strong>：斜めひび割れをまたぐ。あばら筋と同じ役割。</li>
+        <li><strong>主筋の座屈を止める</strong>：圧縮を受けた主筋が外へはらむのを押さえる。</li>
+        <li><strong>コアコンクリートを拘束する</strong>：内側のコンクリートを締めつけ、粘りを出す。</li>
+      </ol>
+      <p><strong>部材種別や<a href="ds-chi.html">Ds値</a>の判定にも、帯筋の間隔が効いてきます。</strong></p>
+
+      <h2 id="senkou">せん断破壊を避ける設計</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sd-senkou.webp" alt="せん断耐力が曲げ降伏時のせん断力を上回るようにする。とくに注意する部材" width="1880" height="760" loading="lazy">
+        <figcaption>「曲げで先に壊れる」ようにしておくのが基本。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="formula">
+        せん断耐力　＞　曲げ降伏時のせん断力
+        <span class="note">この関係を満たせば、曲げが先に降伏する（＝粘ってから壊れる）</span>
+      </div>
+      <ul>
+        <li><strong>あばら筋を増やす／間隔を詰める／断面を大きくする。</strong></li>
+        <li><strong>主筋を増やすと曲げ耐力が上がる</strong>ので、せん断側も合わせて見直す必要がある。</li>
+      </ul>
+      <div class="note-box">
+        <span class="label">とくに注意する部材</span>
+        <p><strong>短い梁・柱</strong>：せん断スパン比が小さく、せん断で決まりやすい。<strong>腰壁・垂れ壁が付く柱</strong>：有効な長さが短くなり<strong>短柱</strong>になる。せん断破壊の典型で、<strong>構造スリット</strong>で縁を切ります。<strong>開口まわりの壁</strong>：応力が集中する。<strong>地震時の柱頭・柱脚</strong>：曲げとせん断が同時に大きい。</p>
+      </div>
+      <p>この「曲げを先に壊す」という考え方は、建物全体で見れば <a href="houkaikei.html">崩壊形</a>や<a href="chuubari-tairyokuhi.html">柱梁耐力比</a>の話とつながっています。<strong>どこを先に壊すかを設計者が決める</strong>、という点で同じ発想です。</p>
+
+      <h2 id="jitsumu">せん断補強で確かめること</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sd-jitsumu.webp" alt="間隔・末端の処理・中子筋・短柱・曲げ先行を確認する" width="1880" height="720" loading="lazy">
+        <figcaption>本数だけでなく、間隔・位置・末端の処理まで見る。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>間隔</strong>：規定の上限以下か。支点付近は詰めているか。</li>
+        <li><strong>末端の処理</strong>：フックの角度と余長は確保されているか。</li>
+        <li><strong>中子筋</strong>：幅の広い部材で、必要な中子筋が入っているか。</li>
+        <li><strong>短柱になっていないか</strong>：腰壁・垂れ壁で柱が短くなっていないか。</li>
+        <li><strong>曲げ先行</strong>：せん断耐力が曲げ降伏時のせん断力を上回るか。</li>
+      </ul>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. せん断破壊とは何ですか？</h3>
+      <p><strong>斜めひび割れが進んで壊れる壊れ方</strong>です。曲げ破壊が引張鉄筋の降伏から始まり、たわみが大きくなるという予兆を伴って粘ってから壊れるのに対し、<strong>せん断破壊はほとんど粘らず予告なしに起きます。</strong></p>
+      <h3>Q2. なぜ斜めにひび割れるのですか？</h3>
+      <p><strong>せん断を受けた部分には、その対角線方向に引張が生じるから</strong>です。コンクリートは引張に弱いので、この引張に直角な向きに割れます。部材軸方向に入っている主筋は、この斜めひび割れを横切っていません。</p>
+      <h3>Q3. あばら筋はひび割れを止めるのですか？</h3>
+      <p><strong>止めません。ひび割れをまたいで引張を負担する部材</strong>です。だからひび割れが入ってからが本番で、割れる前はほとんど力が入っていません。</p>
+      <h3>Q4. あばら筋の間隔はなぜ大事なのですか？</h3>
+      <p><strong>本数が同じでも、間隔が広いとひび割れがあばら筋の間をすり抜けてしまうから</strong>です。斜めひび割れはだいたい部材せいと同じくらいの長さで走るので、どのひび割れも必ず1本以上をまたぐように間隔を決めます。</p>
+      <h3>Q5. 柱の帯筋の役割は何ですか？</h3>
+      <p><strong>3つあります。</strong>せん断を負担する、主筋の座屈を止める、コアコンクリートを拘束して粘りを出す——です。帯筋を密に入れると柱は粘るようになり、部材種別や Ds 値の判定にも効いてきます。</p>
+      <h3>Q6. 短柱はなぜ危険なのですか？</h3>
+      <p><strong>腰壁や垂れ壁が付いて柱の有効な長さが短くなると、せん断スパン比が小さくなり、曲げより先にせん断で壊れやすくなるから</strong>です。構造スリットで縁を切るのが基本的な対策です。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li><strong>曲げ破壊は粘る。せん断破壊は粘らない。</strong></li>
+        <li>せん断を受けた部分には<strong>斜め方向の引張</strong>が生じる。</li>
+        <li><strong>主筋は斜めひび割れをまたいでいない。</strong></li>
+        <li>あばら筋は<strong>「またいで引張を負担する」</strong>部材。割れてからが本番。</li>
+        <li>せん断には<strong>トラス機構</strong>と<strong>アーチ機構</strong>が効く。</li>
+        <li><strong>間隔が命。</strong> 広いとひび割れがすり抜ける。</li>
+        <li>柱の帯筋は<strong>せん断・座屈拘束・コア拘束</strong>の3つを担う。</li>
+        <li>設計は <strong>せん断耐力 ＞ 曲げ降伏時のせん断力</strong>。<strong>短柱に注意。</strong></li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <p>せん断力そのものは「<a href="ouryoku.html">応力とは？軸力・せん断力・曲げモーメントの違い</a>」「<a href="qm-zu.html">せん断力図（Q図）と曲げモーメント図（M図）</a>」、末端フックは「<a href="fuchaku-teichaku.html">鉄筋の付着と定着</a>」、帯筋と靭性は「<a href="ds-chi.html">Ds値（構造特性係数）とは？</a>」、同じ「先に壊す場所を決める」考え方は「<a href="houkaikei.html">崩壊形と保有水平耐力</a>」をどうぞ。</p>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「鉄筋コンクリート構造計算規準・同解説」</li>
+        <li>日本建築学会「鉄筋コンクリート造建物の靭性保証型耐震設計指針・同解説」</li>
+        <li>日本建築学会「鉄筋コンクリート造配筋指針・同解説」</li>
+        <li>国土交通省住宅局建築指導課ほか監修「建築物の構造関係技術基準解説書」</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>本記事はせん断破壊とせん断補強の考え方を理解するための解説です。<strong>せん断耐力の算定式、あばら筋・帯筋の間隔の上限、末端フックの角度と余長、中子筋の要否、せん断スパン比による扱いの違い</strong>は、採用する規準によって異なるため、この記事では具体の数値や式を記載していません。実際の設計にあたっては、採用する規準の原文をご確認ください。記事中の図は説明用の模式図です。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>RC造の記事</h4>
+        <ul>
+          <li><a href="fuchaku-teichaku.html">鉄筋の付着と定着</a></li>
+          <li><a href="kansou-shushuku.html">乾燥収縮ひび割れ</a></li>
+          <li><a href="ds-chi.html">Ds値（構造特性係数）とは？</a></li>
+          <li><a href="houkaikei.html">崩壊形と保有水平耐力</a></li>
+          <li><a href="chuubari-tairyokuhi.html">柱梁耐力比とパネルゾーン</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
