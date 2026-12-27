@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>構造計算書の読み方｜確認申請と適合性判定の流れ｜構造設計ナビ</title>
+<meta name="description" content="構造計算書は分厚く見えますが、中身は決まった順番で並んでいます。この記事では、概要・設計方針・使用材料・荷重・応力解析・断面算定・二次設計・基礎という構成、審査でいちばん読まれる設計方針、構造計算適合性判定の流れ、一貫計算の出力を判定結果から逆にたどる読み方、図面と計算書の不整合という最多の指摘、そして提出前のチェック項目までを図で解説します。">
+<meta property="og:title" content="構造計算書の読み方｜確認申請と適合性判定の流れ">
+<meta property="og:description" content="いちばん読まれるのは設計方針。出力は判定結果から逆にたどる。よくある指摘と提出前チェックまで図解。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/kouzou-keisansho.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-kouzou-keisansho.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-kouzou-keisansho.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/kouzou-keisansho.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "構造計算書の読み方｜確認申請と適合性判定の流れをわかりやすく解説",
+   "description": "いちばん読まれるのは設計方針。出力は判定結果から逆にたどる。よくある指摘と提出前チェックまで図解。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/kouzou-keisansho.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/kouzou-keisansho.html",
+   "datePublished": "2026-12-27",
+   "dateModified": "2026-12-27",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-kouzou-keisansho.jpg",
+   "author": {"@type": "Person", "name": "ホッタ ナオト", "jobTitle": "構造設計一級建築士", "url": "https://www.kouzou-navi.com/about.html#author"},
+   "publisher": {"@type": "Organization", "name": "構造設計ナビ", "url": "https://www.kouzou-navi.com/", "logo": {"@type": "ImageObject", "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"}}
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://www.kouzou-navi.com/"},
+    {"@type": "ListItem", "position": 2, "name": "構造計算の実務", "item": "https://www.kouzou-navi.com/articles.html#jitsumu"},
+    {"@type": "ListItem", "position": 3, "name": "構造計算書の読み方｜確認申請と適合性判定の流れをわかりやすく解説", "item": "https://www.kouzou-navi.com/articles/kouzou-keisansho.html"}
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "構造計算書はどこから読めばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "設計方針からです。数字は計算すれば出ますが、その数字が正しいかどうかは前提が妥当かどうかで決まります。前提が分からないと数字の意味が取れないので、審査でも設計方針がいちばん読まれます。"}},
+ {"@type": "Question", "name": "構造計算適合性判定とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "確認申請とは別に、構造計算の内容を専門機関が審査する手続きです。確認済証は、判定の結果が出てから交付されます。対象になるかどうかは建物の規模と採用する構造計算ルートで決まります。"}},
+ {"@type": "Question", "name": "適合性判定の対象になるのはどんな建物ですか？", "acceptedAnswer": {"@type": "Answer", "text": "建物の規模と採用する構造計算ルートで決まります。具体の要件は建築基準法および関係する政省令・告示で定められているため、必ず原典で確認してください。"}},
+ {"@type": "Question", "name": "一貫計算の出力はどう読みますか？", "acceptedAnswer": {"@type": "Answer", "text": "頭から全部読むのではなく、判定結果から逆にたどります。総合判定にNGがないかを見て、検定比の最大がどの部材かを確かめ、その部材の入力が正しいかを見て、最後に設計方針と照合します。"}},
+ {"@type": "Question", "name": "検定比が小さければ安心ですか？", "acceptedAnswer": {"@type": "Answer", "text": "そうとは限りません。検定比が1.0を下回っていても、入力が間違っていれば意味がありません。また検定比がやけに小さい部材は、荷重の入れ忘れなど入力の取り違えが隠れていることがあります。"}},
+ {"@type": "Question", "name": "指摘を減らすにはどうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "設計方針に仮定と根拠を書くこと、図面と計算書の整合を取ることです。指摘の多くは計算そのものの誤りではなく、書いていないか食い違っているかのどちらかです。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#jitsumu">構造計算の実務</a> › 構造計算書の読み方</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造計算の実務</span>
+        <span>公開日：2026年12月27日</span>
+      </div>
+      <h1>構造計算書の読み方｜確認申請と適合性判定の流れをわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-kouzou-keisansho.jpg" alt="構造計算書の読み方｜確認申請と適合性判定の流れをわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p>構造の設計図書は、設計から着工までのあいだに何度かチェックを受けます。<strong>社内チェック、確認申請、そして場合によっては構造計算適合性判定（適判）</strong>です。</p>
+      <p>指摘を受けてから直すのは、いちばん高くつきます。<strong>社内チェックの段階でどこまで潰せるか</strong>が、設計者の腕の見せどころです。この記事では、構造計算書の構成から審査の流れ、よくある指摘までを整理します。</p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>チェックは<strong>社内 → 確認申請 → 適判</strong>。<strong>後ろほど直すコストが上がる。</strong></li>
+          <li>構造計算書は<strong>決まった順番</strong>で並んでいる。地図を持てば必要なところだけ開ける。</li>
+          <li><strong>いちばん読まれるのは「設計方針」。</strong> 数字より前提が問われる。</li>
+          <li><strong>「プログラムがそう出した」は理由にならない。</strong></li>
+          <li>適判は<strong>確認申請とは別の手続き</strong>。確認済証は判定結果が出てから。</li>
+          <li>一貫計算の出力は<strong>判定結果から逆にたどる</strong>。</li>
+          <li><strong>検定比が小さすぎる部材も要注意。</strong> 入力の取り違えが隠れている。</li>
+          <li>指摘の多くは<strong>「書いていない」か「食い違っている」</strong>。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#nagare">構造の設計図書は、どこで誰に見られるか</a></li>
+          <li><a href="#kousei">構造計算書は、何でできているか</a></li>
+          <li><a href="#houshin">いちばん読まれるのは「設計方針」</a></li>
+          <li><a href="#tekihan">構造計算適合性判定（適判）とは</a></li>
+          <li><a href="#ikkan">一貫計算の出力は、どこから読むか</a></li>
+          <li><a href="#seigousei">構造図と計算書が食い違っていないか</a></li>
+          <li><a href="#shiteki">よくある指摘</a></li>
+          <li><a href="#jitsumu">提出前に確かめること</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="nagare">構造の設計図書は、どこで誰に見られるか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kk-nagare.webp" alt="構造設計から社内チェック・確認申請・適合性判定までの流れ" width="1880" height="740" loading="lazy">
+        <figcaption>指摘を受けてから直すのは、いちばん高くつく。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>設計 → 社内チェック → 確認申請 → 適合性判定、という流れです。<strong>後ろに行くほど、直すコストが上がります。</strong></p>
+
+      <h2 id="kousei">構造計算書は、何でできているか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kk-kousei.webp" alt="構造計算書の構成。概要・設計方針・使用材料・荷重・応力解析・断面算定・二次設計・基礎" width="1880" height="800" loading="lazy">
+        <figcaption>分厚く見えるが、中身は決まった順番で並んでいる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>① 建築物の概要</strong>：用途・規模・構造種別・採用する<a href="kyoyo-oryokudo.html">ルート</a></li>
+        <li><strong>② 設計方針</strong>：何をどう仮定したか。<strong>ここがいちばん読まれる</strong></li>
+        <li><strong>③ 使用材料</strong>：コンクリート強度・鋼材種別・鉄筋種別</li>
+        <li><strong>④ 荷重・外力</strong>：<a href="kajuu.html">固定荷重・積載荷重</a>・<a href="jishin-ryoku.html">地震力</a>・<a href="fuuatsuryoku.html">風圧力</a>・<a href="sekisetsu-kajuu.html">積雪</a></li>
+        <li><strong>⑤ 応力解析</strong>：モデル化・入力データ・応力図</li>
+        <li><strong>⑥ 断面算定</strong>：部材ごとの検定比</li>
+        <li><strong>⑦ 二次設計</strong>：<a href="sokan-henkei.html">層間変形角・剛性率・偏心率</a>・<a href="niji-sekkei.html">保有水平耐力</a></li>
+        <li><strong>⑧ 基礎の検討</strong>：支持力・<a href="chinka.html">沈下</a>・杭の検討</li>
+      </ul>
+      <p>構成は一貫計算プログラムによって多少変わりますが、<strong>どこに何が書いてあるかが分かれば、必要なところだけ開けます。</strong></p>
+
+      <h2 id="houshin">いちばん読まれるのは「設計方針」</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kk-houshin.webp" alt="設計方針に書くことと、なぜそこが見られるのか" width="1880" height="780" loading="lazy">
+        <figcaption>数字そのものより、どういう前提で出した数字かが問われる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>数字は計算すれば出ます。</strong>その数字が正しいかどうかは、<strong>前提が妥当かどうか</strong>で決まります。だから審査では、設計方針がいちばん読まれます。</p>
+      <ul>
+        <li>採用する構造計算ルート</li>
+        <li>骨組のモデル化の方針</li>
+        <li>柱脚の支持条件（ピンか固定か）</li>
+        <li>床の仮定（<a href="goushou.html">剛床</a>とするか）</li>
+        <li>スラブ・雑壁の扱い</li>
+        <li>基礎形式と地盤の設定</li>
+      </ul>
+      <div class="note-box">
+        <span class="label">「プログラムがそう出した」は理由にならない</span>
+        <p>一貫計算プログラムの<strong>既定値をそのまま使った場合も、それを選んだ理由を書いてください。</strong>書いていなければ、質疑になります。</p>
+        <p>逆に言えば、<strong>ここを丁寧に書いておけば質疑は減ります。</strong></p>
+      </div>
+
+      <h2 id="tekihan">構造計算適合性判定（適判）とは</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kk-tekihan.webp" alt="建築主から確認検査機関、判定機関へ。確認済証は判定の結果が出てから交付される" width="1880" height="760" loading="lazy">
+        <figcaption>確認申請とは別に、構造計算の内容を専門機関が審査する手続き。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>確認済証は、<strong>判定の結果が出てから交付されます。</strong>対象になるかどうかは、<strong>建物の規模と採用する構造計算ルート</strong>で決まります。</p>
+      <div class="note-box">
+        <span class="label">スケジュールに織り込む</span>
+        <p>具体の要件は、<strong>建築基準法および関係する政省令・告示</strong>で確認してください。</p>
+        <p>また<strong>質疑には回答期限があります。</strong>工期に余裕がないと、ここで詰まります。設計のスケジュールに織り込んでおいてください。</p>
+      </div>
+
+      <h2 id="ikkan">一貫計算の出力は、どこから読むか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kk-ikkan.webp" alt="総合判定・検定比の最大・その部材の入力・設計方針と照合の順にたどる" width="1880" height="760" loading="lazy">
+        <figcaption>頭から全部読むのではなく、判定結果から逆にたどる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ol>
+        <li><strong>総合判定</strong>：NG がないか。まず全体を見る。</li>
+        <li><strong>検定比の最大</strong>：どの部材がぎりぎりか。</li>
+        <li><strong>その部材の入力</strong>：断面・材料・荷重は正しいか。</li>
+        <li><strong>設計方針と照合</strong>：仮定どおりになっているか。</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">OK の数字に安心しない</span>
+        <p><strong>検定比が 1.0 を下回っていても、入力が間違っていれば意味がありません。</strong></p>
+        <p>また<strong>検定比がやけに小さい部材も要注意</strong>です。荷重の入れ忘れなど、入力の取り違えが隠れていることがあります。OK の数字を見て終わりにせず、<strong>その数字がどこから来たかをたどって</strong>ください。</p>
+      </div>
+
+      <h2 id="seigousei">構造図と計算書が食い違っていないか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kk-seigousei.webp" alt="構造計算書と構造図で、断面寸法・配筋・材料強度・スパンと階高を突き合わせる" width="1880" height="760" loading="lazy">
+        <figcaption>指摘でもっとも多いのが、この不整合。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>断面寸法・配筋・鋼材・材料強度・スパン・階高——すべてを突き合わせます。</p>
+      <p><strong>計算書を直したのに図面を直し忘れる</strong>、はよくあります。設計変更が入ったら、必ず両方を見直してください。<strong>部材リストをExcelに書き出して突き合わせる</strong>と、見落としが減ります（「<a href="seigousei-tool.html">構造図と計算書の整合性確認を効率化する方法</a>」参照）。</p>
+
+      <h2 id="shiteki">よくある指摘</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kk-shiteki.webp" alt="仮定の根拠がない・図面と計算書の不整合・モデル化の説明不足など、よくある指摘" width="1880" height="780" loading="lazy">
+        <figcaption>多くは「書いていない」か「食い違っている」のどちらか。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>指摘</th><th>中身</th></tr>
+        <tr><td>仮定の根拠がない</td><td>なぜその設定にしたのかが書かれていない</td></tr>
+        <tr><td>図面と計算書の不整合</td><td>断面・配筋・材料が一致していない</td></tr>
+        <tr><td>モデル化の説明不足</td><td>剛床の扱い、雑壁の扱いが不明</td></tr>
+        <tr><td>特殊な部分の検討もれ</td><td><a href="katamochi-bari.html">片持ち</a>・開口まわり・塔屋・<a href="tokutei-tenjou.html">特定天井</a></td></tr>
+        <tr><td>二次部材の検討もれ</td><td>手すり・外装材・設備架台</td></tr>
+        <tr><td>既存部分の扱い</td><td>増築・用途変更での<a href="kizon-futekikaku.html">遡及</a>の整理</td></tr>
+      </table>
+      <p><strong>計算そのものが間違っているという指摘は、実は多くありません。</strong>多くは「書いていない」か「食い違っている」かのどちらかです。</p>
+
+      <h2 id="jitsumu">提出前に確かめること</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kk-jitsumu.webp" alt="設計方針・整合性・検定比・特殊な部分・読みやすさを確認する" width="1880" height="720" loading="lazy">
+        <figcaption>自分で一度、審査する側の目で読み返す。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>設計方針</strong>：仮定と、その根拠が書いてあるか。</li>
+        <li><strong>整合性</strong>：図面と計算書の断面・配筋・材料が合っているか。</li>
+        <li><strong>検定比</strong>：NG がないか。極端に小さい部材もないか。</li>
+        <li><strong>特殊な部分</strong>：片持ち・開口・塔屋・二次部材を検討したか。</li>
+        <li><strong>読みやすさ</strong>：どこに何が書いてあるか、たどれるか。</li>
+      </ul>
+      <p><strong>「書いてあるのに読まれなかった」ではなく、「読める場所に書く」</strong>ことが大切です。</p>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 構造計算書はどこから読めばよいですか？</h3>
+      <p><strong>設計方針からです。</strong>数字は計算すれば出ますが、その数字が正しいかどうかは前提が妥当かどうかで決まります。前提が分からないと数字の意味が取れないので、審査でも設計方針がいちばん読まれます。</p>
+      <h3>Q2. 構造計算適合性判定とは何ですか？</h3>
+      <p><strong>確認申請とは別に、構造計算の内容を専門機関が審査する手続き</strong>です。確認済証は、判定の結果が出てから交付されます。対象になるかどうかは建物の規模と採用する構造計算ルートで決まります。</p>
+      <h3>Q3. 適合性判定の対象になるのはどんな建物ですか？</h3>
+      <p><strong>建物の規模と採用する構造計算ルートで決まります。</strong>具体の要件は建築基準法および関係する政省令・告示で定められているため、必ず原典で確認してください。</p>
+      <h3>Q4. 一貫計算の出力はどう読みますか？</h3>
+      <p>頭から全部読むのではなく、<strong>判定結果から逆にたどります。</strong>総合判定に NG がないかを見て、検定比の最大がどの部材かを確かめ、その部材の入力が正しいかを見て、最後に設計方針と照合します。</p>
+      <h3>Q5. 検定比が小さければ安心ですか？</h3>
+      <p><strong>そうとは限りません。</strong>検定比が 1.0 を下回っていても、入力が間違っていれば意味がありません。また検定比がやけに小さい部材は、荷重の入れ忘れなど入力の取り違えが隠れていることがあります。</p>
+      <h3>Q6. 指摘を減らすにはどうすればよいですか？</h3>
+      <p><strong>設計方針に仮定と根拠を書くこと、図面と計算書の整合を取ること</strong>です。指摘の多くは計算そのものの誤りではなく、書いていないか食い違っているかのどちらかです。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>チェックは<strong>社内 → 確認申請 → 適判</strong>。後ろほど直すコストが上がる。</li>
+        <li>構造計算書は<strong>決まった順番</strong>で並んでいる。</li>
+        <li><strong>いちばん読まれるのは「設計方針」。</strong></li>
+        <li><strong>「プログラムがそう出した」は理由にならない。</strong></li>
+        <li>適判は<strong>確認申請とは別の手続き</strong>。質疑には回答期限がある。</li>
+        <li>出力は<strong>判定結果から逆にたどる</strong>。</li>
+        <li><strong>検定比が小さすぎる部材も要注意。</strong></li>
+        <li>指摘の多くは<strong>「書いていない」か「食い違っている」</strong>。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <p>整合性確認の実務は「<a href="seigousei-tool.html">構造図と計算書の整合性確認を効率化する方法</a>」、ルートの全体像は「<a href="kyoyo-oryokudo.html">許容応力度計算とは？構造計算ルートの全体像</a>」「<a href="rc-keisan-route.html">RC造の構造計算ルートとは？</a>」、二次設計は「<a href="niji-sekkei.html">二次設計とは？保有水平耐力計算の流れ</a>」、提出書類は「<a href="kouzou-anzen-shoumei.html">構造安全証明書とは？</a>」をどうぞ。</p>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>国土交通省住宅局建築指導課ほか監修「建築物の構造関係技術基準解説書」</li>
+        <li>建築基準法および同施行令（確認申請・構造計算適合性判定に関する規定）</li>
+        <li>日本建築行政会議「建築確認のための指針」関連資料</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>本記事は構造計算書の構成と審査の流れを理解するための解説です。<strong>構造計算適合性判定の対象となる建物の要件、質疑の回答期限、提出書類の様式、審査の運用</strong>は、法令および確認検査機関・判定機関によって異なり、また改正されることがあるため、この記事では具体の要件や日数を記載していません。実際の手続きにあたっては、建築基準法および関係する政省令・告示と、提出先の最新の運用をご確認ください。記事中の構造計算書の構成は一般的な例で、一貫計算プログラムによって変わります。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>構造計算の実務</h4>
+        <ul>
+          <li><a href="seigousei-tool.html">構造図と計算書の整合性確認</a></li>
+          <li><a href="kyoyo-oryokudo.html">許容応力度計算とルートの全体像</a></li>
+          <li><a href="niji-sekkei.html">二次設計と保有水平耐力計算</a></li>
+          <li><a href="kouzou-anzen-shoumei.html">構造安全証明書とは？</a></li>
+          <li><a href="kizon-futekikaku.html">既存不適格とは？</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
