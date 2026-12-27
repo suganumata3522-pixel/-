@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>木造の接合金物とは？柱の引き抜きとN値計算｜構造設計ナビ</title>
+<meta name="description" content="壁量計算で耐力壁の量を満たしても、地震時に柱が土台から抜けてしまえば壁は働きません。その力を基礎まで渡すのが接合金物です。この記事では、柱頭柱脚に生じる引き抜き力、耐力壁から柱・土台・基礎へという力の流れ、アンカーボルト・ホールダウン・筋かいプレートなど金物の分類、N値計算の考え方、そして施工でよくある不具合までを図で解説します。">
+<meta property="og:title" content="木造の接合金物とは？柱の引き抜きとN値計算">
+<meta property="og:description" content="壁倍率を満たしても柱が抜ければ意味がない。力の流れと金物の分類、N値計算の考え方まで図解。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/mokuzou-kanamono.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-mokuzou-kanamono.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-mokuzou-kanamono.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/mokuzou-kanamono.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "木造の接合金物とは？柱の引き抜きとN値計算をわかりやすく解説",
+   "description": "壁倍率を満たしても柱が抜ければ意味がない。力の流れと金物の分類、N値計算の考え方まで図解。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/mokuzou-kanamono.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/mokuzou-kanamono.html",
+   "datePublished": "2026-12-27",
+   "dateModified": "2026-12-27",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-mokuzou-kanamono.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {"@type": "ImageObject", "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"}
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://www.kouzou-navi.com/"},
+    {"@type": "ListItem", "position": 2, "name": "木造（W造）", "item": "https://www.kouzou-navi.com/articles.html#w-zou"},
+    {"@type": "ListItem", "position": 3, "name": "木造の接合金物とは？柱の引き抜きとN値計算をわかりやすく解説", "item": "https://www.kouzou-navi.com/articles/mokuzou-kanamono.html"}
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "接合金物はなぜ必要なのですか？", "acceptedAnswer": {"@type": "Answer", "text": "耐力壁が受けた力を基礎まで渡すためです。耐力壁が水平力に抵抗するとき、その反力は柱の軸力として現れ、片側の柱は引き抜かれます。柱頭・柱脚の接合が弱ければ柱が浮き上がり、壁が効かなくなります。"}},
+ {"@type": "Question", "name": "壁量計算をしていれば金物は不要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "不要ではありません。壁量計算と壁倍率は「どれだけ壁があるか」という量の話で、金物は「その力をどう渡すか」という経路の話です。どちらが欠けても耐力壁は想定どおりに働きません。"}},
+ {"@type": "Question", "name": "N値計算とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "柱1本ごとに必要な接合部の強さを求める簡易な方法です。平屋や2階建ての2階ではN＝A1×B1−L、2階建ての1階ではN＝A1×B1＋A2×B2−Lで求めます。Aは柱の両側の壁倍率の差、Bは周辺部材による押さえの係数、Lは鉛直荷重による押さえの効果です。"}},
+ {"@type": "Question", "name": "ホールダウン金物はどんなときに使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "引き抜き力が大きい柱に使います。片側にしか壁がない出隅の柱、壁倍率の大きい壁の端にある柱などです。柱と基礎、または上下階の柱を直接つなぎます。"}},
+ {"@type": "Question", "name": "全部強い金物にしておけば安心ですか？", "acceptedAnswer": {"@type": "Answer", "text": "そうとは限りません。金物どうしが干渉して納まらない、金物を付けるために材を欠きすぎてかえって弱くなる、といった問題が起きます。必要なところに必要なものを、が原則です。"}},
+ {"@type": "Question", "name": "金物はいつ確認すればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "ボードを張る前です。張ってしまえば見えなくなります。中間検査のタイミングで、指定どおりの金物が付いているか、ボルトが締まっているか、釘の本数は足りているかを現物で確かめてください。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#w-zou">木造（W造）</a> › 木造の接合金物</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">木造（W造）</span>
+        <span>公開日：2026年12月27日</span>
+      </div>
+      <h1>木造の接合金物とは？柱の引き抜きとN値計算をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-mokuzou-kanamono.jpg" alt="木造の接合金物とは？柱の引き抜きとN値計算をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p>木造の耐震設計では、<strong>壁量計算</strong>で「どれだけ耐力壁があるか」を確かめます。しかしそれだけでは足りません。<strong>その壁が受けた力を、基礎まで渡せるか</strong>——それを担うのが<strong>接合金物</strong>です。</p>
+      <p><a href="kabebairitsu.html">壁倍率</a>をいくら満たしても、地震時に<strong>柱が土台から抜けてしまえば</strong>、耐力壁は想定どおりに働きません。</p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li><strong>壁量計算は「量」、金物は「経路」。</strong> どちらが欠けても耐力壁は働かない。</li>
+          <li>地震時、耐力壁の両端の柱には<strong>引き抜き力</strong>が生じる。</li>
+          <li>力の流れは <strong>耐力壁 → 柱 → 土台 → 基礎</strong>。<strong>1か所でも切れたら終わり。</strong></li>
+          <li>金物は<strong>「どこをつなぐか」で分類</strong>すると整理できる。</li>
+          <li><strong>N値計算</strong>で柱1本ごとに必要な接合部を決める。</li>
+          <li><strong>出隅の柱は引き抜きが大きい。</strong> 片側にしか壁がないから。</li>
+          <li><strong>「全部いちばん強い金物」ではダメ。</strong> 納まらず、材を欠きすぎる。</li>
+          <li>金物は<strong>ボードを張れば見えなくなる。</strong> 中間検査が勝負。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#naze">壁の強さだけでは、建物はもたない</a></li>
+          <li><a href="#hikinuki">地震時、柱には引き抜き力が生じる</a></li>
+          <li><a href="#nagare">力の流れは、途切れたところで止まる</a></li>
+          <li><a href="#shurui">金物の種類と、つなぐ場所</a></li>
+          <li><a href="#nchi">どの金物を使うかを決める　N値計算</a></li>
+          <li><a href="#doko">どこに付けるか</a></li>
+          <li><a href="#shikou">施工でよくある不具合</a></li>
+          <li><a href="#jitsumu">図面と現場で確かめること</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="naze">壁の強さだけでは、建物はもたない</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kn-naze.webp" alt="金物が足りないと柱が抜けて壁が効かなくなるが、金物が効いていれば壁の力が基礎まで伝わる" width="1880" height="800" loading="lazy">
+        <figcaption>壁量計算と壁倍率は「どれだけ壁があるか」。金物は「その力をどう渡すか」。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>耐力壁が水平力に抵抗するとき、その反力は<strong>柱の軸力</strong>として現れます。片側の柱は押し込まれ、反対側の柱は<strong>引き抜かれます。</strong></p>
+      <p>このとき柱頭・柱脚の接合が弱ければ、<strong>柱が浮き上がって壁が効かなくなります。</strong></p>
+
+      <h2 id="hikinuki">地震時、柱には引き抜き力が生じる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kn-hikinuki.webp" alt="耐力壁の両端の柱に引き抜きと押し込みが生じ、引き抜きが大きくなる条件" width="1880" height="780" loading="lazy">
+        <figcaption>水平力の向きが変われば、引き抜きと押し込みも入れ替わる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>水平力の向きが変われば、引き抜きと押し込みも入れ替わります。つまり<strong>両端の柱とも、引き抜きに対する検討が要ります。</strong></p>
+      <table class="data">
+        <tr><th>引き抜きが大きくなる条件</th><th>理由</th></tr>
+        <tr><td>壁倍率が大きい</td><td>強い壁ほど、柱を強く引く</td></tr>
+        <tr><td>柱が出隅にある</td><td>片側にしか壁がなく、力が釣り合わない</td></tr>
+        <tr><td>上に載る重量が軽い</td><td>鉛直荷重による押さえが効かない</td></tr>
+        <tr><td>上下階で耐力壁がそろう</td><td>上階ぶんの力が累加する</td></tr>
+      </table>
+      <p><strong>引き抜き力は、柱ごとに大きさが違います。</strong>だから、柱1本ごとに必要な金物を決める手順が要ります。</p>
+
+      <h2 id="nagare">力の流れは、途切れたところで止まる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kn-nagare.webp" alt="耐力壁から柱・土台・基礎へと力が流れ、継ぎ目を金物でつなぐ" width="1880" height="740" loading="lazy">
+        <figcaption>継ぎ目のどこか1か所でも金物が足りなければ、そこで力の流れが切れる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>耐力壁から基礎まで、力は<strong>いくつもの継ぎ目</strong>を通ります。木材どうしは、<strong>ほぞ差しだけでは引っぱりにほとんど耐えられません。</strong></p>
+      <p>いちばん弱いところで決まる、という意味では鎖と同じです。<strong>1か所でも切れていれば、そこで止まります。</strong></p>
+
+      <h2 id="shurui">金物の種類と、つなぐ場所</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kn-shurui.webp" alt="アンカーボルト・かど金物・ホールダウン金物・筋かいプレート・羽子板ボルト・短ざく金物" width="1880" height="800" loading="lazy">
+        <figcaption>どこをつなぐための金物かで分けて覚えると整理できる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>金物</th><th>つなぐ場所</th><th>役割</th></tr>
+        <tr><td><strong>アンカーボルト</strong></td><td>土台 ― 基礎</td><td><a href="dodai.html">土台</a>が基礎から離れないようにする</td></tr>
+        <tr><td><strong>かど金物・山形プレート</strong></td><td>柱 ― 横架材</td><td>柱頭・柱脚をつなぐ。引き抜きが小さい場合</td></tr>
+        <tr><td><strong>ホールダウン金物</strong></td><td>柱 ― 基礎／上下階の柱</td><td>引き抜きが大きい柱に使う</td></tr>
+        <tr><td><strong>筋かいプレート</strong></td><td><a href="sujikai.html">筋かい</a> ― 柱・横架材</td><td>筋かいの端部が外れないようにする</td></tr>
+        <tr><td><strong>羽子板ボルト</strong></td><td><a href="oukazai.html">横架材</a> ― 横架材</td><td>梁と桁の仕口が外れないようにする</td></tr>
+        <tr><td><strong>短ざく金物</strong></td><td>上下階の柱どうし</td><td>胴差しをまたいで柱をつなぐ</td></tr>
+      </table>
+      <p>金物を<strong>製品名で覚える</strong>と数が多くて大変ですが、<strong>「どこをつなぐか」で分類</strong>すれば整理できます。</p>
+      <div class="note-box">
+        <span class="label">Zマーク表示金物</span>
+        <p>規格品として<strong>Zマーク表示金物</strong>があります。同等品・認定品を使う場合は、<strong>性能が確認されたものか</strong>を確かめてください。</p>
+      </div>
+
+      <h2 id="nchi">どの金物を使うかを決める　N値計算</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kn-nchi.webp" alt="N値計算の式。平屋・2階建ての2階と、2階建ての1階。A・B・Lの意味" width="1880" height="780" loading="lazy">
+        <figcaption>柱ごとにN値を求め、表から必要な接合部の仕様を選ぶ。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="formula">
+        N ＝ A<sub>1</sub> × B<sub>1</sub> − L
+        <span class="note">平屋、または2階建ての2階</span>
+      </div>
+      <div class="formula">
+        N ＝ A<sub>1</sub> × B<sub>1</sub> ＋ A<sub>2</sub> × B<sub>2</sub> − L
+        <span class="note">2階建ての1階（上階ぶんが加わる）</span>
+      </div>
+      <table class="data">
+        <tr><th>記号</th><th>意味</th><th>効き方</th></tr>
+        <tr><td>A</td><td>その柱の両側の壁倍率の差</td><td>強い壁が片側だけなら大きくなる</td></tr>
+        <tr><td>B</td><td>周辺部材による押さえの係数</td><td>柱の位置（出隅・中央）で変わる</td></tr>
+        <tr><td>L</td><td>鉛直荷重による押さえの効果</td><td>上に載る重さが大きいほど N は小さくなる</td></tr>
+      </table>
+      <p>求めた N の値から、<strong>必要な接合部の仕様（金物）を表で選びます。</strong></p>
+      <div class="note-box">
+        <span class="label">B・L の値と金物の選定表は原典で</span>
+        <p><strong>B・L の値、および N から金物を選ぶ表は、告示および採用する規準で定められています。</strong>この記事では<strong>式の形と、各記号が何を表すか</strong>だけを示しています。数値は必ず原典で確認してください。</p>
+        <p>なお N値計算は<strong>簡易法</strong>です。許容応力度計算で接合部の引張力を直接求める方法もあります。</p>
+      </div>
+
+      <h2 id="doko">どこに付けるか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kn-doko.webp" alt="出隅の柱・壁の端の柱・壁の中間の柱で、必要な金物が変わる" width="1880" height="780" loading="lazy">
+        <figcaption>両側に壁がある中間の柱より、片側しかない出隅の柱のほうが引き抜きは大きい。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>柱の位置によって、必要な金物は変わります。<a href="yonbunkatsu.html">配置のバランス</a>とあわせて見てください。</p>
+      <div class="note-box">
+        <span class="label">「全部いちばん強い金物」ではダメ</span>
+        <p>過剰な金物には問題があります。<strong>納まらない</strong>（金物どうしが干渉する、柱の断面に収まらない）、<strong>材を欠きすぎる</strong>（金物を付けるために断面を削り、かえって弱くなる）、<strong>コストと手間が増える</strong>。</p>
+        <p><strong>必要なところに必要なものを</strong>、というのが原則です。</p>
+      </div>
+
+      <h2 id="shikou">施工でよくある不具合</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kn-shikou.webp" alt="金物の取り違え・ボルトの締め忘れ・アンカーボルトの位置ずれ・釘の不足・干渉・材の欠きすぎ" width="1880" height="740" loading="lazy">
+        <figcaption>図面どおりに付いていない、というのがいちばん多い。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>金物の取り違え</strong>：指定より弱い金物が付いている。</li>
+        <li><strong>ボルトの締め忘れ・ゆるみ</strong>：木材が乾燥収縮でやせ、あとからゆるむ。</li>
+        <li><strong>アンカーボルトの位置ずれ</strong>：土台の端あきが取れない、柱と干渉する。</li>
+        <li><strong>釘の本数・種類の不足</strong>：所定の本数が打たれていない、指定外の釘を使っている。</li>
+        <li><strong>金物どうしの干渉</strong>：納まらず、無理に曲げて取り付ける。</li>
+        <li><strong>材の欠きすぎ</strong>：金物を納めるために削りすぎる。</li>
+      </ul>
+      <p>金物は、<strong>ボードを張ってしまえば見えなくなります。</strong>中間検査のタイミングが勝負です。</p>
+
+      <h2 id="jitsumu">図面と現場で確かめること</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kn-jitsumu.webp" alt="柱ごとの検討・金物の指定・納まり・アンカーボルト・検査" width="1880" height="720" loading="lazy">
+        <figcaption>選ぶ・描く・付ける・確かめる、の4段階すべてで見る。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>柱ごとの検討</strong>：すべての柱について引き抜きを検討したか。</li>
+        <li><strong>金物の指定</strong>：柱1本ごとに、使う金物を図面に明記したか。</li>
+        <li><strong>納まり</strong>：金物どうし、配管などと干渉しないか。</li>
+        <li><strong>アンカーボルト</strong>：位置・埋込み長さ・端あきは確保されているか。</li>
+        <li><strong>検査</strong>：ボードを張る前に、現物を見たか。</li>
+      </ul>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 接合金物はなぜ必要なのですか？</h3>
+      <p><strong>耐力壁が受けた力を基礎まで渡すため</strong>です。耐力壁が水平力に抵抗するとき、その反力は柱の軸力として現れ、片側の柱は引き抜かれます。柱頭・柱脚の接合が弱ければ柱が浮き上がり、壁が効かなくなります。</p>
+      <h3>Q2. 壁量計算をしていれば金物は不要ですか？</h3>
+      <p><strong>不要ではありません。</strong>壁量計算と壁倍率は「どれだけ壁があるか」という<strong>量</strong>の話で、金物は「その力をどう渡すか」という<strong>経路</strong>の話です。どちらが欠けても耐力壁は想定どおりに働きません。</p>
+      <h3>Q3. N値計算とは何ですか？</h3>
+      <p><strong>柱1本ごとに必要な接合部の強さを求める簡易な方法</strong>です。平屋や2階建ての2階では N＝A<sub>1</sub>×B<sub>1</sub>−L、2階建ての1階では N＝A<sub>1</sub>×B<sub>1</sub>＋A<sub>2</sub>×B<sub>2</sub>−L で求めます。A は柱の両側の壁倍率の差、B は周辺部材による押さえの係数、L は鉛直荷重による押さえの効果です。</p>
+      <h3>Q4. ホールダウン金物はどんなときに使いますか？</h3>
+      <p><strong>引き抜き力が大きい柱</strong>に使います。片側にしか壁がない出隅の柱、壁倍率の大きい壁の端にある柱などです。柱と基礎、または上下階の柱を直接つなぎます。</p>
+      <h3>Q5. 全部強い金物にしておけば安心ですか？</h3>
+      <p><strong>そうとは限りません。</strong>金物どうしが干渉して納まらない、金物を付けるために材を欠きすぎてかえって弱くなる、といった問題が起きます。<strong>必要なところに必要なものを</strong>、が原則です。</p>
+      <h3>Q6. 金物はいつ確認すればよいですか？</h3>
+      <p><strong>ボードを張る前</strong>です。張ってしまえば見えなくなります。中間検査のタイミングで、指定どおりの金物が付いているか、ボルトが締まっているか、釘の本数は足りているかを現物で確かめてください。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li><strong>壁量計算は「量」、金物は「経路」。</strong> 両方そろってはじめて耐力壁が働く。</li>
+        <li>地震時、耐力壁の両端の柱には<strong>引き抜き力</strong>が生じる。</li>
+        <li>力の流れは <strong>耐力壁 → 柱 → 土台 → 基礎</strong>。<strong>1か所でも切れたら止まる。</strong></li>
+        <li>金物は<strong>「どこをつなぐか」で分類</strong>すると覚えやすい。</li>
+        <li><strong>N値計算</strong>で柱1本ごとに決める。B・L と選定表は原典で確認する。</li>
+        <li><strong>出隅の柱は引き抜きが大きい。</strong></li>
+        <li><strong>過剰な金物は納まらず、材を欠きすぎる。</strong></li>
+        <li><strong>ボードを張る前に、現物を見る。</strong></li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <p>対になる記事は「<a href="kabebairitsu.html">壁倍率とは？筋かい・石膏ボードの値一覧と必要壁量</a>」、配置のバランスは「<a href="yonbunkatsu.html">四分割法とは？壁充足率・壁率比と偏心の確認</a>」、筋かいそのものは「<a href="sujikai.html">筋交いとは？役割・効果・寸法</a>」、土台は「<a href="dodai.html">土台とは？役割・基礎との違い</a>」、全体像は「<a href="jikugumi-kouhou.html">在来軸組工法の部材の種類と役割</a>」をどうぞ。</p>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>（公財）日本住宅・木材技術センター「木造軸組工法住宅の許容応力度設計」</li>
+        <li>平成12年建設省告示第1460号（木造の継手及び仕口の構造方法）</li>
+        <li>建築基準法施行令 第47条（構造部材の継手又は仕口）</li>
+        <li>国土交通省住宅局建築指導課ほか監修「建築物の構造関係技術基準解説書」</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>本記事は木造の接合金物の考え方を理解するための解説です。<strong>N値計算における B・L の値、N から金物を選ぶ表、各金物の性能値、釘の本数と種類、アンカーボルトの径・間隔・埋込み長さ・端あき</strong>は、告示および採用する規準で定められているため、この記事では具体の数値を記載していません。実際の設計にあたっては、告示および採用する規準の原文をご確認ください。記事中の図は説明用の模式図です。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>木造の記事</h4>
+        <ul>
+          <li><a href="kabebairitsu.html">壁倍率と必要壁量</a></li>
+          <li><a href="yonbunkatsu.html">四分割法とは？</a></li>
+          <li><a href="sujikai.html">筋交いとは？</a></li>
+          <li><a href="dodai.html">土台とは？</a></li>
+          <li><a href="jikugumi-kouhou.html">在来軸組工法の部材</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
