@@ -1,0 +1,8 @@
+# 作り直せるもの・公開しないもの
+__pycache__/
+fig/
+fig_full/
+pages/
+sheet_*.png
+d/*/草案_*.docx
+ng_words.local.txt
