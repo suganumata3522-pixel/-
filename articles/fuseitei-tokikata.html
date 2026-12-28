@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>不静定構造の解き方｜たわみ角法と固定モーメント法を解説｜構造設計ナビ</title>
+<meta name="description" content="不静定構造は、つり合い式だけでは解けません。足りない式を「支点は沈まない」といった変形の条件で補う考え方を、支点を外して押し戻す手順から説明します。たわみ角法と固定モーメント法の違い、分配率と到達モーメント、2スパン連続梁の計算例までを図でわかりやすく解説します。">
+<meta property="og:title" content="不静定構造の解き方｜たわみ角法と固定モーメント法を解説">
+<meta property="og:description" content="足りない式は、変形の条件から。支点を外して戻す考え方と、2スパン連続梁の計算例を図解。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/fuseitei-tokikata.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-fuseitei-tokikata.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-fuseitei-tokikata.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/fuseitei-tokikata.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "不静定構造はどう解くのか？たわみ角法と固定モーメント法をわかりやすく解説",
+   "description": "足りない式は、変形の条件から。支点を外して戻す考え方と、2スパン連続梁の計算例を図解。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/fuseitei-tokikata.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/fuseitei-tokikata.html",
+   "datePublished": "2026-12-29",
+   "dateModified": "2026-12-29",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-fuseitei-tokikata.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造力学の基礎",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "不静定構造はどう解くのか？たわみ角法と固定モーメント法をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/fuseitei-tokikata.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "不静定構造はなぜつり合いだけで解けないのですか？", "acceptedAnswer": {"@type": "Answer", "text": "使えるつり合い式の数より、未知の力の数が多いためです。たとえば2スパン連続梁では、つり合い式が3つなのに、未知の反力は4つあります。つり合いを満たす反力の組み合わせがいくつもできてしまい、1つに決まりません。"}},
+ {"@type": "Question", "name": "足りない式はどこから持ってきますか？", "acceptedAnswer": {"@type": "Answer", "text": "変形の条件から作ります。「支点は沈まない」「同じ節点に剛接合された部材は、同じ角度だけ回る」といった条件を式にします。未知数の数だけ式がそろえば、解けるようになります。"}},
+ {"@type": "Question", "name": "たわみ角法とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "節点のたわみ角と部材角を未知数にして、連立方程式を解く方法です。部材の端の曲げを角度で表し、節点でモーメントがつり合うように式を立てます。コンピュータで使うマトリクス法と、発想は同じです。"}},
+ {"@type": "Question", "name": "固定モーメント法とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "全部の節点をいったん固定し、1つずつゆるめながら、分配と到達をくり返す方法です。連立方程式を解かずに、答えへ近づけられます。モーメント分配法とも呼ばれます。"}},
+ {"@type": "Question", "name": "分配率はどう決まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "節点に集まる部材の剛比の割合で決まり、μ ＝ K／ΣK で求めます。剛比が 1 と 2 の部材なら、1/3 と 2/3 に分かれます。かたい部材ほど多く負担します。"}},
+ {"@type": "Question", "name": "連続梁にすると何が得ですか？", "acceptedAnswer": {"@type": "Answer", "text": "スパン内の曲げとたわみが小さくなります。等しい2スパンの全体に等分布荷重が載る場合、スパン内の最大の曲げは単純梁の 9/16、たわみは約4割です。その代わり、支点の上に wL²／8 の曲げが生じ、中央の支点の反力も増えます。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso">構造力学の基礎</a> › 不静定構造の解き方</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造力学の基礎</span>
+        <span>公開日：2026年12月29日</span>
+      </div>
+      <h1>不静定構造はどう解くのか？たわみ角法と固定モーメント法をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-fuseitei-tokikata.jpg" alt="不静定構造はどう解くのか？たわみ角法と固定モーメント法をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p>実際の建物の骨組は、ほとんどが<a href="fuseitei.html">不静定</a>です。<strong>つり合い式だけでは解けない</strong>のに、どうやって応力を求めているのでしょうか。</p>
+      <p>答えは、<strong>「変形の条件」を式に加える</strong>ことです。「この支点は沈まない」という当たり前の事実が、足りない1本の式になります。この記事では、支点を外して戻す考え方から、たわみ角法と固定モーメント法、2スパン連続梁の計算例までを、図で順にたどります。</p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>平面の骨組で使えるつり合い式は<strong>3つだけ</strong>。途中にヒンジのない梁では、未知の反力がそれより多いと、つり合いだけでは決まらない。</li>
+          <li>足りない式は、<strong>変形の条件</strong>から作る。</li>
+          <li>解き方の原型は<strong>「支点を外す → たわみを求める → 押し戻す」</strong>。</li>
+          <li><strong>たわみ角法</strong>は連立方程式、<strong>固定モーメント法</strong>は分配と到達のくり返し。</li>
+          <li>分配率は <strong>μ ＝ K／ΣK</strong>。かたい部材ほど多く負担する。</li>
+          <li>等しい2スパンの連続梁の全体に等分布荷重が載ると、支点上の曲げは <strong>wL²／8</strong>、スパン内の最大は <strong>9wL²／128</strong>。</li>
+          <li>連続にすると、スパン内の曲げとたわみは減る。<strong>その代わり、支点の上に曲げが生じる。</strong></li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#seitei">静定と不静定の違い</a></li>
+          <li><a href="#naze">なぜ、つり合いだけでは解けないのか</a></li>
+          <li><a href="#jouken">変形の条件を、どう式にするか</a></li>
+          <li><a href="#houhou">たわみ角法と固定モーメント法の違い</a></li>
+          <li><a href="#kotei">固定モーメント法のしくみ</a></li>
+          <li><a href="#rei">計算例｜2スパン連続梁を解く</a></li>
+          <li><a href="#renzoku">連続にすると、何が変わるか</a></li>
+          <li><a href="#tekeisan">なぜ、いま手計算を学ぶのか</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="seitei">静定と不静定の違い</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/fs-seitei.webp" alt="単純梁は未知の反力3つで式3つ、2スパン連続梁は未知の反力4つで式3つ" width="1880" height="760" loading="lazy">
+        <figcaption>支点を1つ足すだけで、未知の反力がつり合い式の数を超える。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>つり合い式だけで、反力や部材の中の力が決まる構造を<strong>静定</strong>、決まらない構造を<strong>不静定</strong>といいます。</p>
+      <p>平面の骨組で使えるつり合い式は、<strong>ΣX＝0・ΣY＝0・ΣM＝0 の3つ</strong>です。横の力、縦の力、回そうとする力が、それぞれつり合うことを表します（「<a href="hanryoku.html">反力の求め方</a>」参照）。いっぽう、支点の反力は、ピン支点なら横と縦の2つ、ローラー支点なら縦の1つです。これを足した数を、つり合い式の数と比べます。</p>
+      <table class="data">
+        <tr><th></th><th>静定（単純梁）</th><th>不静定（2スパン連続梁）</th></tr>
+        <tr><td>未知の反力</td><td>3つ</td><td><strong>4つ</strong></td></tr>
+        <tr><td>つり合い式</td><td>3つ</td><td>3つ</td></tr>
+        <tr><td>つり合い式だけで</td><td>解ける</td><td><strong>解けない</strong>（式が1つ足りない）</td></tr>
+      </table>
+      <p>足りない式の数を<strong>不静定次数</strong>といいます。この連続梁は1次不静定です。なお、梁の途中にヒンジ（曲げを伝えない継ぎ目）があると、「そこで曲げが 0」という式が増えるので、反力が4つでも静定になることがあります。くわしい数え方は「<a href="fuseitei.html">不静定構造とは？静定・不静定の判別式</a>」で説明しています。</p>
+
+      <h2 id="naze">なぜ、つり合いだけでは解けないのか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/fs-naze.webp" alt="つり合い式3つに対し、未知の反力はA点の水平・鉛直、B点の鉛直、C点の鉛直の4つ" width="1880" height="740" loading="lazy">
+        <figcaption>足りない1つの式は、「支点Bは沈まない」という変形の条件から作る。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>式より未知数が多いと、<strong>つり合いを満たす答えが、いくつもできてしまいます。</strong>6 m のスパンが2つ並ぶ梁（全長 12 m）に、20 kN/m の荷重が載るとします。荷重の合計は 20 × 12 ＝ 240 kN です。中央の反力を、ためしにいくつか決めてみましょう。横向きの荷重はないので、A の横の反力は 0 です。左右対称なので、残りは A と C が半分ずつ受けます。</p>
+      <table class="data">
+        <tr><th>中央の反力（仮）</th><th>左右の反力</th><th>合計</th><th>支点Bの高さ</th></tr>
+        <tr><td>100 kN</td><td>70 kN ずつ</td><td>240 kN</td><td>沈む</td></tr>
+        <tr><td><strong>150 kN</strong></td><td>45 kN ずつ</td><td>240 kN</td><td><strong>動かない</strong></td></tr>
+        <tr><td>200 kN</td><td>20 kN ずつ</td><td>240 kN</td><td>持ち上がる</td></tr>
+      </table>
+      <p>どれも力はつり合っています。ところが、本物の支点は動きません。正しいのは<strong>中央が 150 kN の場合だけ</strong>です。「支点Bは沈みも浮きもしない」という<strong>変形の条件</strong>を加えて、はじめて答えが1つに決まります。</p>
+      <p>柱と梁が<strong>剛接合</strong>（つなぎ目の角度が変わらないつなぎ方）の骨組では、「同じ節点につながる部材は、同じ角度だけ回る」という条件も使えます。こうした条件を式にすれば、未知数の数だけ式がそろいます。</p>
+
+      <h2 id="jouken">変形の条件を、どう式にするか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/fs-jouken.webp" alt="中央支点を外して単純梁にし、荷重によるたわみを求め、反力Rで押し戻す3つの手順" width="1880" height="780" loading="lazy">
+        <figcaption>中央をもとの高さまで押し戻すのに必要な力が、外した支点の反力になる。図の3は、梁をまっすぐに略して描いている。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>では、150 kN はどう計算すれば出てくるのでしょうか。支点を1つ外して考えます。</p>
+      <ol>
+        <li><strong>支点を外す</strong>：中央の支点を外して、長さ 2L の単純梁にする（L は1スパンの長さ）。</li>
+        <li><strong>たわみを求める</strong>：荷重によって、外した位置がどれだけ沈むかを計算する。</li>
+        <li><strong>押し戻す</strong>：その沈みをゼロに戻す、上向きの力 R を求める。これが外した支点の反力。もとの高さに戻るのは中央の点だけで、左右のスパンには小さなたわみが残る。</li>
+      </ol>
+      <p>沈む量と戻る量は、どちらも単純梁の<a href="hari-koushiki.html">公式</a>で書けます。スパン L の単純梁の中央のたわみは、等分布荷重 w なら 5wL⁴／384EI、中央の集中荷重 P なら PL³／48EI です。この L を 2L に、P を R に置き換えます。</p>
+      <div class="formula">
+        沈む量 ＝ 5w(2L)⁴ ／ 384EI ＝ 5wL⁴ ／ 24EI<br>
+        戻る量 ＝ R(2L)³ ／ 48EI ＝ RL³ ／ 6EI
+        <span class="note">w：等分布荷重　E：ヤング係数　I：断面二次モーメント</span>
+      </div>
+      <p>支点は動かないので、2つを等しくおきます。すると EI が消えて、反力が求まります。</p>
+      <div class="formula">
+        R ＝ 5wL ／ 4
+        <span class="note">w ＝ 20 kN/m、L ＝ 6 m なら、5 × 20 × 6 ÷ 4 ＝ 150 kN</span>
+      </div>
+      <p>この方法を<strong>余力法（応力法）</strong>といいます。別々に求めた沈む量と戻る量を足し引きできるのは、荷重とたわみが比例する範囲（弾性）で、変形が小さいときです。</p>
+      <p>これが、不静定を解く発想の原型です。たわみ角法も固定モーメント法も、<strong>「変形の条件を使う」点は同じ</strong>です。</p>
+
+      <h2 id="houhou">たわみ角法と固定モーメント法の違い</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/fs-houhou.webp" alt="節点の角度を未知数にして連立方程式を解くたわみ角法と、モーメントの分配をくり返す固定モーメント法" width="1880" height="760" loading="lazy">
+        <figcaption>どちらも、部材の変形と節点のつり合いを使う。白い丸は節点の印で、ヒンジではない。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>支点や節点が増えると、支点を外して戻す方法は計算が大変になります。そこで、骨組の手計算では次の2つがよく使われてきました。</p>
+      <table class="data">
+        <tr><th></th><th>たわみ角法</th><th>固定モーメント法</th></tr>
+        <tr><td>未知数</td><td>節点のたわみ角・部材角</td><td>置かない</td></tr>
+        <tr><td>やること</td><td>連立方程式を立てて解く</td><td>分配と到達をくり返す</td></tr>
+        <tr><td>答えの出方</td><td>方程式を解けば求まる</td><td>くり返すほど、正しい値に近づく</td></tr>
+        <tr><td>向いている場面</td><td>部材が少ないとき</td><td>部材が多いとき</td></tr>
+      </table>
+      <p><strong>たわみ角</strong>は節点が回る角度、<strong>部材角</strong>は部材の両端がずれて、部材全体が傾く角度です。</p>
+      <p>たわみ角法では、まず部材の端の曲げを、この2つの角度と荷重で表します。次に、節点ごとに「集まる部材の端の曲げを、向きを考えて足すと 0」という式を立てます。節点が横に動く骨組では、横の力のつり合い式も加えます。この連立方程式を解いて角度を求め、もとの式に入れると、端の曲げが決まります。</p>
+      <p>固定モーメント法は、連立方程式を解かずに答えへ近づける方法です。<strong>モーメント分配法</strong>とも呼ばれます。いっぽう、コンピュータで使うマトリクス法は、節点の動きを未知数にして連立方程式を解きます。発想はたわみ角法と同じです。</p>
+
+      <h2 id="kotei">固定モーメント法のしくみ</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/fs-kotei.webp" alt="全節点を固定、節点を1つ解放、剛比に応じて分配、反対側へ伝達、くり返すという5つの手順" width="1880" height="800" loading="lazy">
+        <figcaption>いったん全部を固定し、1つずつゆるめていく。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ol>
+        <li><strong>全部の節点を固定する</strong>：部材ごとに両端固定の梁とみなし、端の曲げ（<strong>固定端モーメント</strong>）を求める。等分布荷重なら wL²／12。</li>
+        <li><strong>節点を1つゆるめる</strong>：節点に集まる端の曲げを、向きを考えて足す。0 にならずに残った分が<strong>不つり合いモーメント</strong>。ゆるめると、これを打ち消す向きのモーメントが、節点に集まる部材へかかる。</li>
+        <li><strong>剛比に応じて分ける</strong>：節点に集まる部材が、かたさの割合で分け合う。</li>
+        <li><strong>反対の端へ半分届く</strong>：分けた量の 1/2 が、同じ回転の向き（時計回りなら時計回り）のまま、固定された反対の端に伝わる（<strong>到達モーメント</strong>）。</li>
+        <li><strong>くり返す</strong>：その節点をもう一度固定し、次の節点をゆるめる。残りの不つり合いが十分に小さくなったら終わり。部材の端ごとに、<strong>固定端・分配・到達のモーメントを、向きを考えて全部足したもの</strong>が答えになる。</li>
+      </ol>
+      <div class="formula">
+        分配率　μ ＝ K ／ ΣK
+        <span class="note">K：その部材の剛比　ΣK：節点に集まる部材の剛比の合計</span>
+      </div>
+      <p><strong>剛比</strong>は、部材の曲げにくさ（断面二次モーメント I ÷ 長さ L）を、基準にする部材との比で表した値です。太くて短い部材ほど大きくなります。たとえば、剛比が 1 と 2 の部材が集まる節点に 60 kN・m がかかると、1/3 の 20 kN・m と、2/3 の 40 kN・m に分かれます。</p>
+      <p><strong>「かたい部材に力が集まる」</strong>。これは不静定構造の基本的な性質で、建物全体でも同じことが起こります。地震のとき、短い柱や壁に力が集まるのもこのためです。</p>
+      <div class="note-box">
+        <span class="label">この手順がそのまま使える条件</span>
+        <p>上の手順は、<strong>反対の端が固定で、節点が横に動かない場合</strong>のものです。反対の端がピンなら、固定端モーメントは「片方が固定、もう片方がピン」の梁の値（等分布荷重なら <strong>wL²／8</strong>）を使います。そのうえで剛比を 0.75 倍にして分配し、到達はさせません。地震力などで節点が横に動く骨組では、横移動の分を別に計算して足します。</p>
+      </div>
+
+      <h2 id="rei">計算例｜2スパン連続梁を解く</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/fs-rei.webp" alt="スパン6mが2つ並ぶ連続梁に20kN/mが載るとき、中央支点の負の曲げ90kN・m、スパン内の最大50.6kN・m、端の反力45kN、中央の反力150kN" width="1880" height="892" loading="lazy">
+        <figcaption>スパンと断面が等しく、2つのスパン全体に同じ等分布荷重が載る場合。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>等しいスパン L が2つ並び、全体に等分布荷重 w が載る連続梁です。両端は回転でき、断面はどこも同じとします。図の「負の曲げ」は上側が引っ張られる曲げ（上側引張）、「正曲げ」は下側が引っ張られる曲げ（下側引張）のことです。</p>
+      <table class="data">
+        <tr><th>求めるもの</th><th>式</th><th>w＝20 kN/m、L＝6 m のとき</th></tr>
+        <tr><td>中央支点Bの反力</td><td>5wL／4</td><td>150 kN</td></tr>
+        <tr><td>端支点A・Cの反力</td><td>3wL／8</td><td>各 45 kN</td></tr>
+        <tr><td>中央支点Bの曲げ（上側引張）</td><td>wL²／8</td><td><strong>90 kN・m</strong></td></tr>
+        <tr><td>スパン内の最大の曲げ（下側引張）</td><td>9wL²／128（外側の端から 3L／8）</td><td><strong>50.6 kN・m</strong>（端から 2.25 m）</td></tr>
+        <tr><td>スパン中央の曲げ（下側引張）</td><td>wL²／16</td><td>45 kN・m</td></tr>
+      </table>
+      <h3>順に求めてみる</h3>
+      <ol>
+        <li><strong>反力</strong>：B は 5 × 20 × 6 ÷ 4 ＝ 150 kN。残りの 240 − 150 ＝ 90 kN を、A と C が 45 kN ずつ受ける。</li>
+        <li><strong>支点Bの上の曲げ</strong>：B のところで切り、左側のつり合いを考える。45 × 6 −（20 × 6）× 3 ＝ 270 − 360 ＝ <strong>−90 kN・m</strong>。マイナスは、上側が引っ張られることを表す。</li>
+        <li><strong>スパン内の最大</strong>：せん断力が 0 になる位置を探す。45 ÷ 20 ＝ 2.25 m。そこの曲げは 45 × 2.25 − 20 × 2.25² ÷ 2 ＝ 101.25 − 50.625 ＝ <strong>約50.6 kN・m</strong>。</li>
+      </ol>
+      <p>反力を足すと、45 ＋ 150 ＋ 45 ＝ 240 kN で、荷重の合計と一致します。ただし、A と C は 240 kN からの引き算で求めたので、B の値が違っていても合計は合います。そこで、B の反力を使わない別の解き方でも確かめます。</p>
+      <div class="note-box">
+        <span class="label">固定モーメント法で見ると</span>
+        <p>この梁は左右対称なので、支点Bで梁は回りません。片側だけを見ると、<strong>「Bが固定、外側がピン」の梁と同じ</strong>です。前の節の囲みのとおり、この場合の固定端モーメントは wL²／8 ＝ 90 kN・m です。左右が等しくつり合っているので、ゆるめても分配する分がなく、そのまま答えになります。<strong>手順2の 90 kN・m と一致する</strong>ので、B の反力 150 kN も正しいと確かめられます。</p>
+      </div>
+
+      <h2 id="renzoku">連続にすると、何が変わるか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/fs-renzoku.webp" alt="単純梁を2本並べた場合と2スパン連続梁の曲げモーメント図。連続梁は支点上に負の曲げが生じ、最大正曲げが小さくなる" width="1880" height="780" loading="lazy">
+        <figcaption>スパン内の最大の曲げは 9/16 に減り、支点の上に負の曲げが生じる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>図は曲げモーメント図です。線が梁の下に出た所は下側が、上に出た所（負の曲げ）は上側が引っ張られます。支点Bの白い丸は支点の位置を示す印で、ヒンジの印ではありません。左は B の上で梁が2本に分かれ、右の連続梁は B の上でも切れずにつながっています。</p>
+      <table class="data">
+        <tr><th>20 kN/m・6 m の例</th><th>単純梁を2本並べる</th><th>2スパン連続梁</th></tr>
+        <tr><td>スパン内の最大の曲げ</td><td>90 kN・m（スパン中央）</td><td><strong>50.6 kN・m</strong>（外側の端から 2.25 m）</td></tr>
+        <tr><td>支点Bの上の曲げ</td><td>0</td><td><strong>90 kN・m</strong>（上側引張）</td></tr>
+        <tr><td>支点Bが受ける力</td><td>60 ＋ 60 ＝ 120 kN</td><td>150 kN</td></tr>
+        <tr><td>最大のたわみ（単純梁を1とする）</td><td>1</td><td>約 0.42</td></tr>
+      </table>
+      <p>連続にすると、スパン内の最大の曲げは <strong>9/16（約56％）</strong>に減り、たわみは約4割になります。<a href="tawami.html">たわみ</a>で断面が決まる梁では、梁せい（梁の高さ）を抑えやすくなります。</p>
+      <p>ただし、<strong>大きな曲げが消えるわけではありません。</strong>この例では、最大の 90 kN・m が、スパンの中央から支点の上へ移っています。支点の上では梁の上側が引っ張られるので、RC造の連続梁や床では、<strong>支点の上に上端筋（うわばきん。上側に入れる鉄筋）を多く入れます</strong>。中央の支点が受ける力も増えるので、下の柱や大梁の荷重も見直します。</p>
+      <div class="note-box">
+        <span class="label">片方のスパンだけに荷重が載ると</span>
+        <p>上の値は、2つのスパンに同じ荷重が同時に載る場合のものです。片方だけに載ると、そのスパン内の最大の曲げは<strong>約 68.9 kN・m</strong> に、最大のたわみは単純梁の<strong>約7割</strong>に増えます。荷重のない側の端の支点には、梁を下へ引き止める向きの反力（この例では wL／16 ＝ 7.5 kN）が生じ、梁が浮き上がろうとします。人や物のように載る場所が変わる荷重では、載り方を変えた場合も確かめます。</p>
+      </div>
+
+      <h2 id="tekeisan">なぜ、いま手計算を学ぶのか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/fs-tekeisan.webp" alt="桁の確認、入力ミスの発見、剛比の影響、モデルの選択、設計の説明という手計算の5つの役割" width="1880" height="720" loading="lazy">
+        <figcaption>手計算の見当があると、コンピュータの答えを確かめられる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>実務の骨組は、コンピュータで解きます。それでも手計算を学ぶのは、<strong>出てきた答えを疑えるようになるため</strong>です。</p>
+      <ul>
+        <li><strong>桁の確認</strong>：wL²／8（単純梁の中央）や wL²／12（両端固定梁の端）と比べて、けた違いになっていないかを見る。</li>
+        <li><strong>入力ミスの発見</strong>：支点条件やスパンの取り違えに気づく。計算例の梁で支点Bを入れ忘れると、中央の曲げは 20 × 12² ÷ 8 ＝ 360 kN・m。90 kN・m の4倍になり、引張側も逆になる。</li>
+        <li><strong>剛比の影響</strong>：不静定の骨組で一部の部材だけ断面を大きくすると、その部材に力が集まる。変更したら、応力から計算し直す。</li>
+        <li><strong>モデルの選択</strong>：端部をピンとみるか固定とみるかで、結果がどう変わるかを判断する。</li>
+        <li><strong>設計の説明</strong>：その断面を選んだ理由を、計算に基づいて説明できる。</li>
+      </ul>
+      <p>構造計算書を読むときも、代表の梁を1本選んで見当の値と比べると、おかしな結果に気づきやすくなります（「<a href="kouzou-keisansho.html">構造計算書の読み方</a>」参照）。</p>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 不静定構造はなぜつり合いだけで解けないのですか？</h3>
+      <p><strong>使えるつり合い式の数より、未知の力の数が多いため</strong>です。たとえば2スパン連続梁では、つり合い式が3つなのに、未知の反力は4つあります。つり合いを満たす反力の組み合わせがいくつもできてしまい、1つに決まりません。</p>
+      <h3>Q2. 足りない式はどこから持ってきますか？</h3>
+      <p><strong>変形の条件</strong>から作ります。「支点は沈まない」「同じ節点に剛接合された部材は、同じ角度だけ回る」といった条件を式にします。未知数の数だけ式がそろえば、解けるようになります。</p>
+      <h3>Q3. たわみ角法とは何ですか？</h3>
+      <p><strong>節点のたわみ角と部材角を未知数にして、連立方程式を解く方法</strong>です。部材の端の曲げを角度で表し、節点でモーメントがつり合うように式を立てます。コンピュータで使うマトリクス法と、発想は同じです。</p>
+      <h3>Q4. 固定モーメント法とは何ですか？</h3>
+      <p><strong>全部の節点をいったん固定し、1つずつゆるめながら、分配と到達をくり返す方法</strong>です。連立方程式を解かずに、答えへ近づけられます。モーメント分配法とも呼ばれます。</p>
+      <h3>Q5. 分配率はどう決まりますか？</h3>
+      <p><strong>節点に集まる部材の剛比の割合</strong>で決まり、μ ＝ K／ΣK で求めます。剛比が 1 と 2 の部材なら、1/3 と 2/3 に分かれます。かたい部材ほど多く負担します。</p>
+      <h3>Q6. 連続梁にすると何が得ですか？</h3>
+      <p><strong>スパン内の曲げとたわみが小さくなります。</strong>等しい2スパンの全体に等分布荷重が載る場合、スパン内の最大の曲げは単純梁の 9/16、たわみは約4割です。その代わり、支点の上に wL²／8 の曲げが生じ、中央の支点の反力も増えます。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>不静定構造は、<strong>つり合い式だけでは、反力や部材の中の力が決まらない</strong>。</li>
+        <li>足りない式は、「支点は沈まない」などの<strong>変形の条件</strong>で補う。</li>
+        <li>余力法は、<strong>支点を外す → 沈む量を求める → 押し戻す</strong>の3段階。</li>
+        <li><strong>たわみ角法</strong>は連立方程式、<strong>固定モーメント法</strong>は分配と到達のくり返し。</li>
+        <li><strong>かたい部材に力が集まる。</strong>分配率は μ ＝ K／ΣK。</li>
+        <li>等しい2スパンの全体に等分布荷重が載るとき、スパン内の最大（9wL²／128、外側の端から 3L／8）と、スパン中央（wL²／16）は<strong>位置も値も違う</strong>。</li>
+        <li>同じ条件で、<strong>支点の上には wL²／8 の曲げ</strong>（上側引張）が生じる。上端筋と支点の反力を確かめる。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <p>前編にあたる記事は「<a href="fuseitei.html">不静定構造とは？静定・不静定の判別式</a>」、つり合い式の立て方は「<a href="hanryoku.html">反力の求め方</a>」、求めた応力を図にする手順は「<a href="qm-zu.html">せん断力図（Q図）と曲げモーメント図（M図）の描き方</a>」、梁の公式は「<a href="hari-koushiki.html">はりの公式一覧</a>」、たわみの考え方は「<a href="tawami.html">梁のたわみの計算方法</a>」、静定の骨組の解き方は「<a href="truss.html">トラスとは？節点法・切断法による解き方</a>」をどうぞ。</p>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「構造力学」関連図書</li>
+        <li>日本建築学会「鉄筋コンクリート構造計算規準・同解説」</li>
+        <li>国土交通省住宅局建築指導課ほか監修「建築物の構造関係技術基準解説書」</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>本記事は、不静定構造の解き方を理解するための解説です。計算式と数値は、<strong>弾性範囲・等断面・等スパン・動かない支点</strong>を前提とした理論値です。実際の設計では、支点の沈下、断面の変化、ひび割れによる剛性の低下、荷重の載り方の違いなどを考慮し、採用する規準の原文に沿ってご確認ください。記事中の図は説明用の模式図です。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>構造力学の記事</h4>
+        <ul>
+          <li><a href="fuseitei.html">不静定構造とは？</a></li>
+          <li><a href="hanryoku.html">反力の求め方</a></li>
+          <li><a href="qm-zu.html">Q図・M図の描き方</a></li>
+          <li><a href="hari-koushiki.html">はりの公式一覧</a></li>
+          <li><a href="truss.html">トラスの解き方</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
