@@ -7,16 +7,18 @@
 ・title は実際の <h1> に合わせて更新する
 ・索引に無いページは追加する（keywords は見出しから自動生成）
 ・実体が消えたページは索引から削除する
+・最後に update-recent.py を動かし、トップページの「新着記事」も公開日の新しい順に入れ替える
 
 記事を追加・改題したら必ず実行すること:
     python3 scripts/build-search-index.py
 ※ scripts/ は kouzou-site/ の外なので公開されない。
 """
-import os, re, sys, glob, html as H
+import os, re, sys, glob, runpy, html as H
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kouzou-site"))
 MAIN_JS = os.path.join(ROOT, "js", "main.js")
 EXCLUDE = {"404.html", "tools-shop.html", "calc-tools-shop.html"}
+KEEP_TITLE = {"articles/kabebairitsu.html"}   # 索引の題名を、<h1> と違う文にしているページ（上書きしない）
 
 STOP = set("""とは なぜ どう こと もの ため よう これ それ この その どの 解説 意味 方法 違い 種類 一覧
 について わかりやすく 図解 まとめ 構造設計ナビ 記事 ページ 目次 要点 使い方 考え方 求め方 選び方
@@ -93,6 +95,8 @@ def main():
             removed.append(u)
             continue
         t_new = page_title(s) or old[u][0]
+        if u in KEEP_TITLE:
+            t_new = old[u][0]
         if t_new != old[u][0]:
             retitled.append((u, old[u][0], t_new))
         rows.append((t_new, u, old[u][1]))     # keywords は温存
@@ -128,6 +132,9 @@ def main():
         print("\n■ 削除 %d 件" % len(removed))
         for u in removed:
             print("   - %s" % u)
+
+    print()
+    runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "update-recent.py"), run_name="__main__")
 
 
 if __name__ == "__main__":
