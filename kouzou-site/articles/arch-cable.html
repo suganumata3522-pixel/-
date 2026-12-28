@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>アーチとケーブル構造とは？スラストとサグを解説｜構造設計ナビ</title>
+<meta name="description" content="アーチは曲げを圧縮に変え、ケーブルは引張だけで荷重を支えます。アーチが支点を外へ押し広げるスラストとその受け方、荷重に合う形（放物線）、サグ（たるみ）を小さくすると張力が増える理由を、水平反力 H＝wL²/8f の計算例と図でわかりやすく解説します。">
+<meta property="og:title" content="アーチとケーブル構造とは？スラストとサグを解説">
+<meta property="og:description" content="アーチは圧縮、ケーブルは引張。スラストの向きと受け方、荷重に合う形、サグと張力の関係を図解。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/arch-cable.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-arch-cable.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-arch-cable.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/arch-cable.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "アーチとケーブル構造とは？スラストとサグをわかりやすく解説",
+   "description": "アーチは圧縮、ケーブルは引張。スラストの向きと受け方、荷重に合う形、サグと張力の関係を図解。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/arch-cable.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/arch-cable.html",
+   "datePublished": "2026-12-29",
+   "dateModified": "2026-12-29",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-arch-cable.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造力学の基礎",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "アーチとケーブル構造とは？スラストとサグをわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/arch-cable.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "アーチはなぜ細くできるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "曲げではなく、部材に沿った圧縮で力が流れるためです。断面全体が均等に働くので、曲げを受ける梁より小さい断面で済みます。ただし、形に合わない荷重では曲げが生じ、圧縮材なので座屈の確認も欠かせません。"}},
+ {"@type": "Question", "name": "スラストとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "アーチの脚が、支点を外へ押し広げる力です。支点は同じ大きさの水平反力で、内向きに押し返します。同じスパン・同じ荷重なら、アーチが扁平なほど大きくなります。"}},
+ {"@type": "Question", "name": "スラストはどう処理しますか？", "acceptedAnswer": {"@type": "Answer", "text": "両脚をタイ材（引張材）でつなぐか、基礎で受けます。タイ材にはスラストと同じ大きさの引張力が生じます。基礎で受ける場合は、地盤が横に動きにくいことが前提です。"}},
+ {"@type": "Question", "name": "ケーブルは圧縮に抵抗できますか？", "acceptedAnswer": {"@type": "Answer", "text": "できません。引張だけです。押すとたるんでしまい、力を伝えません。曲げにも抵抗できないので、荷重のかかり方に合わせて形が変わります。"}},
+ {"@type": "Question", "name": "サグとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ケーブルのたるみの大きさです。両端の高さが同じなら、両端を結ぶ直線から、いちばん低い点までの高さの差で表します。同じスパン・同じ荷重なら、サグが小さいほど張力は大きくなり、半分にすると水平方向の張力は2倍になります。"}},
+ {"@type": "Question", "name": "アーチとケーブルはどんな関係ですか？", "acceptedAnswer": {"@type": "Answer", "text": "上下をひっくり返した関係です。アーチは圧縮、ケーブルは引張で荷重を支えます。荷重とスパン、高さ（サグ）が同じなら、水平方向の力の大きさも同じです。全体に等分布荷重が載るときは、どちらも H ＝ wL²／8f で求まります。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso">構造力学の基礎</a> › アーチとケーブル構造</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造力学の基礎</span>
+        <span>公開日：2026年12月29日</span>
+      </div>
+      <h1>アーチとケーブル構造とは？スラストとサグをわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-arch-cable.jpg" alt="アーチとケーブル構造とは？スラストとサグをわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>アーチ</strong>は、曲げを<strong>圧縮</strong>に変えて荷重を支える形です。<strong>ケーブル</strong>は、<strong>引張</strong>だけで荷重を支える部材です。どちらも「部材に曲げを出さない」という点で、<a href="truss.html">トラス</a>と同じ発想に立っています。</p>
+      <p>その代わり、アーチは支点を外へ押し広げ（スラスト）、ケーブルはたるみ（サグ）を小さくするほど強く引っ張られます。この記事では、力の流れの違いから、スラストとサグの考え方、設計で確かめることまでを、図で順に見ていきます。</p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>アーチは<strong>主に圧縮</strong>、ケーブルは<strong>引張だけ</strong>で荷重を支える。</li>
+          <li>アーチが支点を外へ押す力が<strong>スラスト</strong>。支点は同じ大きさの<strong>水平反力</strong>で、内向きに押し返す。</li>
+          <li>スラストは<strong>タイ材か基礎</strong>で受ける。扁平なアーチほど大きい。</li>
+          <li>水平 1 m あたりの大きさが同じ下向きの荷重（<strong>等分布荷重</strong>）には、<strong>放物線</strong>が合う。形がずれると、アーチにも曲げが出る。</li>
+          <li>ケーブルは、荷重のかかり方で<strong>形が変わる</strong>。</li>
+          <li><strong>サグが小さいほど張力は大きい。</strong>半分にすると、水平方向の張力は2倍になる。</li>
+          <li>アーチは圧縮材なので、<strong>座屈</strong>の確認が欠かせない。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#keishiki">力の流れで、構造形式を分ける</a></li>
+          <li><a href="#arch">アーチは、曲げを圧縮に変える</a></li>
+          <li><a href="#thrust">スラスト｜アーチの脚は、支点を外へ押す</a></li>
+          <li><a href="#katachi">形が荷重に合っていれば、曲げは出ない</a></li>
+          <li><a href="#cable">ケーブルは、引張しか受けられない</a></li>
+          <li><a href="#sag">サグが小さいほど、張力は大きくなる</a></li>
+          <li><a href="#doko">アーチとケーブルが使われる場所</a></li>
+          <li><a href="#kakunin">設計で確かめること</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="keishiki">力の流れで、構造形式を分ける</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ac-keishiki.webp" alt="ラーメンは曲げ・せん断・軸力、トラスは軸力のみ、アーチは主に圧縮、ケーブルは引張のみで荷重を支える" width="1880" height="760" loading="lazy">
+        <figcaption>部材にどんな力が生じるかで、4つの形式を比べた図。ラーメンの破線は梁のたわみ、アーチの矢印は押し合う力、ケーブルの矢印は引っ張る力を表す。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>形式</th><th>部材に生じる力</th><th>形の特徴</th></tr>
+        <tr><td><a href="rahmen-brace.html">ラーメン</a></td><td>曲げ・せん断・軸力</td><td>柱と梁を剛に接合した、一般的な骨組</td></tr>
+        <tr><td><a href="truss.html">トラス</a></td><td>軸力だけ</td><td>三角形に組み、節点をピンとみなす。荷重は節点にかける</td></tr>
+        <tr><td>アーチ</td><td><strong>主に圧縮</strong></td><td>上にふくらんだ形</td></tr>
+        <tr><td>ケーブル</td><td><strong>引張だけ</strong></td><td>下にたるんだ形</td></tr>
+      </table>
+      <p>曲げを受ける部材では、断面の上下の縁に<a href="oryokudo-hizumi.html">応力度</a>が集まり、中央の高さの材料はあまり働きません。軸力だけなら、断面全体が均等に働きます。<strong>材料をむだなく使えるので、部材を細くできます。</strong>トラス・アーチ・ケーブルは、どれも曲げを避けるための形です。</p>
+
+      <h2 id="arch">アーチは、曲げを圧縮に変える</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ac-mage.webp" alt="同じ等分布荷重を、まっすぐな梁は曲げで支え、アーチは軸に沿った圧縮で支える" width="1880" height="800" loading="lazy">
+        <figcaption>梁はたわんで抵抗し、アーチは押し合って抵抗する。紫の矢印は、両側から押し合う力（圧縮）を表す。荷重が流れる向きではない。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>まっすぐな梁は、たわみながら<strong>曲げ</strong>で抵抗します。1 m あたりの荷重が同じなら、曲げモーメントはスパンの2乗に比例します。スパンが長くなると、断面をどんどん大きくしなければなりません。</p>
+      <p>たとえば、両端を支えただけの梁（単純梁）を考えます。スパン（支点から支点までの距離）L は 40 m で、全体に 1 m あたり w ＝ 10 kN の荷重が載るとします。中央の曲げモーメントは wL²／8 で求まるので、10 × 40² ÷ 8 ＝ <strong>2000 kN・m</strong> です。</p>
+      <p>アーチでは、荷重が部材に沿った<strong>圧縮力</strong>になって支点まで流れます。形が荷重に合っていれば曲げはほとんど生じないので、断面を小さくできます。</p>
+      <div class="note-box">
+        <span class="label">石やレンガでも、大きな開口をつくれる理由</span>
+        <p>石やレンガは、押す力には強く、引っ張る力には弱い材料です。まっすぐな梁に使うと、下側が引っ張られて割れてしまいます。アーチなら<strong>材料どうしが押し合う</strong>ので、弱点が表に出ません。古い石橋や石造の教会にアーチが多いのは、このためです。</p>
+      </div>
+
+      <h2 id="thrust">スラスト｜アーチの脚は、支点を外へ押す</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ac-thrust.webp" alt="アーチが両支点を外へ押すスラスト、支点からの上向きの鉛直反力、両脚をつなぐタイ材を示した図" width="1880" height="780" loading="lazy">
+        <figcaption>赤い矢印は、アーチが支点を外へ押そうとする力（スラスト）。両脚をつなぐタイ材が、この力を引張で受け止める。緑の上向きの矢印は、逆に、支点がアーチを押し上げる力（鉛直反力）。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>下敷きを上にふくらむように曲げて机に立て、上から押してみてください。両端がすべって外へ開こうとします。アーチも同じで、荷重を受けると脚が外へ開こうとします。このとき、<strong>アーチが支点を外向きに押す力をスラスト</strong>といいます。アーチを使ううえで、いちばん大事な点です。</p>
+      <p>支点は、同じ大きさの力でアーチを<strong>内向き</strong>に押し返します。これが<strong>水平反力</strong>です。2つは作用と反作用の関係なので、大きさはいつも等しく、向きは反対です。</p>
+      <table class="data">
+        <tr><th></th><th>スラスト</th><th>水平反力</th></tr>
+        <tr><td>力の関係</td><td>アーチが支点を押す</td><td>支点がアーチを押し返す</td></tr>
+        <tr><td>向き</td><td>外向き</td><td>内向き</td></tr>
+        <tr><td>使う場面</td><td>基礎やタイ材の設計</td><td>アーチ自身のつり合いの計算</td></tr>
+      </table>
+      <h3>スラストの大きさ</h3>
+      <p>放物線のアーチの全体に、下向きの<strong>等分布荷重</strong> w（水平 1 m あたりの大きさが、どこでも同じ荷重）が載るとき、水平反力 H は次の式で求まります。スラストの大きさも、この H と同じです。</p>
+      <div class="formula">
+        H ＝ (wL² ／ 8) ÷ f ＝ wL² ／ 8f
+        <span class="note">w：等分布荷重〔kN/m〕　L：スパン〔m〕　f：アーチの高さ（ライズ）〔m〕</span>
+      </div>
+      <p>wL²／8 は、同じスパンの単純梁の中央に生じる曲げモーメントです。つまり H は<strong>「単純梁の曲げ ÷ アーチの高さ」</strong>になります。先ほどの 40 m・10 kN/m の例で計算すると、次のようになります。</p>
+      <table class="data">
+        <tr><th>アーチの高さ f</th><th>計算</th><th>水平反力 H（＝スラスト）</th></tr>
+        <tr><td>8 m</td><td>2000 ÷ 8</td><td>250 kN</td></tr>
+        <tr><td>4 m</td><td>2000 ÷ 4</td><td><strong>500 kN</strong></td></tr>
+      </table>
+      <p>高さを半分にすると、スラストは2倍です。<strong>扁平なアーチほど、支点を強く押し広げます。</strong></p>
+      <h3>スラストの受け方</h3>
+      <ul>
+        <li><strong>タイ材で受ける</strong>：両脚を引張材でつなぎ、広がりを抑える。タイ材には、スラストと同じ大きさの引張力が生じる。鉛直荷重だけなら、支点に残るのは縦の力だけになる。地震や風による横向きの力は別にかかるので、支点と基礎で受ける。</li>
+        <li><strong>基礎で受ける</strong>：重い基礎と地盤で押し返す。地盤が横に動きにくいことが前提になる。</li>
+      </ul>
+      <p>処理しないと、脚が開いてアーチの形が崩れます。同じアーチをいくつも並べ、隣どうしで打ち消し合う方法もあります。ただし、打ち消し合うのは、左右の荷重が同じときだけです。片側だけに雪が積もったり、工事の途中で片側しかできていなかったりすると、差の分を中間の支点が受けます。並びの両端に残るスラストも、別に受けます。</p>
+      <div class="note-box">
+        <span class="label">タイ材を「飾り」と思って外さない</span>
+        <p>体育館などの屋根で、両脚を結ぶ細い材を見かけたら、<strong>スラストを受けているタイ材かもしれません。</strong>外すと脚が開いてしまいます。改修のときは、必ず構造図で役割を確かめます。</p>
+      </div>
+
+      <h2 id="katachi">形が荷重に合っていれば、曲げは出ない</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ac-katachi.webp" alt="等分布荷重に合う放物線のアーチと、放物線からずれて曲げが生じるアーチの比較" width="1880" height="760" loading="lazy">
+        <figcaption>荷重に合う形からずれると、アーチにも曲げが生じる。右のアーチに曲げが出るのは、背が高いからではなく、肩が張っていて放物線ではないから。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>アーチにすれば、必ず曲げが消えるわけではありません。曲げが出ないのは、<strong>形が荷重の分布に合っているとき</strong>だけです。水平方向に均等に分布する鉛直荷重（等分布荷重）には、<strong>放物線</strong>が合います。放物線なら、高さが 8 m でも 4 m でも曲げは出ません。高さで変わるのは、スラストの大きさです。</p>
+      <p>なぜ消えるのかを、高さ 8 m の例で見てみましょう。もし脚が横へ自由に動けて、水平反力がなければ、アーチも単純梁と同じで、中央に 2000 kN・m の曲げが生じます。実際には、支点が脚を 250 kN で内側へ押し返します。この力は、8 m 上の頂部に 250 × 8 ＝ <strong>2000 kN・m の逆向きの曲げ</strong>を生じさせます。2つが打ち消し合って、曲げは 0 になります。放物線なら、頂部だけでなくどの位置でも、ちょうど打ち消し合います。</p>
+      <p>これは、支点が動かず、部材の縮みを無視した計算です。実際には、わずかに曲げが残ります。</p>
+      <div class="note-box">
+        <span class="label">実際のアーチは、曲げも見込んで設計する</span>
+        <p>実際の建物では、荷重が1種類ということはありません。雪が片側に寄る、風が横から吹く、地震で横に揺れる。そのたびに、合う形は変わります。そのため現実のアーチは、圧縮だけでなく<strong>曲げにも抵抗できる断面</strong>にします。</p>
+      </div>
+
+      <h2 id="cable">ケーブルは、引張しか受けられない</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ac-cable.webp" alt="等分布荷重を受けるケーブルは放物線に近い形になり、中央に集中荷重を受けるケーブルは折れ線になる" width="1880" height="780" loading="lazy">
+        <figcaption>ケーブルは、荷重に合わせて自分から形を変える。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>ケーブルは細くてやわらかいので、押すことも、曲げに抵抗することもできません。ひもを押してもたるむだけなのと同じです。受けられるのは<strong>引っ張る力だけ</strong>です。</p>
+      <p>そのため、荷重がかかると、曲げが出ない形へ自分から変わります。</p>
+      <ul>
+        <li><strong>等分布荷重</strong>（水平 1 m あたりの大きさが同じ）：放物線になる。実際にはケーブルの自重なども加わるので、放物線に近い形になる。床を吊る吊橋のケーブルが、その例。</li>
+        <li><strong>集中荷重</strong>：荷重の位置で折れ曲がり、その間はまっすぐになる（ケーブルの自重は無視した場合）。</li>
+        <li><strong>ケーブルの自重だけ</strong>：懸垂線（けんすいせん）という曲線になる。たるみが小さければ、放物線とほとんど同じ形。</li>
+      </ul>
+      <p>アーチは硬いので、荷重が変わっても形はほとんど変わらず、合わない分が<strong>曲げ</strong>になります。ケーブルはやわらかいので、合わない分だけ<strong>形が変わります</strong>。</p>
+      <p>形が変わりやすいということは、<strong>風で揺れやすい</strong>ということでもあります。あらかじめ引張力を入れておく（初期張力）、別のケーブルで押さえる、硬い桁や梁と組み合わせるなど、形を安定させる工夫が要ります。</p>
+
+      <h2 id="sag">サグが小さいほど、張力は大きくなる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ac-sag.webp" alt="サグが大きいケーブルは張力が小さく、サグが小さいケーブルは張力が大きい" width="1880" height="780" loading="lazy">
+        <figcaption>同じスパン・同じ荷重での比較。浅く張るほど、強く引っ張られる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>両端の高さが同じとき、両端を結ぶ直線から、ケーブルのいちばん低い点までの高さの差を<strong>サグ</strong>といいます。日本語の「たるみ」のことです。両端の高さが違うときは、スパンの中央で、両端を結ぶ直線から真下に測ります。</p>
+      <p>荷物をぶら下げたひもの両端を、手で左右に引いてみてください。まっすぐに近づけるほど強い力が要り、<strong>完全に水平にすることはできません。</strong>サグと張力の関係も、これと同じです。</p>
+      <p>両端の高さが同じケーブルの全体に、下向きの等分布荷重が載るとき、水平方向の張力 H はアーチと<strong>同じ式</strong>で求まります。f を「アーチの高さ」から「サグ」に読み替えるだけです。</p>
+      <div class="formula">
+        H ＝ wL² ／ 8f
+        <span class="note">H：水平方向の張力〔kN〕　w：等分布荷重〔kN/m〕　L：スパン〔m〕　f：サグ〔m〕</span>
+      </div>
+      <table class="data">
+        <tr><th>サグ f（L＝40 m、w＝10 kN/m）</th><th>計算</th><th>水平方向の張力 H</th></tr>
+        <tr><td>8 m</td><td>2000 ÷ 8</td><td>250 kN</td></tr>
+        <tr><td>4 m</td><td>2000 ÷ 4</td><td>500 kN</td></tr>
+        <tr><td>2 m</td><td>2000 ÷ 2</td><td><strong>1000 kN</strong></td></tr>
+      </table>
+      <p>鉛直の荷重だけなら、H はケーブルのどこでも同じ値です。支点も、同じ大きさの力で<strong>内側へ引っ張られます。</strong>アーチが支点を外へ押すのとは、逆の向きです。そのため、両端の柱が内側へ倒れないように支える必要があります。</p>
+      <p>ケーブル自身の張力は、傾きがいちばん大きい支点で最大になります。サグ 8 m の例で求めてみましょう。荷重の合計は 10 × 40 ＝ 400 kN で、左右の支点が半分ずつ受けるので、鉛直反力は 200 kN です。縦の 200 kN と横の 250 kN は直角なので、三平方の定理で合わせて √(250² ＋ 200²) ＝ 約320 kN になります。高さ 8 m のアーチも同じで、脚元の圧縮力は、水平反力の 250 kN より大きい約320 kN です。</p>
+      <div class="note-box">
+        <span class="label">意匠と構造がぶつかるところ</span>
+        <p>見た目をすっきりさせようとサグを小さくすると、張力が増え、<strong>ケーブルも支持部も大きくなります。</strong>早い段階で、意匠側とサグの大きさを合意しておくと、あとの手戻りを防げます。</p>
+      </div>
+
+      <h2 id="doko">アーチとケーブルが使われる場所</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ac-doko.webp" alt="石を並べた石橋のアーチと、塔から垂れたケーブルで橋桁を吊る吊橋の図。アーチの例に体育館・ドームの屋根やトンネル、ケーブルの例に吊屋根や膜構造も挙げている" width="1880" height="740" loading="lazy">
+        <figcaption>材料の得意な力に合わせて、形が選ばれている。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th>アーチ</th><th>ケーブル</th></tr>
+        <tr><td>石橋・レンガ造の開口</td><td>吊橋・斜張橋</td></tr>
+        <tr><td>体育館・ドームの屋根</td><td>吊屋根（サスペンション屋根）</td></tr>
+        <tr><td>トンネル・アーチ形のカルバート（地中の水路や通路）</td><td>テント・膜構造</td></tr>
+        <tr><td>アーチトラス（全体をアーチの形にしたトラス）</td><td>ケーブルトラス（上下のケーブルをつなぎ、形を変わりにくくしたもの）</td></tr>
+      </table>
+      <p>石やコンクリートは圧縮に強く、鋼の細い線は引張に強い材料です。アーチは圧縮で、ケーブルは引張で荷重を支えます。2つは<strong>上下をひっくり返した関係</strong>にあり、荷重とスパン、高さ（サグ）が同じなら、H の大きさも同じです。</p>
+      <p>なお、斜張橋のケーブルは、塔から斜めにほぼまっすぐ張り、橋桁を直接引き上げます。引張だけで支える点は同じですが、たるんだ形で支える吊橋とは、しくみが違います。H ＝ wL²／8f の式も、そのままは使えません。</p>
+
+      <h2 id="kakunin">設計で確かめること</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ac-kakunin.webp" alt="スラスト、座屈、形と荷重、ケーブルの定着、振動の5つの確認項目" width="1880" height="720" loading="lazy">
+        <figcaption>曲げが小さい分、別の弱点が表に出る。5つの項目で抜けを防ぐ。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ol>
+        <li><strong>スラスト</strong>：脚を押し広げる力を、タイ材と基礎のどちらで受けるか。支点が外へ動くと頂部が下がり、曲げも増えやすい。</li>
+        <li><strong>座屈</strong>：アーチは圧縮材。細すぎると、つぶれる前に急に形がゆがむ。アーチの形が見える面の中でゆがむ方向（面内）と、横へ倒れる方向（面外）の両方を確かめる（「<a href="zakutsu.html">座屈とは？</a>」参照）。</li>
+        <li><strong>形と荷重</strong>：片側だけの積雪や風など、形に合わない荷重で、どこに曲げが生じるか。</li>
+        <li><strong>ケーブルの定着</strong>（端部を支持部に固定すること）：端部には張力がすべて集まる。引き抜けない金物と、力を受け止める支持部が要る。腐食対策も確かめる。</li>
+        <li><strong>振動</strong>：風によるケーブルの揺れ。ケーブルの<a href="koyu-shuki.html">固有周期</a>と、風の力が変動する周期が近いと、揺れが大きくなる（共振）。軽い吊屋根では、風の吹き上げでケーブルが緩まないかも確かめる。</li>
+      </ol>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. アーチはなぜ細くできるのですか？</h3>
+      <p><strong>曲げではなく、部材に沿った圧縮で力が流れるため</strong>です。断面全体が均等に働くので、曲げを受ける梁より小さい断面で済みます。ただし、形に合わない荷重では曲げが生じ、圧縮材なので座屈の確認も欠かせません。</p>
+      <h3>Q2. スラストとは何ですか？</h3>
+      <p><strong>アーチの脚が、支点を外へ押し広げる力</strong>です。支点は同じ大きさの水平反力で、内向きに押し返します。同じスパン・同じ荷重なら、アーチが扁平なほど大きくなります。</p>
+      <h3>Q3. スラストはどう処理しますか？</h3>
+      <p><strong>両脚をタイ材（引張材）でつなぐか、基礎で受けます。</strong>タイ材にはスラストと同じ大きさの引張力が生じます。基礎で受ける場合は、地盤が横に動きにくいことが前提です。</p>
+      <h3>Q4. ケーブルは圧縮に抵抗できますか？</h3>
+      <p><strong>できません。引張だけです。</strong>押すとたるんでしまい、力を伝えません。曲げにも抵抗できないので、荷重のかかり方に合わせて形が変わります。</p>
+      <h3>Q5. サグとは何ですか？</h3>
+      <p><strong>ケーブルのたるみの大きさ</strong>です。両端の高さが同じなら、両端を結ぶ直線から、いちばん低い点までの高さの差で表します。同じスパン・同じ荷重なら、サグが小さいほど張力は大きくなり、半分にすると水平方向の張力は2倍になります。</p>
+      <h3>Q6. アーチとケーブルはどんな関係ですか？</h3>
+      <p><strong>上下をひっくり返した関係</strong>です。アーチは圧縮、ケーブルは引張で荷重を支えます。荷重とスパン、高さ（サグ）が同じなら、水平方向の力の大きさも同じです。全体に等分布荷重が載るときは、どちらも H ＝ wL²／8f で求まります。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>アーチは<strong>主に圧縮</strong>、ケーブルは<strong>引張だけ</strong>。どちらも曲げを避けるための形。</li>
+        <li><strong>スラスト</strong>は、アーチが支点を外へ押す力。支点は内向きの<strong>水平反力</strong>で押し返す。</li>
+        <li>スラストは<strong>タイ材か基礎</strong>で受ける。スパンと荷重が同じなら、アーチの高さが半分になると、スラストは2倍になる。</li>
+        <li>曲げが出ないのは、<strong>形が荷重に合っているとき</strong>だけ。等分布荷重には放物線が合う。</li>
+        <li>ケーブルは荷重で形が変わるので、<strong>安定させる工夫</strong>が要る。</li>
+        <li><strong>サグを小さくするほど、張力と支持部の負担が大きくなる。</strong></li>
+        <li>アーチは座屈、ケーブルは定着と振動を必ず確かめる。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <p>同じ「曲げを出さない」形は「<a href="truss.html">トラスとは？節点法・切断法による解き方</a>」、一般的な骨組は「<a href="rahmen-brace.html">ラーメン構造とブレース構造の違いとは？</a>」、圧縮材の注意点は「<a href="zakutsu.html">座屈とは？オイラーの公式と座屈長さ</a>」、軸力と曲げの違いは「<a href="ouryoku.html">応力とは？軸力・せん断力・曲げモーメントの違い</a>」、支点の力は「<a href="hanryoku.html">反力の求め方｜つり合い式の立て方</a>」、揺れの基礎は「<a href="koyu-shuki.html">固有周期と共振とは？</a>」をどうぞ。</p>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「構造力学」関連図書</li>
+        <li>日本建築学会「空間構造の数値解析ガイドライン」</li>
+        <li>日本建築学会「ケーブル構造設計指針・同解説」</li>
+        <li>国土交通省住宅局建築指導課ほか監修「建築物の構造関係技術基準解説書」</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>本記事は、アーチとケーブルの力の流れを理解するための解説です。計算例は、<strong>形が荷重に合い、支点が動かず、部材の伸び縮みを無視した</strong>簡単な条件によるものです。実際の設計では、荷重の組み合わせ、座屈、支点の移動、ケーブルの伸びと初期張力、接合部まで含めて、採用する規準・指針の原文に沿ってご確認ください。記事中の図は説明用の模式図です。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>構造力学の記事</h4>
+        <ul>
+          <li><a href="truss.html">トラスの解き方</a></li>
+          <li><a href="rahmen-brace.html">ラーメン構造とブレース構造</a></li>
+          <li><a href="zakutsu.html">座屈とオイラーの公式</a></li>
+          <li><a href="hanryoku.html">反力の求め方</a></li>
+          <li><a href="ouryoku.html">応力とは？</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

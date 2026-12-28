@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>ねじりとは？ねじりモーメントが生じる場所と避け方｜構造設計ナビ</title>
+<meta name="description" content="ねじりは、部材を軸まわりに回そうとする力の働きです。荷重が梁の芯からずれると T＝P×e のねじりモーメントが生じます。庇や片側の床など生じやすい場所、閉断面と開断面の違い、RC梁のらせん状のひび割れ、つり合いねじりと適合ねじり、ねじりを避ける納まりを図で解説します。">
+<meta property="og:title" content="ねじりとは？ねじりモーメントが生じる場所と避け方">
+<meta property="og:description" content="曲げは反らせ、ねじりはひねる。生じる場所、断面による強さの違い、生じさせない納まりを図解。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/nejiri.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-nejiri.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-nejiri.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/nejiri.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "ねじりとは？ねじりモーメントが生じる場所と避け方をわかりやすく解説",
+   "description": "曲げは反らせ、ねじりはひねる。生じる場所、断面による強さの違い、生じさせない納まりを図解。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/nejiri.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/nejiri.html",
+   "datePublished": "2026-12-29",
+   "dateModified": "2026-12-29",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-nejiri.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造力学の基礎",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "ねじりとは？ねじりモーメントが生じる場所と避け方をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/nejiri.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "ねじりとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "部材を、長手方向の軸まわりに回そうとする働きです。曲げが部材を反らせるのに対し、ねじりは部材をひねります。大きさはねじりモーメントで表し、単位は曲げモーメントと同じ kN・m です。"}},
+ {"@type": "Question", "name": "ねじりはどんなときに生じますか？", "acceptedAnswer": {"@type": "Answer", "text": "荷重の作用線が、部材の軸からずれているときです。荷重 P が断面の中心から横に e ずれると、T ＝ P × e のねじりモーメントが生じます。庇や片側だけの床を受ける梁、外壁を側面に取り付けた梁などで生じやすくなります。"}},
+ {"@type": "Question", "name": "なぜH形鋼はねじりに弱いのですか？", "acceptedAnswer": {"@type": "Answer", "text": "断面が閉じておらず、せん断の力が断面を一周できないためです。力が板の厚さの中で行って戻るだけになり、行きと戻りの間の距離（うで）が短くなります。角形鋼管のような閉じた断面なら、力が一周するので、ねじりに強くなります。"}},
+ {"@type": "Question", "name": "RC梁のねじりひび割れには、どんな特徴がありますか？", "acceptedAnswer": {"@type": "Answer", "text": "梁のまわりをらせん状に回ります。曲げのひび割れはほぼ鉛直、せん断のひび割れは側面に斜めに入ります。ねじりでは上面や下面にも続き、手前から透かして見ると、手前と裏の側面で傾きが逆になります。"}},
+ {"@type": "Question", "name": "つり合いねじりと適合ねじりの違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "梁がねじりを受け持てなくなったとき、力がほかの部材へ移れるかどうかです。つり合いねじりは移る先がなく、必ず設計で受け持たせます。適合ねじりは、ひび割れると力がほかの部材へ移るので、条件により低減できる場合があります。"}},
+ {"@type": "Question", "name": "ねじりへの、いちばんよい対策は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ねじりが生じない納まりにすることです。荷重を梁の芯に載せる、反対側にも床や梁を設ける、小梁の配置を見直すといった方法を先に考えます。それでも残る場合に、閉断面などで受けます。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso">構造力学の基礎</a> › ねじり</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造力学の基礎</span>
+        <span>公開日：2026年12月29日</span>
+      </div>
+      <h1>ねじりとは？ねじりモーメントが生じる場所と避け方をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-nejiri.jpg" alt="ねじりとは？ねじりモーメントが生じる場所と避け方をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p>部材に生じる力には、<a href="ouryoku.html">軸力・せん断力・曲げモーメント</a>のほかに、もうひとつ<strong>ねじりモーメント</strong>があります。曲げが部材を反らせるのに対し、ねじりは部材を<strong>ひねります</strong>。</p>
+      <p>庇（ひさし）や片側だけの床を受ける梁など、ねじりは身近なところで生じますが、曲げに比べて見落としやすい力です。設計では、ねじりに耐えさせるより先に、<strong>生じさせない納まり</strong>（部材の配置や取り付け方）を考えます。この記事では、ねじりが生じる場所、断面による強さの違い、避け方を、図で順に説明します。</p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>ねじりは、部材を<strong>長手方向の軸まわり</strong>に回そうとする働き。</li>
+          <li>荷重 P が梁の芯から横に e ずれると、<strong>T ＝ P × e</strong> のねじりモーメントが生じる。</li>
+          <li><strong>閉断面（角形鋼管など）は強く、開断面（H形鋼など）は弱い。</strong></li>
+          <li>抵抗のしかたは、<strong>サンブナンねじり</strong>と<strong>反りねじり</strong>の2つ。</li>
+          <li>RC梁のねじりひび割れは<strong>らせん状</strong>。閉じたあばら筋と四隅の主筋で補強する。</li>
+          <li><strong>つり合いねじりは、計算で割り引けない。</strong>適合ねじりは、条件により低減できる場合がある。</li>
+          <li>いちばんの対策は、<strong>「負担させる」より「生じさせない」</strong>こと。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#toha">ねじりとは、部材の軸まわりに回そうとする働き</a></li>
+          <li><a href="#itsu">どんなときにねじりが生じるか</a></li>
+          <li><a href="#danmen">閉じた断面は、ねじりに強い</a></li>
+          <li><a href="#teikou">ねじりには2つの抵抗のしかたがある</a></li>
+          <li><a href="#rc">RC梁のねじりひび割れは、らせん状になる</a></li>
+          <li><a href="#sakeru">「負担させる」より「生じさせない」</a></li>
+          <li><a href="#tsuriai">つり合いねじりと適合ねじり</a></li>
+          <li><a href="#kakunin">設計で確かめること</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="toha">ねじりとは、部材の軸まわりに回そうとする働き</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/nj-toha.webp" alt="曲げモーメントは部材を反らせ、ねじりモーメントは断面を部材軸のまわりに回転させる" width="1880" height="760" loading="lazy">
+        <figcaption>曲げでは部材の軸が曲がり、ねじりでは断面が軸のまわりに回る。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>ぬれた雑巾をしぼるとき、右手と左手を逆向きに回します。この「軸まわりに逆向きに回す」働きが、ねじりです。ドライバーでねじを回すときも、ドライバーの軸にはねじりが生じています。</p>
+      <p>大きさは<strong>ねじりモーメント</strong>で表します。記号は T、単位は曲げモーメントと同じ kN・m です。</p>
+      <table class="data">
+        <tr><th></th><th>曲げモーメント</th><th>ねじりモーメント</th></tr>
+        <tr><td>部材への働き</td><td>反らせる</td><td>ひねる</td></tr>
+        <tr><td>部材の軸</td><td>曲がる</td><td>まっすぐのまま</td></tr>
+        <tr><td>断面の動き</td><td>傾く</td><td>軸のまわりに回る</td></tr>
+        <tr><td>断面に生じる応力度</td><td>引張と圧縮</td><td>おもにせん断</td></tr>
+      </table>
+      <p>なお、地震のときに建物全体が平面的に回る「建物のねじれ」は別の話です。そちらは重さの中心とかたさの中心のずれが原因で、<a href="sokan-henkei.html">偏心率</a>で確かめます。</p>
+
+      <h2 id="itsu">どんなときにねじりが生じるか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/nj-itsu.webp" alt="梁芯からずれた荷重、片側だけに張り出す床、平面で折れ曲がる梁でねじりが生じる" width="1880" height="780" loading="lazy">
+        <figcaption>左の2つは梁を輪切りにした断面図。左端の図では、下向きの矢印が P、横の両矢印が e にあたる。右は上から見た平面図で、図の上側の端を固定し、左の先端に荷重が載る場合（⊗は紙の奥へ向かう下向きの荷重）。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>ねじりが生じるのは、<strong>荷重の作用線が部材の軸からずれているとき</strong>です。まっすぐな梁では、芯に載る荷重は梁を下げるだけです。横にずれると、梁は下がりながら回ろうとします。</p>
+      <div class="formula">
+        T ＝ P × e
+        <span class="note">T：ねじりモーメント〔kN・m〕　P：荷重〔kN〕　e：断面の中心から荷重までの横のずれ〔m〕</span>
+      </div>
+      <p>たとえば、梁の芯から 0.3 m ずれて 40 kN が載ると、梁に加わるねじりモーメントは T ＝ 40 × 0.3 ＝ <strong>12 kN・m</strong> です。この荷重が梁の中央にあり、両端の回転を柱が止めていれば、左右の端で半分ずつ受け持ちます。梁の中に生じるねじりモーメントは <strong>6 kN・m</strong> です。</p>
+      <p>片持ちの庇のように荷重が広がっているときは、荷重をひとつにまとめた力（合力）の位置までを e とします。重さが一様なら、合力は庇の真ん中に働きます。</p>
+      <p>生じやすいのは、次のような梁です。</p>
+      <ul>
+        <li><strong>ずれて載る</strong>：外壁や設備配管を、梁の側面に取り付ける。</li>
+        <li><strong>片側だけに張り出す</strong>：庇・<a href="katamochi-bari.html">バルコニー</a>・片側だけの床を受ける。</li>
+        <li><strong>平面で折れ曲がる</strong>：上から見て折れ曲がった梁や、曲線の梁。両端を支えた梁では、一部がねじり、残りが曲げになる。T ＝ P × e をそのまま使わず、骨組として計算する。</li>
+        <li><strong>そのほか</strong>：階段を受ける梁、左右で床の高さが違う梁など。</li>
+      </ul>
+      <div class="note-box">
+        <span class="label">横のずれは、断面図で探す</span>
+        <p>伏図（床や梁を上から見た図面）だけでは、ずれの大きさがわかりません。外周の梁や庇の付け根は、<strong>断面の納まり図</strong>も合わせて確かめます。</p>
+        <p>まっすぐな梁なら、荷重が<strong>長さ方向</strong>にずれていても、芯の上に載っていれば、ねじりは生じません。平面で折れ曲がった梁や曲線の梁では、芯の上に載る荷重でもねじりが生じます。また、<a href="mizogata-danmen.html">溝形鋼</a>のように左右対称でない断面では、断面の重心に載せてもねじれることがあります。</p>
+      </div>
+
+      <h2 id="danmen">閉じた断面は、ねじりに強い</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/nj-danmen.webp" alt="角形鋼管はせん断の力が断面を一周でき、H形鋼は板の端で途切れて一周できない" width="1880" height="760" loading="lazy">
+        <figcaption>断面が輪になっているかどうかで、ねじりへの強さが大きく変わる。緑の矢印は力の向きを示すもので、実際の力は板の中を流れる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th></th><th><a href="hei-danmen.html" style="color:#fff;">閉断面</a>（角形鋼管など）</th><th><a href="kai-danmen.html" style="color:#fff;">開断面</a>（H形鋼など）</th></tr>
+        <tr><td>ねじりへの強さ</td><td><strong>強い</strong></td><td><strong>弱い</strong></td></tr>
+        <tr><td>せん断の力の流れ</td><td>断面を一周する</td><td>一周できず、板の中で行って戻る</td></tr>
+        <tr><td>抵抗のしかた</td><td>断面全体が一体で働く</td><td>板が1枚ずつ働く</td></tr>
+      </table>
+      <p>閉断面では、せん断の力が輪に沿って一周します。向かい合う板の力は逆向きで、その間が大きく離れています。この離れた距離を「うで」と呼びます。<strong>うでが長いので、小さな力でも大きなねじりに抵抗できます。</strong></p>
+      <p>開断面では、力が板の端で行き止まりになります。板の片面を進み、反対の面を戻るしかありません。うでが板の厚さより短くなるので、断面を大きくしても効きにくいのです。</p>
+      <div class="note-box">
+        <span class="label">切れ目1本で、約300分の1</span>
+        <p>板の中心線で一辺 200 mm、厚さ 10 mm の角形鋼管を考えます。材の長さ方向に、端から端まで切れ目を1本入れると、鋼材の量はほぼ同じなのに、<strong>ねじれにくさ（ねじり定数 J）は約300分の1</strong>になります。</p>
+        <p>計算では、閉じた断面が J ＝ 4A²t／s ＝ 8000 cm⁴、切れ目のある断面が J ＝ st³／3 ＝ 約26.7 cm⁴ です。A は板の中心線が囲む面積、s は中心線の長さ、t は板の厚さです。端部で反りを止める効果（次の節で説明します）は含めていません。</p>
+      </div>
+      <p>ねじりを受ける梁には、角形鋼管などの閉断面を検討します。H形鋼を使うなら、<strong>ねじりを生じさせない納まりにするのが先</strong>です。</p>
+
+      <h2 id="teikou">ねじりには2つの抵抗のしかたがある</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/nj-teikou.webp" alt="断面内のせん断応力で抵抗するサンブナンねじりと、フランジの曲げで抵抗する反りねじり" width="1880" height="760" loading="lazy">
+        <figcaption>端部で断面の反りを止めると、フランジの曲げによる抵抗がよく効く。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>サンブナンねじり</strong>は、前の節で見た、断面の中をめぐるせん断の力による抵抗です。この力を面積あたりで表したものを、<strong>せん断応力度</strong>といいます（図では「せん断応力」と書いています）。</p>
+      <p><strong>反りねじり</strong>は、おもに開断面で効く抵抗です。H形鋼がねじれると、上下のフランジ（水平の板）が、互いに逆向きに横へ動きます。すると、フランジの端が材の長さ方向に前後へずれ、断面が平らでなくなります。これを<strong>反り（そり）</strong>といいます。曲げで部材が「反る」のとは、別の意味です。</p>
+      <p>この反りが妨げられると、フランジが横向きの曲げで踏ん張り、ねじれにくくなります。梁の途中にねじりが加わるときは、端部を止めなくても、ある程度働きます。<strong>端部で反りを止めると、さらによく効きます。</strong></p>
+      <table class="data">
+        <tr><th></th><th>サンブナンねじり</th><th>反りねじり</th></tr>
+        <tr><td>抵抗のしかた</td><td>断面内のせん断応力度</td><td>フランジの横向きの曲げ</td></tr>
+        <tr><td>効きやすい断面</td><td>閉断面</td><td>開断面</td></tr>
+        <tr><td>端部の反りの拘束</td><td>なくても働く</td><td>あると、よく効く</td></tr>
+      </table>
+      <p>実際の部材では、両方が同時に働いています。どちらが主になるかは、断面の形、部材の長さ、端部の拘束条件で決まります。</p>
+
+      <h2 id="rc">RC梁のねじりひび割れは、らせん状になる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/nj-hibi.webp" alt="RC梁の側面から上面へ続くらせん状のひび割れと、閉じたあばら筋と四隅の主筋による補強" width="1880" height="760" loading="lazy">
+        <figcaption>ねじりのひび割れは、側面だけでなく上面や下面にも続く。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>コンクリートは引張に弱い材料です。ねじりによるせん断応力度が生じると、斜め45度の向きに引っ張られ、それと直角の向きに斜めのひび割れが入ります。せん断応力度は断面をぐるっと回るように生じるので、ひび割れも<strong>らせん状</strong>につながります。</p>
+      <table class="data">
+        <tr><th style="white-space:nowrap;">原因</th><th>梁に入るひび割れの向き</th></tr>
+        <tr><td style="white-space:nowrap;">曲げ</td><td>引っ張られる側から、ほぼ鉛直に入る</td></tr>
+        <tr><td style="white-space:nowrap;">せん断</td><td>側面に斜めに入る。手前から透かして見ると、手前と裏の側面で<strong>同じ向き</strong></td></tr>
+        <tr><td style="white-space:nowrap;">ねじり</td><td>4つの面をらせん状に回る。手前から透かして見ると、手前と裏の側面で<strong>逆向き</strong></td></tr>
+      </table>
+      <p>向きの違いは、原因を見分ける手がかりになります。ただし、実際の梁では曲げ・せん断・ねじりが同時に生じます。ひび割れの形だけで決めつけず、荷重の載り方と合わせて判断します。</p>
+      <ul>
+        <li><strong>閉じたあばら筋</strong>：あばら筋は、主筋を囲む鉄筋。ひび割れは4つの面すべてに入るので、上の面でも途切れない、閉じた形にする（「<a href="sendan-hokyoukin.html">RC部材のせん断破壊とは？</a>」参照）。</li>
+        <li><strong>四隅の主筋</strong>：主筋は、梁の長さ方向に通す太い鉄筋。斜めのひび割れは、梁を長さ方向にも開こうとする。これを、四隅の主筋など、長さ方向の鉄筋で止める。</li>
+      </ul>
+      <p>ひび割れが入ると、梁の<strong>ねじり剛性は大きく低下</strong>します。ほかに支える部材があれば、力はそちらへ移ります。移る先がない場合もあるので、その違いを「<a href="#tsuriai">つり合いねじりと適合ねじり</a>」で説明します。</p>
+      <p>四隅の主筋やあばら筋は、ふつうの梁にも入っています。ねじりに鉄筋が要るときは、曲げやせん断に必要な量とは別に、<strong>ねじりの分を加えます</strong>。必要な量やあばら筋の末端の形は、採用する規準で確かめてください。</p>
+
+      <h2 id="sakeru">「負担させる」より「生じさせない」</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/nj-sakeru.webp" alt="床を両側に設ける、小梁で受ける、閉断面を使う、端部を拘束する、接合部で逃がすという5つの手だて" width="1880" height="780" loading="lazy">
+        <figcaption>まず荷重の偏りをなくし、残った分を断面や端部で受ける。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <table class="data">
+        <tr><th style="width:32%;">手だて</th><th>中身</th></tr>
+        <tr><td><strong>両側に床を設ける</strong></td><td>反対側にも床や梁を設け、左右の「重さ × 梁の芯からの距離」をそろえる。片側だけに人や雪が載ると、差の分のねじりが残る</td></tr>
+        <tr><td><strong>小梁で受ける</strong></td><td>ずれた荷重を小梁で受け、受け梁の芯に載せ替える。図のように、小梁の端は別の梁や柱でも支える。受け梁だけで支えると、ねじりは残る</td></tr>
+        <tr><td><strong>閉断面を使う</strong></td><td>どうしても生じるなら、角形鋼管などを選ぶ</td></tr>
+        <tr><td><strong>端部を拘束する</strong></td><td>開断面では、端部の反りを止めると効く</td></tr>
+        <tr><td><strong>接合部で逃がす</strong></td><td>取り付く小梁の端をピン接合にして、回そうとする力を伝えにくくする</td></tr>
+      </table>
+      <p>ねじりに耐える断面を探すより、<strong>ねじりが出ない形にするほうが早い</strong>。これは、どの構造種別でも同じです。小梁の向きや床の配置は、計画の早い段階ほど変えやすくなります。</p>
+      <div class="note-box">
+        <span class="label">片持ちの部材は、ピンでは逃がせない</span>
+        <p>庇やバルコニーは、<strong>付け根が曲げを受け持つこと</strong>で支えられています。付け根をピンにすると、回って落ちてしまいます。「接合部で逃がす」方法が使えるのは、両端で支えられた小梁などの場合です。</p>
+      </div>
+
+      <h2 id="tsuriai">つり合いねじりと適合ねじり</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/nj-tsuriai.webp" alt="片持ちの庇を受ける外周梁のつり合いねじりと、両側の梁に床が一体で付く適合ねじりの比較" width="1880" height="740" loading="lazy">
+        <figcaption>左は、梁がねじりに耐えないと庇を支えられない。右は、力がほかの部材へ移る余地がある。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>RC造では、ねじりを2種類に分けて考えます。サンブナンねじりと反りねじりは「抵抗のしかた」の違いでしたが、こちらは「<strong>生じる理由</strong>」の違いです。見分け方は、<strong>その梁がねじりを受け持てなくなったとき、何が起こるか</strong>です。</p>
+      <table class="data">
+        <tr><th></th><th>つり合いねじり</th><th>適合ねじり（変形適合ねじり）</th></tr>
+        <tr><td>性質</td><td>力のつり合いに欠かせない</td><td>部材どうしの変形を合わせるために生じる</td></tr>
+        <tr><td>受け持てなくなると</td><td>つり合わず、支えていたものが落ちる</td><td>ほかの部材へ力が移る</td></tr>
+        <tr><td>代表例</td><td>片持ちの庇・バルコニーを受ける梁</td><td>床や小梁が片側に一体で付く梁</td></tr>
+        <tr><td>設計での扱い</td><td><strong>必ず全部を受け持たせる</strong></td><td>条件により低減できる場合がある</td></tr>
+      </table>
+      <p>片持ちの庇を受ける外周の梁は、つり合いねじりの代表例です。図のように室内側に一体の床がないと、この梁がねじりに耐えられなければ、庇は落ちます。<strong>逃げ場がないので、低減はできません。</strong></p>
+      <p>ここでいう低減とは、生じるねじりを計算の上で割り引くことです。<strong>計画の工夫で、ねじりそのものを小さくすることはできます。</strong>たとえば、庇を室内側の床と一体につなぎ、上端の鉄筋も連続させると、庇の曲げの一部は床へ伝わります。そのときは、床の側も庇の曲げを受けられるように設計します。</p>
+      <p>適合ねじりは、部材が一体につながっているために、<strong>付き合って生じるねじり</strong>です。図の右では、床が破線のようにたわみ、床の端が回ろうとします。床と一体の梁も、いっしょにひねられます。</p>
+      <p>梁がひび割れてやわらかくなると、床の端は回りやすくなり、梁のねじりは減ります。その分、床の中央の曲げが増えます。適合ねじりを減らして考えるときは、<strong>力が移った先</strong>（床や小梁の中央の曲げ）を必ず確かめます。ひび割れの幅を抑える鉄筋も要ります。低減できる条件と程度は、採用する規準で確かめてください。</p>
+
+      <h2 id="kakunin">設計で確かめること</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/nj-kakunin.webp" alt="荷重の偏心、片持ちの受け梁、断面の選択、RC梁の配筋、接合部の5つの確認項目" width="1880" height="720" loading="lazy">
+        <figcaption>ねじりについて確かめる5つの項目。梁を真横から見た図だけでは、荷重の横のずれを見落としやすい。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ol>
+        <li><strong>荷重の偏心</strong>：荷重の作用線は、部材の軸を通っているか。断面図で横のずれを確かめる。</li>
+        <li><strong>片持ちの受け梁</strong>：庇やバルコニーを受ける梁の、ねじりを検討したか。</li>
+        <li><strong>断面の選択</strong>：ねじりを受ける梁に、開断面を使っていないか。使う場合は、ねじりを小さくする納まりにし、残る分の応力度とねじれ角を確かめたか。</li>
+        <li><strong>RC梁の配筋</strong>：あばら筋は閉じているか。四隅に主筋があるか。曲げ・せん断に必要な量に、ねじりの分を加えたか。</li>
+        <li><strong>接合部</strong>：ねじりを伝えるのか、逃がすのかを決めたか。片持ちの庇を受ける梁のように、つり合いに必要なねじりは逃がせない。その場合は、端部の接合部にも、ねじりを伝える強さが要る。梁のねじりは、柱には<strong>曲げ</strong>として伝わる。</li>
+      </ol>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. ねじりとは何ですか？</h3>
+      <p><strong>部材を、長手方向の軸まわりに回そうとする働き</strong>です。曲げが部材を反らせるのに対し、ねじりは部材をひねります。大きさはねじりモーメントで表し、単位は曲げモーメントと同じ kN・m です。</p>
+      <h3>Q2. ねじりはどんなときに生じますか？</h3>
+      <p><strong>荷重の作用線が、部材の軸からずれているとき</strong>です。荷重 P が断面の中心から横に e ずれると、T ＝ P × e のねじりモーメントが生じます。庇や片側だけの床を受ける梁、外壁を側面に取り付けた梁などで生じやすくなります。</p>
+      <h3>Q3. なぜH形鋼はねじりに弱いのですか？</h3>
+      <p><strong>断面が閉じておらず、せん断の力が断面を一周できないため</strong>です。力が板の厚さの中で行って戻るだけになり、行きと戻りの間の距離（うで）が短くなります。角形鋼管のような閉じた断面なら、力が一周するので、ねじりに強くなります。</p>
+      <h3>Q4. RC梁のねじりひび割れには、どんな特徴がありますか？</h3>
+      <p><strong>梁のまわりをらせん状に回ります。</strong>曲げのひび割れはほぼ鉛直、せん断のひび割れは側面に斜めに入ります。ねじりでは上面や下面にも続き、手前から透かして見ると、手前と裏の側面で傾きが逆になります。</p>
+      <h3>Q5. つり合いねじりと適合ねじりの違いは何ですか？</h3>
+      <p><strong>梁がねじりを受け持てなくなったとき、力がほかの部材へ移れるかどうか</strong>です。つり合いねじりは移る先がなく、必ず設計で受け持たせます。適合ねじりは、ひび割れると力がほかの部材へ移るので、条件により低減できる場合があります。</p>
+      <h3>Q6. ねじりへの、いちばんよい対策は何ですか？</h3>
+      <p><strong>ねじりが生じない納まりにすること</strong>です。荷重を梁の芯に載せる、反対側にも床や梁を設ける、小梁の配置を見直すといった方法を先に考えます。それでも残る場合に、閉断面などで受けます。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>ねじりは、部材を<strong>軸まわりにひねる</strong>働き。曲げは反らせる働き。</li>
+        <li>荷重が梁の芯から横にずれると生じる。大きさは <strong>T ＝ P × e</strong>。</li>
+        <li>横のずれは、<strong>断面の納まり図</strong>で探す。</li>
+        <li><strong>閉断面は強く、開断面は弱い。</strong>輪が閉じているかどうかで大きく変わる。</li>
+        <li>RC梁は、<strong>閉じたあばら筋と四隅の主筋</strong>で、らせん状のひび割れに備える。</li>
+        <li><strong>つり合いねじりは、計算で割り引けない。</strong>適合ねじりは、力が移った先まで確かめる。</li>
+        <li>まず<strong>生じさせない納まり</strong>を考え、残った分を断面で受ける。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <p>ほかの3つの力は「<a href="ouryoku.html">応力とは？軸力・せん断力・曲げモーメントの違い</a>」、庇やバルコニーの付け根は「<a href="katamochi-bari.html">片持ち梁と跳ね出しスラブ｜付け根の曲げとたわみ</a>」、あばら筋の働きは「<a href="sendan-hokyoukin.html">RC部材のせん断破壊とは？</a>」、断面の形は「<a href="hei-danmen.html">閉断面とは？</a>」「<a href="kai-danmen.html">開断面とは？</a>」「<a href="mizogata-danmen.html">溝形断面とは？</a>」、曲げを受けた梁が横へ逃げながらねじれる現象は「<a href="yokozakutsu-yokohogou.html">横座屈と横補剛とは？</a>」をどうぞ。</p>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「構造力学」関連図書</li>
+        <li>日本建築学会「鋼構造設計規準」</li>
+        <li>日本建築学会「鉄筋コンクリート構造計算規準・同解説」</li>
+        <li>国土交通省住宅局建築指導課ほか監修「建築物の構造関係技術基準解説書」</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>本記事は、ねじりの考え方を理解するための解説です。<strong>ねじりに対する耐力や剛性の算定式、適合ねじりを低減できる条件は、採用する規準によって異なる</strong>ため、本文には記載していません。計算例は、弾性で断面が一定という簡単な条件によるものです。実際の設計では、曲げ・せん断との組み合わせも含めて、規準の原文に沿ってご確認ください。記事中の図は説明用の模式図です。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>構造力学の記事</h4>
+        <ul>
+          <li><a href="ouryoku.html">応力とは？</a></li>
+          <li><a href="katamochi-bari.html">片持ち梁と跳ね出しスラブ</a></li>
+          <li><a href="hei-danmen.html">閉断面とは？</a></li>
+          <li><a href="kai-danmen.html">開断面とは？</a></li>
+          <li><a href="sendan-hokyoukin.html">RC部材のせん断破壊</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
