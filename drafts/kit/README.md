@@ -126,5 +126,10 @@ cd ../.. && python3 finalize.py d/tanjun-bari ..   # 図を軽くし、Word と 
 | hashira-shurui | 柱の種類 | hsr |
 | kouzouzu | 構造図 | kzz |
 | toorishin | 通り芯 | trs |
+| bane-teisuu | ばね定数 | bnt |
+| chikara-tsuriai | 力のつり合い | cta |
+| enchoku-suichoku | 鉛直と垂直の違い | ens |
+| harima-ketayuki | 梁間方向と桁行方向 | hrk |
+| koubai | 勾配の計算 | kbi |
 
 計算例の数値は説明用です。実際の設計には、採用する規準と最新の資料を使ってください。
