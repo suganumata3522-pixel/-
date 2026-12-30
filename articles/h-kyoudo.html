@@ -36,7 +36,7 @@
    "url": "https://www.kouzou-navi.com/articles/h-kyoudo.html",
    "mainEntityOfPage": "https://www.kouzou-navi.com/articles/h-kyoudo.html",
    "datePublished": "2026-06-14",
-   "dateModified": "2026-07-22",
+   "dateModified": "2026-12-30",
    "image": "https://www.kouzou-navi.com/assets/eyecatch-h-kyoudo.jpg",
    "author": {
     "@type": "Person",
@@ -118,7 +118,7 @@
       <div class="meta">
         <span class="tag">鉄骨造（S造）</span>
         <span>公開日：2026年6月14日</span>
-        <span>更新日：2026年7月22日</span>
+        <span>更新日：2026年12月30日</span>
       </div>
       <h1>H形鋼の強度｜強度計算の公式と許容応力度</h1>
       <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
@@ -213,11 +213,11 @@
       </figure>
 
       <h2 id="reidai">計算例：H-400×200×8×13（長期・SN400 F=235）</h2>
-      <p>Zx＝1190cm³＝1.19×10⁶mm³、fb＝235/1.5≒157N/mm²。</p>
+      <p>Zx＝1190cm³＝1.19×10⁶mm³、fb＝235/1.5＝156N/mm²（小数点以下切り捨て）。</p>
       <div class="formula">
-        Ma = fb × Zx = 157 × 1.19×10⁶ ≒ 1.87×10⁸ N·mm ≒ 187 kN·m
+        Ma = fb × Zx = 156 × 1.19×10⁶ ≒ 1.86×10⁸ N·mm ≒ 186 kN·m
       </div>
-      <p>この梁は長期で約187kN·mの曲げまで許容できる、という目安が得られます。せん断についても同様に、Aw≒400×8＝3200mm²、fs＝235/(1.5√3)≒90N/mm²とすると、Qa＝fs×Aw≒90×3200≒288kNとなり、この梁が長期に耐えられるせん断力の目安が求まります。</p>
+      <p>この梁は長期で約186kN·mの曲げまで許容できる、という目安が得られます。せん断についても同様に、Aw≒400×8＝3200mm²、fs＝235/(1.5√3)≒90N/mm²とすると、Qa＝fs×Aw≒90×3200≒288kNとなり、この梁が長期に耐えられるせん断力の目安が求まります。</p>
 
       <h2 id="chuui">実務での注意点</h2>
       <div class="point-box">
@@ -241,9 +241,9 @@
       <p><strong>条件</strong>：H-400×200×8×13（SN400、F＝235N/mm²、Zx＝1,190cm³、A＝84.1cm²）<br>作用する長期応力：曲げモーメント M＝120kN·m、せん断力 Q＝80kN</p>
       <div class="formula">
         <strong>① 曲げの検定</strong><br>
-        許容曲げ応力度 fb ＝ 235 ÷ 1.5 ≒ 157 N/mm²<br>
+        許容曲げ応力度 fb ＝ 235 ÷ 1.5 ＝ 156 N/mm²（小数点以下切り捨て）<br>
         曲げ応力度 σ ＝ M ÷ Zx ＝ 120×10⁶ ÷ 1,190×10³ ≒ <strong>101 N/mm²</strong><br>
-        検定 ： 101 ≦ 157 → <strong>OK（検定比 0.64）</strong>
+        検定 ： 101 ≦ 156 → <strong>OK（検定比 0.65）</strong>
       </div>
       <div class="formula">
         <strong>② せん断の検定</strong><br>
@@ -252,7 +252,7 @@
         せん断応力度 τ ＝ Q ÷ Aw ＝ 80,000 ÷ 3,200 ＝ <strong>25 N/mm²</strong><br>
         検定 ： 25 ≦ 90 → <strong>OK（検定比 0.28）</strong>
       </div>
-      <p>この例では、曲げの検定比が0.64、せん断が0.28となり、<strong>曲げが支配的</strong>であることがわかります。一般的な梁ではこのように曲げで断面が決まることが多く、せん断は余裕があるのが普通です。逆に、スパンが短く荷重が大きい梁では、せん断が支配することもあります。</p>
+      <p>この例では、曲げの検定比が0.65、せん断が0.28となり、<strong>曲げが支配的</strong>であることがわかります。一般的な梁ではこのように曲げで断面が決まることが多く、せん断は余裕があるのが普通です。逆に、スパンが短く荷重が大きい梁では、せん断が支配することもあります。</p>
 
       <h2 id="shihai">何が断面を決めるか</h2>
       <table class="data">
@@ -281,7 +281,7 @@
       <ul>
         <li>強度確認は「応力度 ≤ 許容応力度」。許容応力度は基準強度Fから定まる。</li>
         <li>曲げは Ma=fb×Z、せん断は Qa=fs×Aw で許容耐力を求める。</li>
-        <li>計算例：H-400×200×8×13は長期で約187kN·mの曲げ、約288kNのせん断に耐える。</li>
+        <li>計算例：H-400×200×8×13は長期で約186kN·mの曲げ、約288kNのせん断に耐える。</li>
         <li>実務では横座屈・幅厚比・たわみも合わせて断面を決める。</li>
       </ul>
       <div class="article-author">
