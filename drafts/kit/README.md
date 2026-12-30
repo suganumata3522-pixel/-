@@ -138,5 +138,8 @@ cd ../.. && python3 finalize.py d/tanjun-bari ..   # 図を軽くし、Word と 
 | kouzou-kigou | 構造計算の記号 | kzg |
 | anchor-bolt | アンカーボルト | acb |
 | chuukyaku-shurui | 柱脚の種類 | cks |
+| bolt-haichi | 高力ボルトの孔径とピッチ | blh |
+| bolt-sekou | 高力ボルトの締付け | bls |
+| bolt-shurui | 高力ボルトの種類 | blt |
 
 計算例の数値は説明用です。実際の設計には、採用する規準と最新の資料を使ってください。
