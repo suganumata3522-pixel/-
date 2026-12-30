@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>断面二次半径とは？公式・求め方と細長比との関係｜構造設計ナビ</title>
+<meta name="description" content="断面二次半径は、面積をすべて軸から同じ距離に集めたと考えたときの距離で、i＝√(I/A) で求めます。長方形・円・円管の公式、強軸と弱軸の違い、細長比 λ との関係、H形鋼の柱がどちらに座屈しやすいかを、例題と図で解説します。">
+<meta property="og:title" content="断面二次半径とは？公式・求め方と細長比との関係">
+<meta property="og:description" content="i＝√(I/A)。長方形なら h/√12。柱の細長さと、曲がりやすい向きがわかります。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/danmen-niji-hankei.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-danmen-niji-hankei.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-danmen-niji-hankei.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/danmen-niji-hankei.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "断面二次半径とは？公式・求め方と細長比との関係をわかりやすく解説",
+   "description": "i＝√(I/A)。長方形なら h/√12。柱の細長さと、曲がりやすい向きがわかります。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/danmen-niji-hankei.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/danmen-niji-hankei.html",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-danmen-niji-hankei.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造力学の基礎",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "断面二次半径とは？公式・求め方と細長比との関係をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/danmen-niji-hankei.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "断面二次半径とは、簡単にいうと何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "断面の材料が、軸からどれくらい離れているかを表す長さです。面積をすべて軸から i の距離に集めると、もとの断面と同じ断面二次モーメントになります。"}},
+ {"@type": "Question", "name": "断面二次半径の求め方は？", "acceptedAnswer": {"@type": "Answer", "text": "断面二次モーメント I を断面積 A で割り、ルートをとります。長方形なら h/√12、円なら d/4 です。形鋼は、断面性能表に載っている値を使うのがふつうです。"}},
+ {"@type": "Question", "name": "断面二次モーメントと断面二次半径は、どう違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "断面二次モーメントは曲がりにくさそのもので、断面積が増えるだけでも大きくなります。断面二次半径は断面積で割っているので、材料が軸からどれくらい離れているかを表します。断面積が同じものどうしなら、配置のよさを比べられます。単位も mm4 と mm で違います。"}},
+ {"@type": "Question", "name": "細長比は大きいほうがよいですか、小さいほうがよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "座屈しにくいのは、細長比が小さいほうです。小さくするには、断面二次半径を大きくするか、座屈長さを短くします。"}},
+ {"@type": "Question", "name": "強軸と弱軸のどちらの値を使えばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "両方の細長比を計算し、大きいほうで確かめます。座屈長さが同じなら弱軸で決まります。向きによって座屈長さが違うときは、強軸のほうが大きくなることもあります。"}},
+ {"@type": "Question", "name": "断面二次半径と断面の半径は同じですか？", "acceptedAnswer": {"@type": "Answer", "text": "違います。円の半径は直径の1/2ですが、断面二次半径は直径の1/4です。中まで詰まった円では、軸の近くにも材料があるので、外周までの距離より小さくなります。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso">構造力学の基礎</a> › 断面二次半径</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造力学の基礎</span>
+        <span>公開日：2026年12月30日</span>
+      </div>
+      <h1>断面二次半径とは？公式・求め方と細長比との関係をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-danmen-niji-hankei.jpg" alt="断面二次半径とは？公式・求め方と細長比との関係をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>断面二次半径（だんめんにじはんけい）</strong>は、断面の材料が、軸からどれくらい離れて配置されているかを表す長さです。記号は i、単位は mm や cm を使います。</p>
+      <p>名前はむずかしそうですが、計算は「断面二次モーメントを断面積で割って、ルートをとる」だけです。この値がわかると、柱の細長さを表す<strong>細長比</strong>が求まり、座屈（ざくつ）のしやすさを判断できます。座屈とは、細長い部材を押したときに、急に横へ曲がり出す現象です。</p>
+      <p class="study-route">学ぶ順番：<a href="danmen-niji-moment.html">断面二次モーメント</a> → <strong>断面二次半径</strong> → <a href="zakutsu.html">座屈</a></p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>断面二次半径は <strong>i ＝ √(I ÷ A)</strong>。I は断面二次モーメント、A は断面積。</li>
+          <li>断面積が同じなら、<strong>材料が軸から離れているほど i は大きい</strong>。</li>
+          <li>長方形は <strong>h/√12</strong>（約0.289h）、円は <strong>d/4</strong>。h は曲がる方向の高さ。</li>
+          <li>座屈しやすさは、<strong>細長比 λ ＝ L<sub>k</sub> ÷ i</strong> で比べる。λ が大きいほど座屈しやすい。</li>
+          <li>軸の向きで i は変わる。座屈長さが同じなら、<strong>i が小さいほうの軸（弱軸）</strong>で決まる。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#s1">断面二次半径とは</a></li>
+          <li><a href="#s2">i は「面積を軸から同じ距離に集めた」と考えたときの距離</a></li>
+          <li><a href="#s3">よく使う断面の公式</a></li>
+          <li><a href="#s4">同じ断面積でも、形でこれだけ変わる</a></li>
+          <li><a href="#s5">強軸と弱軸で i は違う</a></li>
+          <li><a href="#s6">細長比 λ：柱の細長さを表す数字</a></li>
+          <li><a href="#s7">なぜ λ で座屈しやすさがわかるのか</a></li>
+          <li><a href="#s8">例題 H形鋼の柱はどちらに曲がるか</a></li>
+          <li><a href="#s9">弱軸の弱さは、途中の支えで補う</a></li>
+          <li><a href="#s10">断面二次半径はどこで使うか</a></li>
+          <li><a href="#s11">間違えやすいポイント</a></li>
+          <li><a href="#s12">練習問題</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="s1">断面二次半径とは</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/danmen-niji-hankei-toha.webp" alt="同じ8個の積み木を軸の近くに集めた断面と、軸から離して上下に分けた断面。断面二次半径は約0.58と約2.52" width="1600" height="741" loading="lazy">
+        <figcaption>図1　積み木を軸から離すと、断面二次半径は大きくなる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>同じ積み木を8個使って、2種類の断面をつくりました。赤い線は、曲げを考えるときの基準になる<strong>軸</strong>です。断面の中心（図心）を通ります。</p>
+      <p>左は軸の近くに集め、右は上下に分けて軸から離しました。材料の量は同じなのに、断面二次半径 i は約0.58から約2.52へ、4倍以上になります。どちらも、積み木の一辺を1とした長さです。<strong>材料をどこに置いたか</strong>が i に表れるのです。</p>
+      <p>式で書くと、次のようになります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="i=√(I/A)">i = <span class="sqrt">√<span><span class="frac"><span>I</span><i>/</i><span>A</span></span></span></span></span>
+        <span class="note">I：断面二次モーメント〔mm<sup>4</sup>〕　A：断面積〔mm<sup>2</sup>〕　i：断面二次半径〔mm〕</span>
+      </div>
+      <p><strong>断面二次モーメント I</strong> は、断面の形で決まる曲がりにくさです。mm<sup>4</sup> を mm<sup>2</sup> で割ると mm<sup>2</sup> になり、ルートをとると mm になります。そのため、i は<strong>長さ</strong>です。</p>
+
+      <h2 id="s2">i は「面積を軸から同じ距離に集めた」と考えたときの距離</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/danmen-niji-hankei-imi.webp" alt="幅60mm高さ240mmの長方形と、面積の半分ずつを軸から上下に約69.3mm離れた位置に集めた断面" width="1600" height="824" loading="lazy">
+        <figcaption>図2　面積を i の位置に集めた断面は、もとの断面と I が同じ<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>i の意味は、面積の置き換えで考えるとわかりやすくなります。図2の左は、幅60mm・高さ240mmの長方形です。この面積を半分ずつ、軸から上下に i だけ離れた薄い板に集めます。すると、もとの断面と<strong>同じ断面二次モーメント</strong>になります。上下に半分ずつ分けるのは、図心の位置を変えないためです。</p>
+      <p>断面二次モーメントは、断面を細かく分けて「小さな面積 × 軸からの距離の2乗」を足し合わせた値です。薄い板に集めると、距離はどこでも i なので、足し算は次のように簡単になります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="I=A× i^2　→　 i^2=I/A　→　 i=√(I/A)">I = A × i<sup>2</sup>&emsp;→&emsp; i<sup>2</sup> = <span class="frac"><span>I</span><i>/</i><span>A</span></span>&emsp;→&emsp; i = <span class="sqrt">√<span><span class="frac"><span>I</span><i>/</i><span>A</span></span></span></span></span>
+        <span class="note">左の式を A で割り、最後にルートをとると、はじめの式になります</span>
+      </div>
+      <p>図2の長方形で確かめます。長方形の断面二次モーメントは「幅 × 高さ<sup>3</sup> ÷ 12」です。</p>
+      <ul>
+        <li>断面積：A ＝ 60 × 240 ＝ 14400 mm<sup>2</sup></li>
+        <li>断面二次モーメント：I ＝ 60 × 240<sup>3</sup> ÷ 12 ＝ 69120000 mm<sup>4</sup></li>
+        <li>割り算：I ÷ A ＝ 69120000 ÷ 14400 ＝ 4800 mm<sup>2</sup></li>
+        <li>断面二次半径：i ＝ √4800 ＝ <strong>約69.3 mm</strong></li>
+      </ul>
+      <div class="note-box">
+        <span class="label">平均の距離とは少し違います</span>
+        <p>この長方形で、軸からの距離をそのまま平均すると60mmです。i は約69.3mmで、それより大きくなりました。</p>
+        <p>i は、距離を<strong>2乗してから平均</strong>し、最後にルートをとった値だからです。遠くにある材料ほど強く効くので、ふつうの平均より大きくなります。</p>
+      </div>
+      <h3>スケート選手のたとえ</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/danmen-niji-hankei-skater.webp" alt="腕を閉じて速く回るスケート選手と腕を広げて遅く回る選手、材料を軸に近づけた断面と離した断面の比較" width="1600" height="767" loading="lazy">
+        <figcaption>図3　離れたものほど強く効く、という点が似ている<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>スケートの選手は、回りながら腕を閉じると速くなり、広げると遅くなります。体重は同じでも、腕が回転の軸から離れると回しにくくなるからです。</p>
+      <p>断面でも、材料が軸から離れるほど曲がりにくくなります。ただし、スケートは<strong>重さと回転</strong>の話で、断面二次半径は<strong>面積と曲げ</strong>の話です。柱がくるくる回るわけではありません。「離れたものほど強く効く」という点だけが共通しています。</p>
+
+      <h2 id="s3">よく使う断面の公式</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/danmen-niji-hankei-koushiki.webp" alt="4種類の断面に、軸から断面二次半径だけ離れた線を描き、それぞれの公式を添えた図" width="1600" height="1344" loading="lazy">
+        <figcaption>図4　長方形・正方形・円・円管の断面二次半径<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>よく使う4つの断面の公式です。d は、円では直径、円管では内径（内側の直径）を表します。D は円管の外径です。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>断面</th><th>断面積 A</th><th>断面二次モーメント I</th><th>断面二次半径 i</th></tr></thead>
+        <tbody>
+          <tr><td><strong>長方形（幅 b・高さ h）</strong></td><td><span class="eq" role="math" aria-label="bh">bh</span></td><td><span class="eq" role="math" aria-label="bh^3/12"><span class="frac"><span>bh<sup>3</sup></span><i>/</i><span>12</span></span></span></td><td><span class="eq" role="math" aria-label="h/√(12)"><span class="frac"><span>h</span><i>/</i><span><span class="sqrt">√<span>12</span></span></span></span></span></td></tr>
+          <tr><td><strong>正方形（一辺 a）</strong></td><td><span class="eq" role="math" aria-label="a^2">a<sup>2</sup></span></td><td><span class="eq" role="math" aria-label="a^4/12"><span class="frac"><span>a<sup>4</sup></span><i>/</i><span>12</span></span></span></td><td><span class="eq" role="math" aria-label="a/√(12)"><span class="frac"><span>a</span><i>/</i><span><span class="sqrt">√<span>12</span></span></span></span></span></td></tr>
+          <tr><td><strong>円（直径 d）</strong></td><td><span class="eq" role="math" aria-label="(π d^2)/4"><span class="frac"><span>π d<sup>2</sup></span><i>/</i><span>4</span></span></span></td><td><span class="eq" role="math" aria-label="(π d^4)/64"><span class="frac"><span>π d<sup>4</sup></span><i>/</i><span>64</span></span></span></td><td><span class="eq" role="math" aria-label="d/4"><span class="frac"><span>d</span><i>/</i><span>4</span></span></span></td></tr>
+          <tr><td><strong>円管（外径 D・内径 d）</strong></td><td><span class="eq" role="math" aria-label="(π (D^2−d^2))/4"><span class="frac"><span>π (D<sup>2</sup> − d<sup>2</sup>)</span><i>/</i><span>4</span></span></span></td><td><span class="eq" role="math" aria-label="(π (D^4−d^4))/64"><span class="frac"><span>π (D<sup>4</sup> − d<sup>4</sup>)</span><i>/</i><span>64</span></span></span></td><td><span class="eq" role="math" aria-label="(√(D^2+d^2))/4"><span class="frac"><span><span class="sqrt">√<span>D<sup>2</sup> + d<sup>2</sup></span></span></span><i>/</i><span>4</span></span></span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <h3>公式は I ÷ A から出てくる</h3>
+      <p>丸暗記しなくても、I を A で割れば求められます。長方形は次のとおりです。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="i^2=I/A=bh^3/12×1/bh=h^2/12　→　 i=h/√(12)≒ 0.289h">i<sup>2</sup> = <span class="frac"><span>I</span><i>/</i><span>A</span></span> = <span class="frac"><span>bh<sup>3</sup></span><i>/</i><span>12</span></span> × <span class="frac"><span>1</span><i>/</i><span>bh</span></span> = <span class="frac"><span>h<sup>2</sup></span><i>/</i><span>12</span></span>&emsp;→&emsp; i = <span class="frac"><span>h</span><i>/</i><span><span class="sqrt">√<span>12</span></span></span></span> ≒ 0.289h</span>
+        <span class="note">幅 b は、分子と分母で打ち消し合って消えます</span>
+      </div>
+      <p>円も同じように計算します。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="i^2=(π d^4)/64×4/(π d^2)=d^2/16　→　 i=d/4">i<sup>2</sup> = <span class="frac"><span>π d<sup>4</sup></span><i>/</i><span>64</span></span> × <span class="frac"><span>4</span><i>/</i><span>π d<sup>2</sup></span></span> = <span class="frac"><span>d<sup>2</sup></span><i>/</i><span>16</span></span>&emsp;→&emsp; i = <span class="frac"><span>d</span><i>/</i><span>4</span></span></span>
+      </div>
+      <p>円管では、D<sup>4</sup> − d<sup>4</sup> ＝ (D<sup>2</sup> − d<sup>2</sup>)(D<sup>2</sup> ＋ d<sup>2</sup>) と分けられることを使います。D<sup>2</sup> − d<sup>2</sup> が打ち消し合い、足し算の部分が残ります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="i^2=(π (D^4−d^4))/64×4/(π (D^2−d^2))=(D^2+d^2)/16　→　 i=(√(D^2+d^2))/4">i<sup>2</sup> = <span class="frac"><span>π (D<sup>4</sup> − d<sup>4</sup>)</span><i>/</i><span>64</span></span> × <span class="frac"><span>4</span><i>/</i><span>π (D<sup>2</sup> − d<sup>2</sup>)</span></span> = <span class="frac"><span>D<sup>2</sup> + d<sup>2</sup></span><i>/</i><span>16</span></span>&emsp;→&emsp; i = <span class="frac"><span><span class="sqrt">√<span>D<sup>2</sup> + d<sup>2</sup></span></span></span><i>/</i><span>4</span></span></span>
+      </div>
+      <h3>幅を増やしても i は変わらない</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/danmen-niji-hankei-takasa.webp" alt="幅60高さ120mmの断面を、幅2倍にした場合と高さ2倍にした場合の断面二次半径の比較。34.6、34.6、69.3mm" width="1600" height="921" loading="lazy">
+        <figcaption>図5　長方形では、高さだけが i を決める<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>長方形の公式に、幅 b は入っていません。幅を2倍にすると I も A も2倍になり、比が変わらないからです。一方、高さを2倍にすると、I は 2<sup>3</sup> ＝ 8倍、A は2倍になります。比は 8 ÷ 2 ＝ 4倍で、ルートをとると i は<strong>2倍</strong>です。</p>
+      <p>ここでいう高さ h は、軸と直角に測った寸法です。建物の上下方向とは限りません。軸を縦に取れば、同じ断面でも h に入れる寸法が変わります。</p>
+
+      <h2 id="s4">同じ断面積でも、形でこれだけ変わる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/danmen-niji-hankei-onaji.webp" alt="断面積が等しい正方形120角、長方形60×240の強軸と弱軸、角形鋼管200角厚さ20の断面と断面二次半径の線" width="1600" height="851" loading="lazy">
+        <figcaption>図6　断面積14400mm<sup>2</sup>の断面を、同じ縮尺で比べる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>同じ長方形でも、曲がりにくい向きの軸を<strong>強軸</strong>、曲がりやすい向きの軸を<strong>弱軸</strong>と呼びます。図6では、横の軸が強軸、縦の軸が弱軸です。</p>
+      <p>断面積をどれも14400mm<sup>2</sup>にそろえて比べます。角形鋼管は、角の丸みを省いて計算しました。外側の寸法が200mm、内側の寸法が 200 − 20 × 2 ＝ 160 mm です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="I=(200^4−160^4)/12=78720000 mm^4　　 i=√(78720000/14400)≒ 73.9 mm">I = <span class="frac"><span>200<sup>4</sup> − 160<sup>4</sup></span><i>/</i><span>12</span></span> = 78720000 mm<sup>4</sup>&emsp;&emsp; i = <span class="sqrt">√<span><span class="frac"><span>78720000</span><i>/</i><span>14400</span></span></span></span> ≒ 73.9 mm</span>
+        <span class="note">断面積は 200<sup>2</sup> − 160<sup>2</sup> ＝ 14400 mm<sup>2</sup>。正方形120×120と同じです</span>
+      </div>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>断面（mm）</th><th>I〔cm<sup>4</sup>〕</th><th>i〔mm〕</th><th>長さ3mの柱の λ</th></tr></thead>
+        <tbody>
+          <tr><td><strong>正方形 120×120</strong></td><td>1728</td><td>約34.6</td><td>約86.6</td></tr>
+          <tr><td><strong>長方形 60×240（強軸）</strong></td><td>6912</td><td>約69.3</td><td>約43.3</td></tr>
+          <tr><td><strong>長方形 60×240（弱軸）</strong></td><td>432</td><td>約17.3</td><td>約173.2</td></tr>
+          <tr><td><strong>角形鋼管 200×200×20</strong></td><td>7872</td><td>約73.9</td><td>約40.6</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>右端の λ は、あとで説明する<strong>細長比</strong>です。両端がピンの柱として計算しました。数字が大きいほど、座屈しやすいと読みます。</p>
+      <p>角形鋼管は、正方形と同じ断面積で i が約2.1倍になりました。中心の材料を外側へ移したからです。長方形は強軸なら大きな値ですが、弱軸では4つのうちで最も小さくなります。</p>
+      <p>この表が比べているのは形だけです。実際には材料も違うので、λ だけで部材の強さの順位は決まりません。</p>
+      <div class="note-box">
+        <span class="label">外側へ離せば離すほどよい、とは限りません</span>
+        <p>断面積を変えずに外側へ広げると、板はどんどん薄くなります。薄い板は、柱全体が曲がる前に、板だけが波打つように変形することがあります。これを局部座屈といい、板の幅と厚さの比（幅厚比）で別に確かめます。</p>
+      </div>
+
+      <h2 id="s5">強軸と弱軸で i は違う</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/danmen-niji-hankei-kyoujaku.webp" alt="H形鋼の強軸まわりで約124mm、弱軸まわりで約32.9mmの断面二次半径を、断面に重ねて示した図" width="1600" height="835" loading="lazy">
+        <figcaption>図7　H-300×150×6.5×9 の断面二次半径<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>H形鋼にも、長方形と同じように強軸と弱軸があります。I が大きいほうの軸が強軸、小さいほうの軸が弱軸です。断面性能表では、強軸を x、弱軸を y とすることがよくあります。</p>
+      <p>H-300×150×6.5×9 を例にします。数字は順に、せい（高さ）・幅・ウェブの厚さ・フランジの厚さです。ウェブは真ん中の縦の板、フランジは上下の板を指します。断面積 A は 46.8 cm<sup>2</sup> です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="ix=√(7210/46.8)≒ 12.4 cm　　 iy=√(508/46.8)≒ 3.29 cm">i<sub>x</sub> = <span class="sqrt">√<span><span class="frac"><span>7210</span><i>/</i><span>46.8</span></span></span></span> ≒ 12.4 cm&emsp;&emsp; i<sub>y</sub> = <span class="sqrt">√<span><span class="frac"><span>508</span><i>/</i><span>46.8</span></span></span></span> ≒ 3.29 cm</span>
+        <span class="note">I<sub>x</sub> ＝ 7210 cm<sup>4</sup>、I<sub>y</sub> ＝ 508 cm<sup>4</sup>。mm に直すと、約124mmと約32.9mm</span>
+      </div>
+      <p>この断面では、2つの i に約3.8倍の差があります。強軸まわりでは、上下のフランジが軸から遠くにあります。弱軸まわりでは、ウェブがほとんど軸の上に載ってしまい、曲がりにくさにあまり役立ちません。差の大きさは断面で変わり、幅の広いH形鋼では小さくなります。</p>
+      <p>断面性能表には、i の値も載っているのがふつうです。実務では、表の i を読み取って使います。<strong>どちらの軸の値か</strong>と<strong>単位が cm かどうか</strong>を確かめてください。</p>
+      <div class="note-box">
+        <span class="label">山形鋼（L形の鋼材）は、斜めの軸に注意</span>
+        <p>山形鋼を1本で使うと、i が最も小さくなるのは縦でも横でもなく、斜めの軸です。断面性能表に載っている最小の i を確かめます。</p>
+      </div>
+
+      <h2 id="s6">細長比 λ：柱の細長さを表す数字</h2>
+      <p><strong>細長比（ほそながひ）λ（ラムダ）</strong>は、座屈長さ L<sub>k</sub> を断面二次半径 i で割った値です。長さを長さで割るので、単位はありません。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="λ=Lk/i">λ = <span class="frac"><span>L<sub>k</sub></span><i>/</i><span>i</span></span></span>
+        <span class="note">L<sub>k</sub>：座屈長さ〔mm〕　i：断面二次半径〔mm〕</span>
+      </div>
+      <p><strong>座屈長さ L<sub>k</sub></strong> は、座屈の計算に使う長さです。両端がピンで、端が横に動かない柱なら、実際の長さと同じです。ピンとは、回転はできても、横には動かない支え方です。端の支え方が変わると L<sub>k</sub> も変わります。くわしくは<a href="zakutsu.html">座屈</a>の記事で説明しています。</p>
+      <p>図の柱の上端は、横には動かないローラーで描いています。荷重で縮む分だけ、上下に動けるようにするためです。座屈の計算では、この柱も「両端ピン」と呼びます。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/danmen-niji-hankei-hosonagahi.webp" alt="両端ピンで長さ3mと6mの角形鋼管の柱、両端ピンで3mの正方形断面の柱を並べ、細長比が約41、81、87になることを示した図" width="1600" height="1042" loading="lazy">
+        <figcaption>図8　細長比は、長さと断面二次半径の比<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>割りばしを思い浮かべてください。短く折った割りばしは押しても曲がりにくく、長いままだと横に曲がりやすくなります。太い棒なら、長くても曲がりにくいはずです。λ は、この「長さ」と「太さ」を1つの数字にまとめたものです。</p>
+      <p>図8では、長さを2倍にすると λ も2倍になりました。長さが同じでも、i が小さい断面に変えると λ は約2.1倍です。</p>
+
+      <h2 id="s7">なぜ λ で座屈しやすさがわかるのか</h2>
+      <p>細くて長い柱を押していくと、ある荷重で横に曲がり出します。まっすぐな柱が弾性（力を抜けば元に戻る状態）のまま曲がり出すときの荷重を、<strong>オイラー座屈荷重 N<sub>k</sub></strong> といいます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="Nk=(π^2 EI)/Lk^2">N<sub>k</sub> = <span class="frac"><span>π<sup>2</sup> EI</span><i>/</i><span>L<sub>k</sub><sup>2</sup></span></span></span>
+        <span class="note">E：ヤング係数（材料の変形しにくさ）〔N/mm<sup>2</sup>〕　N<sub>k</sub> の単位は N</span>
+      </div>
+      <p>N<sub>k</sub> を断面積 A で割ると、座屈するときの応力度（面積1mm<sup>2</sup>あたりの力）になります。これを σ<sub>cr</sub>（シグマ・シーアール）と書きます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="σcr=Nk/A=(π^2 E)/Lk^2×I/A">σ<sub>cr</sub> = <span class="frac"><span>N<sub>k</sub></span><i>/</i><span>A</span></span> = <span class="frac"><span>π<sup>2</sup> E</span><i>/</i><span>L<sub>k</sub><sup>2</sup></span></span> × <span class="frac"><span>I</span><i>/</i><span>A</span></span></span>
+      </div>
+      <p>ここで I ÷ A が出てきました。i<sup>2</sup> ＝ I ÷ A なので、置き換えられます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="σcr=(π^2 E i^2)/Lk^2">σ<sub>cr</sub> = <span class="frac"><span>π<sup>2</sup> E i<sup>2</sup></span><i>/</i><span>L<sub>k</sub><sup>2</sup></span></span></span>
+      </div>
+      <p>分子と分母を i<sup>2</sup> で割ると、分母は (L<sub>k</sub> ÷ i)<sup>2</sup>、つまり λ<sup>2</sup> になります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="σcr=(π^2 E)/(Lk/i)^2=(π^2 E)/λ^2">σ<sub>cr</sub> = <span class="frac"><span>π<sup>2</sup> E</span><i>/</i><span>(L<sub>k</sub>/i)<sup>2</sup></span></span> = <span class="frac"><span>π<sup>2</sup> E</span><i>/</i><span>λ<sup>2</sup></span></span></span>
+        <span class="note">断面の形と長さの影響が、λ の1文字にまとまりました</span>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/danmen-niji-hankei-euler.webp" alt="横軸を細長比、縦軸を座屈応力度としたオイラー曲線。λ120で約140.5、λ240で約35.1N/mm2" width="1600" height="938" loading="lazy">
+        <figcaption>図9　λ が2倍なら、オイラー座屈応力度は1/4<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>鋼材（E ＝ 205000 N/mm<sup>2</sup>）で計算すると、λ ＝ 120 で約140.5 N/mm<sup>2</sup>、λ ＝ 240 では約35.1 N/mm<sup>2</sup> です。λ は2乗で効くので、2倍になると応力度は 1/2<sup>2</sup> ＝ <strong>1/4</strong> に下がります。</p>
+      <p>λ が小さい柱では、式の値がとても大きくなります。しかし実際には、その前に鋼材が降伏する（力を抜いても元に戻らなくなる）ことなどで強さが決まります。図9の破線は、そのことに注意してほしい範囲です。破線と実線の境目は鋼材の強さによって変わります。図では目安として λ ＝ 120 で分けました。設計では、こうした影響を入れた規準の式を使います。</p>
+      <div class="note-box">
+        <span class="label">I と i の使い分け</span>
+        <p><strong>柱1本が耐える座屈荷重 N<sub>k</sub>〔N〕</strong> を知りたいとき：I を使います。材料と座屈長さが同じなら、I が大きいほど N<sub>k</sub> も大きくなります。</p>
+        <p><strong>1mm<sup>2</sup>あたりの座屈応力度 σ<sub>cr</sub>〔N/mm<sup>2</sup>〕</strong> を知りたいとき：i と λ を使います。材料をむだなく使えているかがわかります。</p>
+      </div>
+
+      <h2 id="s8">例題　H形鋼の柱はどちらに曲がるか</h2>
+      <p>H-300×150×6.5×9 を、長さ3mの柱に使います。両端はどちらの向きにもピンで、座屈長さは L<sub>k</sub> ＝ 3000 mm とします。A、I<sub>x</sub>、I<sub>y</sub> は、先ほどの値を使います。</p>
+      <h3 class="step-ttl"><span>STEP 1</span>単位を mm にそろえる</h3>
+      <p>先ほど求めた i は cm でした。1 cm ＝ 10 mm なので、i<sub>x</sub> ＝ 約124 mm、i<sub>y</sub> ＝ 約32.9 mm です。</p>
+      <h3 class="step-ttl"><span>STEP 2</span>細長比を、軸ごとに求める</h3>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="λx=3000/124≒ 24　　 λy=3000/32.9≒ 91">λ<sub>x</sub> = <span class="frac"><span>3000</span><i>/</i><span>124</span></span> ≒ 24&emsp;&emsp; λ<sub>y</sub> = <span class="frac"><span>3000</span><i>/</i><span>32.9</span></span> ≒ 91</span>
+        <span class="note">λ<sub>x</sub> は強軸まわり、λ<sub>y</sub> は弱軸まわり</span>
+      </div>
+      <h3 class="step-ttl"><span>STEP 3</span>大きいほうを選ぶ</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/danmen-niji-hankei-taore.webp" alt="両端ピンのH形鋼の柱が、強軸まわりに曲がる場合の細長比約24と、弱軸まわりに曲がる場合の約91を比べた図" width="1600" height="936" loading="lazy">
+        <figcaption>図10　弱軸まわりのほうが曲がりやすい<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>λ は弱軸まわりのほうが大きいので、この柱は<strong>弱軸まわりに座屈</strong>します。図10のとおり、弱軸まわりに曲がるとは、断面が弱軸と<strong>直角の向き</strong>に動くことです。軸に沿って動くわけではありません。上下の端は横に動かず、柱の中ほどが動きます。</p>
+      <h3 class="step-ttl"><span>STEP 4</span>座屈荷重を計算してみる</h3>
+      <p>弱軸まわりのオイラー座屈荷重を求めます。I は mm<sup>4</sup> に直し、508 cm<sup>4</sup> ＝ 508 × 10<sup>4</sup> mm<sup>4</sup> とします。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="Nk=(π^2× 205000× 508× 10^4)/3000^2≒ 1142000 N=1142 kN">N<sub>k</sub> = <span class="frac"><span>π<sup>2</sup> × 205000 × 508 × 10<sup>4</sup></span><i>/</i><span>3000<sup>2</sup></span></span> ≒ 1142000 N = 1142 kN</span>
+      </div>
+      <p>断面積 46.8 cm<sup>2</sup> ＝ 4680 mm<sup>2</sup> で割ると、1142000 ÷ 4680 ＝ 約244 N/mm<sup>2</sup> です。丸める前の λ<sub>y</sub> を使って π<sup>2</sup>E/λ<sup>2</sup> を計算しても、同じ値になります。</p>
+      <p>約244 N/mm<sup>2</sup> は、降伏点が235 N/mm<sup>2</sup> の鋼材なら、曲がり出す前に降伏が始まる大きさです。実際に耐えられる力は1142 kNより小さくなります。<strong>この値をそのまま柱の強さとして使ってはいけません。</strong></p>
+      <p>強軸まわりの式の値は、I の比（7210 ÷ 508）と同じ約14倍です。降伏点をはるかに超えるので、こちらも実際の強さではありません。ここでの値は、<strong>どちらの向きが不利かを比べるための目安</strong>と考えてください。</p>
+
+      <h2 id="s9">弱軸の弱さは、途中の支えで補う</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/danmen-niji-hankei-chukan.webp" alt="支えのない柱と、中央で弱軸まわりの曲がりを止めた柱の、座屈の形と上から見た断面。支えは弱軸と直角の向きに当たる。細長比は約91と約46" width="1600" height="874" loading="lazy">
+        <figcaption>図11　中央を支えると、弱軸まわりの細長比が半分になる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>弱軸まわりの λ を小さくするには、太い部材に替えるほかに、<strong>途中で横の動きを止める</strong>方法があります。例題の柱を、長さの中央で支えます。止めるのは、弱軸まわりに曲がるときに動く向きです。つまり、<strong>弱軸と直角の向き（フランジの幅の方向）</strong>に動かないようにします。</p>
+      <p>すると、中央の点が横に動けないので、柱は上半分と下半分で反対向きに曲がります。弱軸まわりの座屈長さは、半分の1500mmです。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="λy=1500/32.9≒ 46">λ<sub>y</sub> = <span class="frac"><span>1500</span><i>/</i><span>32.9</span></span> ≒ 46</span>
+        <span class="note">λ が半分になるので、オイラーの式の座屈応力度は 2<sup>2</sup> ＝ 4倍になります</span>
+      </div>
+      <p>ただし、4倍になるのは式の上の値です。この柱では約976 N/mm<sup>2</sup> となり、鋼材の降伏点を大きく超えます。そのため、実際の強さは4倍までは上がりません。</p>
+      <p>強軸まわりの λ は約24のままです。それでも弱軸の約46のほうが大きいので、この柱はまだ弱軸で決まります。</p>
+      <p>建物では、柱の途中につなぐ梁や胴縁（どうぶち：外壁を受ける横材）などを、支えとして考えることがあります。図面に横材が描いてあるだけでは足りません。<strong>動きを止められるだけの強さと硬さがあるか</strong>を確かめてから、座屈長さを短くします。</p>
+
+      <h2 id="s10">断面二次半径はどこで使うか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/danmen-niji-hankei-tsukaimichi.webp" alt="圧縮を受ける柱、左からの地震力で片方が圧縮になる交差ブレース、上弦材と外側の斜材が圧縮になるトラス" width="1600" height="830" loading="lazy">
+        <figcaption>図12　柱・ブレース・トラスの圧縮材で使う<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>i と λ を使うのは、おもに<strong>圧縮力を受ける細長い部材</strong>です。</p>
+      <ul>
+        <li><strong>柱</strong>：X方向とY方向のそれぞれで座屈長さと i を調べ、大きいほうの λ で確かめます。</li>
+        <li><strong>ブレース（筋かい）</strong>：図12では左から押されています。逆向きに押されると、圧縮と引張の斜材が入れ替わります。</li>
+        <li><strong>トラスの圧縮材</strong>：図12の荷重では、上側の横材（上弦材）と両端の斜材が圧縮です。同じ断面なら、長い圧縮材ほど λ が大きくなります。</li>
+        <li><strong>木造の柱</strong>：柱の小径（断面の短いほうの寸法）には、細くなりすぎないための決まりがあります。長方形断面の弱軸の i は、短いほうの寸法に比例します。そのため、考え方は λ と同じです。</li>
+      </ul>
+      <p>細長比には、部材の種類や材料ごとに上限が決められている場合があります。数値はこの記事には書かず、<strong>採用する規準や法令で確認</strong>してください。構造計算書では、柱やブレースの検定表に λ の欄があることが多いので、探してみると理解が深まります。</p>
+
+      <h2 id="s11">間違えやすいポイント</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/danmen-niji-hankei-machigai.webp" alt="中実と中空の正方形断面でのIとiの大小、H形鋼の軸の取り違え、cmのまま割ったときの誤りを正しい例と並べた図" width="1600" height="970" loading="lazy">
+        <figcaption>図13　I と i の違い・軸の向き・単位を見直す<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>I が大きければ、細長比も小さいと思う</strong>：外側の寸法が同じ120mmでも、中まで詰まった正方形は I ＝ 1728 cm<sup>4</sup> で、i は約34.6mmです。厚さ6mmの角形鋼管は I ＝ 約594 cm<sup>4</sup> と小さいのに、i は約46.6mmと大きくなります。</li>
+        <li><strong>強軸の i だけを使う</strong>：例題の柱なら λ ＝ 約24 で終わってしまい、本当に確かめるべき約91を見落とします。両方の軸を計算し、大きい λ を選びます。</li>
+        <li><strong>mm と cm を混ぜる</strong>：i ＝ 3.29 cm のまま 3000 を割ると、約912という大きすぎる値になります。正しい値の10倍です。長さと i を、どちらも mm にそろえてから割ります。</li>
+      </ul>
+      <p>1つめは、座屈荷重の話と分けて考えてください。材料と座屈長さが同じなら、座屈荷重 N<sub>k</sub> は I に比例します。弾性のまま座屈する細長い柱なら、詰まった正方形のほうが座屈荷重は約2.9倍です。ただし、断面積は約5.3倍も使っています。1mm<sup>2</sup>あたりの座屈応力度で比べると、角形鋼管のほうが約1.8倍大きくなります。</p>
+
+      <h2 id="s12">練習問題</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/danmen-niji-hankei-mondai.webp" alt="両端ピンで長さ3mの柱と、一辺150mmの正方形断面" width="1600" height="749" loading="lazy">
+        <figcaption>図14　練習問題の柱<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="note-box">
+        <span class="label">練習問題</span>
+        <p>一辺150mmの正方形断面の柱があります。長さは3mで、両端はピンです。次の値を求めてください。</p>
+        <p>（1）断面二次半径 i　　（2）細長比 λ</p>
+        <p>（3）長さの中央で、縦・横どちらの向きにも動かないように支えたときの λ</p>
+        <p>自分で解いてから、次の解答へ進んでください。</p>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/danmen-niji-hankei-kaitou.webp" alt="練習問題の解答。断面二次半径約43.3mm、細長比約69.3、中央を支えると約34.6" width="1600" height="806" loading="lazy">
+        <figcaption>図15　解答：i、λ、中央を支えたときの λ<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="point-box">
+        <span class="label">解答</span>
+        <p>（1）正方形の公式から、i ＝ 150 ÷ √12 ＝ <strong>約43.3 mm</strong>。I ÷ A で確かめると 42187500 ÷ 22500 ＝ 1875 となり、√1875 ＝ 約43.3 で一致します。</p>
+        <p>（2）座屈長さは3mなので、mm に直して 3000 ÷ 43.3 ＝ <strong>約69.3</strong>。</p>
+        <p>（3）座屈長さは半分の1500mmになり、1500 ÷ 43.3 ＝ <strong>約34.6</strong>。（2）の半分です。縦・横の片方だけを支えたときは、もう一方の λ が約69.3のまま残ります。</p>
+      </div>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 断面二次半径とは、簡単にいうと何ですか？</h3>
+      <p>断面の材料が、軸からどれくらい離れているかを表す長さです。面積をすべて軸から i の距離に集めると、もとの断面と同じ断面二次モーメントになります。</p>
+      <h3>Q2. 断面二次半径の求め方は？</h3>
+      <p>断面二次モーメント I を断面積 A で割り、ルートをとります。長方形なら h/√12、円なら d/4 です。形鋼は、断面性能表に載っている値を使うのがふつうです。</p>
+      <h3>Q3. 断面二次モーメントと断面二次半径は、どう違いますか？</h3>
+      <p>断面二次モーメントは曲がりにくさそのもので、断面積が増えるだけでも大きくなります。断面二次半径は断面積で割っているので、材料が軸からどれくらい離れているかを表します。断面積が同じものどうしなら、配置のよさを比べられます。単位も mm<sup>4</sup> と mm で違います。</p>
+      <h3>Q4. 細長比は大きいほうがよいですか、小さいほうがよいですか？</h3>
+      <p>座屈しにくいのは、細長比が小さいほうです。小さくするには、断面二次半径を大きくするか、座屈長さを短くします。</p>
+      <h3>Q5. 強軸と弱軸のどちらの値を使えばよいですか？</h3>
+      <p>両方の細長比を計算し、大きいほうで確かめます。座屈長さが同じなら弱軸で決まります。向きによって座屈長さが違うときは、強軸のほうが大きくなることもあります。</p>
+      <h3>Q6. 断面二次半径と断面の半径は同じですか？</h3>
+      <p>違います。円の半径は直径の1/2ですが、断面二次半径は直径の1/4です。中まで詰まった円では、軸の近くにも材料があるので、外周までの距離より小さくなります。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>断面二次半径 <strong>i ＝ √(I ÷ A)</strong> は、材料が軸からどれだけ離れているかを示す長さ。</li>
+        <li>面積を軸から i の位置に集めても、I は変わらない（<strong>I ＝ A × i<sup>2</sup></strong>）。</li>
+        <li>長方形は h/√12、円は d/4。長方形の i は、幅を増やしても変わらない。</li>
+        <li>細長比 <strong>λ ＝ L<sub>k</sub> ÷ i</strong> が2倍になると、オイラー座屈応力度は1/4。</li>
+        <li>強軸と弱軸の両方で λ を求め、<strong>大きいほうで確かめる</strong>。</li>
+        <li>途中を支えて座屈長さを短くすると、λ は小さくなる。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <ul>
+          <li><a href="danmen-niji-moment.html"><strong>断面二次モーメントとは</strong></a>：i を求めるもとになる I</li>
+          <li><a href="zakutsu.html"><strong>座屈とは</strong></a>：次に読む記事。座屈長さと端の支え方</li>
+          <li><a href="danmen-keisu.html"><strong>断面係数とは</strong></a>：断面の性質の仲間。曲げの強さを見る</li>
+          <li><a href="h-danmenseinou.html"><strong>H形鋼の断面性能表</strong></a>：i を表から読み取る</li>
+          <li><a href="h-jiku.html"><strong>H形鋼の強軸と弱軸</strong></a>：軸の向きをくわしく</li>
+          <li><a href="h-habaatsuhi.html"><strong>幅厚比とは</strong></a>：薄い板の局部座屈</li>
+          <li><a href="truss.html"><strong>トラスとは</strong></a>：圧縮材がどこにできるか</li>
+          <li><a href="rahmen-brace.html"><strong>ラーメンとブレース</strong></a>：ブレースのしくみ</li>
+          <li><a href="mokuzai-kyoyo.html"><strong>木材の許容応力度</strong></a>：木造の柱を検討するとき</li>
+        </ul>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「構造用教材」</li>
+        <li>日本建築学会「鋼構造許容応力度設計規準」</li>
+        <li>日本建築学会「鋼構造座屈設計指針」</li>
+        <li>日本建築学会「木質構造設計規準・同解説」</li>
+        <li>構造力学の教科書（断面の性質・座屈の章）</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>この記事は、構造力学の考え方を理解するための解説です。計算例は、部材のわずかな曲がりや荷重のずれなどを省いた簡単な条件で示しています。実際の設計では、採用する規準の原文と、製品の断面性能表に沿って確認してください。図は説明用の模式図です。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>構造力学の記事</h4>
+        <ul>
+          <li><a href="danmen-niji-moment.html">断面二次モーメントとは</a></li>
+          <li><a href="zakutsu.html">座屈とは</a></li>
+          <li><a href="danmen-keisu.html">断面係数とは</a></li>
+          <li><a href="h-danmenseinou.html">H形鋼の断面性能表</a></li>
+          <li><a href="h-jiku.html">H形鋼の強軸と弱軸</a></li>
+          <li><a href="h-habaatsuhi.html">幅厚比とは</a></li>
+          <li><a href="truss.html">トラスとは</a></li>
+          <li><a href="rahmen-brace.html">ラーメンとブレース</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.kouzou-navi.com/index.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -1487,7 +1487,7 @@
   </url>
   <url>
     <loc>https://www.kouzou-navi.com/articles/rosyutsu-chuukyaku.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -1572,32 +1572,32 @@
   </url>
   <url>
     <loc>https://www.kouzou-navi.com/articles/kiso-bari.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.kouzou-navi.com/articles/kansou-shushuku.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.kouzou-navi.com/articles/mokuzou-kanamono.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.kouzou-navi.com/articles/truss.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.kouzou-navi.com/articles/sendan-hokyoukin.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.kouzou-navi.com/articles/kouzou-keisansho.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -1613,6 +1613,141 @@
   <url>
     <loc>https://www.kouzou-navi.com/articles/fuseitei-tokikata.html</loc>
     <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kouzou-navi.com/articles/model-ka.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kouzou-navi.com/articles/shiten-setten.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kouzou-navi.com/articles/bunpu-kajuu.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kouzou-navi.com/articles/jikuryoku.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kouzou-navi.com/articles/hizumi.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kouzou-navi.com/articles/haridashi-gerber.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kouzou-navi.com/articles/ryoutan-kotei-bari.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kouzou-navi.com/articles/seitei-rahmen.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kouzou-navi.com/articles/suihei-gousei.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kouzou-navi.com/articles/kotei-moment-hou.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kouzou-navi.com/articles/eikyousen.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kouzou-navi.com/articles/mage-ouryokudo.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kouzou-navi.com/articles/sendan-ouryokudo.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kouzou-navi.com/articles/kumiawase-ouryokudo.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kouzou-navi.com/articles/mohr-ouryokuen.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kouzou-navi.com/articles/danmen-niji-hankei.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kouzou-navi.com/articles/ondo-ouryoku.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kouzou-navi.com/articles/mohr-teiri.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kouzou-navi.com/articles/kasou-shigoto.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kouzou-navi.com/articles/zensosei-moment.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kouzou-navi.com/articles/houkai-kajuu.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kouzou-navi.com/articles/shoene-kouzou.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kouzou-navi.com/articles/young-keisu.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kouzou-navi.com/articles/sendan-ryoku.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kouzou-navi.com/articles/tanjun-bari.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kouzou-navi.com/articles/hekiryou-2025.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kouzou-navi.com/articles/kouzou-rikigaku.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <priority>0.7</priority>
   </url>
 </urlset>

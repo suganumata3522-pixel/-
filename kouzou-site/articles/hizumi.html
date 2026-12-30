@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>ひずみとは？単位と求め方、変位・たわみとの違い｜構造設計ナビ</title>
+<meta name="description" content="ひずみとは、変形した量をもとの長さで割った割合です。公式 ε＝ΔL/L、単位（なし・%・μ）、縦ひずみと横ひずみ、せん断ひずみ、変形・変位・たわみとの違い、σ＝Eε を使った計算、ひずみゲージでの測り方までを、図と例題でやさしく解説します。">
+<meta property="og:title" content="ひずみとは？単位と求め方、変位・たわみとの違い">
+<meta property="og:description" content="変形した量 ÷ もとの長さ。単位の3通りの書き方と、変位・たわみとの違いを図解します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/hizumi.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-hizumi.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-hizumi.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/hizumi.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "ひずみとは？単位と求め方、変位・たわみとの違いをわかりやすく解説",
+   "description": "変形した量 ÷ もとの長さ。単位の3通りの書き方と、変位・たわみとの違いを図解します。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/hizumi.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/hizumi.html",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-hizumi.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造力学の基礎",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "ひずみとは？単位と求め方、変位・たわみとの違いをわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/hizumi.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "ひずみとは簡単にいうと何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "もとの長さに対して、どれだけ伸び縮みしたかを表す割合です。長さ 1000 mm の棒が 1 mm 伸びたら、ひずみは 1/1000 です。"}},
+ {"@type": "Question", "name": "ひずみの単位は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ひずみに単位はありません。長さを長さで割るため、単位が打ち消し合うからです。値が小さいので、％ や μ（100万分の1）を付けて書くことがあります。"}},
+ {"@type": "Question", "name": "ひずみ 1000μ は何 % ですか？", "acceptedAnswer": {"@type": "Answer", "text": "0.1 % です。1000μ ＝ 0.001 なので、100倍して 0.1 % になります。長さ 1 m なら 1 mm の変形にあたります。"}},
+ {"@type": "Question", "name": "ひずみとひずみ度は違うものですか？", "acceptedAnswer": {"@type": "Answer", "text": "この記事で扱った範囲では、同じ意味です。建築の分野では、長さ 1 mm あたりの変形という意味で「ひずみ度」と書くことがあります。"}},
+ {"@type": "Question", "name": "ひずみと変位の違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "変位は点が動いた量〔mm〕、ひずみは変形の割合で、単位がありません。物体が形を変えずに動いただけなら、変位はあっても、ひずみは 0 です。"}},
+ {"@type": "Question", "name": "ひずみとたわみの違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "たわみは、梁などが荷重の向きに動いた量〔mm〕です。ひずみは、梁の中の短い区間が、もとの長さの何分の1だけ伸び縮みしたかを表します。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso">構造力学の基礎</a> › ひずみ</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造力学の基礎</span>
+        <span>公開日：2026年12月30日</span>
+      </div>
+      <h1>ひずみとは？単位と求め方、変位・たわみとの違いをわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-hizumi.jpg" alt="ひずみとは？単位と求め方、変位・たわみとの違いをわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>ひずみ</strong>とは、もとの長さに対して、どれだけ伸び縮みしたかを表す<strong>割合</strong>です。「変形した量 ÷ もとの長さ」で求め、単位はありません。</p>
+      <p>同じ 1 mm の伸びでも、短い棒と長い棒では意味が違います。その違いを、長さに関係なく比べられるようにした値がひずみです。この記事では、公式・単位・種類・似た言葉との違いを順に見ていきます。最後に、柱の縮みから、柱にかかる力を求めてみます。</p>
+      <p class="study-route">学ぶ順番：<a href="mage-ouryokudo.html">曲げ応力度とは</a> → <strong>ひずみ</strong> → <a href="young-keisu.html">ヤング係数とは</a></p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>ひずみは<strong>変形の割合</strong>。公式は <strong>ε ＝ ΔL ÷ L</strong>（変形した量 ÷ もとの長さ）。</li>
+          <li><strong>単位はない</strong>。1/1000 ＝ 0.1 % ＝ 1000μ のように、書き方だけが変わる。</li>
+          <li>変位とたわみは<strong>動いた量〔mm〕</strong>、ひずみは<strong>割合</strong>。</li>
+          <li>種類は、力の向きの<strong>縦ひずみ</strong>、直角の向きの<strong>横ひずみ</strong>、角度の変化を表す<strong>せん断ひずみ</strong>。</li>
+          <li>力を除くと元に戻る範囲（弾性の範囲）なら <strong>σ ＝ E × ε</strong>。ひずみから、応力度 σ（1 mm<sup>2</sup> あたりの力）がわかる。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#s1">ひずみの早見表（公式・読み方・単位）</a></li>
+          <li><a href="#s2">ひずみとは何か</a></li>
+          <li><a href="#s3">ひずみの求め方（公式）</a></li>
+          <li><a href="#s4">ひずみの単位は？％とμ（マイクロ）の換算</a></li>
+          <li><a href="#s5">ひずみと変位・変形・たわみの違い</a></li>
+          <li><a href="#s6">縦ひずみと横ひずみの違い</a></li>
+          <li><a href="#s7">せん断ひずみとは</a></li>
+          <li><a href="#s8">梁が曲がるときのひずみ</a></li>
+          <li><a href="#s9">ひずみから応力度を求める方法</a></li>
+          <li><a href="#s10">例題 柱の縮みから、柱にかかる力を求める</a></li>
+          <li><a href="#s11">ひずみの大きさの目安（鋼・コンクリート）</a></li>
+          <li><a href="#s12">ひずみを測る道具「ひずみゲージ」</a></li>
+          <li><a href="#s13">ひずみの計算で間違えやすいポイント</a></li>
+          <li><a href="#s14">練習問題</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="s1">ひずみの早見表（公式・読み方・単位）</h2>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>知りたいこと</th><th>答え</th></tr></thead>
+        <tbody>
+          <tr><td><strong>公式</strong></td><td>ε ＝ ΔL ÷ L（変形した量 ÷ もとの長さ）</td></tr>
+          <tr><td><strong>記号の読み方</strong></td><td>ε は「イプシロン」、せん断ひずみの γ は「ガンマ」</td></tr>
+          <tr><td><strong>単位</strong></td><td>なし（長さを長さで割るため）</td></tr>
+          <tr><td><strong>書き方の換算</strong></td><td>0.001 ＝ 0.1 % ＝ 1000μ</td></tr>
+          <tr><td><strong>符号</strong></td><td>伸びを＋、縮みを−とする</td></tr>
+          <tr><td><strong>応力度との関係</strong></td><td>σ ＝ E × ε（弾性の範囲。E はヤング係数）</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2 id="s2">ひずみとは何か</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hizumi-toha.webp" alt="長さ100mmと1000mmの棒がどちらも1mm伸び、ひずみは1/100と1/1000になることを比べた図" width="1600" height="819" loading="lazy">
+        <figcaption>図1　同じ 1 mm の伸びでも、もとの長さでひずみが変わる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>長さ 100 mm の棒と、長さ 1 m の棒があります。どちらも 1 mm 伸びたとしましょう。伸びた量は同じですが、短い棒のほうが、もとの長さのわりに大きく引き伸ばされています。</p>
+      <p>100 mm の棒は、もとの長さの 1/100 だけ伸びました。1 m の棒は 1000 mm なので、1/1000 です。この<strong>「もとの長さの何分の1か」がひずみ</strong>です。値で比べると、短い棒のひずみは、長い棒の10倍です。</p>
+      <p>建築の教科書では<strong>「ひずみ度」</strong>と書かれていることもあります。「度」は、長さ 1 mm あたりの変形という意味を表します。この記事では、ひずみとひずみ度を同じ意味で使います。</p>
+
+      <h2 id="s3">ひずみの求め方（公式）</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hizumi-koushiki.webp" alt="長さ1000mmの棒を引っ張って0.5mm伸びた場合と、押して0.5mm縮んだ場合の、ひずみの計算" width="1600" height="769" loading="lazy">
+        <figcaption>図2　伸びたときは＋、縮んだときは−<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>公式は1つだけです。変形した量を、もとの長さで割ります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="ε=ΔL/L">ε = <span class="frac"><span>ΔL</span><i>/</i><span>L</span></span></span>
+        <span class="note">ε（イプシロン）：ひずみ〔単位なし〕　ΔL（デルタ・エル）：変形した量〔mm〕　L：もとの長さ〔mm〕</span>
+      </div>
+      <p>たとえば、長さ 1000 mm の棒が 0.5 mm 伸びたら、0.5 ÷ 1000 ＝ <strong>0.0005</strong> です。0.5 mm 縮んだ場合は、<strong>−0.0005</strong> とします。<strong>伸びを＋、縮みを−</strong>とするのがふつうです。</p>
+      <p>計算の前に、ΔL と L の単位をそろえます。長さが「2 m」と書かれていたら、2000 mm に直してから割りましょう。</p>
+
+      <h2 id="s4">ひずみの単位は？％とμ（マイクロ）の換算</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hizumi-tani.webp" alt="小数、％、μの3本の目盛りを並べ、0.001と0.1％と1000μが同じひずみであることを示した図" width="1600" height="734" loading="lazy">
+        <figcaption>図3　小数・％・μ の目盛りを並べると、同じ位置に来る<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>ひずみは、mm を mm で割った値です。単位が打ち消し合うので、<strong>ひずみに単位はありません</strong>。</p>
+      <p>ただし、建物の材料に生じるひずみは 0.0005 のような小さい値です。0 が続いて読みにくいので、％ や <strong>μ（マイクロ）</strong> を使って書きます。％ は100分の1、μ は100万分の1を表す記号です。どちらも mm のような単位とは違い、数の大きさを表しています。</p>
+      <p>小数を100倍すると ％、100万倍すると μ の数字になります。測定では με や ×10<sup>-6</sup> と書くこともありますが、意味は同じです。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>分数</th><th>小数</th><th>％</th><th>μ</th><th>1 m の棒なら</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1/100</strong></td><td>0.01</td><td>1 %</td><td>10,000μ</td><td>10 mm</td></tr>
+          <tr><td><strong>1/1000</strong></td><td>0.001</td><td>0.1 %</td><td>1,000μ</td><td>1 mm</td></tr>
+          <tr><td><strong>1/2000</strong></td><td>0.0005</td><td>0.05 %</td><td>500μ</td><td>0.5 mm</td></tr>
+          <tr><td><strong>1/5000</strong></td><td>0.0002</td><td>0.02 %</td><td>200μ</td><td>0.2 mm</td></tr>
+          <tr><td><strong>1/10000</strong></td><td>0.0001</td><td>0.01 %</td><td>100μ</td><td>0.1 mm</td></tr>
+          <tr><td><strong>1/1000000</strong></td><td>0.000001</td><td>0.0001 %</td><td>1μ</td><td>0.001 mm</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>表の右端は、長さ 1 m の棒がどれだけ伸び縮みするかです。<strong>1000μ なら、1 m あたり 1 mm</strong> と覚えておくと、大きさを思い浮かべやすくなります。</p>
+
+      <h2 id="s5">ひずみと変位・変形・たわみの違い</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hizumi-kotoba.webp" alt="横の力と床の重さを受ける骨組の変形図。柱の頭の変位、梁のたわみ、骨組の変形と、梁の下側の一部を拡大したひずみを示す" width="1600" height="885" loading="lazy">
+        <figcaption>図4　1つの骨組の中で、4つの言葉を見分ける<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>どれも「形が変わること」に関係する言葉ですが、見ている場所が違います。図4の骨組で見分けてみましょう。灰色の線が力を受ける前、オレンジの破線が受けた後の形です。どちらの線も、梁や柱の中心を表しています。右の図は、緑の丸の所で、梁の下側の表面近くにある短い区間を取り出したものです。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>言葉</th><th>表しているもの</th><th>単位</th></tr></thead>
+        <tbody>
+          <tr><td><strong>変位</strong></td><td>ある点が、もとの位置から動いた量</td><td>mm など</td></tr>
+          <tr><td><strong>変形</strong></td><td>形が変わること。その量を指すこともある</td><td>量なら mm など</td></tr>
+          <tr><td><strong>たわみ</strong></td><td>梁などが、荷重の向きに動いた量</td><td>mm など</td></tr>
+          <tr><td><strong>ひずみ</strong></td><td>もとの長さに対する変形の割合</td><td>なし</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>変位は点の動きなので、<strong>変位があってもひずみが生じない</strong>ことがあります。棒を曲げも伸ばしもせずに横へ 10 mm ずらすと、変位は 10 mm ですが、ひずみは 0 です。棒の中の長さが、どこも変わっていないからです。</p>
+      <p><strong>たわみ</strong>は変位の一種で、梁の上のある点が、荷重の向きに何 mm 動いたかを表します。<strong>ひずみ</strong>は、梁の中の短い区間が、もとの長さの何分の1だけ伸び縮みしたかを表します。どちらも梁の場所によって値が変わりますが、たわみは動いた量〔mm〕、ひずみは割合です。</p>
+
+      <h2 id="s6">縦ひずみと横ひずみの違い</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hizumi-tateyoko.webp" alt="引っ張った板が力の向きに伸びて直角の向きに縮む図と、縦ひずみ600μ・横ひずみ−180μの棒グラフ" width="1600" height="835" loading="lazy">
+        <figcaption>図5　力の向きに伸びると、直角の向きには縮む<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>輪ゴムを引っ張ると、長くなると同時に細くなります。鋼の板でも、目に見えないほど小さな量ですが、同じことが起きています。</p>
+      <p>力の向きのひずみを<strong>縦ひずみ</strong>、力と直角の向きのひずみを<strong>横ひずみ</strong>といいます。この「縦」は上下のことではありません。横向きに引っ張ったなら、その横向きが縦ひずみの向きです。</p>
+      <p>縦ひずみに対する横ひずみの大きさの比を<strong>ポアソン比</strong>といいます。鋼では約 0.3 です。縦ひずみが 600μ なら、横ひずみの大きさは次のように求められます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="600μ× 0.3=180μ">600μ × 0.3 = 180μ</span>
+        <span class="note">引っ張った場合、横は縮むので、横ひずみは −180μ</span>
+      </div>
+      <p>長さ 1000 mm、幅 100 mm の鋼の板にあてはめてみます。長さは 1000 × 0.0006 ＝ 0.6 mm 伸び、幅は 100 × 0.00018 ＝ 0.018 mm 縮みます。押した場合は逆に、力の向きに縮み、直角の向きにふくらみます。</p>
+
+      <h2 id="s7">せん断ひずみとは</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hizumi-sendan.webp" alt="四角形がひし形にずれる図と、高さ3000mmの壁の上が3mmずれてせん断ひずみγが1/1000になる計算" width="1600" height="778" loading="lazy">
+        <figcaption>図6　四角がひし形にずれるときの、角度の変化<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>トランプの束を机に置き、上の面を横に押してみてください。束の側面は、長方形からひし形に近い形へずれます。このように<strong>直角だった角がどれだけ変わったか</strong>を表すのが、せん断ひずみ γ（ガンマ）です。</p>
+      <p>図6では、破線がもとの形です。オレンジの矢印は、形をずらす力を表します。γ は、破線と傾いた辺との間の角度です。求めるときは、ずれた量を高さで割ります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="γ=3/3000=1/1000">γ = <span class="frac"><span>3</span><i>/</i><span>3000</span></span> = <span class="frac"><span>1</span><i>/</i><span>1000</span></span></span>
+        <span class="note">高さ 3000 mm の壁の上が、下に対して 3 mm ずれた場合</span>
+      </div>
+      <p>傾きが小さいときは、「ずれ ÷ 高さ」の値が、角度〔rad〕とほぼ同じになります。rad（ラジアン）は角度の表し方の1つで、1/1000 rad は約 0.057 度です。</p>
+      <p>建物の地震時の変形を調べる<strong>層間変形角</strong>も、「上下の階のずれ ÷ 階の高さ」で求めます。ただし、柱や梁が曲がることによるずれも含むので、せん断ひずみと同じものではありません。</p>
+
+      <h2 id="s8">梁が曲がるときのひずみ</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hizumi-mage.webp" alt="曲がった梁の短い区間と、上縁−600μ・中立軸0・下縁＋600μの直線になるひずみの分布" width="1600" height="968" loading="lazy">
+        <figcaption>図7　上は縮み、下は伸び、間に長さの変わらない所がある<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>両端を支えた単純な梁に下向きの荷重がかかると、梁は下に凸に曲がり、<strong>上側が縮んで下側が伸びます</strong>。上から下へ、縮みから伸びへ少しずつ変わるので、途中に長さの変わらない所があります。断面の中でひずみが 0 になるこの線を、<strong>中立軸</strong>といいます。</p>
+      <p>図7の左で、縦の線の間隔を見てください。曲がる前は、上も下も同じ間隔です。曲がった後は、線がまっすぐなまま傾くので、上は狭く、下は広くなります。線がまっすぐなら、広がった量は中立軸からの距離に比例します。</p>
+      <p>そのため、断面のひずみは<strong>直線</strong>に並びます。縁のひずみが 600μ なら、中立軸までの距離が半分の所では 300μ です。曲げる前に平らだった断面は、曲げた後も平らなままという考え方を、<strong>平面保持</strong>といいます。梁の計算でよく使う仮定です。</p>
+      <p>どちら側が伸びるかは、梁の支え方や場所で変わります。片持ち梁や、柱とつながった梁の端の近くでは、下向きの荷重でも曲がる向きが逆になり、<strong>上側が伸びて下側が縮みます</strong>。地震などの横の力が加わると、伸びる側が入れ替わることもあります。</p>
+      <div class="note-box">
+        <span class="label">中立軸が真ん中にくる条件</span>
+        <p>図7は、軸力がなく、上下対称の断面で、材料が弾性の範囲にある場合です。このとき、中立軸は断面の高さの真ん中にきます。ひび割れた鉄筋コンクリートの梁や、軸力を受ける柱では、中立軸の位置が変わります。その場合も、ひずみが直線に並ぶという仮定は、ふつうそのまま使います。</p>
+      </div>
+
+      <h2 id="s9">ひずみから応力度を求める方法</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hizumi-oryokudo.webp" alt="鋼の応力度とひずみのグラフ。600μで123N/mm2、1000μで205N/mm2となり、235N/mm2で降伏する" width="1600" height="823" loading="lazy">
+        <figcaption>図8　直線の範囲では、ひずみと応力度を行き来できる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>応力度 σ（シグマ）</strong>は、断面積 1 mm<sup>2</sup> あたりに生じる力です。力を除くと元に戻る<strong>弾性</strong>の範囲なら、応力度はひずみに比例します。その比例の係数が、<strong>ヤング係数 E</strong> です。材料の伸び縮みのしにくさを表します。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="σ=E× ε">σ = E × ε</span>
+        <span class="note">σ：応力度〔N/mm<sup>2</sup>〕　E：ヤング係数〔N/mm<sup>2</sup>〕　ε：ひずみ〔単位なし〕</span>
+      </div>
+      <p>鋼の E は 205,000 N/mm<sup>2</sup> です。ひずみが 1/1000（1000μ）なら、応力度は次の値になります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="σ=205000× 0.001=205 N/mm^2">σ = 205000 × 0.001 = 205 N/mm<sup>2</sup></span>
+      </div>
+      <p>逆に、応力度からひずみを求めるときは、両辺を E で割って ε ＝ σ ÷ E とします。応力度が 123 N/mm<sup>2</sup> なら、次のとおりです。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="ε=123/205000=0.0006">ε = <span class="frac"><span>123</span><i>/</i><span>205000</span></span> = 0.0006</span>
+        <span class="note">0.0006 ＝ 600μ</span>
+      </div>
+      <p>計算では、％ や μ のまま代入せず、<strong>小数に直してから</strong> E を掛けます。また、応力度が降伏点に達すると、鋼は力がほとんど増えなくても伸びていきます。その先では、この式は使えません。</p>
+
+      <h2 id="s10">例題　柱の縮みから、柱にかかる力を求める</h2>
+      <p>長さ 3 m の鉄骨の柱が、力を受けて 0.6 mm 縮みました。柱は H-200×200×8×12、断面積は 63.5 cm<sup>2</sup> です。この柱には、何 kN の力がかかっているでしょうか。力は柱全体に一様にかかり、柱の自重は考えないものとします。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hizumi-reidai.webp" alt="長さ3mのH形鋼の柱が0.6mm縮んだ図と、ひずみ200μ、応力度41N/mm2、軸力約260kNを求める計算" width="1600" height="922" loading="lazy">
+        <figcaption>図9　ひずみ → 応力度 → 軸力の順に求める<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>縮みと圧縮力を求める問題です。途中で符号を付けずに、大きさだけで計算します。</p>
+      <h3 class="step-ttl"><span>STEP 1</span>ひずみを求める</h3>
+      <p>長さを mm に直すと、3 m ＝ 3000 mm です。縮んだ量を、もとの長さで割ります。</p>
+      <p><span class="eq" role="math" aria-label="ε=0.6/3000=0.0002">ε = <span class="frac"><span>0.6</span><i>/</i><span>3000</span></span> = 0.0002</span></p>
+      <p>μ で書くと 200μ です。</p>
+      <h3 class="step-ttl"><span>STEP 2</span>応力度を求める</h3>
+      <p>ひずみに、鋼のヤング係数を掛けます。</p>
+      <p><span class="eq" role="math" aria-label="σ=205000× 0.0002=41 N/mm^2">σ = 205000 × 0.0002 = 41 N/mm<sup>2</sup></span></p>
+      <p>降伏点を 235 N/mm<sup>2</sup> とすると、それより小さいので、弾性の範囲です。σ ＝ E × ε を使ってよいことが確かめられました。</p>
+      <h3 class="step-ttl"><span>STEP 3</span>軸力を求める</h3>
+      <p>応力度は 1 mm<sup>2</sup> あたりの力なので、断面積を掛けると、断面全体の力になります。1 cm<sup>2</sup> ＝ 100 mm<sup>2</sup> なので、63.5 cm<sup>2</sup> ＝ 6350 mm<sup>2</sup> です。</p>
+      <p><span class="eq" role="math" aria-label="N=41× 6350=260350 N">N = 41 × 6350 = 260350 N</span></p>
+      <p>1 kN ＝ 1000 N なので、<strong>約 260 kN</strong> の圧縮力です。</p>
+      <p>力そのものは目に見えませんが、変形なら測れます。<strong>変形を測ると力がわかる</strong>ので、実験や工事中の計測で、この考え方が使われています。</p>
+
+      <h2 id="s11">ひずみの大きさの目安（鋼・コンクリート）</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hizumi-ookisa.webp" alt="コンクリートのひび割れ約0.01％、鋼の降伏約0.115％、コンクリートの最大強さ約0.2％を比べた棒グラフ" width="1600" height="802" loading="lazy">
+        <figcaption>図10　材料の状態が変わるときのひずみ<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>計算で出たひずみが大きいのか小さいのか、最初は見当がつきにくいものです。材料の状態が変わるときの値を、ものさしとして持っておきましょう。ここでは伸び・縮みの符号を付けず、大きさだけで比べます。</p>
+      <ul>
+        <li><strong>鋼が降伏し始める</strong>：降伏点が 235 N/mm<sup>2</sup> の鋼なら、235 ÷ 205,000 ≒ 0.00115 で、約 0.115 %（1150μ）。長さ 1 m なら約 1.15 mm の伸びです。</li>
+        <li><strong>コンクリートがひび割れる</strong>：引っ張られて、およそ 0.01 %（100μ）。長さ 1 m なら約 0.1 mm です。</li>
+        <li><strong>コンクリートの強さが最大になる</strong>：押されて、およそ 0.2 %（2000μ）前後。長さ 1 m なら約 2 mm の縮みです。</li>
+      </ul>
+      <p>コンクリートの値は、おおよその目安です。強度や力のかけ方によって変わります。それでも、<strong>コンクリートは引っ張られると、鋼が降伏するよりずっと小さいひずみでひび割れる</strong>ことが読み取れます。鉄筋コンクリートの梁では、引張側にひび割れが入ることを見込んで計算します。その考え方の背景が、この小さな値です。</p>
+
+      <h2 id="s12">ひずみを測る道具「ひずみゲージ」</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hizumi-gauge.webp" alt="鋼の部材に貼ったひずみゲージと、部材が伸びて金属の箔が細く長くなる様子" width="1600" height="781" loading="lazy">
+        <figcaption>図11　貼った金属の箔が、部材と一緒に伸び縮みする<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>ひずみは、ものさしでは読み取れないほど小さい量です。そこで、<strong>ひずみゲージ</strong>という薄いシール状の部品を、部材の表面に貼って測ります。</p>
+      <p>中には、細く折り返した金属の箔が入っています。部材が伸びると箔も伸び、細く長くなって電流が流れにくくなります。この<strong>電気抵抗の変化</strong>を、ひずみの値に直します。</p>
+      <p>わかるのは、貼った所の、箔が伸び縮みする向きのひずみです。また、測れるのは測り始めてからの変化です。温度による伸び縮みも混ざるので、測定ではその影響を取り除く工夫をします。</p>
+
+      <h2 id="s13">ひずみの計算で間違えやすいポイント</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hizumi-machigai.webp" alt="ひずみにmmを付ける、変形後の長さで割る、％とμの桁を間違える、の3つの誤りと正しい例" width="1600" height="801" loading="lazy">
+        <figcaption>図12　よくある3つの間違いと、正しい書き方<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>mm を付けてしまう</strong>：長さ 2000 mm の棒が 1 mm 伸びたら、ひずみは 1 ÷ 2000 ＝ 0.0005 です。0.0005 mm と書くと、長さになってしまいます。</li>
+        <li><strong>変形後の長さで割る</strong>：割るのは、もとの長さです。100 mm の棒が 1 mm 伸びて 101 mm になっても、分母は 100 です。建築で扱う小さなひずみなら差はわずかですが、決まりとして覚えておきましょう。</li>
+        <li><strong>％ と μ の桁を間違える</strong>：0.1 % は 1000μ です。100μ ではありません。迷ったら、いったん 0.001 という小数に直すと確かめられます。</li>
+      </ul>
+
+      <h2 id="s14">練習問題</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hizumi-mondai.webp" alt="長さ2mの棒が引く力を受けて1mm伸びた図。ひずみと、鋼の場合の応力度を求める問題" width="1600" height="515" loading="lazy">
+        <figcaption>図13　練習問題<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="note-box">
+        <span class="label">練習問題</span>
+        <p>長さ 2 m の棒を引っ張ると、1 mm 伸びました。</p>
+        <p>（1）ひずみを、小数と μ で答えてください。</p>
+        <p>（2）棒が鋼（E ＝ 205,000 N/mm<sup>2</sup>）なら、応力度は何 N/mm<sup>2</sup> ですか。棒は弾性の範囲にあるとします。</p>
+        <p>自分で解いてから、次の解答へ進んでください。</p>
+      </div>
+      <div class="point-box">
+        <span class="label">解答</span>
+        <p>（1）2 m ＝ 2000 mm なので、1 ÷ 2000 ＝ <strong>0.0005</strong>。100万倍すると <strong>500μ</strong> です。引っ張って伸びたので、符号は＋です。</p>
+        <p>（2）205,000 × 0.0005 ＝ <strong>102.5 N/mm<sup>2</sup></strong>。1000μ のときの 205 N/mm<sup>2</sup> の半分なので、つじつまも合っています。</p>
+      </div>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. ひずみとは簡単にいうと何ですか？</h3>
+      <p>もとの長さに対して、どれだけ伸び縮みしたかを表す割合です。長さ 1000 mm の棒が 1 mm 伸びたら、ひずみは 1/1000 です。</p>
+      <h3>Q2. ひずみの単位は何ですか？</h3>
+      <p>ひずみに単位はありません。長さを長さで割るため、単位が打ち消し合うからです。値が小さいので、％ や μ（100万分の1）を付けて書くことがあります。</p>
+      <h3>Q3. ひずみ 1000μ は何 % ですか？</h3>
+      <p>0.1 % です。1000μ ＝ 0.001 なので、100倍して 0.1 % になります。長さ 1 m なら 1 mm の変形にあたります。</p>
+      <h3>Q4. ひずみとひずみ度は違うものですか？</h3>
+      <p>この記事で扱った範囲では、同じ意味です。建築の分野では、長さ 1 mm あたりの変形という意味で「ひずみ度」と書くことがあります。</p>
+      <h3>Q5. ひずみと変位の違いは何ですか？</h3>
+      <p>変位は点が動いた量〔mm〕、ひずみは変形の割合で、単位がありません。物体が形を変えずに動いただけなら、変位はあっても、ひずみは 0 です。</p>
+      <h3>Q6. ひずみとたわみの違いは何ですか？</h3>
+      <p>たわみは、梁などが荷重の向きに動いた量〔mm〕です。ひずみは、梁の中の短い区間が、もとの長さの何分の1だけ伸び縮みしたかを表します。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>ひずみは、変形した量をもとの長さで割った<strong>割合</strong>。記号は ε（イプシロン）。</li>
+        <li>単位はなく、<strong>0.001 ＝ 0.1 % ＝ 1000μ</strong>。1000μ は 1 m あたり 1 mm。</li>
+        <li>変位・たわみは mm で測る量。ひずみとは、<strong>割合かどうか</strong>で見分ける。</li>
+        <li>引っ張ると力の向きに伸び、直角の向きに縮む。鋼のポアソン比は約 0.3。</li>
+        <li>せん断ひずみ γ は、直角だった角の変化。<strong>ずれ ÷ 高さ</strong>で求める。</li>
+        <li>弾性の範囲なら、<strong>ひずみ → 応力度 → 力</strong>の順に計算できる。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <ul>
+          <li><a href="oryokudo-hizumi.html"><strong>応力度とひずみ度とは</strong></a>：応力ひずみ曲線の読み方</li>
+          <li><a href="young-keisu.html"><strong>ヤング係数とは</strong></a>：次に読む記事。σ ＝ E × ε の E</li>
+          <li><a href="mage-ouryokudo.html"><strong>曲げ応力度とは</strong></a>：図7の直線のひずみが、曲げの応力度につながる</li>
+          <li><a href="jikuryoku.html"><strong>軸力とは</strong></a>：例題で求めた N</li>
+          <li><a href="tawami.html"><strong>梁のたわみの計算方法</strong></a>：たわみの公式と制限</li>
+          <li><a href="sokan-henkei.html"><strong>層間変形角・剛性率・偏心率</strong></a>：ずれ ÷ 高さで表すもう1つの値</li>
+          <li><a href="ondo-ouryoku.html"><strong>温度応力</strong></a>：温度による伸び縮みと力</li>
+        </ul>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「構造用教材」</li>
+        <li>日本建築学会「鋼構造許容応力度設計規準」</li>
+        <li>構造力学の教科書（応力度とひずみ度の章）</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>この記事は、ひずみの考え方を理解するための解説です。計算例は、自重や座屈、温度の影響を省いた簡単な条件で示しています。材料の値は目安を含むので、実際の設計では、採用する規準の原文に沿って確認してください。図は説明用の模式図です。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>構造力学の記事</h4>
+        <ul>
+          <li><a href="oryokudo-hizumi.html">応力度とひずみ度とは</a></li>
+          <li><a href="young-keisu.html">ヤング係数とは</a></li>
+          <li><a href="mage-ouryokudo.html">曲げ応力度とは</a></li>
+          <li><a href="jikuryoku.html">軸力とは</a></li>
+          <li><a href="tawami.html">梁のたわみの計算方法</a></li>
+          <li><a href="sokan-henkei.html">層間変形角・剛性率・偏心率</a></li>
+          <li><a href="ondo-ouryoku.html">温度応力</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

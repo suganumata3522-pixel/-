@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>省エネ化は構造にどう影響する？断熱と太陽光で重くなる話｜構造設計ナビ</title>
+<meta name="description" content="省エネの家では、厚い断熱材・複層ガラス・太陽光パネルで建物が重くなり、地震力が増えます。どこがどれだけ重くなるか、上の階ほど割合が大きい理由、片側だけに載せたときのねじれ、付加断熱のビス、太陽光の吹き上げと後付けの注意を図解します。">
+<meta property="og:title" content="省エネ化は構造にどう影響する？断熱と太陽光で重くなる話">
+<meta property="og:description" content="断熱材・窓・太陽光で重くなると、地震力も増える。壁・梁・基礎への効き方を図解します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/shoene-kouzou.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-shoene-kouzou.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-shoene-kouzou.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/shoene-kouzou.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "省エネ化は構造にどう影響する？断熱と太陽光で建物が重くなる話をわかりやすく解説",
+   "description": "断熱材・窓・太陽光で重くなると、地震力も増える。壁・梁・基礎への効き方を図解します。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/shoene-kouzou.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/shoene-kouzou.html",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-shoene-kouzou.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造計算の実務",
+     "item": "https://www.kouzou-navi.com/articles.html#jitsumu"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "省エネ化は構造にどう影響する？断熱と太陽光で建物が重くなる話をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/shoene-kouzou.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "省エネ化すると、なぜ耐震性に影響するのですか？", "acceptedAnswer": {"@type": "Answer", "text": "断熱材、ガラス、太陽光パネルなどで建物が重くなり、地震のときに受ける力が増えるからです。増えた重さに合わせて壁などを計画すれば、省エネと耐震は両立できます。"}},
+ {"@type": "Question", "name": "太陽光パネルはどれくらいの重さですか？", "acceptedAnswer": {"@type": "Answer", "text": "製品と架台で違うので、カタログで確認してください。国土交通省の資料にある計算ツールの入力例は、太陽光発電設備等として 260N/m2 です。50m2 なら13kN（約1.3トン分）になります。"}},
+ {"@type": "Question", "name": "太陽光パネルを南面だけに載せてもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "南面だけに載せること自体は問題ではありません。重心が片側へ寄るので、剛心との離れを確かめます。南側に大きな窓が集まる家では、特に注意します。"}},
+ {"@type": "Question", "name": "今ある家に太陽光を載せても大丈夫ですか？", "acceptedAnswer": {"@type": "Answer", "text": "建物によって違います。図面で設計のときの重さを調べ、屋根の下地と梁・柱、壁の量と配置、基礎を確かめてから判断します。図面がないときは、建築士に調査を依頼してください。"}},
+ {"@type": "Question", "name": "外張り断熱は地震に弱いのですか？", "acceptedAnswer": {"@type": "Answer", "text": "断熱の方法だけでは決まりません。耐力壁の量と配置が適切で、外装材を製品の仕様どおりに留めることが大切です。断熱材・下地・外装材の重さも計算に入れます。"}},
+ {"@type": "Question", "name": "鉄筋コンクリート造でも、気にする必要がありますか？", "acceptedAnswer": {"@type": "Answer", "text": "あります。建物全体に対する割合は木造より小さくなりやすいのですが、設備を載せる床や梁には直接効きます。屋上に置くときは、風に対する留め付けも確かめます。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#jitsumu">構造計算の実務</a> › 省エネ化と構造</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造計算の実務</span>
+        <span>公開日：2026年12月30日</span>
+      </div>
+      <h1>省エネ化は構造にどう影響する？断熱と太陽光で建物が重くなる話をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-shoene-kouzou.jpg" alt="省エネ化は構造にどう影響する？断熱と太陽光で建物が重くなる話をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p>断熱材を厚くする、窓を三層ガラスにする、屋根に太陽光パネルを載せる。どれも省エネのための工夫ですが、構造から見ると、<strong>建物を重くする工夫</strong>でもあります。</p>
+      <p>建物が重くなると、地震のときに受ける力が増えます。その影響は、壁・柱・梁・基礎まで広がります。この記事では、2階建ての家を例に、<strong>どこが重くなり、どの部材にどれだけ効くのか</strong>を、図と簡単な計算で追いかけます。</p>
+      <p class="study-route">学ぶ順番：<a href="kajuu.html">固定荷重・積載荷重</a> → <strong>省エネ化と構造</strong> → <a href="hekiryou-2025.html">2025年改正の壁量計算</a></p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>省エネの仕様は<strong>重さ</strong>を通して構造に効く。流れは「重くなる → 地震力が増える → 壁・柱・梁・基礎に効く」。</li>
+          <li>壁にかかる地震力は、<strong>その壁より上にある重さ</strong>で決まる。屋根が重くなると、2階にも1階にも効く。</li>
+          <li>同じ15kNでも、この記事の例では1階は<strong>10％増</strong>、2階は<strong>25％増</strong>。上の階ほど割合が大きい。</li>
+          <li>重さは合計だけでなく、<strong>高さと位置</strong>も確かめる。片側に寄ると、建物がねじれやすくなる。</li>
+          <li>太陽光パネルは、重さのほかに<strong>風の吹き上げ</strong>にも抵抗できるように留める。</li>
+          <li>仕様が変わったら、<strong>重さを拾い直す</strong>。あとから載せるときも同じ。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#s1">省エネ化が構造に関係する理由</a></li>
+          <li><a href="#s2">どこが重くなるのか</a></li>
+          <li><a href="#s3">例題：重さは上から下へ積み上がる</a></li>
+          <li><a href="#s4">同じ重さでも、高い所ほど影響が大きい</a></li>
+          <li><a href="#s5">地震のときだけでなく、ふだんから梁や基礎に効く</a></li>
+          <li><a href="#s6">片側だけ重くすると、ねじれやすくなる</a></li>
+          <li><a href="#s7">断熱材の位置で、外装材の留め方が変わる</a></li>
+          <li><a href="#s8">太陽光パネルは、風の力も受ける</a></li>
+          <li><a href="#s9">あとから載せるときに確かめること</a></li>
+          <li><a href="#s10">設計の進め方</a></li>
+          <li><a href="#s11">間違えやすいポイント</a></li>
+          <li><a href="#s12">練習問題</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="s1">省エネ化が構造に関係する理由</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shoene-kouzou-nagare.webp" alt="太陽光や厚い断熱を備えた家が重くなり、地震力が増え、壁・柱・梁・基礎に効くまでを3つに分けた図" width="1600" height="818" loading="lazy">
+        <figcaption>図1　省エネの仕様から、構造の部材に効くまでの流れ<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>荷物をいっぱいに積んだ台車を思い浮かべてください。空の台車より、急に動かすのも止めるのも大変です。建物も同じで、地面が急に動くと、<strong>重い建物ほど大きな横向きの力</strong>を受けます。この力が<strong>地震力</strong>です。</p>
+      <p>地震力は、おおまかには「係数 × 支える重さ」で計算します。省エネの仕様で重さが増えれば、地震力も増えます。その力を受けるのが<strong>耐力壁</strong>（地震や風の横向きの力に抵抗する壁）です。</p>
+      <p>重さは、地震のときだけのものでもありません。ふだんから柱や梁を通って、基礎と地盤まで伝わっています。そのため、壁だけでなく<strong>柱・梁・基礎にも効きます</strong>。</p>
+      <p>木造の<strong>壁量</strong>（耐力壁の量）と、<strong>柱の太さ</strong>（柱の小径）の基準も、この理由で見直されました。国土交通省の資料では、断熱性能の向上、トリプルガラスサッシ、太陽光発電設備等で<strong>従来より重くなる</strong>ことに触れています。見直した基準は、令和7年（2025年）4月1日に施行されました。内容は「<a href="hekiryou-2025.html">2025年改正の壁量計算</a>」の記事で説明します。</p>
+
+      <h2 id="s2">どこが重くなるのか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shoene-kouzou-omosa.webp" alt="2階建ての家の断面図に、太陽光パネルと架台、天井の断熱材、外壁の付加断熱、複層・三層ガラスの窓を示した図" width="1600" height="1039" loading="lazy">
+        <figcaption>図2　屋根・天井・外壁・窓が重くなる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>太陽光パネル</strong>：パネルだけでなく、支える架台や金具の重さも加わります。</li>
+        <li><strong>屋根・天井の断熱材</strong>：厚くするほど重くなります。重さは、厚さと密度（1m<sup>3</sup> あたりの重さ）で決まります。</li>
+        <li><strong>外壁の付加断熱</strong>：柱の外側に足す断熱材です。断熱材のほかに、留めるための下地材も増えます。</li>
+        <li><strong>複層・三層ガラス</strong>：ガラスの枚数と厚さの分だけ重くなります。図2の窓は、三層ガラスの例です。</li>
+      </ul>
+      <h3>重さの目安をつかむ</h3>
+      <p>具体的な重さは製品で違うので、設計では<strong>カタログや仕様書の値</strong>を使います。ここでは大きさの感覚をつかむために、国土交通省の資料にある、計算ツールの入力例の値を使ってみます。1kN（キロニュートン）は、約100kgの物の重さにあたります。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>項目</th><th>入力例の値</th><th>仮の広さ</th><th>重さ</th></tr></thead>
+        <tbody>
+          <tr><td><strong>太陽光発電設備等</strong></td><td>260 N/m<sup>2</sup></td><td>床面積 50 m<sup>2</sup></td><td>0.26 × 50 ＝ 13 kN</td></tr>
+          <tr><td><strong>天井断熱材</strong></td><td>100 N/m<sup>2</sup>（初期値）</td><td>床面積 50 m<sup>2</sup></td><td>0.10 × 50 ＝ 5 kN</td></tr>
+          <tr><td><strong>外壁断熱材</strong></td><td>70 N/m<sup>2</sup>（初期値）</td><td>—</td><td>ここでは計算しない</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>出典は、国土交通省「木造建築物における省エネ化等による建築物の重量化に対応するための必要な壁量等の基準に関する補足資料」（令和6年7月8日）5ページです。広さは、この記事で仮に決めた2階の床面積で、屋根・天井も同じ広さとみています。</p>
+      <p>国の資料の必要壁量の式（3ページ）では、この3つの値は<strong>いずれも床面積に掛けて</strong>使います。外壁断熱材の70N/m<sup>2</sup> も、外壁の面積に掛ける値ではありません。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="260 N/m^2=0.26 kN/m^2　→　 0.26× 50=13 kN">260 N/m<sup>2</sup> = 0.26 kN/m<sup>2</sup>&emsp;→&emsp; 0.26 × 50 = 13 kN</span>
+        <span class="note">太陽光発電設備等の重さ。1000 N ＝ 1 kN なので、260 ÷ 1000 ＝ 0.26</span>
+      </div>
+      <p>屋根50m<sup>2</sup>に太陽光を載せると、<strong>13kN、約1.3トン分の重さ</strong>が加わる計算です。断熱材を厚いものに替える場合は、新しい断熱材の重さから、もとの断熱材の重さを引いた差が、増える重さです。</p>
+
+      <h2 id="s3">例題：重さは上から下へ積み上がる</h2>
+      <p>2階建ての木造の家で、屋根が重くなったときの地震力を計算します。重さは、計算しやすいように<strong>仮に決めた値</strong>です。</p>
+      <h3 class="step-ttl"><span>STEP 1</span>重さを分けて、受け持つ重さを求める</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shoene-kouzou-tsumiageru.webp" alt="屋根まわり60kNと2階の床・壁まわり90kNが下へ積み重なり、2階の壁が60kN、1階の壁が150kNを受け持つ図" width="1600" height="818" loading="lazy">
+        <figcaption>図3　2階の壁は60kN、1階の壁は150kNを受け持つ<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>計算では、階の高さの中ほどで重さを切り分けます。壁の上半分の重さは上の屋根や床へ、下半分は下の床や基礎へ入れる、という考え方です。</p>
+      <p>この家では、屋根まわり（2階の壁の上半分まで）を<strong>60kN</strong>、2階の床・壁まわりを<strong>90kN</strong>とします。1階の壁の下半分などは基礎へ直接伝わるとみて、省きます。</p>
+      <p>2階の壁が受け持つのは、それより上の屋根まわり60kNです。1階の壁は、屋根まわりと2階の床・壁まわりの両方を受け持つので、60 ＋ 90 ＝ <strong>150kN</strong> です。</p>
+      <p>ここでいう「受け持つ重さ」は、その階の壁にかかる<strong>地震力を求めるために数える、上側の重さ</strong>です。ふだんの鉛直の重さは、おもに柱が支えています。</p>
+      <h3 class="step-ttl"><span>STEP 2</span>地震力を求める</h3>
+      <p>ある階の壁にかかる地震力 Q〔kN〕を、次の式で概算します。C<sub>0</sub> は<strong>標準せん断力係数</strong>といい、重さの何割を横向きの力とみるかを表す値です。ここでは 0.2 を使います。W は、その階の壁が受け持つ重さ〔kN〕です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="Q=C0× W">Q = C<sub>0</sub> × W</span>
+      </div>
+      <ul>
+        <li>2階：0.2 × 60 ＝ <strong>12kN</strong></li>
+        <li>1階：0.2 × 150 ＝ <strong>30kN</strong></li>
+      </ul>
+      <p>この Q は、その階より上に生じる地震力の合計です。くわしくは<strong>層せん断力</strong>といいます。</p>
+      <h3 class="step-ttl"><span>STEP 3</span>屋根を15kN重くして比べる</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shoene-kouzou-zouka.webp" alt="2階の壁が受け持つ重さが60kNから75kN、1階が150kNから165kNに増えることを示した棒グラフ" width="1600" height="790" loading="lazy">
+        <figcaption>図4　屋根が15kN重くなると、2階は25％、1階は10％増える<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>太陽光の13kNに、断熱材を厚くした分を2kNと仮定して加えると、増える重さは<strong>15kN</strong>です。どちらも屋根まわりに加わるので、2階の壁も1階の壁も、受け持つ重さが15kN増えます。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>階</th><th>はじめ</th><th>重くした後</th><th>増え方</th></tr></thead>
+        <tbody>
+          <tr><td><strong>2階が受け持つ重さ</strong></td><td>60 kN</td><td>60 ＋ 15 ＝ 75 kN</td><td>75 ÷ 60 ＝ 1.25</td></tr>
+          <tr><td><strong>2階の地震力</strong></td><td>12 kN</td><td>0.2 × 75 ＝ 15 kN</td><td>25％増</td></tr>
+          <tr><td><strong>1階が受け持つ重さ</strong></td><td>150 kN</td><td>150 ＋ 15 ＝ 165 kN</td><td>165 ÷ 150 ＝ 1.10</td></tr>
+          <tr><td><strong>1階の地震力</strong></td><td>30 kN</td><td>0.2 × 165 ＝ 33 kN</td><td>10％増</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>増えた地震力は、どちらの階も 0.2 × 15 ＝ 3kN で同じです。違うのは、もとの大きさです。2階はもとが12kNと小さいので、同じ3kNでも<strong>割合としては大きく効きます</strong>。2階の壁に余裕があるかを、忘れずに確かめる必要があります。</p>
+      <div class="note-box">
+        <span class="label">この計算で省いたこと</span>
+        <p>実際の計算では、上の階ほど大きく揺れることを表す係数 A<sub>i</sub>（エーアイ）をかけます。1階（いちばん下の階）では1、2階では1より大きい値です。</p>
+        <p>屋根が重くなると A<sub>i</sub> の値も変わります。この例では、2階の増え方は25％より少し小さくなります。</p>
+        <p>地域や地盤による係数も、ここでは1としました。くわしくは「<a href="jishin-santei.html">地震力の算定</a>」の記事で説明しています。</p>
+      </div>
+
+      <h2 id="s4">同じ重さでも、高い所ほど影響が大きい</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shoene-kouzou-tentou.webp" alt="15kNの重さが高さ3mと6mにある場合を比べ、O点まわりのモーメントが9kN・mと18kN・mになる図" width="1600" height="955" loading="lazy">
+        <figcaption>図5　重さの位置が高いほど、倒そうとするモーメントが大きい<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>重さが高い位置にあると、建物を<strong>倒そうとする働き</strong>が大きくなります。この働きを<strong>モーメント</strong>といい、「力 × 腕の長さ」で表します。図5では、建物の足元の角をO点とし、ここを中心に考えます。腕の長さは、O点から測った力の高さです。</p>
+      <p>15kNの重さに係数0.2をかけると、横向きの力は3kNです。2階の床（高さ3m）なら 3 × 3 ＝ 9kN・m、屋根（高さ6m）なら 3 × 6 ＝ <strong>18kN・m</strong> になります。高さが2倍なら、モーメントも2倍です。</p>
+      <p>モーメントが増えると、建物の片側の柱は強く押し込まれ、反対側の柱は引き抜かれようとします。柱の上下をつなぐ金物の確認が必要なのは、このためです。</p>
+      <p>揺れ方にも違いがあります。2階の床に加わった力は、主に1階の壁を変形させます。屋根に加わった力は、<strong>2階と1階の両方の壁</strong>を変形させるので、建物のてっぺんの動きが大きくなります。</p>
+
+      <h2 id="s5">地震のときだけでなく、ふだんから梁や基礎に効く</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shoene-kouzou-hari.webp" alt="スパン4mの梁で、荷重が2.0から2.52kN/mに増え、曲げモーメントが4から5.04kN・mに増えるM図" width="1600" height="897" loading="lazy">
+        <figcaption>図6　屋根の重さが26％増えると、梁の曲げモーメントも26％増える<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>屋根を支える長さ4mの梁を考えます。両端で支えられた<strong>単純梁</strong>とし、幅2m分の屋根を受け持つとします。屋根の重さを1m<sup>2</sup> あたり1.0kNと仮定すると、梁の長さ1mあたりの荷重 w は 1.0 × 2 ＝ 2.0kN/m です。</p>
+      <p>梁を曲げようとする働き（曲げモーメント M）の最大値は、w と梁の長さ L から次の式で求めます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M=wL^2/8=(2.0× 4^2)/8=4.0 kN・m">M = <span class="frac"><span>wL<sup>2</sup></span><i>/</i><span>8</span></span> = <span class="frac"><span>2.0 × 4<sup>2</sup></span><i>/</i><span>8</span></span> = 4.0 kN・m</span>
+        <span class="note">等分布荷重を受ける単純梁の、中央の値</span>
+      </div>
+      <p>ここに太陽光の0.26kN/m<sup>2</sup>が加わると、w ＝ (1.0 ＋ 0.26) × 2 ＝ 2.52kN/m です。M ＝ 2.52 × 4<sup>2</sup> ÷ 8 ＝ <strong>5.04kN・m</strong> となり、26％増えます。同じ断面の梁なら、たわみも同じ割合で増えます。</p>
+      <p>この重さは毎日かかり続けます。木材には、長い間力を受けるとたわみが少しずつ進む性質があります。<strong>強さとたわみの両方</strong>を確かめてください。重さはその後、柱から基礎、地盤へと伝わります。</p>
+
+      <h2 id="s6">片側だけ重くすると、ねじれやすくなる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shoene-kouzou-henshin.webp" alt="10m×5mの平面で南半分に太陽光を載せると重心が南へ約12cm動き、東西の揺れで南側が大きく動く図" width="1600" height="853" loading="lazy">
+        <figcaption>図7　南の屋根だけに載せると、重心が南へ動く<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>建物の重さの中心を<strong>重心</strong>、壁などのかたさの中心を<strong>剛心（ごうしん）</strong>といいます。地震力は重心に働き、建物は剛心を中心に回ろうとします。重心と剛心が離れていることを<strong>偏心（へんしん）</strong>といい、離れるほど、ねじれやすくなります。</p>
+      <p>ドアを手で押す場面を思い浮かべてください。ちょうつがいに近い所を押すより、離れた所を押すほうが、ドアは楽に回ります。ちょうつがいが剛心、押す手が重心にあたります。</p>
+      <h3>どれくらいずれるのか</h3>
+      <p>例題の家の平面を 10m × 5m とし、南半分の25m<sup>2</sup>だけに太陽光を載せます。屋根まわりの重さを受ける、<strong>2階の壁</strong>について考えます。軒の出や屋根の傾きは省きます。太陽光の重さは 0.26 × 25 ＝ <strong>6.5kN</strong> です。</p>
+      <p>載せる前の屋根まわり60kNの重心は、平面の中央にあるとします。太陽光の重心は、中央から南へ 5 ÷ 4 ＝ 1.25m の位置です。中央からのずれは、「重さ × 距離」の合計を、全体の重さで割って求めます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="(60× 0+6.5× 1.25)/(60+6.5)=8.125/66.5≒ 0.12 m"><span class="frac"><span>60 × 0 + 6.5 × 1.25</span><i>/</i><span>60 + 6.5</span></span> = <span class="frac"><span>8.125</span><i>/</i><span>66.5</span></span> ≒ 0.12 m</span>
+        <span class="note">中央から南向きを＋とした、屋根まわりの重心のずれ</span>
+      </div>
+      <p>この例のずれは<strong>約12cm</strong>でした。南に載せること自体が悪いわけではありません。発電に向いた面に載せたうえで、<strong>ずれの大きさを確かめ、必要なら壁の配置で調整</strong>します。</p>
+      <h3>南の大きな窓と重なる場合</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shoene-kouzou-mado.webp" alt="南北の壁が4mずつの場合は離れが0.12m、南2m・北6mの場合は離れが1.37mになる平面図" width="1600" height="967" loading="lazy">
+        <figcaption>図8　南の壁が少ないと、剛心が北へ動く<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>省エネの家では、冬の日射を取り込むために、南側の窓を大きくすることがあります。窓の部分には耐力壁を置けないので、南側の壁が減り、<strong>剛心が北へ動きます</strong>。</p>
+      <p>東西の揺れに効く壁が、南に2m、北に6mある場合を計算します。壁の長さあたりのかたさは、どちらも同じとします。南の壁からの剛心の距離は、「壁の長さ × 距離」の合計を、壁の長さの合計で割って求めます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="(2× 0+6× 5)/(2+6)=30/8=3.75 m"><span class="frac"><span>2 × 0 + 6 × 5</span><i>/</i><span>2 + 6</span></span> = <span class="frac"><span>30</span><i>/</i><span>8</span></span> = 3.75 m</span>
+        <span class="note">南の壁から測った剛心の位置。中央は 2.5 m なので、北へ 1.25 m 動いた</span>
+      </div>
+      <p>重心は、南の壁から 2.5 − 0.12 ＝ 2.38m の位置です。剛心との離れは 3.75 − 2.38 ＝ <strong>1.37m</strong> になります。離れの大部分は壁の偏りで生じ、そこに太陽光のずれが重なりました。</p>
+      <p>木造では、壁の偏りを<strong>四分割法</strong>で確かめる方法があります。平面を4等分し、両端の部分に壁が足りているかを比べる方法です。ただし、必要な壁の量を床面積から計算するため、屋根の片側だけが重いことは、結果に直接は表れません。気になるときは、重心と剛心を計算して確かめます。</p>
+      <p>判断には、離れの大きさをねじれにくさと比べた<strong>偏心率</strong>を使います。木造では、四分割法のかわりに、偏心率が<strong>0.3以下</strong>であることを確かめる方法もあります。計算は「<a href="sokan-henkei.html">層間変形角・剛性率・偏心率</a>」の記事で説明します。</p>
+
+      <h2 id="s7">断熱材の位置で、外装材の留め方が変わる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shoene-kouzou-dannetsu.webp" alt="充填断熱と付加断熱の壁を水平に切り、柱、断熱材、面材、通気層、外装材の順番を示した断面図" width="1600" height="906" loading="lazy">
+        <figcaption>図9　付加断熱では、柱から外装材までの距離が長くなる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>外壁の断熱には、大きく分けて次の方法があります。</p>
+      <ul>
+        <li><strong>充填断熱（じゅうてんだんねつ）</strong>：柱と柱の間に断熱材を入れる方法です。</li>
+        <li><strong>外張り断熱</strong>：柱の外側に、断熱材を張る方法です。</li>
+        <li><strong>付加断熱</strong>：柱の間に入れたうえで、外側にも断熱材を足す方法です。図9の右がこれにあたります。</li>
+      </ul>
+      <p>図の<strong>胴縁（どうぶち）</strong>は、外装材を留めるための細い木材です。外装材の裏に、湿気を逃がすすき間（通気層）もつくります。<strong>構造用の面材</strong>は、壁を横向きの力に強くする板です。<strong>間柱（まばしら）</strong>は、柱と柱の間に立てる細い材です。</p>
+      <p>外張り断熱と付加断熱では、断熱材の厚さの分だけ、<strong>外装材が柱から離れます</strong>。外装材の重さは変わらなくても、柱までの距離が長くなることに注意が必要です。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shoene-kouzou-bisu.webp" alt="外側の断熱材が薄い壁と厚い壁の断面図と、胴縁を柱に留めるビスの先端に重さWがかかる片持ち梁のモデル。長さLと2Lの下がりを比較" width="1600" height="1085" loading="lazy">
+        <figcaption>図10　離れが2倍になると、曲げモーメントは2倍、下がりは8倍<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>付加断熱では、<strong>胴縁を長いビスで断熱材ごしに柱へ留め</strong>、外装材はその胴縁に留めます。この長いビスは、柱の面から先で、外装材と胴縁の重さを受けます。片側だけで支える<strong>片持ち梁</strong>と同じ形です。飛び込み台が、長いほど先端で大きくしなるのと似ています。</p>
+      <p>図10は、外側の断熱材を厚くして、離れが2倍になった場合を比べたものです。壁を縦に切って、横から見ています。構造用の面材は省いて描いています。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M=WL　　 δ=WL^3/3EI">M = WL&emsp;&emsp; δ = <span class="frac"><span>WL<sup>3</sup></span><i>/</i><span>3EI</span></span></span>
+        <span class="note">W：重さ〔N〕、L：離れ〔mm〕、E：材料の変形しにくさ〔N/mm<sup>2</sup>〕、I：断面の曲がりにくさ〔mm<sup>4</sup>〕</span>
+      </div>
+      <p>W は、<strong>ビス1本が受け持つ、外装材と下地の重さ</strong>です。L は、柱の面から、力がかかる位置（胴縁・外装材）までの距離です。δ（デルタ）は、先端の下がりです。L が2倍になると、付け根の曲げモーメント M は<strong>2倍</strong>、下がり δ は 2<sup>3</sup> ＝ <strong>8倍</strong>になります。</p>
+      <p>これは、ビスだけで支えると考えた単純なモデルです。実際には、断熱材や胴縁も力を分け合います。どのビスを、どの間隔で留めるかは、<strong>断熱材や外装材の製品ごとの仕様</strong>に従ってください。</p>
+
+      <h2 id="s8">太陽光パネルは、風の力も受ける</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shoene-kouzou-kaze.webp" alt="屋根のパネルを風が吹き上げる図と、1.0から0.26を引いて0.74kNが残る計算、パネルから柱までの力の道" width="1600" height="904" loading="lazy">
+        <figcaption>図11　吹き上げる力は、パネルから柱まで順に伝わる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>風は、壁を押すだけではありません。屋根に沿って流れる風は、風下側の屋根面などを<strong>外へ引っ張ります</strong>。パネルにも、浮き上がらせようとする力が働きます。</p>
+      <p>1m<sup>2</sup> で考えてみます。傾きのゆるい屋根とし、吹き上げる力を仮に1.0kNとします。パネルの重さ0.26kNを引くと、1.0 − 0.26 ＝ <strong>0.74kN</strong> が上向きに残ります。この分を、金具などの留め付けで受け止めます。</p>
+      <p>ただし、0.26は地震用に重さを見込むための入力例です。風の計算では、<strong>実際に載せるパネルの重さ</strong>を使います。たとえば、仮に0.15kNのパネルなら 1.0 − 0.15 ＝ <strong>0.85kN</strong> が残り、留め付けに必要な力は増えます。重さを大きく見積もると、風に対しては危険側になります。</p>
+      <p>金具だけを強くしても足りません。力は、金具から<strong>垂木（たるき：屋根板を支える細い木材）</strong>へ、さらに<strong>母屋（もや：垂木を支える横材）</strong>や桁（けた：柱の上の横材）へ伝わります。どの部材どうしのつなぎも、この力に耐えるようにします。</p>
+      <p>地震には、軽いほうが有利です。一方、風の吹き上げには、軽いパネルほど浮きやすくなります。<strong>地震と風の両方</strong>で確かめるのは、このためです。実際の吹き上げる力は、建設地、建物の高さ、屋根の形、パネルの位置をもとに計算します。</p>
+
+      <h2 id="s9">あとから載せるときに確かめること</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shoene-kouzou-atokara.webp" alt="既存の家に太陽光を載せる前に確かめる、図面・屋根の下地と梁や柱・壁の量と配置・基礎と地盤の4か所を番号で示した図" width="1600" height="840" loading="lazy">
+        <figcaption>図12　図面、屋根の下地と梁・柱、壁、基礎の順に確かめる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>今ある家に太陽光や断熱材を足すと、<strong>設計のときに見込んでいない重さ</strong>が加わることがあります。載せる前に、次の順番で確かめます。</p>
+      <p><strong>（1）図面・計算書</strong>：屋根をどんな重さで計算したか、太陽光を見込んでいるかを調べます。</p>
+      <p><strong>（2）屋根の下地と梁・柱</strong>：垂木・母屋・梁・柱の太さと傷みを見て、増えた重さに対する強さとたわみを確かめます。風で浮かないように金具を留められるかも調べます。</p>
+      <p><strong>（3）壁の量と配置</strong>：重くなった後の地震力に、壁の量が足りるかを計算し直します。</p>
+      <p><strong>（4）基礎・地盤</strong>：ひび割れや傾きがないか、増えた重さを支えられるかを見ます。</p>
+      <p>建てたときは適法でも、その後の基準の変更で、今の基準に合わなくなった建物があります。これを<strong>既存不適格</strong>といいます。工事の内容によって必要な手続きや確認の範囲が変わるので、図面をもとに建築士へ相談してください。</p>
+
+      <h2 id="s10">設計の進め方</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shoene-kouzou-susume.webp" alt="省エネの仕様を決める、重さを拾う、壁、柱・梁・基礎、変更したら拾い直す、の5段階の表" width="1600" height="855" loading="lazy">
+        <figcaption>図13　仕様を決め、重さを拾ってから、構造を決める<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>重さがわからないと、壁も梁も決められません。そこで、<strong>省エネの仕様を早めに決めます</strong>。まだ迷っているなら、重いほうの仕様で計算しておくと、あとで困りにくくなります。ただし、風の吹き上げには、軽いほうの仕様が不利です。</p>
+      <p>仕様を変えたら、重さを拾い直します。たとえば、窓を複層から三層にする、付加断熱を足す、太陽光を増やすといった変更です。意匠の図面だけが先に進むと、構造の計算が古い重さのまま残ります。<strong>変更を構造の担当者へ伝える</strong>ところまでを、1つの作業と考えてください。</p>
+      <h3>RC造・鉄骨造でも考え方は同じ</h3>
+      <p>重さが増えると地震力が増えるのは、鉄筋コンクリート造（RC造）でも鉄骨造でも同じです。違うのは、もとの建物の重さです。同じ15kNが増えたときの割合を比べます。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>建物の例</th><th>もとの重さ（仮）</th><th>計算</th><th>増える割合</th></tr></thead>
+        <tbody>
+          <tr><td><strong>軽い建物（例題の木造の家）</strong></td><td>150 kN</td><td>15 ÷ 150</td><td>10％</td></tr>
+          <tr><td><strong>中くらいの建物</strong></td><td>500 kN</td><td>15 ÷ 500</td><td>3％</td></tr>
+          <tr><td><strong>重い建物（RC造など）</strong></td><td>1500 kN</td><td>15 ÷ 1500</td><td>1％</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>一般に、木造は床面積のわりに軽く、RC造は重い建物です。そのため、<strong>木造では、増えた重さの割合が大きくなりやすい</strong>のです。ただし、RC造や鉄骨造でも、屋根の一部に重い設備が載るときは、その真下の床や梁を個別に確かめます。</p>
+
+      <h2 id="s11">間違えやすいポイント</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shoene-kouzou-machigai.webp" alt="壁の量だけ見る、南だけ載せても同じと考える、断熱材だけ拾う、という3つの誤りと正しい考え方を並べた図" width="1600" height="986" loading="lazy">
+        <figcaption>図14　重さが効く部材・位置・拾う範囲の間違い<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>「重さは壁量だけの問題」と考える</strong>：壁の量が足りても、柱・梁・基礎が足りるとは限りません。重さは基礎まで伝わります。</li>
+        <li><strong>「南面だけに載せても、合計の重さは同じ」と考える</strong>：合計が同じでも、重心の位置が変わります。剛心との離れを確かめます。図14の矢印は、動きを実際より大きく描いています。</li>
+        <li><strong>「断熱材は軽いので無視してよい」と考える</strong>：付加断熱では、下地や外装材まで含めた一式で重さを拾います。</li>
+      </ul>
+
+      <h2 id="s12">練習問題</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shoene-kouzou-mondai.webp" alt="屋根まわり60kN、2階の床・壁まわり90kNの家で、屋根が30kN重くなる問題の図" width="1600" height="707" loading="lazy">
+        <figcaption>図15　練習問題<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="note-box">
+        <span class="label">練習問題</span>
+        <p>例題の家（屋根まわり60kN、2階の床・壁まわり90kN）で、屋根が<strong>30kN</strong>重くなりました。</p>
+        <p>（1）2階の地震力は、はじめの何倍ですか。　（2）1階の地震力は、はじめの何倍ですか。</p>
+        <p>係数は 0.2 のままとし、A<sub>i</sub> の変化は省きます。</p>
+        <p>自分で解いてから、次の解答へ進んでください。</p>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shoene-kouzou-kaitou.webp" alt="2階の壁が受け持つ重さが60から90kN、1階が150から180kNに増えることを示した棒グラフ" width="1600" height="790" loading="lazy">
+        <figcaption>図16　2階は1.5倍、1階は1.2倍<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="point-box">
+        <span class="label">解答</span>
+        <p>（1）2階が受け持つ重さは 60 ＋ 30 ＝ 90kN。地震力は 0.2 × 90 ＝ 18kN。はじめは12kNなので、18 ÷ 12 ＝ <strong>1.5倍</strong>。</p>
+        <p>（2）1階が受け持つ重さは 150 ＋ 30 ＝ 180kN。地震力は 0.2 × 180 ＝ 36kN。はじめは30kNなので、36 ÷ 30 ＝ <strong>1.2倍</strong>。</p>
+        <p>確かめ：係数が同じなので、重さの倍率 90 ÷ 60 と 180 ÷ 150 からも、同じ答えになります。</p>
+      </div>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 省エネ化すると、なぜ耐震性に影響するのですか？</h3>
+      <p>断熱材、ガラス、太陽光パネルなどで建物が重くなり、地震のときに受ける力が増えるからです。増えた重さに合わせて壁などを計画すれば、省エネと耐震は両立できます。</p>
+      <h3>Q2. 太陽光パネルはどれくらいの重さですか？</h3>
+      <p>製品と架台で違うので、カタログで確認してください。国土交通省の資料にある計算ツールの入力例は、太陽光発電設備等として 260N/m<sup>2</sup> です。50m<sup>2</sup> なら13kN（約1.3トン分）になります。</p>
+      <h3>Q3. 太陽光パネルを南面だけに載せてもよいですか？</h3>
+      <p>南面だけに載せること自体は問題ではありません。重心が片側へ寄るので、剛心との離れを確かめます。南側に大きな窓が集まる家では、特に注意します。</p>
+      <h3>Q4. 今ある家に太陽光を載せても大丈夫ですか？</h3>
+      <p>建物によって違います。図面で設計のときの重さを調べ、屋根の下地と梁・柱、壁の量と配置、基礎を確かめてから判断します。図面がないときは、建築士に調査を依頼してください。</p>
+      <h3>Q5. 外張り断熱は地震に弱いのですか？</h3>
+      <p>断熱の方法だけでは決まりません。耐力壁の量と配置が適切で、外装材を製品の仕様どおりに留めることが大切です。断熱材・下地・外装材の重さも計算に入れます。</p>
+      <h3>Q6. 鉄筋コンクリート造でも、気にする必要がありますか？</h3>
+      <p>あります。建物全体に対する割合は木造より小さくなりやすいのですが、設備を載せる床や梁には直接効きます。屋上に置くときは、風に対する留め付けも確かめます。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>断熱材・ガラス・太陽光は、<strong>建物の重さを増やす</strong>。重い建物ほど、受ける地震力は大きい。</li>
+        <li>壁にかかる地震力は、その壁より上の重さで決まる。屋根の15kNは、例題の家では<strong>2階に25％、1階に10％</strong>の増加として効いた。</li>
+        <li>重さの<strong>高さ</strong>は倒そうとする働きに、<strong>左右の寄り</strong>はねじれに関係する。</li>
+        <li>外張り断熱や付加断熱では外装材が柱から離れるので、<strong>留め付けの仕様</strong>を確かめる。</li>
+        <li>太陽光パネルは、<strong>風の吹き上げ</strong>を柱まで伝えられるように留める。</li>
+        <li>仕様を先に決めて重さを拾い、<strong>変更したら拾い直す</strong>。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <ul>
+          <li><a href="hekiryou-2025.html"><strong>2025年改正の壁量計算</strong></a>：次に読む記事。重さを壁量に反映する方法</li>
+          <li><a href="kabebairitsu.html"><strong>壁倍率・壁量</strong></a>：耐力壁の量の数え方</li>
+          <li><a href="kajuu.html"><strong>固定荷重・積載荷重</strong></a>：重さの拾い方の基本</li>
+          <li><a href="jishin-ryoku.html"><strong>地震力</strong></a>：重さと地震力の関係をくわしく</li>
+          <li><a href="jishin-santei.html"><strong>地震力の算定</strong></a>：例題で省いた係数 A<sub>i</sub> など</li>
+          <li><a href="yonbunkatsu.html"><strong>四分割法</strong></a>：壁の偏りの確かめ方</li>
+          <li><a href="sokan-henkei.html"><strong>層間変形角・剛性率・偏心率</strong></a>：重心と剛心のずれの表し方</li>
+          <li><a href="fuuatsuryoku.html"><strong>風圧力</strong></a>：吹き上げる力の計算</li>
+          <li><a href="kizon-futekikaku.html"><strong>既存不適格</strong></a>：今ある建物に手を加えるとき</li>
+          <li><a href="setchiatsu-henshin.html"><strong>接地圧と偏心</strong></a>：増えた重さと基礎・地盤</li>
+          <li><a href="taruki-neda.html"><strong>垂木と根太</strong></a>：パネルを留める相手の部材</li>
+        </ul>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>国土交通省 住宅局「木造建築物における省エネ化等による建築物の重量化に対応するための必要な壁量等の基準に関する補足資料」（令和6年7月8日）</li>
+        <li>日本建築学会「構造用教材」</li>
+        <li>日本建築学会「木質構造設計規準・同解説」</li>
+        <li>日本建築学会「建築物荷重指針・同解説」</li>
+        <li>国土交通省ほか監修「建築物の構造関係技術基準解説書」</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>この記事は、省エネ化と構造の関係を理解するための解説です。計算例の重さや風の力は、出典を示したものを除き、説明用に仮に決めた値です。実際の設計では、製品の資料と最新の法令・基準を確認し、建築士に相談してください。図は説明用の模式図です。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>構造計算の記事</h4>
+        <ul>
+          <li><a href="hekiryou-2025.html">2025年改正の壁量計算</a></li>
+          <li><a href="kabebairitsu.html">壁倍率・壁量</a></li>
+          <li><a href="kajuu.html">固定荷重・積載荷重</a></li>
+          <li><a href="jishin-ryoku.html">地震力</a></li>
+          <li><a href="jishin-santei.html">地震力の算定</a></li>
+          <li><a href="yonbunkatsu.html">四分割法</a></li>
+          <li><a href="sokan-henkei.html">層間変形角・剛性率・偏心率</a></li>
+          <li><a href="fuuatsuryoku.html">風圧力</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

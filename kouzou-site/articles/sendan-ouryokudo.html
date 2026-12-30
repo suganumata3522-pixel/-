@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>せん断応力度とは？断面の中央で最大になる理由｜構造設計ナビ</title>
+<meta name="description" content="せん断応力度は、断面をずらそうとする力の1mm²あたりの大きさです。平均は Q/A、長方形断面の最大はその1.5倍で、中立軸の位置に生じます。端で0になる理由、公式 τ＝QS/(Ib) の意味、木の梁とH形鋼の計算例を図で解説します。">
+<meta property="og:title" content="せん断応力度とは？断面の中央で最大になる理由">
+<meta property="og:description" content="平均は Q/A、長方形の最大はその1.5倍。端で0、真ん中で最大になる理由を図解します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/sendan-ouryokudo.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-sendan-ouryokudo.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-sendan-ouryokudo.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/sendan-ouryokudo.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "せん断応力度とは？なぜ断面の中央で最大になるのかをわかりやすく解説",
+   "description": "平均は Q/A、長方形の最大はその1.5倍。端で0、真ん中で最大になる理由を図解します。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/sendan-ouryokudo.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/sendan-ouryokudo.html",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-sendan-ouryokudo.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造力学の基礎",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "せん断応力度とは？なぜ断面の中央で最大になるのかをわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/sendan-ouryokudo.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "せん断力とせん断応力度は何が違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "せん断力 Q は断面全体に働く合計の力で、単位は N や kN です。せん断応力度 τ は、それを1mm2 あたりで表したもので、単位は N/mm2 です。材料の強さと比べるときは τ を使います。"}},
+ {"@type": "Question", "name": "最大せん断応力度の公式は？", "acceptedAnswer": {"@type": "Answer", "text": "長方形の断面では 1.5Q/A、円形の断面では 4Q/(3A) です。H形鋼（強軸まわり）や、中立軸がウェブにあるT形では、τ ＝ QS/(Ib) を中立軸の位置で計算します。三角形や十字形のように、中立軸より幅の狭い高さがある断面では、最大の位置が中立軸からずれることがあります。その場合は、S/b が最大になる高さを探します。"}},
+ {"@type": "Question", "name": "なぜ上下の端ではせん断応力度が0になるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "端より外側には断面がなく、受け止める力の差がないからです。上下の面に横向きの力が働いていないので、対になる縦のせん断応力度も0になります。"}},
+ {"@type": "Question", "name": "断面一次モーメント S は、上側と下側のどちらでとりますか？", "acceptedAnswer": {"@type": "Answer", "text": "どちらでも同じ値になります。中立軸まわりでは、断面全体の S が0だからです。計算しやすい側を選んでかまいません。"}},
+ {"@type": "Question", "name": "H形鋼でも1.5倍すればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "1.5倍は長方形だけの値なので使えません。H形鋼を強軸まわりに使うときは、せん断力をウェブの面積で割る略算がよく使われます。ウェブの平均なので、最大値よりは少し小さめに出ます。くわしく求めるときは τ ＝ QS/(Ib) を使います。"}},
+ {"@type": "Question", "name": "曲げ応力度とせん断応力度は足せますか？", "acceptedAnswer": {"@type": "Answer", "text": "向きの違う応力度なので、そのまま足すことはできません。同じ点に両方が働くときの扱いは、モールの応力円で学びます。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso">構造力学の基礎</a> › せん断応力度</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造力学の基礎</span>
+        <span>公開日：2026年12月30日</span>
+      </div>
+      <h1>せん断応力度とは？なぜ断面の中央で最大になるのかをわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-sendan-ouryokudo.jpg" alt="せん断応力度とは？なぜ断面の中央で最大になるのかをわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>せん断応力度 τ（タウ）</strong>とは、断面をずらそうとする力の、1mm<sup>2</sup> あたりの大きさです。平均の値は、せん断力 Q を断面積 A で割れば求められます。</p>
+      <p>ただし、断面の中で一様に働くわけではありません。長方形やH形鋼の断面では、<strong>上下の端で0、真ん中の高さで最大</strong>になります。長方形なら、最大値は平均の1.5倍です。この記事では、その理由を図で確かめてから、公式と例題へ進みます。</p>
+      <p class="study-route">学ぶ順番：<a href="mage-ouryokudo.html">断面係数と曲げ応力度</a> → <strong>せん断応力度</strong> → <a href="mohr-ouryokuen.html">モールの応力円</a></p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>せん断応力度は、<strong>ずらそうとする力の単位面積あたりの大きさ</strong>。単位は N/mm<sup>2</sup>。</li>
+          <li>平均は <strong>Q/A</strong>。長方形の断面では、最大値がその <strong>1.5倍</strong>になる。</li>
+          <li>長方形やH形鋼では、上下の端で0、<strong>中立軸の位置で最大</strong>。曲げ応力度とは逆の分布になる。</li>
+          <li>公式は <strong>τ ＝ QS/(Ib)</strong>。S は、切る位置より外側だけの断面一次モーメント。</li>
+          <li>縦のせん断応力度と横のせん断応力度は、<strong>必ず同じ大きさで対になる</strong>。</li>
+          <li>H形鋼では、せん断力のほとんどを<strong>ウェブ</strong>が受け持つ。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#s1">せん断応力度とは</a></li>
+          <li><a href="#s2">平均は Q/A、でも最大はその1.5倍</a></li>
+          <li><a href="#s3">なぜ端で0、真ん中で最大になるのか</a></li>
+          <li><a href="#s4">縦のせん断と横のせん断は、必ず対になる</a></li>
+          <li><a href="#s5">公式 τ＝QS/(Ib) の意味</a></li>
+          <li><a href="#s6">例題1 木の梁（長方形断面）</a></li>
+          <li><a href="#s7">例題2 H形鋼の梁</a></li>
+          <li><a href="#s8">断面の形で、倍率は変わる</a></li>
+          <li><a href="#s9">すべりを止めると、梁は強くなる</a></li>
+          <li><a href="#s10">曲げ応力度とは、厳しい場所が逆になる</a></li>
+          <li><a href="#s11">間違えやすいポイント</a></li>
+          <li><a href="#s12">練習問題</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="s1">せん断応力度とは</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ouryokudo-toha.webp" alt="はさみの2枚の刃がすれ違って紙を切る図と、梁の切り口に下向きのせん断力Qが働き、面積Aに分かれて働く図" width="1600" height="788" loading="lazy">
+        <figcaption>図1　断面をずらそうとする力を、面積で割ったものがせん断応力度<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>はさみで紙を切る場面を思い浮かべてください。上の刃は下へ、下の刃は上へ動きます。すれ違う2つの力が、紙をずらして切っています。</p>
+      <p>梁の中でも同じことが起きています。梁の左側だけを取り出すと、支点の反力は左側を上へ押し上げます。切り口では、となりの部分が下向きの力で引き止めています。この力が<strong>せん断力 Q</strong> です。</p>
+      <p>せん断力 Q は断面全体に働く合計の力で、単位は N や kN です。これを断面積 A（mm<sup>2</sup>）で割ると、1mm<sup>2</sup> あたりの大きさになります。これが<strong>平均のせん断応力度</strong>です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="τav=Q/A">τ<sub>av</sub> = <span class="frac"><span>Q</span><i>/</i><span>A</span></span></span>
+        <span class="note">τ<sub>av</sub>：平均のせん断応力度（N/mm<sup>2</sup>）　Q：せん断力（N）　A：断面積（mm<sup>2</sup>）</span>
+      </div>
+      <p>同じ Q でも、断面積が小さいほど τ は大きくなります。細い材ほどずれやすい、という感覚と合っています。</p>
+
+      <h2 id="s2">平均は Q/A、でも最大はその1.5倍</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ouryokudo-bunpu.webp" alt="長方形断面について、どの高さも同じQ/Aとした平均の分布と、上下端で0、中立軸で1.5Q/Aになる放物線の分布を並べた図" width="1600" height="784" loading="lazy">
+        <figcaption>図2　平均の分布と、実際の分布。真ん中の高さで最大になる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>Q/A は、どの高さにも同じ大きさで働くと考えた値です。実際の分布は、図の右のような<strong>放物線</strong>になります。横に飛び出した長さが、その高さでの τ の大きさです。</p>
+      <p>上下の端では0で、真ん中の高さで最大です。図の赤い点線を<strong>中立軸</strong>といいます。曲げを受けても伸び縮みしない高さのことで、長方形の断面なら高さの真ん中にあります。</p>
+      <p>2つの分布は、合計するとどちらも同じ Q です。端が0になるぶん、真ん中が平均より大きくなります。長方形では<strong>ちょうど1.5倍</strong>です。</p>
+
+      <h2 id="s3">なぜ端で0、真ん中で最大になるのか</h2>
+      <p>ここがこの記事の中心です。「板を重ねた梁」「小さく切り出した梁」「切る高さを変える」の順に見ていきます。</p>
+      <h3>板を重ねただけの梁は、板どうしがすべる</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ouryokudo-kasane.webp" alt="板を3枚重ねただけの梁は端が階段状にずれて大きくたわみ、接着した梁は板の境目に横向きのせん断が働いてたわみが小さい図" width="1600" height="796" loading="lazy">
+        <figcaption>図3　重ねただけの板はすべり、接着した板はすべらない<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>薄いノートを束ねて曲げてみると、端が斜めにずれます。板を重ねただけの梁も同じです。1枚ずつが別々に曲がるので、板どうしがすべり、端が階段のようになります。</p>
+      <p>板を接着すると、このすべりが止まります。止めているのは、接着した面に働く<strong>横向きの力</strong>です。図の青い矢印のように、境目の上下で逆向きに働きます。これが<strong>横向き（水平方向）のせん断</strong>です。</p>
+      <p>1本の木材や鉄骨には、板の境目がありません。それでも中では、すべりを止める力が同じように働いています。</p>
+      <h3>小さく切り出すと、左右の力に差がある</h3>
+      <p>では、その横向きの力はどれくらいでしょうか。幅120mm、高さ300mmの梁を例に、数字で確かめます。せん断力は Q ＝ 24 kN とします。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ouryokudo-kiridashi.webp" alt="梁を長さ100mmだけ取り出すと右側の曲げモーメントが2.4kN・m大きく、上半分を切り出すと左右の圧縮力に12kNの差が出て、下の切り口のせん断が受け止める図" width="1600" height="831" loading="lazy">
+        <figcaption>図4　左右の押す力の差12kNを、切り口のせん断が受け止める<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>① 長さ100mm（0.1m）だけ取り出します。</strong> この100mmの間には荷重がなく、Q は24kNで一定とします。すると、曲げモーメントは、進んだ長さにせん断力を掛けたぶんだけ増えます。右側の M は、左側より 24 × 0.1 ＝ 2.4 kN・m 大きくなります。</p>
+      <p><strong>② 左右の曲げ応力度を比べます。</strong> 曲げ応力度 σ（シグマ）は、曲げによる押し引きの、1mm<sup>2</sup> あたりの大きさです。端の値は M を断面係数 Z で割って求めます。</p>
+      <p>Z ＝ 120 × 300<sup>2</sup> ÷ 6 ＝ 1800000 mm<sup>3</sup> です。M の差は2.4kN・m、つまり 2400000 N・mm です。割り算をすると、上の端での応力度の差は 2400000 ÷ 1800000 ＝ 約1.33 N/mm<sup>2</sup> になります。</p>
+      <p><strong>③ 中立軸で切って、上半分だけを見ます。</strong> 差は上の端で約1.33、中立軸で0なので、平均はその半分の約0.67です。上半分の面積は 120 × 150 ＝ 18000 mm<sup>2</sup> なので、力の差は次のようになります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="1/2×2400000/1800000× 18000=12000 N=12 kN"><span class="frac"><span>1</span><i>/</i><span>2</span></span> × <span class="frac"><span>2400000</span><i>/</i><span>1800000</span></span> × 18000 = 12000 N = 12 kN</span>
+        <span class="note">平均の応力度の差（約0.67）× 上半分の面積。割り切れないので分数のまま計算</span>
+      </div>
+      <p>左から押す力を C とすると、右から押す力は C ＋ 12 kN です。このままでは、上半分は左へ動いてしまいます。動かないのは、下の切り口が<strong>右向きに12kNで引き止めている</strong>からです。</p>
+      <p>切り口の面積は、幅120mm × 長さ100mm ＝ 12000 mm<sup>2</sup> です。力を面積で割ると、切り口のせん断応力度は 12000 ÷ 12000 ＝ <strong>1.0 N/mm<sup>2</sup></strong> になります。</p>
+      <h3>切る高さを変えると、差の大きさが変わる</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ouryokudo-takasa.webp" alt="上の端、上から4分の1、真ん中、上から4分の3で切ったときの力の差0、9、12、9kNとせん断応力度0、0.75、1.0、0.75を並べた図。圧縮側の差は軸の左、引張側の差は軸の右に描いてある" width="1600" height="1550" loading="lazy">
+        <figcaption>図5　切る高さによって、受け止める力の差が変わる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>今度は、切る高さだけを変えてみます。図の色の濃い部分が切り出した側、赤い点線が切る位置です。青い矢印は、<strong>切り出した側の下面に働くせん断</strong>を表します。三角は左右の応力度の差で、軸の左に出た部分は左向き、右に出た部分は右向きの力になります。</p>
+      <p>どの高さで切っても、切り口の面積は同じ 12000 mm<sup>2</sup> です。力の差が大きいほど、τ も大きくなります。</p>
+      <ul>
+        <li><strong>上の端で切る</strong>：切り出す面積が0なので、差も <strong>0</strong>。τ も0です。</li>
+        <li><strong>上から1/4で切る</strong>：応力度の差は約1.33から約0.67まで変わり、平均1.0です。面積 120 × 75 を掛けて <strong>9 kN</strong>。</li>
+        <li><strong>真ん中（中立軸）で切る</strong>：圧縮側をすべて含むので、差は最大の <strong>12 kN</strong> です。</li>
+        <li><strong>上から3/4で切る</strong>：引張側も入ります。圧縮側の差は左向き、引張側の差は右向きの3kNなので、12 − 3 ＝ <strong>9 kN</strong> に減ります。</li>
+      </ul>
+      <div class="note-box">
+        <span class="label">引張側の3kNの求め方</span>
+        <p>中立軸から75mm下では、応力度の差は約0.67です。中立軸で0なので平均は約0.33（正確には1/3）です。面積 120 × 75 ＝ 9000 mm<sup>2</sup> を掛けると、9000 ÷ 3 ＝ 3000 N ＝ 3 kN になります。</p>
+      </div>
+      <p>これで答えが出ました。端で0なのは、<strong>切り出す面積がなく、受け止める差もない</strong>からです。中立軸で最大になるのは、圧縮側の差をすべて足し終え、まだ引張側で打ち消されていないからです。長方形ではどの高さでも切り口の幅が同じなので、力の差が最大の高さで τ も最大になります。</p>
+      <p>下の端まで切り出すと、圧縮側の12kNと引張側の12kNがちょうど打ち消し合います。そのため、下の端でも差は0に戻ります。</p>
+
+      <h2 id="s4">縦のせん断と横のせん断は、必ず対になる</h2>
+      <p>ここまで求めたのは<strong>横向き</strong>のせん断応力度です。はじめに見たせん断力 Q は<strong>縦向き</strong>でした。この2つは、同じ場所では必ず同じ大きさになります。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ouryokudo-kyouyaku.webp" alt="小さな四角の左右の面に縦のせん断だけが働くと右回りに回り、上下の面に横のせん断が加わるとつり合うことを示す図と、モーメントのつり合い式" width="1600" height="830" loading="lazy">
+        <figcaption>図6　縦の組と横の組がそろって、はじめて回転が止まる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>梁の中から、ごく小さな四角を取り出します。左の面に上向き、右の面に下向きの力が働くと、四角は右回りに回ろうとします。上下の力はつり合っていても、回転は止まりません。</p>
+      <p>回転を止めるのが、上下の面に働く横向きのせん断です。四角の幅を c、高さを d、奥行きを t として、左右の面の応力度を τ<sub>1</sub>、上下の面の応力度を τ<sub>2</sub> とします。</p>
+      <ul>
+        <li>左右の面：1つの面の力は τ<sub>1</sub> × d × t。2本の力の間隔は c なので、右回りのモーメントは (τ<sub>1</sub>dt) × c。</li>
+        <li>上下の面：1つの面の力は τ<sub>2</sub> × c × t。2本の力の間隔は d なので、左回りのモーメントは (τ<sub>2</sub>ct) × d。</li>
+      </ul>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="(τ1 d t)× c=(τ2 c t)× d　→　 τ1=τ2">(τ<sub>1</sub> d t) × c = (τ<sub>2</sub> c t) × d&emsp;→&emsp; τ<sub>1</sub> = τ<sub>2</sub></span>
+        <span class="note">両辺を c × d × t で割ると、τ<sub>1</sub> と τ<sub>2</sub> だけが残ります</span>
+      </div>
+      <p>この関係を<strong>共役（きょうやく）せん断応力度</strong>といいます。「共役」は、対になっているという意味です。</p>
+      <p>前の節で中立軸の位置に求めた、横向きの 1.0 N/mm<sup>2</sup> は、そのまま縦向きの値でもあります。縦向きの平均 Q/A は 24000 ÷ 36000 ＝ 約0.67 なので、確かに平均の1.5倍です。</p>
+      <p>梁の上の面には、横にこすって止めるものがありません。横が0なので、縦も0です。</p>
+
+      <h2 id="s5">公式 τ＝QS/(Ib) の意味</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ouryokudo-koushiki.webp" alt="切る位置より外側の断面のS、切る位置の幅bを示した図と、S＝bh2乗/8、I＝bh3乗/12を代入して1.5Q/Aになる計算" width="1600" height="927" loading="lazy">
+        <figcaption>図7　公式に出てくる S・I・b と、長方形への当てはめ<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>切り出して調べた手順を、1つの式にまとめたものが次の公式です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="τ=QS/Ib">τ = <span class="frac"><span>QS</span><i>/</i><span>Ib</span></span></span>
+        <span class="note">Q：せん断力（N）　S：断面一次モーメント（mm<sup>3</sup>）　I：断面二次モーメント（mm<sup>4</sup>）　b：切る幅（mm）</span>
+      </div>
+      <ul>
+        <li><strong>S（断面一次モーメント）</strong>：切る位置より<strong>外側の面積</strong>に、中立軸からその重心までの距離を掛けた値。</li>
+        <li><strong>I（断面二次モーメント）</strong>：断面全体の曲がりにくさ。中立軸まわりで、<strong>断面全体</strong>について求めます。</li>
+        <li><strong>b（幅）</strong>：切る位置での断面の幅。ここが細いほど、力が集まって τ が大きくなります。</li>
+      </ul>
+      <h3>公式は、切り出しの計算と同じもの</h3>
+      <p>長さ Δx（デルタエックス）だけ進むと、曲げモーメントは Q × Δx 増えます。Δx をごく短くとるので、荷重があっても、その間の Q は一定とみなせます。中立軸から y の高さでの曲げ応力度は M × y ÷ I なので、左右の差は QΔx × y ÷ I です。</p>
+      <p>この差に面積を掛けて、切る位置より外側で足し合わせます。「面積 × 中立軸からの距離」の合計が S なので、力の差は QΔx × S ÷ I になります。最後に切り口の面積 b × Δx で割ると、Δx が消えます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="τ=(Q Δ x× S)/I×1/(b Δ x)=QS/Ib">τ = <span class="frac"><span>Q Δ x × S</span><i>/</i><span>I</span></span> × <span class="frac"><span>1</span><i>/</i><span>b Δ x</span></span> = <span class="frac"><span>QS</span><i>/</i><span>Ib</span></span></span>
+        <span class="note">力の差 ÷ 切り口の面積</span>
+      </div>
+      <h3>長方形に当てはめると 1.5Q/A</h3>
+      <p>幅 b、高さ h の長方形で、中立軸の位置の τ を求めます。外側は上半分なので、面積は bh/2 です。重心は上半分の真ん中にあり、中立軸からの距離は h/4 です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="S=bh/2×h/4=bh^2/8">S = <span class="frac"><span>bh</span><i>/</i><span>2</span></span> × <span class="frac"><span>h</span><i>/</i><span>4</span></span> = <span class="frac"><span>bh<sup>2</sup></span><i>/</i><span>8</span></span></span>
+      </div>
+      <p>I ＝ bh<sup>3</sup>/12 と一緒に、公式へ代入します。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="τmax=(Q× bh^2/8)/((bh^3/12)× b)=12/8×(Q bh^2)/b^2h^3=1.5 Q/bh=1.5 Q/A">τ<sub>max</sub> = <span class="frac"><span>Q × bh<sup>2</sup>/8</span><i>/</i><span>(bh<sup>3</sup>/12) × b</span></span> = <span class="frac"><span>12</span><i>/</i><span>8</span></span> × <span class="frac"><span>Q bh<sup>2</sup></span><i>/</i><span>b<sup>2</sup>h<sup>3</sup></span></span> = 1.5 <span class="frac"><span>Q</span><i>/</i><span>bh</span></span> = 1.5 <span class="frac"><span>Q</span><i>/</i><span>A</span></span></span>
+        <span class="note">分子と分母に共通する b と h<sup>2</sup> を約分し、bh ＝ A と置き換えます</span>
+      </div>
+      <p>はじめに見た「平均の1.5倍」が、公式からも出てきました。</p>
+
+      <h2 id="s6">例題1　木の梁（長方形断面）</h2>
+      <p>スパン4mの単純梁に、12 kN/m の等分布荷重が載っています。断面は幅120mm、高さ300mmです。せん断応力度の最大値を求めます。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ouryokudo-reidai1.webp" alt="12kN/mを受けるスパン4mの単純梁とQ図、120×300mmの断面、上下端で0・中央で1.0N/mm2の放物線分布" width="1600" height="873" loading="lazy">
+        <figcaption>図8　支点ぎわの断面で、平均は約0.67、最大は1.0 N/mm<sup>2</sup><span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <h3 class="step-ttl"><span>STEP 1</span>せん断力の最大値を求める</h3>
+      <p>荷重の合計は 12 × 4 ＝ 48 kN です。左右対称なので反力は24kNずつになり、支点ぎわの Q が最大で <strong>24 kN</strong> です。</p>
+      <h3 class="step-ttl"><span>STEP 2</span>平均のせん断応力度を求める</h3>
+      <p>24 kN ＝ 24000 N、A ＝ 120 × 300 ＝ 36000 mm<sup>2</sup> です。平均は 24000 ÷ 36000 ＝ <strong>約0.67 N/mm<sup>2</sup></strong> です。</p>
+      <h3 class="step-ttl"><span>STEP 3</span>最大値を求める</h3>
+      <p>長方形なので1.5倍します。1.5 × 24000 ÷ 36000 ＝ 36000 ÷ 36000 ＝ <strong>1.0 N/mm<sup>2</sup></strong> です。</p>
+      <h3 class="step-ttl"><span>STEP 4</span>公式でも確かめる</h3>
+      <p>S ＝ 120 × 300<sup>2</sup> ÷ 8 ＝ 1350000 mm<sup>3</sup>、I ＝ 120 × 300<sup>3</sup> ÷ 12 ＝ 270000000 mm<sup>4</sup> です。b は120mmです。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="τmax=(24000× 1350000)/(270000000× 120)=1.0 N/mm^2">τ<sub>max</sub> = <span class="frac"><span>24000 × 1350000</span><i>/</i><span>270000000 × 120</span></span> = 1.0 N/mm<sup>2</sup></span>
+        <span class="note">分子も分母も 32400000000 になり、1.5Q/A の結果と一致します</span>
+      </div>
+      <p>設計では、この値を木材の<strong>許容せん断応力度</strong>（せん断応力度の上限として決められた値）と比べます。上限の値は樹種や荷重の継続時間で変わるので、採用する規準で確認してください。</p>
+
+      <h2 id="s7">例題2　H形鋼の梁</h2>
+      <p>次は、H-300×150×6.5×9 に Q ＝ 60 kN が働く場合です。数字は順に、全体の高さ、フランジの幅、ウェブの厚さ、フランジの厚さ（mm）です。上下の横板を<strong>フランジ</strong>、縦の板を<strong>ウェブ</strong>といいます。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ouryokudo-hkei.webp" alt="H-300×150×6.5×9の断面と、フランジで約1.1、ウェブ上端で約26.2、中立軸で約34.8N/mm2になるせん断応力度の分布" width="1600" height="861" loading="lazy">
+        <figcaption>図9　H形断面では、τ はウェブで大きく、フランジで急に小さくなる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <h3 class="step-ttl"><span>STEP 1</span>略算で見当をつける</h3>
+      <p>せん断力をすべてウェブが受け持つと考えます。ウェブの内法せい（上下のフランジにはさまれた高さ）は 300 − 2 × 9 ＝ 282 mm です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="τ≒60000/(6.5× 282)=60000/1833≒ 32.7 N/mm^2">τ ≒ <span class="frac"><span>60000</span><i>/</i><span>6.5 × 282</span></span> = <span class="frac"><span>60000</span><i>/</i><span>1833</span></span> ≒ 32.7 N/mm<sup>2</sup></span>
+      </div>
+      <h3 class="step-ttl"><span>STEP 2</span>I を求める</h3>
+      <p>150 × 300 の長方形から、ウェブの左右の空いた部分を引きます。空いた部分の幅は、左右を合わせて 150 − 6.5 ＝ 143.5 mm です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="I=(150× 300^3)/12−(143.5× 282^3)/12≒ 69330000 mm^4">I = <span class="frac"><span>150 × 300<sup>3</sup></span><i>/</i><span>12</span></span> − <span class="frac"><span>143.5 × 282<sup>3</sup></span><i>/</i><span>12</span></span> ≒ 69330000 mm<sup>4</sup></span>
+        <span class="note">＝ 約6933 cm<sup>4</sup>。付け根の丸み（フィレット）は無視しています</span>
+      </div>
+      <h3 class="step-ttl"><span>STEP 3</span>中立軸より上の S を求める</h3>
+      <p>フランジとウェブに分けて、それぞれ「面積 × 重心までの距離」を求めます。</p>
+      <ul>
+        <li>フランジ：面積 150 × 9 ＝ 1350、距離 150 − 4.5 ＝ 145.5。掛けて 196425 mm<sup>3</sup>。</li>
+        <li>ウェブの上半分：面積 6.5 × 141 ＝ 916.5、距離 141 ÷ 2 ＝ 70.5。掛けて約 64600 mm<sup>3</sup>。</li>
+        <li>合計：S ＝ 196425 ＋ 64600 ≒ <strong>261000 mm<sup>3</sup></strong>。</li>
+      </ul>
+      <h3 class="step-ttl"><span>STEP 4</span>公式に入れる</h3>
+      <p>中立軸の位置の幅は、ウェブの厚さ6.5mmです。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="τmax=(60000× 261000)/(69330000× 6.5)≒ 34.8 N/mm^2">τ<sub>max</sub> = <span class="frac"><span>60000 × 261000</span><i>/</i><span>69330000 × 6.5</span></span> ≒ 34.8 N/mm<sup>2</sup></span>
+      </div>
+      <p>略算はウェブの平均なので、<strong>最大値より少し小さめ</strong>に出ます。この例では約32.7で、最大値の約34.8より約6%小さい値です。ウェブの中では分布が平らに近いため、差はこの程度に収まります。</p>
+      <p>フランジで τ が小さいのは、幅が広いからです。フランジの下端で切ると b ＝ 150、そのすぐ下のウェブで切ると b ＝ 6.5 です。S は同じなので、τ は幅の比の 150 ÷ 6.5 ＝ 約23倍に変わります。</p>
+      <p>この境目より外側はフランジだけなので、S ＝ 196425 mm<sup>3</sup> です。公式に入れると、フランジ側（b ＝ 150）は約1.1、ウェブ側（b ＝ 6.5）は約26.2 N/mm<sup>2</sup> になります。約1.1は、縦向きのせん断応力度を幅150mmで平均した値です。フランジには水平方向に流れるせん断もありますが、この記事では扱いません。</p>
+      <p>分布を合計すると、せん断力の<strong>約97%をウェブが受け持っています</strong>。「曲げはフランジ、せん断はウェブ」という役割分担は、この分布から来ています。</p>
+      <div class="note-box">
+        <span class="label">I やウェブの高さの取り方で、答えは少し変わる</span>
+        <p>カタログの断面性能表では、この断面の I は 7210 cm<sup>4</sup> です。付け根の丸みを含むため、ここで計算した約6933 cm<sup>4</sup> より大きくなります。</p>
+        <p>ウェブの面積を、せい全体の 300 × 6.5 とする略算もあります。その場合は 60000 ÷ 1950 ＝ 約30.8 N/mm<sup>2</sup> です。面積を大きく見るぶん値はさらに小さくなり、最大値の約34.8より約11%小さく出ます。どちらを使うかは、採用する規準に合わせます。</p>
+      </div>
+
+      <h2 id="s8">断面の形で、倍率は変わる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ouryokudo-katachi.webp" alt="長方形、円形、H形断面のせん断応力度分布を、平均の長さをそろえて比べた図" width="1600" height="822" loading="lazy">
+        <figcaption>図10　最大値は、長方形で1.5倍、円形で4/3倍、例題2のH形で約2.6倍<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>「1.5倍」は長方形だけの値です。円形の断面では平均の<strong>4/3倍</strong>（約1.33倍）になります。真ん中の高さで幅がいちばん広いため、長方形より倍率が小さくなります。</p>
+      <p>例題2のH形鋼は、断面積が 2 × 150 × 9 ＋ 6.5 × 282 ＝ 4533 mm<sup>2</sup> です。全断面の平均は 60000 ÷ 4533 ＝ 約13.2 N/mm<sup>2</sup> で、最大値の約34.8はその約2.6倍です。<strong>H形鋼では全断面積で割らず、ウェブの面積で割ります</strong>。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>断面</th><th>最大せん断応力度</th><th>使う面積 A</th></tr></thead>
+        <tbody>
+          <tr><td><strong>長方形</strong></td><td><span class="eq" role="math" aria-label="1.5 Q/A">1.5 <span class="frac"><span>Q</span><i>/</i><span>A</span></span></span></td><td>断面全体</td></tr>
+          <tr><td><strong>円形</strong></td><td><span class="eq" role="math" aria-label="4/3・Q/A"><span class="frac"><span>4</span><i>/</i><span>3</span></span>・<span class="frac"><span>Q</span><i>/</i><span>A</span></span></span></td><td>断面全体</td></tr>
+          <tr><td><strong>H形（強軸まわりの略算）</strong></td><td><span class="eq" role="math" aria-label="≒Q/Aw">≒ <span class="frac"><span>Q</span><i>/</i><span>A<sub>w</sub></span></span></span></td><td>ウェブだけの面積 A<sub>w</sub>（ウェブの平均）</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>表の「強軸まわり」とは、H形鋼を縦長に使い、ウェブに沿ってせん断力を受ける向きのことです。H形の Q/A<sub>w</sub> はウェブの平均なので、実際の最大値はこれより少し大きくなります。</p>
+
+      <h2 id="s9">すべりを止めると、梁は強くなる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ouryokudo-ittai.webp" alt="高さhの板2枚を重ねただけの断面と接着した断面について、曲げ応力度の分布と断面二次モーメントの比2対8を比べた図" width="1600" height="862" loading="lazy">
+        <figcaption>図11　重ねただけの I は2倍、一体にすると8倍<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>最初に見た重ね板の話を、曲がりにくさ I で比べてみます。高さ h の板を2枚使い、板1枚の I ＝ bh<sup>3</sup>/12 を1とします。</p>
+      <p>重ねただけなら、1枚ずつ別々に曲がるので I は<strong>2倍</strong>です。接着して一体にすると高さが 2h になり、I は 2<sup>3</sup> ＝ <strong>8倍</strong>です。同じ材料なのに、4倍の差がつきます。</p>
+      <p>たわみは I に反比例するので、一体にすると1/4になります。図の三角は曲げ応力度で、端の値は重ねただけの場合の半分です。</p>
+      <div class="note-box">
+        <span class="label">実務とのつながり</span>
+        <p>鉄骨梁とコンクリート床を一体で働かせる合成梁では、頭付きスタッドという鋼の棒が境目のすべりを止めます。集成材の接着層や、組立て梁のウェブとフランジの溶接も同じ役目です。境目に働く横向きのせん断は、弾性の範囲なら同じ考え方で見当がつきます。</p>
+        <p>ただし合成梁では、鋼とコンクリートの違いを換算した断面を使います。スタッドの本数は、規準・指針の別の式で決めます。</p>
+      </div>
+
+      <h2 id="s10">曲げ応力度とは、厳しい場所が逆になる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ouryokudo-hikaku.webp" alt="等分布荷重を受ける単純梁のQ図とM図、中央断面の曲げ応力度約13.3N/mm2と支点ぎわのせん断応力度1.0N/mm2の分布" width="1600" height="898" loading="lazy">
+        <figcaption>図12　例題1の梁での、曲げ応力度 σ とせん断応力度 τ の比較<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>例題1の梁で、曲げ応力度 σ と並べてみます。中央の曲げモーメントは wL<sup>2</sup>/8 ＝ 12 × 4<sup>2</sup> ÷ 8 ＝ 24 kN・m です。端の σ は 24000000 ÷ 1800000 ＝ 約13.3 N/mm<sup>2</sup> になります。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th></th><th>曲げ応力度 σ</th><th>せん断応力度 τ</th></tr></thead>
+        <tbody>
+          <tr><td><strong>断面の高さ方向</strong></td><td>上下の端で最大、中立軸で0</td><td>中立軸で最大、上下の端で0（長方形やH形鋼）</td></tr>
+          <tr><td><strong>梁の長さ方向（等分布荷重の単純梁）</strong></td><td>中央で最大、支点で0</td><td>支点ぎわで最大、中央で0</td></tr>
+          <tr><td><strong>もとになる力</strong></td><td>曲げモーメント M</td><td>せん断力 Q</td></tr>
+          <tr><td><strong>長方形の最大値</strong></td><td><span class="eq" role="math" aria-label="M/Z"><span class="frac"><span>M</span><i>/</i><span>Z</span></span></span></td><td><span class="eq" role="math" aria-label="1.5 Q/A">1.5 <span class="frac"><span>Q</span><i>/</i><span>A</span></span></span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>厳しい場所が違うので、梁の検討では<strong>曲げとせん断を別々に確かめます</strong>。梁の端で下側を切り欠いたり、中央の高さに孔をあけたりするときは、せん断に効く部分を減らしていないかに注意します。</p>
+      <p>とくに木の梁では、切り欠きの角から繊維に沿って裂けることもあります。残った断面積の計算だけで判断せず、規準の切り欠きの規定で確かめます。</p>
+      <h3>木は水平に、コンクリートは斜めに割れる</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ouryokudo-ware.webp" alt="等分布荷重を受ける木の梁の両端が中央の高さで水平に裂ける図と、RC梁の支点近くに斜めひび割れが入る図" width="1600" height="804" loading="lazy">
+        <figcaption>図13　材料の弱い向きによって、割れ方が変わる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>木の梁</strong>は、繊維が長さ方向にそろっています。繊維どうしは横にずれやすいので、横向きのせん断に弱くなります。そのため、τ が最大になる支点近くの中央の高さで、水平に裂けることがあります。これを<strong>せん断割れ</strong>といいます。</p>
+      <p><strong>鉄筋コンクリート（RC）の梁</strong>では、支点の近くで、下のほうから梁の中央寄りの上へ、斜めにひび割れが入ります。縦と横のせん断が対で働くと、小さな四角はひし形にゆがみ、斜めに引っ張られます。コンクリートは引張に弱いので、引っ張られる向きと直角に割れます。</p>
+      <p>この斜めひび割れが開くのを抑えるのが、<strong>あばら筋</strong>（せん断補強筋）です。くわしくは、<a href="sendan-hokyoukin.html">せん断破壊とあばら筋</a>の記事で説明しています。</p>
+      <div class="note-box">
+        <span class="label">公式が使える範囲</span>
+        <p>τ ＝ QS/(Ib) は、ひび割れや降伏（変形が元に戻らなくなること）が起きる前の、弾性の範囲の式です。ひび割れたあとのRC梁の設計では、鉄筋の働きを含めた別の式を使います。</p>
+      </div>
+
+      <h2 id="s11">間違えやすいポイント</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ouryokudo-machigai.webp" alt="平均を最大値とする誤り、断面全体でSをとって0になる誤り、bにフランジ幅150を入れる誤りを、正しい例と並べた図" width="1600" height="829" loading="lazy">
+        <figcaption>図14　よくある3つの間違いと、正しい考え方<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>Q/A を最大値だと思う</strong>：Q/A は平均です。長方形なら1.5倍して、最大値を求めます。</li>
+        <li><strong>S を断面全体でとる</strong>：中立軸の上側と下側が打ち消し合い、S ＝ 0 になります。切る位置より外側だけでとります。</li>
+        <li><strong>b にフランジの幅を入れる</strong>：H形鋼の中立軸で切るのはウェブです。150を入れると約1.5 N/mm<sup>2</sup> となり、正しい約34.8より大幅に小さく見積もってしまいます。</li>
+      </ul>
+
+      <h2 id="s12">練習問題</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ouryokudo-mondai.webp" alt="幅200mm高さ400mmの長方形断面にせん断力80kNが働き、中立軸の位置と、中立軸から100mm上の位置の応力度を問う図" width="1600" height="661" loading="lazy">
+        <figcaption>図15　幅200mm、高さ400mmの断面に、Q＝80kNが働く<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="note-box">
+        <span class="label">練習問題</span>
+        <p>幅200mm、高さ400mmの長方形断面に、せん断力 Q ＝ 80 kN が働いています。次の3つを求めてください。</p>
+        <p>（1）平均のせん断応力度</p>
+        <p>（2）最大せん断応力度</p>
+        <p>（3）中立軸から100mm上の位置のせん断応力度</p>
+        <p>自分で解いてから、次の解答へ進んでください。</p>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ouryokudo-kaitou.webp" alt="練習問題の解答。外側200×100mmの部分と重心までの距離150mm、せん断応力度の放物線分布" width="1600" height="799" loading="lazy">
+        <figcaption>図16　解答の分布図。平均1.0、最大1.5、100mm上で約1.1 N/mm<sup>2</sup><span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="point-box">
+        <span class="label">解答</span>
+        <p>（1）A ＝ 200 × 400 ＝ 80000 mm<sup>2</sup>。80000 ÷ 80000 ＝ <strong>1.0 N/mm<sup>2</sup></strong>。</p>
+        <p>（2）長方形なので 1.5 × 1.0 ＝ <strong>1.5 N/mm<sup>2</sup></strong>。中立軸の位置で生じます。</p>
+        <p>（3）外側に残る高さは 200 − 100 ＝ 100 mm、面積は 200 × 100 ＝ 20000 mm<sup>2</sup> です。</p>
+        <p>重心は外側の部分の真ん中なので、中立軸からの距離は 100 ＋ 50 ＝ 150 mm です。S ＝ 20000 × 150 ＝ 3000000 mm<sup>3</sup> になります。</p>
+        <p>I ＝ 200 × 400<sup>3</sup> ÷ 12 ＝ 約1067000000 mm<sup>4</sup> を使って、公式に代入します。</p>
+        <p><span class="eq" role="math" aria-label="τ=(80000× 3000000)/(1067000000× 200)≒ 1.1 N/mm^2">τ = <span class="frac"><span>80000 × 3000000</span><i>/</i><span>1067000000 × 200</span></span> ≒ 1.1 N/mm<sup>2</sup></span></p>
+        <p>中立軸と上の端のちょうど中間の高さですが、最大値の半分にはなりません。分布が直線ではなく放物線だからです。</p>
+      </div>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. せん断力とせん断応力度は何が違いますか？</h3>
+      <p>せん断力 Q は断面全体に働く合計の力で、単位は N や kN です。せん断応力度 τ は、それを1mm<sup>2</sup> あたりで表したもので、単位は N/mm<sup>2</sup> です。材料の強さと比べるときは τ を使います。</p>
+      <h3>Q2. 最大せん断応力度の公式は？</h3>
+      <p>長方形の断面では 1.5Q/A、円形の断面では 4Q/(3A) です。H形鋼（強軸まわり）や、中立軸がウェブにあるT形では、τ ＝ QS/(Ib) を中立軸の位置で計算します。三角形や十字形のように、中立軸より幅の狭い高さがある断面では、最大の位置が中立軸からずれることがあります。その場合は、S/b が最大になる高さを探します。</p>
+      <h3>Q3. なぜ上下の端ではせん断応力度が0になるのですか？</h3>
+      <p>端より外側には断面がなく、受け止める力の差がないからです。上下の面に横向きの力が働いていないので、対になる縦のせん断応力度も0になります。</p>
+      <h3>Q4. 断面一次モーメント S は、上側と下側のどちらでとりますか？</h3>
+      <p>どちらでも同じ値になります。中立軸まわりでは、断面全体の S が0だからです。計算しやすい側を選んでかまいません。</p>
+      <h3>Q5. H形鋼でも1.5倍すればよいですか？</h3>
+      <p>1.5倍は長方形だけの値なので使えません。H形鋼を強軸まわりに使うときは、せん断力をウェブの面積で割る略算がよく使われます。ウェブの平均なので、最大値よりは少し小さめに出ます。くわしく求めるときは τ ＝ QS/(Ib) を使います。</p>
+      <h3>Q6. 曲げ応力度とせん断応力度は足せますか？</h3>
+      <p>向きの違う応力度なので、そのまま足すことはできません。同じ点に両方が働くときの扱いは、モールの応力円で学びます。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>せん断応力度 τ は、ずらす力の1mm<sup>2</sup> あたりの大きさ。平均は <strong>Q/A</strong>。</li>
+        <li>左右の曲げ応力度の差を受け止めるので端で0。長方形やH形鋼では<strong>中立軸で最大</strong>になる。</li>
+        <li>縦と横のせん断応力度は、いつも<strong>同じ大きさのペア</strong>で働く。</li>
+        <li>公式 <strong>τ ＝ QS/(Ib)</strong> の S は外側だけ、b は切る位置の幅。</li>
+        <li>長方形の最大値は <strong>1.5Q/A</strong>、円形は <strong>4/3 倍</strong>。H形鋼は<strong>ウェブの面積</strong>で考える。</li>
+        <li>等分布荷重の単純梁では、σ は中央、τ は<strong>支点の近く</strong>が厳しい。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <ul>
+          <li><a href="danmen-keisu.html"><strong>断面係数とは</strong></a>：対になる曲げ応力度の記事</li>
+          <li><a href="zushin.html"><strong>図心・断面一次モーメント</strong></a>：公式に出てくる S をくわしく</li>
+          <li><a href="danmen-niji-moment.html"><strong>断面二次モーメントとは</strong></a>：公式に出てくる I をくわしく</li>
+          <li><a href="qm-zu.html"><strong>Q図とM図の描き方</strong></a>：せん断力 Q の求め方</li>
+          <li><a href="h-web.html"><strong>H形鋼のウェブ</strong></a>：例題2の略算と、ウェブの役割</li>
+          <li><a href="sendan-hokyoukin.html"><strong>せん断破壊とあばら筋</strong></a>：RC梁の斜めひび割れの続き</li>
+          <li><a href="mokuzai-kyoyo.html"><strong>木材の許容応力度</strong></a>：例題1の値と比べる上限値</li>
+          <li><a href="tanjun-bari.html"><strong>単純梁</strong></a>：例題1の反力とQ図の求め方</li>
+          <li><a href="mohr-ouryokuen.html"><strong>モールの応力円</strong></a>：次に読む記事。σ と τ が同時に働くとき</li>
+        </ul>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「構造用教材」</li>
+        <li>日本建築学会「鋼構造許容応力度設計規準」</li>
+        <li>日本建築学会「木質構造設計規準・同解説」</li>
+        <li>日本建築学会「鉄筋コンクリート構造計算規準・同解説」</li>
+        <li>構造力学の教科書（断面の性質・梁の応力度の章）</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>この記事は、構造力学の考え方を理解するための解説です。計算例は、梁の自重や切り欠き、フィレットなどを省いた簡単な条件で示しています。実際の設計では、採用する規準の原文に沿って確認してください。図は説明用の模式図です。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>構造力学の記事</h4>
+        <ul>
+          <li><a href="danmen-keisu.html">断面係数とは</a></li>
+          <li><a href="zushin.html">図心・断面一次モーメント</a></li>
+          <li><a href="danmen-niji-moment.html">断面二次モーメントとは</a></li>
+          <li><a href="qm-zu.html">Q図とM図の描き方</a></li>
+          <li><a href="h-web.html">H形鋼のウェブ</a></li>
+          <li><a href="sendan-hokyoukin.html">せん断破壊とあばら筋</a></li>
+          <li><a href="mokuzai-kyoyo.html">木材の許容応力度</a></li>
+          <li><a href="tanjun-bari.html">単純梁</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

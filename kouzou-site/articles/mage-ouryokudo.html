@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>曲げ応力度とは？公式 σ＝M/Z の意味と求め方｜構造設計ナビ</title>
+<meta name="description" content="曲げ応力度とは、曲げられた部材の断面に生じる、1mm²あたりの引張と圧縮の力です。公式 σ＝M/Z と σ＝My/I の意味、断面の中の分布、単位のそろえ方、木の梁とH形鋼の計算例、許容曲げ応力度との比べ方を図で解説します。">
+<meta property="og:title" content="曲げ応力度とは？公式 σ＝M/Z の意味と求め方">
+<meta property="og:description" content="縁で最大、中立軸で0。σ＝M/Z の意味と単位のそろえ方を、木の梁とH形鋼の例題で図解します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/mage-ouryokudo.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-mage-ouryokudo.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-mage-ouryokudo.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/mage-ouryokudo.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "曲げ応力度とは？公式 σ＝M/Z の意味と求め方をわかりやすく解説",
+   "description": "縁で最大、中立軸で0。σ＝M/Z の意味と単位のそろえ方を、木の梁とH形鋼の例題で図解します。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/mage-ouryokudo.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/mage-ouryokudo.html",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-mage-ouryokudo.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造力学の基礎",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "曲げ応力度とは？公式 σ＝M/Z の意味と求め方をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/mage-ouryokudo.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "曲げ応力度とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "曲げモーメントによって断面に生じる、1 mm2 あたりの力です。断面の片側では圧縮、反対側では引張になります。単位は N/mm2 です。"}},
+ {"@type": "Question", "name": "曲げ応力と曲げ応力度の違いは？", "acceptedAnswer": {"@type": "Answer", "text": "建築では、曲げ応力は断面全体の曲げモーメント M、曲げ応力度は 1 mm2 あたりの σ を指します。σ のほうを曲げ応力と呼ぶ本もあるので、単位で見分けてください。"}},
+ {"@type": "Question", "name": "曲げ応力度の単位は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "N/mm2 です。M を N・mm、Z を mm3 にそろえて割ると、この単位になります。M が kN・m、Z が cm3 なら、M × 1000 ÷ Z で求められます。"}},
+ {"@type": "Question", "name": "最大曲げ応力度はどこに生じますか？", "acceptedAnswer": {"@type": "Answer", "text": "曲げモーメントが最大になる断面の、中立軸からいちばん遠い縁です。断面が一定で上下対称なら、上下の縁で同じ大きさになります。全体に等分布荷重が載る単純梁なら、スパン中央の断面です。"}},
+ {"@type": "Question", "name": "曲げ応力度を求めるとき、I と Z はどちらを使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "縁の最大値だけなら Z、途中の高さの値も知りたいなら I を使います。Z は、I を中立軸から縁までの距離で割った値です。"}},
+ {"@type": "Question", "name": "曲げ応力度が許容値を超えたらどうしますか？", "acceptedAnswer": {"@type": "Answer", "text": "断面係数 Z を大きくするか、曲げモーメント M を小さくします。長方形の梁なら、幅よりも高さを増やすほうが効きます。スパンを短くする、荷重を減らす、強い材料に替える方法もあります。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso">構造力学の基礎</a> › 曲げ応力度</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造力学の基礎</span>
+        <span>公開日：2026年12月30日</span>
+      </div>
+      <h1>曲げ応力度とは？公式 σ＝M/Z の意味と求め方をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-mage-ouryokudo.jpg" alt="曲げ応力度とは？公式 σ＝M/Z の意味と求め方をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>曲げ応力度</strong>とは、曲げモーメントによって断面に生じる、<strong>1 mm<sup>2</sup> あたりの力</strong>です。断面の上下の縁でいちばん大きくなり、その値は <strong>σ ＝ M ÷ Z</strong> で求めます。</p>
+      <p>σ（シグマ）が曲げ応力度、M が曲げモーメント、Z が断面係数です。断面係数は、断面の形と寸法で決まる「曲げに対する強さ」を表します。この記事では、公式の意味と単位のそろえ方を図で確かめ、木の梁と鉄骨梁で実際に計算します。</p>
+      <p class="study-route">学ぶ順番：<a href="jikuryoku.html">軸力とは</a> → <strong>曲げ応力度</strong> → <a href="sendan-ouryokudo.html">せん断応力度とは</a></p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>曲げ応力度 σ の単位は <strong>N/mm<sup>2</sup></strong>。曲げモーメント M（kN・m）とは別のもの。</li>
+          <li>上下対称で軸力のない断面なら、高さの中央（中立軸）で <strong>0</strong>、上下の縁で<strong>最大</strong>。</li>
+          <li>縁の最大値は <strong>σ ＝ M/Z</strong>、中立軸から y の高さでは <strong>σ ＝ M・y/I</strong>。</li>
+          <li>単位は <strong>N と mm</strong> にそろえる。早わざは <strong>M〔kN・m〕× 1000 ÷ Z〔cm<sup>3</sup>〕</strong>。</li>
+          <li>長方形断面では Z に高さの2乗が入る。M が同じなら、<strong>高さを2倍にすると曲げ応力度は4分の1</strong>。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#s1">曲げ応力度の公式 早見表</a></li>
+          <li><a href="#s2">曲げ応力度とは？曲げモーメントとの違い</a></li>
+          <li><a href="#s3">曲げ応力度は断面の中でどう分布するのか</a></li>
+          <li><a href="#s4">曲げ応力度の公式 σ＝M/Z の意味</a></li>
+          <li><a href="#s5">なぜ σ＝M/Z になるのか</a></li>
+          <li><a href="#s6">曲げ応力の単位と、そろえ方</a></li>
+          <li><a href="#s7">曲げ応力度の求め方：例題1 木の梁</a></li>
+          <li><a href="#s8">最大曲げ応力度と検定比：例題2 鉄骨梁</a></li>
+          <li><a href="#s9">曲げ応力度を下げるにはどうするか</a></li>
+          <li><a href="#s10">曲げ応力度とせん断応力度の違い</a></li>
+          <li><a href="#s11">σ＝M/Z が使えないのはどんなときか</a></li>
+          <li><a href="#s12">曲げ応力度の計算で間違えやすいポイント</a></li>
+          <li><a href="#s13">練習問題</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="s1">曲げ応力度の公式 早見表</h2>
+      <p>先に、よく使う式をまとめます。くわしい意味は、このあと順に説明します。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>知りたいこと</th><th>式</th><th>そろえる単位</th></tr></thead>
+        <tbody>
+          <tr><td><strong>縁の値（最大値）</strong></td><td><span class="eq" role="math" aria-label="σ=M/Z">σ = <span class="frac"><span>M</span><i>/</i><span>Z</span></span></span></td><td>M は N・mm、Z は mm<sup>3</sup></td></tr>
+          <tr><td><strong>中立軸から y の高さの値</strong></td><td><span class="eq" role="math" aria-label="σ=(M× y)/I">σ = <span class="frac"><span>M × y</span><i>/</i><span>I</span></span></span></td><td>M は N・mm、y は mm、I は mm<sup>4</sup></td></tr>
+          <tr><td><strong>kN・m と cm<sup>3</sup> のまま計算</strong></td><td><span class="eq" role="math" aria-label="σ=(M× 1000)/Z">σ = <span class="frac"><span>M × 1000</span><i>/</i><span>Z</span></span></span></td><td>M は kN・m、Z は cm<sup>3</sup></td></tr>
+          <tr><td><strong>長方形断面の Z と I</strong></td><td><span class="eq" role="math" aria-label="Z=bh^2/6　 I=bh^3/12">Z = <span class="frac"><span>bh<sup>2</sup></span><i>/</i><span>6</span></span>&emsp; I = <span class="frac"><span>bh<sup>3</sup></span><i>/</i><span>12</span></span></span></td><td>幅 b、高さ h は mm</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>上の3つの式の答えは N/mm<sup>2</sup> です。いちばん下の Z は mm<sup>3</sup>、I は mm<sup>4</sup> になります。I は<strong>断面二次モーメント</strong>といい、断面の曲がりにくさを表します。この表は、分布が直線になる場合の式です。使えない場合も、あとの節で説明します。</p>
+
+      <h2 id="s2">曲げ応力度とは？曲げモーメントとの違い</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mage-ouryokudo-toha.webp" alt="梁の切り口に働く曲げモーメントMと、断面を1mm²のます目に分けて曲げ応力度σの大きさを色の濃さで示した図" width="1600" height="846" loading="lazy">
+        <figcaption>図1　曲げモーメントは断面全体のはたらき、曲げ応力度は 1 mm<sup>2</sup> あたりの力<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>梁に荷重が載ると、梁は曲がります。このとき、梁の中には曲がりに抵抗する力が生じています。これを断面全体でまとめて表したものが<strong>曲げモーメント M</strong> です。単位は kN・m です。</p>
+      <p>同じ M でも、太い梁なら余裕があり、細い梁なら折れるかもしれません。材料が耐えられるかを見るには、断面の大きさに関係なく比べられる値が必要です。そこで断面を 1 mm<sup>2</sup> のます目に分け、<strong>1つのます目が受け持つ力</strong>を考えます。これが<strong>曲げ応力度 σ</strong> で、単位は N/mm<sup>2</sup> です。</p>
+      <p>図1の左は、梁を中央で切って左半分だけを取り出したものです。右は、その切り口を正面から見ています。ます目ごとに力の大きさが違う点が、曲げの特徴です。</p>
+      <p>M は、ます目ごとの力に中立軸からの距離を掛けて、断面全体で足し合わせたものです。そのため、M を断面積で割っても σ にはなりません。後で説明する<strong>断面係数 Z</strong> で割ります。</p>
+      <div class="note-box">
+        <span class="label">「曲げ応力」と「曲げ応力度」</span>
+        <p>日本の建築では、部材の切り口全体に生じる力やモーメントを「応力」、面積あたりの力を「応力度」と呼び分けます。この使い方では、曲げ応力は M〔kN・m〕、曲げ応力度は σ〔N/mm<sup>2</sup>〕です。</p>
+        <p>ただし、σ のほうを「曲げ応力」と呼ぶ分野や本もあります。「曲げ応力の公式」として σ ＝ M/Z が出てきたら、この記事の曲げ応力度と同じものです。迷ったら単位を見てください。</p>
+      </div>
+
+      <h2 id="s3">曲げ応力度は断面の中でどう分布するのか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mage-ouryokudo-bunpu.webp" alt="曲げたスポンジの上が縮み下が伸びる様子と、中立軸で0、最外縁で最大になる曲げ応力度の三角形の分布図" width="1600" height="845" loading="lazy">
+        <figcaption>図2　曲げ応力度は中立軸で 0、上下の縁で最大になる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>スポンジの側面に縦の線を引いて、両端を持って曲げてみてください。上の面では線の間隔が狭くなり、下の面では広くなります。上は縮み、下は伸びています。</p>
+      <p>縮んだ所には<strong>圧縮</strong>の力、伸びた所には<strong>引張</strong>の力が生じます。その間に、伸びも縮みもしない高さがあります。ここが<strong>中立軸</strong>で、曲げ応力度は 0 です。</p>
+      <p>曲げ応力度は、中立軸から離れるほど、距離に比例して大きくなります。長方形やH形のように<strong>上下対称の断面で、軸力（材の長さ方向の力）がないとき</strong>は、中立軸は高さのちょうど中央です。</p>
+      <p>分布図の矢印は、図1と同じように左側を取り出したときの向きです。右向きの矢印が引張（切り口を右へ引っ張る向き）、左向きの矢印が圧縮（取り出した左側の部分へ押し込む向き）です。矢印の長さが、応力度の大きさを表します。</p>
+      <h3>縁応力度と最外縁とは</h3>
+      <p>断面のいちばん外側の端を<strong>最外縁（さいがいえん）</strong>といいます。図2では、上の端と下の端です。最外縁に生じる応力度を<strong>縁応力度（えんおうりょくど）</strong>と呼びます。</p>
+      <p>曲げだけを受ける断面では、縁応力度が<strong>最大曲げ応力度</strong>になります。1種類の材料でできた断面なら、上下の縁で材料の限度を超えなければ、内側も超えません。そのため設計では、縁の値を調べます。</p>
+      <p>この性質は、木の梁の欠き込みにも関係します。下側が引っ張られる梁の中央で、下の縁を切り欠くと、力の大きい所の材料を失います。中立軸の近くに小さな穴をあけるより、曲げに対してずっと不利です（穴の検討が要らないという意味ではありません）。</p>
+
+      <h2 id="s4">曲げ応力度の公式 σ＝M/Z の意味</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mage-ouryokudo-koushiki.webp" alt="高さhの長方形断面で、中立軸からyの位置の曲げ応力度σと、縁の最大値σmaxを求める公式の図" width="1600" height="882" loading="lazy">
+        <figcaption>図3　中立軸から y の高さの式と、縁の最大値の式<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>曲げ応力度の公式は2つあります。1つ目は、断面の好きな高さの値を求める式です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="σ=(M× y)/I">σ = <span class="frac"><span>M × y</span><i>/</i><span>I</span></span></span>
+        <span class="note">σ：曲げ応力度〔N/mm<sup>2</sup>〕、M：曲げモーメント〔N・mm〕、y：中立軸からの距離〔mm〕、I：断面二次モーメント〔mm<sup>4</sup>〕</span>
+      </div>
+      <p>y が大きいほど σ が大きくなるので、図の三角形の分布をそのまま表しています。y ＝ 0 なら σ も 0 です。</p>
+      <p>2つ目は、縁の最大値だけを求める式です。上下対称の断面では、中立軸から縁までの距離は高さの半分、つまり <strong>y ＝ h/2</strong> です。この I と h/2 は断面の形と寸法で決まるので、先に割ってまとめておきます。これが<strong>断面係数 Z</strong> です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="Z=I/h/2　→　 σmax=(M× (h/2))/I=M/Z">Z = <span class="frac"><span>I</span><i>/</i><span>h/2</span></span>&emsp;→&emsp; σ<sub>max</sub> = <span class="frac"><span>M × (h/2)</span><i>/</i><span>I</span></span> = <span class="frac"><span>M</span><i>/</i><span>Z</span></span></span>
+        <span class="note">Z：断面係数〔mm<sup>3</sup>〕、h：断面の高さ〔mm〕</span>
+      </div>
+      <p>長方形なら I ＝ bh<sup>3</sup>/12 なので、これを h/2 で割ると Z ＝ bh<sup>2</sup>/6 になります。H形鋼などの Z は、断面性能表に載っている値を使えます。</p>
+
+      <h2 id="s5">なぜ σ＝M/Z になるのか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mage-ouryokudo-naze.webp" alt="曲げを受けた梁の小片が平らなまま傾き、曲げ応力度が三角形に分布し、圧縮の合計Cと引張の合計TがモーメントMをつくる図" width="1600" height="835" loading="lazy">
+        <figcaption>図4　平らなまま傾く → 距離に比例する → C と T が M をつくる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>公式は、図4の3つの段階で組み立てられています。</p>
+      <p><strong>（1）断面は平らなまま傾く</strong>　スポンジに引いた縦線は、曲げた後もほぼまっすぐです。これを<strong>平面保持</strong>といいます。断面が平らなまま傾くので、伸び縮みは中立軸からの距離に比例します。</p>
+      <p><strong>（2）応力度も距離に比例する</strong>　材料が弾性（力を除くと元に戻る範囲）なら、応力度はひずみ度に比例します。ひずみ度は、もとの長さに対する伸び縮みの割合です。</p>
+      <p><strong>（3）C と T が M をつくる</strong>　圧縮の合計 C と引張の合計 T は、同じ大きさで逆向きです。離れた2つの力が、断面を回そうとするはたらき、つまり M をつくります。</p>
+      <p>長方形断面で、縁の応力度を σ として（3）を計算してみます。C は、三角形の平均 σ/2 に、圧縮側の面積 b × h/2 を掛けた値です。</p>
+      <p>三角形に分布した力の重心は、中立軸から見て h/2 の 2/3、つまり h/3 の所にあります。上下それぞれ h/3 なので、C と T の間隔は <strong>2h/3</strong> です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="C=σ/2× b× h/2=(σ bh)/4　→　 M=(σ bh)/4× 2h/3=σ× bh^2/6">C = <span class="frac"><span>σ</span><i>/</i><span>2</span></span> × b × <span class="frac"><span>h</span><i>/</i><span>2</span></span> = <span class="frac"><span>σ bh</span><i>/</i><span>4</span></span>&emsp;→&emsp; M = <span class="frac"><span>σ bh</span><i>/</i><span>4</span></span> × <span class="frac"><span>2h</span><i>/</i><span>3</span></span> = σ × <span class="frac"><span>bh<sup>2</sup></span><i>/</i><span>6</span></span></span>
+        <span class="note">最後の bh<sup>2</sup>/6 が、長方形断面の断面係数 Z です</span>
+      </div>
+      <p>M ＝ σ × Z となりました。両辺を Z で割れば <strong>σ ＝ M/Z</strong> です。</p>
+      <div class="note-box">
+        <span class="label">長方形でない断面でも考え方は同じ</span>
+        <p>応力度は距離に比例するので、比例の割合を k として σ ＝ k × y と書けます。断面を細かく分け、「応力度 × 面積 × 中立軸からの距離」を全部足したものが M です。</p>
+        <p>M ＝（k × y × 面積 × y）の合計 ＝ k ×（面積 × y<sup>2</sup>）の合計</p>
+        <p>この「面積 × y<sup>2</sup> の合計」が断面二次モーメント I です。M ＝ k × I から k ＝ M/I となり、σ ＝ k × y ＝ M × y/I が得られます。</p>
+      </div>
+
+      <h2 id="s6">曲げ応力の単位と、そろえ方</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mage-ouryokudo-tani.webp" alt="kN・mをN・mmに、cm³をmm³に直す単位換算と、曲げ応力度をMかける1000わるZで求める早わざの図" width="1600" height="786" loading="lazy">
+        <figcaption>図5　M は 1,000,000 倍、Z は 1,000 倍して N と mm にそろえる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>計算で多いのは、単位のそろえ忘れです。M はふつう kN・m、H形鋼の Z は cm<sup>3</sup> で書かれています。そのまま割っても N/mm<sup>2</sup> にはなりません。</p>
+      <ul>
+        <li><strong>M</strong>：1 kN ＝ 1000 N、1 m ＝ 1000 mm なので、1 kN・m ＝ <strong>1,000,000 N・mm</strong></li>
+        <li><strong>Z</strong>：1 cm ＝ 10 mm なので、1 cm<sup>3</sup> ＝ 10 × 10 × 10 ＝ <strong>1,000 mm<sup>3</sup></strong></li>
+      </ul>
+      <p>分子を 1,000,000 倍、分母を 1,000 倍するので、差し引きは 1,000,000 ÷ 1,000 ＝ 1000 倍です。M が kN・m、Z が cm<sup>3</sup> なら、<strong>σ ＝ M × 1000 ÷ Z</strong> と一度に計算できます。</p>
+      <p>Z は長さを3回掛けた単位を持ちますが、体積を表しているわけではありません。図の立方体は、1 cm<sup>3</sup> が何 mm<sup>3</sup> になるかを数えるためのものです。</p>
+
+      <h2 id="s7">曲げ応力度の求め方：例題1　木の梁</h2>
+      <p>幅120 mm、高さ240 mm の木の梁を、スパン6 m の<strong>単純梁</strong>（両端がピンとローラーで支えられ、端で自由に回転できる梁）として使います。自重を含めて 2 kN/m の等分布荷重が全体に載るとき、最大の曲げ応力度を求めます。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mage-ouryokudo-reidai1.webp" alt="等分布荷重2kN/mを受けるスパン6mの木の梁のM図と、中央断面の曲げ応力度の分布。縁で約7.8、中立軸から60mmで約3.9" width="1600" height="860" loading="lazy">
+        <figcaption>図6　中央の断面の縁で、曲げ応力度は最大になる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <h3 class="step-ttl"><span>STEP 1</span>曲げモーメントの最大値 M を求める</h3>
+      <p>全体に等分布荷重が載る単純梁では、中央で最大になり、値は wL<sup>2</sup>/8 です。w は 1 m あたりの荷重、L はスパンです。</p>
+      <p><span class="eq" role="math" aria-label="M=(2× 6^2)/8=9 kN・ m=9,000,000 N・ mm">M = <span class="frac"><span>2 × 6<sup>2</sup></span><i>/</i><span>8</span></span> = 9 kN・ m = 9,000,000 N・ mm</span></p>
+      <h3 class="step-ttl"><span>STEP 2</span>断面係数 Z を求める</h3>
+      <p><span class="eq" role="math" aria-label="Z=bh^2/6=(120× 240^2)/6=1,152,000 mm^3">Z = <span class="frac"><span>bh<sup>2</sup></span><i>/</i><span>6</span></span> = <span class="frac"><span>120 × 240<sup>2</sup></span><i>/</i><span>6</span></span> = 1,152,000 mm<sup>3</sup></span></p>
+      <h3 class="step-ttl"><span>STEP 3</span>σ ＝ M/Z で縁の値を求める</h3>
+      <p><span class="eq" role="math" aria-label="σ=9,000,000/1,152,000≒ 7.8 N/mm^2">σ = <span class="frac"><span>9,000,000</span><i>/</i><span>1,152,000</span></span> ≒ 7.8 N/mm<sup>2</sup></span></p>
+      <p>下の縁で引張 約7.8 N/mm<sup>2</sup>、上の縁で圧縮 約7.8 N/mm<sup>2</sup> です。</p>
+      <h3 class="step-ttl"><span>STEP 4</span>途中の高さの値も求めてみる</h3>
+      <p>中立軸から60 mm の高さでは、σ ＝ M × y/I を使います。I ＝ 120 × 240<sup>3</sup> ÷ 12 ＝ 138,240,000 mm<sup>4</sup> です。</p>
+      <p><span class="eq" role="math" aria-label="σ=(9,000,000× 60)/138,240,000≒ 3.9 N/mm^2">σ = <span class="frac"><span>9,000,000 × 60</span><i>/</i><span>138,240,000</span></span> ≒ 3.9 N/mm<sup>2</sup></span></p>
+      <p>60 mm は縁までの120 mm の半分なので、応力度も半分になります。</p>
+      <div class="note-box">
+        <span class="label">確かめ：応力度を足し戻すと M になるか</span>
+        <p>丸める前の縁の値は 7.8125 N/mm<sup>2</sup> です。圧縮の合計は C ＝ 7.8125 ÷ 2 × 120 × 120 ＝ 56,250 N、C と T の間隔は 2 × 240 ÷ 3 ＝ 160 mm です。</p>
+        <p>56,250 × 160 ＝ 9,000,000 N・mm となり、はじめの M に戻りました。</p>
+      </div>
+      <p>設計では、この約7.8 N/mm<sup>2</sup> を木材の許容曲げ応力度と比べます。許容値は樹種や等級、荷重が続く長さで変わるので、採用する規準で確認します。</p>
+
+      <h2 id="s8">最大曲げ応力度と検定比：例題2　鉄骨梁</h2>
+      <p>H-300×150×6.5×9 の鉄骨梁に、強軸まわり（高さ300 mm を縦に使う向き）の曲げモーメント M ＝ 60 kN・m が生じています。断面性能表から、断面係数は Z ＝ 481 cm<sup>3</sup> です。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mage-ouryokudo-hkou.webp" alt="H-300×150の断面と曲げ応力度の分布。縁の約125N/mm²を許容値156N/mm²と比べた図" width="1600" height="813" loading="lazy">
+        <figcaption>図7　縁の曲げ応力度を、許容曲げ応力度と比べる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <h3 class="step-ttl"><span>STEP 1</span>縁の曲げ応力度を求める</h3>
+      <p>M が kN・m、Z が cm<sup>3</sup> なので、早わざを使います。</p>
+      <p><span class="eq" role="math" aria-label="σ=(60× 1000)/481≒ 124.7 N/mm^2">σ = <span class="frac"><span>60 × 1000</span><i>/</i><span>481</span></span> ≒ 124.7 N/mm<sup>2</sup></span></p>
+      <p>図と以下の説明では、丸めて約125 N/mm<sup>2</sup> とします。</p>
+      <h3 class="step-ttl"><span>STEP 2</span>許容曲げ応力度を決める</h3>
+      <p>ここでは、長期（ふだんの荷重）に対する上限の例として F/1.5 を使います。F は鋼材の基準強度で、235 N/mm<sup>2</sup> とします。235 ÷ 1.5 ＝ 156.67 なので、小数点以下を切り捨てて 156 N/mm<sup>2</sup> とします。</p>
+      <h3 class="step-ttl"><span>STEP 3</span>検定比を求める</h3>
+      <p><strong>検定比</strong>は、生じる応力度を許容値で割った値です。1.0 以下なら、許容値に収まっています。</p>
+      <p><span class="eq" role="math" aria-label="124.7/156≒ 0.80≦ 1.0"><span class="frac"><span>124.7</span><i>/</i><span>156</span></span> ≒ 0.80 ≦ 1.0</span></p>
+      <p>構造計算書の梁の検定表に並ぶ曲げの検定比は、この割り算の結果です。</p>
+      <p>ただし、156 をいつでも使えるわけではありません。鉄骨梁は、圧縮側のフランジ（上下の横板）が横へ逃げてねじれる<strong>横座屈</strong>を起こすことがあります。横を支える間隔が長いと許容値が下がります。実際は、採用する規準で許容値を求めてください。</p>
+
+      <h2 id="s9">曲げ応力度を下げるにはどうするか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mage-ouryokudo-sageru.webp" alt="幅120高さ240、幅120高さ300、幅240高さ120の3つの断面で、曲げ応力度が約7.8、5.0、約15.6になる比較図" width="1600" height="799" loading="lazy">
+        <figcaption>図8　高さを増やすと下がり、寝かせると上がる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>σ ＝ M/Z なので、方法は「M を小さくする」か「Z を大きくする」かの2つです。M は、荷重を減らすかスパンを短くすると小さくなります。ここでは Z を変えてみます。</p>
+      <p>例題1の梁の高さを240 mm から300 mm に増やすと、Z ＝ 120 × 300<sup>2</sup> ÷ 6 ＝ 1,800,000 mm<sup>3</sup> です。応力度は 9,000,000 ÷ 1,800,000 ＝ <strong>5.0 N/mm<sup>2</sup></strong> に下がります。高さは1.25倍ですが、Z は約1.56倍になりました。</p>
+      <p>反対に、もとの梁を寝かせて幅240 mm、高さ120 mm にすると、Z ＝ 240 × 120<sup>2</sup> ÷ 6 ＝ 576,000 mm<sup>3</sup> です。応力度は約<strong>15.6 N/mm<sup>2</sup></strong> で、もとの<strong>2倍</strong>です。使った木の量は同じでも、置き方だけでこれだけ変わります。</p>
+      <p>長方形断面の Z ＝ bh<sup>2</sup>/6 では、幅 b は1乗、高さ h は2乗です。M が同じなら、幅を2倍にすると応力度は半分、高さを2倍にすると4分の1になります。</p>
+      <p>この節では M を同じ値にして比べました。実際は、梁を大きくすると自重も増えます。たわみや天井の高さとの取り合いも合わせて決めます。</p>
+
+      <h2 id="s10">曲げ応力度とせん断応力度の違い</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mage-ouryokudo-sendan.webp" alt="曲げ応力度は中央断面の縁で最大、せん断応力度は支点近くの断面の真ん中で最大になることを示す分布図とM図とQ図" width="1600" height="968" loading="lazy">
+        <figcaption>図9　長方形断面では、曲げは縁、せん断は真ん中で最大になる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>梁には、曲げ応力度のほかに<strong>せん断応力度 τ（タウ）</strong>も生じます。断面を上下にずらそうとするせん断力 Q によって生じる、1 mm<sup>2</sup> あたりの力です。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>比べる点</th><th>曲げ応力度 σ</th><th>せん断応力度 τ</th></tr></thead>
+        <tbody>
+          <tr><td><strong>もとになる力</strong></td><td>曲げモーメント M</td><td>せん断力 Q</td></tr>
+          <tr><td><strong>生じる向き</strong></td><td>断面に垂直（押す・引く）</td><td>断面に沿う（ずらす）</td></tr>
+          <tr><td><strong>断面の中で最大の位置</strong></td><td>上下の縁</td><td>長方形なら中央の高さ</td></tr>
+          <tr><td><strong>断面の中で 0 の位置</strong></td><td>中立軸</td><td>上下の縁</td></tr>
+          <tr><td><strong>厳しい場所（全体に等分布荷重が載る単純梁）</strong></td><td>スパンの中央</td><td>支点の近く</td></tr>
+          <tr><td><strong>長方形断面の最大値</strong></td><td><span class="eq" role="math" aria-label="M/Z"><span class="frac"><span>M</span><i>/</i><span>Z</span></span></span></td><td><span class="eq" role="math" aria-label="1.5× Q/A">1.5 × <span class="frac"><span>Q</span><i>/</i><span>A</span></span></span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>A は断面積です。この例では、2つの応力度は最大になる断面も高さも違います。そのため、梁の検討では曲げとせん断を<strong>それぞれ別に確かめます</strong>。片持ち梁のように、M と Q が同じ断面で最大になる梁もあります。</p>
+
+      <h2 id="s11">σ＝M/Z が使えないのはどんなときか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mage-ouryokudo-tsukaenai.webp" alt="ひび割れた鉄筋コンクリート、降伏した鋼材、T形断面の応力度の分布を並べ、σ＝M/Zが使えない例と注意が必要な例を示した図" width="1600" height="776" loading="lazy">
+        <figcaption>図10　分布が直線でなくなると、σ ＝ M/Z は使えない<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>ひび割れた鉄筋コンクリート</strong>　コンクリートは引張に弱く、引張側にひびが入ります。ひびの部分は引張をほとんど負担しないので、鉄筋が引張を受け持ちます。断面全体の Z では計算できません。ひび割れる前の検討なら、σ ＝ M/Z を使えます。</li>
+        <li><strong>降伏した後の鋼材</strong>　縁が降伏（力がほぼ増えないまま変形が進む状態）すると、縁の応力度は頭打ちになります。さらに曲げると、降伏が内側へ広がり、分布は折れ線になります。</li>
+        <li><strong>上下が対称でない断面</strong>　T形の断面では、中立軸が高さの中央から外れます。応力度が距離に比例する点は同じなので、上の縁と下の縁で<strong>別々の Z</strong> を使います。Z上 ＝ I ÷ 上の縁までの距離、Z下 ＝ I ÷ 下の縁までの距離です。</li>
+      </ul>
+      <p>図10のT形は、上の板が幅200 × 厚さ50 mm、下の板が幅50 × 高さ200 mm です。中立軸から縁までは、上が87.5 mm、下が162.5 mm になります。I は約113,540,000 mm<sup>4</sup> なので、Z上 は約1,298,000 mm<sup>3</sup>、Z下 は約699,000 mm<sup>3</sup> です。</p>
+      <p>Z が小さい下の縁のほうが、応力度は大きくなります。162.5 ÷ 87.5 は約1.9なので、下の縁の応力度は上の縁の約1.9倍です。</p>
+
+      <h2 id="s12">曲げ応力度の計算で間違えやすいポイント</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mage-ouryokudo-machigai.webp" alt="曲げ応力度の計算で、Iで割る間違い、単位をそろえない間違い、幅と高さを逆にする間違いを正しい式と並べた図" width="1600" height="810" loading="lazy">
+        <figcaption>図11　よくある3つの間違いと、正しい計算<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>Z の代わりに I で割る</strong>：M ÷ I は、中立軸から1 mm の高さの応力度です。縁の値にするには、さらに y ＝ h/2 を掛けます。はじめから Z で割れば、この手間がいりません。</li>
+        <li><strong>単位をそろえない</strong>：9 kN・m の 9 をそのまま使うと、答えは正しい値の100万分の1になります。答えが極端に小さいときは、まず単位を疑ってください。</li>
+        <li><strong>幅と高さを逆にする</strong>：2乗するのは、荷重の向きに測った寸法です。下向きの荷重を受ける梁なら、上下方向の高さが h です。</li>
+      </ul>
+
+      <h2 id="s13">練習問題</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mage-ouryokudo-mondai.webp" alt="幅100mm、高さ200mmの長方形断面に4kN・mの曲げモーメントが生じる練習問題の図" width="1600" height="662" loading="lazy">
+        <figcaption>図12　練習問題：長方形断面の最大曲げ応力度<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="note-box">
+        <span class="label">練習問題</span>
+        <p>幅100 mm、高さ200 mm の長方形断面に、曲げモーメント M ＝ 4 kN・m が生じています。軸力はありません。次の3つを求めてください。</p>
+        <p>（1）断面係数 Z</p>
+        <p>（2）最大の曲げ応力度</p>
+        <p>（3）中立軸から50 mm の高さの曲げ応力度</p>
+        <p>自分で解いてから、次の解答へ進んでください。</p>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mage-ouryokudo-kaitou.webp" alt="練習問題の解答。曲げ応力度は上下の縁で6.0N/mm²、中立軸から50mmの高さで3.0N/mm²になる分布図" width="1600" height="819" loading="lazy">
+        <figcaption>図13　解答の曲げ応力度の分布<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="point-box">
+        <span class="label">解答</span>
+        <p>（1）Z ＝ 100 × 200<sup>2</sup> ÷ 6 ＝ 約 <strong>666,667 mm<sup>3</sup></strong>。</p>
+        <p>（2）M ＝ 4 kN・m ＝ 4,000,000 N・mm。σ ＝ 4,000,000 ÷ 666,667 ＝ <strong>6.0 N/mm<sup>2</sup></strong>。上の縁が圧縮、下の縁が引張です。</p>
+        <p>（3）50 mm は縁までの100 mm の半分なので、6.0 ÷ 2 ＝ <strong>3.0 N/mm<sup>2</sup></strong>。</p>
+      </div>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 曲げ応力度とは何ですか？</h3>
+      <p>曲げモーメントによって断面に生じる、1 mm<sup>2</sup> あたりの力です。断面の片側では圧縮、反対側では引張になります。単位は N/mm<sup>2</sup> です。</p>
+      <h3>Q2. 曲げ応力と曲げ応力度の違いは？</h3>
+      <p>建築では、曲げ応力は断面全体の曲げモーメント M、曲げ応力度は 1 mm<sup>2</sup> あたりの σ を指します。σ のほうを曲げ応力と呼ぶ本もあるので、単位で見分けてください。</p>
+      <h3>Q3. 曲げ応力度の単位は何ですか？</h3>
+      <p>N/mm<sup>2</sup> です。M を N・mm、Z を mm<sup>3</sup> にそろえて割ると、この単位になります。M が kN・m、Z が cm<sup>3</sup> なら、M × 1000 ÷ Z で求められます。</p>
+      <h3>Q4. 最大曲げ応力度はどこに生じますか？</h3>
+      <p>曲げモーメントが最大になる断面の、中立軸からいちばん遠い縁です。断面が一定で上下対称なら、上下の縁で同じ大きさになります。全体に等分布荷重が載る単純梁なら、スパン中央の断面です。</p>
+      <h3>Q5. 曲げ応力度を求めるとき、I と Z はどちらを使いますか？</h3>
+      <p>縁の最大値だけなら Z、途中の高さの値も知りたいなら I を使います。Z は、I を中立軸から縁までの距離で割った値です。</p>
+      <h3>Q6. 曲げ応力度が許容値を超えたらどうしますか？</h3>
+      <p>断面係数 Z を大きくするか、曲げモーメント M を小さくします。長方形の梁なら、幅よりも高さを増やすほうが効きます。スパンを短くする、荷重を減らす、強い材料に替える方法もあります。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>曲げ応力度 σ は、曲げモーメント M によって断面に生じる、<strong>1 mm<sup>2</sup> あたりの力</strong>。単位は N/mm<sup>2</sup>。</li>
+        <li>中立軸で 0、そこから距離に比例して大きくなり、<strong>最外縁で最大</strong>。</li>
+        <li>縁の値は <strong>σ ＝ M/Z</strong>、途中の高さは <strong>σ ＝ M・y/I</strong>。圧縮と引張の合計がつくるモーメントが M になることから導ける。</li>
+        <li><strong>N と mm にそろえて</strong>から計算する。求めた値は許容曲げ応力度と比べる。</li>
+        <li>長方形なら、<strong>高さを増やす</strong>と効率よく応力度を下げられる。</li>
+        <li>ひび割れた鉄筋コンクリートや、降伏した後の鋼材には、そのまま使えない。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <ul>
+          <li><a href="danmen-keisu.html"><strong>断面係数とは</strong></a>：公式の分母 Z をくわしく</li>
+          <li><a href="danmen-niji-moment.html"><strong>断面二次モーメントとは</strong></a>：I の意味と求め方</li>
+          <li><a href="bending-tani-kansan.html"><strong>曲げモーメントの単位換算</strong></a>：kN・m と N・mm の換算</li>
+          <li><a href="yokozakutsu-yokohogou.html"><strong>横座屈と横補剛</strong></a>：許容曲げ応力度が下がる場合</li>
+          <li><a href="kyoyo-oryokudo.html"><strong>許容応力度計算とは</strong></a>：応力度と許容値を比べる流れ</li>
+          <li><a href="mokuzai-kyoyo.html"><strong>木材の許容応力度</strong></a>：例題1の値を比べる相手</li>
+          <li><a href="h-danmenseinou.html"><strong>H形鋼の断面性能表</strong></a>：例題2の Z を調べる</li>
+          <li><a href="jikuryoku.html"><strong>軸力とは</strong></a>：学ぶ順番の前の記事</li>
+          <li><a href="sendan-ouryokudo.html"><strong>せん断応力度とは</strong></a>：学ぶ順番の次の記事</li>
+          <li><a href="kumiawase-ouryokudo.html"><strong>組合せ応力度と断面の核</strong></a>：曲げと軸力が同時に働く場合</li>
+          <li><a href="zensosei-moment.html"><strong>全塑性モーメント</strong></a>：降伏した後の分布</li>
+        </ul>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「構造用教材」</li>
+        <li>日本建築学会「鋼構造許容応力度設計規準」</li>
+        <li>日本建築学会「木質構造設計規準・同解説」</li>
+        <li>構造力学の教科書（断面の性質と応力度の章）</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>この記事は、構造力学の考え方を理解するための解説です。計算例は、横座屈やたわみなどの検討を省いた簡単な条件で示しています。実際の設計では、採用する規準の原文に沿って確認してください。図は説明用の模式図です。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>構造力学の記事</h4>
+        <ul>
+          <li><a href="danmen-keisu.html">断面係数とは</a></li>
+          <li><a href="danmen-niji-moment.html">断面二次モーメントとは</a></li>
+          <li><a href="bending-tani-kansan.html">曲げモーメントの単位換算</a></li>
+          <li><a href="yokozakutsu-yokohogou.html">横座屈と横補剛</a></li>
+          <li><a href="kyoyo-oryokudo.html">許容応力度計算とは</a></li>
+          <li><a href="mokuzai-kyoyo.html">木材の許容応力度</a></li>
+          <li><a href="h-danmenseinou.html">H形鋼の断面性能表</a></li>
+          <li><a href="jikuryoku.html">軸力とは</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

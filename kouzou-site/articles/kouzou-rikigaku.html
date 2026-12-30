@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>構造力学とは？何を学ぶのか、全体像と学ぶ順番｜構造設計ナビ</title>
+<meta name="description" content="構造力学とは、建物に力がかかったときに何が起こるかを計算で確かめる学問です。学ぶ内容を5つの問い（反力・応力・応力度・たわみ・壊れ方）に整理し、1本の鉄骨梁を最後まで解きながら、学ぶ順番と必要な数学、つまずきやすい点を図解します。">
+<meta property="og:title" content="構造力学とは？何を学ぶのか、全体像と学ぶ順番">
+<meta property="og:description" content="学ぶ内容は5つの問いにまとまる。1本の梁を最後まで解きながら、学ぶ順番を地図で示します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/kouzou-rikigaku.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-kouzou-rikigaku.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-kouzou-rikigaku.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/kouzou-rikigaku.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "構造力学とは？何を学ぶのか、全体像と学ぶ順番をわかりやすく解説",
+   "description": "学ぶ内容は5つの問いにまとまる。1本の梁を最後まで解きながら、学ぶ順番を地図で示します。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/kouzou-rikigaku.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/kouzou-rikigaku.html",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-kouzou-rikigaku.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造力学の基礎",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "構造力学とは？何を学ぶのか、全体像と学ぶ順番をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/kouzou-rikigaku.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "構造力学とは、簡単にいうと何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "建物に力がかかったとき、力がどこを通り、部材にどれだけの負担がかかり、どれだけ変形するかを計算で確かめる学問です。反力・応力・応力度・たわみ・壊れ方の5つを順に学びます。"}},
+ {"@type": "Question", "name": "構造力学と構造設計はどう違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "構造力学は、部材に生じる力や変形を計算する道具です。構造設計は、その結果を材料の強さや使いやすさと照らし合わせて、柱や梁の寸法を決める仕事です。"}},
+ {"@type": "Question", "name": "構造力学は、何から勉強すればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "力とモーメントのつり合いから始め、反力、Q図・M図の順に進みます。この3つは、ほとんどの問題の土台になります。応力度やたわみは、そのあとで学ぶと理解しやすくなります。"}},
+ {"@type": "Question", "name": "数学が苦手でも学べますか？", "acceptedAnswer": {"@type": "Answer", "text": "はじめに使うのは、四則計算、比、三角比、1次方程式です。微分と積分は、傾きと面積の意味がわかれば読み進められます。計算の速さより、図を描いて考えることが役に立ちます。"}},
+ {"@type": "Question", "name": "応力と応力度は、どう違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "応力は部材の切り口にかかる力の全体で、N・Q・M の3つがあります。応力度は、断面の小さな面積（1 mm2）あたりの力で表した値です。応力度を許容応力度と比べるのは、安全を確かめる基本の1つです。ほかに、座屈やたわみなども別に確かめます。"}},
+ {"@type": "Question", "name": "計算ソフトがあれば、構造力学は不要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "必要です。ソフトの答えが正しいかを判断するには、手計算でおおよその値をつかむ力が欠かせません。この記事の例題のように wL2/8 で概算し、桁と向きを見比べる使い方が基本です。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso">構造力学の基礎</a> › 構造力学とは</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造力学の基礎</span>
+        <span>公開日：2026年12月30日</span>
+      </div>
+      <h1>構造力学とは？何を学ぶのか、全体像と学ぶ順番をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-kouzou-rikigaku.jpg" alt="構造力学とは？何を学ぶのか、全体像と学ぶ順番をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>構造力学（こうぞうりきがく）</strong>とは、建物に力がかかったときに何が起こるかを、計算で確かめる学問です。知りたいのは、力がどこを通るか、部材がどれだけがんばるか、どれだけ変形するか、の3つです。</p>
+      <p>はじめて学ぶときに苦しいのは、公式の多さよりも「いま何のために計算しているのか」が見えにくいことです。この記事では、学ぶ内容を<strong>5つの問い</strong>に整理します。そのうえで、1本の鉄骨梁を最初から最後まで解き、学ぶ順番を地図で示します。</p>
+      <p class="study-route">学ぶ順番：はじめの1本 → <strong>構造力学とは</strong> → <a href="chikara.html">力とは</a></p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>構造力学は、<strong>力の通り道・部材のがんばり・変形</strong>を計算で確かめる学問。</li>
+          <li>学ぶ内容は<strong>5つの問い</strong>（反力・応力・応力度・たわみ・壊れ方）にまとめられる。</li>
+          <li>力学は「値を計算する」役、設計は「比べて寸法を決める」役。</li>
+          <li>学ぶ順番は、<strong>力のつり合い → 反力 → 応力図 → 断面と応力度 → たわみ → 座屈・塑性</strong>。</li>
+          <li>数学は、四則・比・三角比・1次方程式で始められる。微分と積分は「傾き」と「面積」の感覚でよい。</li>
+          <li>つまずきやすいのは、<strong>腕の長さ・M図の向き・単位換算</strong>の3か所。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#s1">構造力学とは</a></li>
+          <li><a href="#s2">力学・材料・設計はどうつながるか</a></li>
+          <li><a href="#s3">学ぶことは、5つの問いにまとまる</a></li>
+          <li><a href="#s4">例題 1本の梁で5つの問いを通す</a></li>
+          <li><a href="#s5">学ぶ順番の地図</a></li>
+          <li><a href="#s6">必要な数学は、どこまでか</a></li>
+          <li><a href="#s7">つまずきやすい3つのポイント</a></li>
+          <li><a href="#s8">練習問題</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="s1">構造力学とは</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kouzou-rikigaku-toha.webp" alt="床の重さを受ける門形の骨組について、力の通り道、曲げモーメント図、変形した形の3つを並べた図" width="1600" height="776" loading="lazy">
+        <figcaption>図1　同じ建物を、3つの見方で確かめる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>重い本を本棚に並べるところを思い浮かべてください。本の重さは棚板から側板へ、側板から床へと伝わります。棚板は少したわみ、本を載せすぎると折れてしまいます。</p>
+      <p>建物でも同じことが起こります。床の重さは、梁、柱、基礎を通って地盤へ流れます。その途中で梁や柱は曲げられ、少しだけ変形します。構造力学は、この<strong>流れ・がんばり・変形</strong>を数字にする道具です。</p>
+      <p>建物は、造って載せて試すわけにはいきません。だから、造る前に計算で確かめます。</p>
+
+      <h2 id="s2">力学・材料・設計はどうつながるか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kouzou-rikigaku-kankei.webp" alt="構造力学の梁の計算、材料としての鉄骨・コンクリート・木材、設計で生じる値と耐える値を比べる棒グラフの図" width="1600" height="726" loading="lazy">
+        <figcaption>図2　力学で計算し、材料の強さと比べ、設計で決める<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>「構造力学」と「構造設計」は、同じものと思われがちですが、役割が違います。<strong>構造力学</strong>は、部材に生じる力や変形を計算します。<strong>材料</strong>の知識は、鉄・コンクリート・木がどこまで耐えられるかを教えてくれます。</p>
+      <p><strong>構造設計</strong>は、この2つを比べて、柱や梁の大きさを決める仕事です。計算の答えは1つでも、設計の答えは1つとは限りません。使いやすさや費用も考えながら、余裕のある寸法を選びます。</p>
+      <p>たとえば、構造計算書に並ぶ「応力図」は力学の部分、その後に出てくる「断面算定」は材料と比べる部分にあたります。</p>
+
+      <h2 id="s3">学ぶことは、5つの問いにまとまる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kouzou-rikigaku-itsutsu.webp" alt="反力、応力、応力度、たわみ、壊れ方の5つの問いを、それぞれ小さな図で表したもの" width="1600" height="702" loading="lazy">
+        <figcaption>図3　構造力学の5つの問い<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>教科書の章は多く見えますが、答えたい問いは5つだけです。どの公式を習うときも「いまは何番の問いか」を確かめると、迷いにくくなります。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>問い</th><th>呼び名と記号</th><th>身近な言いかえ</th></tr></thead>
+        <tbody>
+          <tr><td><strong>① 支点はどれだけ支えるか</strong></td><td>反力 R</td><td>本棚の側板が棚板を支える力</td></tr>
+          <tr><td><strong>② 部材の中にどんな力が出るか</strong></td><td>応力（軸力 N・せん断力 Q・曲げモーメント M）</td><td>棚板の内側にかかる負担</td></tr>
+          <tr><td><strong>③ 断面はどれだけきついか</strong></td><td>応力度 σ（シグマ）</td><td>断面の1 mm<sup>2</sup> あたりにかかる力（「混み具合」）</td></tr>
+          <tr><td><strong>④ どれだけ変形するか</strong></td><td>たわみ δ（デルタ）</td><td>棚板の下がり</td></tr>
+          <tr><td><strong>⑤ いつ、どう壊れるか</strong></td><td>座屈・塑性</td><td>細い棒が横に曲がる、棚板が折れ曲がる</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="note-box">
+        <span class="label">「応力」と「応力度」は別のもの</span>
+        <p>日本の建築では、部材の切り口にかかる力の全体を<strong>応力</strong>、断面の1 mm<sup>2</sup> あたりの力で表したものを<strong>応力度</strong>と呼び分けます。応力の単位は kN や kN・m、応力度の単位は N/mm<sup>2</sup> です。</p>
+        <p>軸力による応力度は、N ÷ 断面積で求めます。曲げによる応力度は、断面の場所によって大きさが違います。そこで、面積ではなく断面係数 Z で割り、いちばん大きい上端・下端の値を求めます（例題の問い③）。</p>
+      </div>
+
+      <h2 id="s4">例題　1本の梁で5つの問いを通す</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kouzou-rikigaku-reidai.webp" alt="10kN/mの等分布荷重を受けるスパン6mの単純梁と、H-300×150×6.5×9の断面図" width="1600" height="778" loading="lazy">
+        <figcaption>図4　例題の梁。スパン6mの鉄骨梁に、10 kN/m の荷重が載る<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>床を支える鉄骨の小梁を考えます。長さ（スパン L）は 6 m です。床の重さは、梁の長さ1mあたり 10 kN とします。これを<strong>等分布荷重</strong> w ＝ 10 kN/m といいます。</p>
+      <p>梁は両端で支えられ、端は自由に回転できるものとします。このような梁を<strong>単純梁</strong>といいます。計算の細かい部分は各記事で学ぶので、ここでは<strong>流れ</strong>をつかんでください。</p>
+      <h3 class="step-ttl"><span>STEP 1</span>問い①　反力を求める</h3>
+      <p><strong>反力</strong>は、支点が梁を押し返す力です。荷重の合計は 10 × 6 ＝ 60 kN。左右対称なので、両端で半分ずつ支えます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="RA=RB=(10× 6)/2=30 kN">R<sub>A</sub> = R<sub>B</sub> = <span class="frac"><span>10 × 6</span><i>/</i><span>2</span></span> = 30 kN</span>
+        <span class="note">R<sub>A</sub>・R<sub>B</sub>：左端 A と右端 B の反力</span>
+      </div>
+      <h3 class="step-ttl"><span>STEP 2</span>問い②　部材の中の力を求める</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kouzou-rikigaku-kiru.webp" alt="左は合計60kNを30kNずつ支える梁、右は梁の左半分を取り出して中央の曲げモーメント45kN・mを求める図" width="1600" height="890" loading="lazy">
+        <figcaption>図5　反力を求めてから、梁を切って中の力を見る<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>梁の中の力は、外からは見えません。そこで、<strong>梁を切ったと考えて</strong>、片側だけのつり合いを調べます。中央で切ると、左半分には上向きの反力 30 kN と、下向きの荷重 10 × 3 ＝ 30 kN が残ります。</p>
+      <p>反力は切り口から 3 m、荷重の重心は切り口から 1.5 m 離れています。<strong>モーメント</strong>は「力 × 腕の長さ」で表す、回そうとするはたらきです。切り口の曲げモーメント M は、2つのモーメントの差になります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M=30× 3−30× 1.5=90−45=45 kN・m">M = 30 × 3 − 30 × 1.5 = 90 − 45 = 45 kN・m</span>
+        <span class="note">公式 M ＝ wL<sup>2</sup>/8 ＝ 10 × 6<sup>2</sup> ÷ 8 ＝ 45 kN・m とも一致します</span>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kouzou-rikigaku-qm.webp" alt="10kN/mの荷重を受ける梁の荷重図、両端で30kNとなるQ図、中央で45kN・mとなるM図を縦にそろえた図" width="1600" height="1094" loading="lazy">
+        <figcaption>図6　せん断力図（Q図）と曲げモーメント図（M図）<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>切る位置を左から右へ動かし、そのときの値を並べると図になります。切り口を上下にずらす力が<strong>せん断力 Q</strong>、切り口を曲げる力が<strong>曲げモーメント M</strong> です。この梁では、Q は両端で <strong>30 kN</strong>、M は中央で <strong>45 kN・m</strong> が最大です。</p>
+      <p>材を長さ方向に押したり引いたりする力は<strong>軸力 N</strong> です。この梁には長さ方向の荷重がないので、N は 0 です。</p>
+      <h3 class="step-ttl"><span>STEP 3</span>問い③　断面のきつさを求める</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kouzou-rikigaku-ouryokudo.webp" alt="下に凸に曲がった梁、断面の上側が圧縮・下側が引張になる応力度の分布、曲げ応力度の計算式" width="1600" height="781" loading="lazy">
+        <figcaption>図7　曲げられた断面では、上端と下端がいちばんきつい<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>梁が下にたわむと、上側は縮み、下側は伸びます。このH形断面は上下対称で、軸力もないので、中央の高さは伸びも縮みもしません。この位置を<strong>中立軸</strong>といいます。T形のような上下非対称の断面では、中立軸は中央からずれます。</p>
+      <p>中立軸から離れるほど伸び縮みが大きいので、上端と下端がいちばんきつくなります。</p>
+      <p>そのきつさが<strong>曲げ応力度 σ</strong> です。曲げモーメント M を<strong>断面係数 Z</strong>（曲げに対する断面の強さ）で割って求めます。単位は N と mm にそろえます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="σ=M/Z=(45× 10^6)/(481× 10^3)≒ 93.6 N/mm^2">σ = <span class="frac"><span>M</span><i>/</i><span>Z</span></span> = <span class="frac"><span>45 × 10<sup>6</sup></span><i>/</i><span>481 × 10<sup>3</sup></span></span> ≒ 93.6 N/mm<sup>2</sup></span>
+        <span class="note">45 kN・m ＝ 45 × 10<sup>6</sup> N・mm、481 cm<sup>3</sup> ＝ 481 × 10<sup>3</sup> mm<sup>3</sup></span>
+      </div>
+      <h3 class="step-ttl"><span>STEP 4</span>問い④　たわみを求める</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kouzou-rikigaku-tawami.webp" alt="実際の縮尺のたわみと60倍に拡大したたわみ曲線、たわみの公式に数値を代入した図" width="1600" height="814" loading="lazy">
+        <figcaption>図8　たわみは約11.4mm。同じ縮尺で描くとほとんど見えない<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>次は、梁がどれだけ下がるかです。たわみ δ は、荷重 w とスパン L が大きいほど大きくなります。反対に、材料のかたさ E と断面のかたさ I が大きいほど小さくなります。</p>
+      <p>鋼材の<strong>ヤング係数</strong> E は 205000 N/mm<sup>2</sup>、この断面の<strong>断面二次モーメント</strong> I は 7210 cm<sup>4</sup> です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="δ=5wL^4/384EI=(5× 10× 6000^4)/(384× 205000× 7210× 10^4)≒ 11.4 mm">δ = <span class="frac"><span>5wL<sup>4</sup></span><i>/</i><span>384EI</span></span> = <span class="frac"><span>5 × 10 × 6000<sup>4</sup></span><i>/</i><span>384 × 205000 × 7210 × 10<sup>4</sup></span></span> ≒ 11.4 mm</span>
+        <span class="note">10 kN/m ＝ 10 N/mm、6 m ＝ 6000 mm、7210 cm<sup>4</sup> ＝ 7210 × 10<sup>4</sup> mm<sup>4</sup></span>
+      </div>
+      <p>たわみは、スパンとの比で表すと大きさがつかめます。δ を小数第2位まで取ると 11.42 mm です。6000 ÷ 11.42 ＝ 約525 なので、スパンの<strong>約 1/525</strong> です。</p>
+      <h3 class="step-ttl"><span>STEP 5</span>問い⑤　限界と比べる</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kouzou-rikigaku-kowareru.webp" alt="圧縮された柱が横に曲がる座屈、梁の圧縮側が横へ逃げる横座屈、梁の中央に塑性ヒンジができて折れ曲がる図" width="1600" height="855" loading="lazy">
+        <figcaption>図9　部材の限界には、いくつかの形がある<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>最後に、求めた値を限界と比べます。普段の設計では、材料ごとに決められた<strong>許容応力度</strong>と、部材ごとの<strong>たわみの制限値</strong>が比べる相手です。これらの値は、採用する規準で確認します。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>確かめること</th><th>この梁の値</th><th>比べる相手</th></tr></thead>
+        <tbody>
+          <tr><td><strong>曲げのきつさ</strong></td><td>約93.6 N/mm<sup>2</sup></td><td>許容曲げ応力度（規準で確認）</td></tr>
+          <tr><td><strong>せん断のきつさ</strong></td><td>この例題では計算していない（Q 最大 30 kN を使う）</td><td>許容せん断応力度（規準で確認）</td></tr>
+          <tr><td><strong>たわみ</strong></td><td>約11.4 mm（スパンの約 1/525）</td><td>たわみの制限値（規準・仕上げで確認）</td></tr>
+          <tr><td><strong>横座屈</strong></td><td>この例題では計算していない</td><td>横補剛の間隔と、許容曲げ応力度の低減</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>曲げを受けるH形鋼の梁は、圧縮される側（この例題では上側）が横へ逃げて、ねじれるように壊れることがあります。これが<strong>横座屈</strong>です。σ が小さくても起こりうるので、<strong>別に確かめる必要があります</strong>。</p>
+      <p>細長い柱を押すと、材料の強さに余裕があっても、急に横へ曲がることがあります。これが<strong>座屈</strong>です。</p>
+      <p>もう1つの限界が<strong>降伏</strong>です。鋼材は、応力度がある大きさ（降伏点）に達すると急に伸びやすくなり、力を抜いても元の形に戻らなくなります。この性質を<strong>塑性</strong>といいます。</p>
+      <p>曲げられた梁で断面全体が降伏し、そこで折れ曲がるようになった所を<strong>塑性ヒンジ</strong>と呼びます。大地震のときの骨組の強さを調べるときに使う考え方です。</p>
+      <div class="point-box">
+        <span class="label">ここまでの流れ</span>
+        <p>荷重 10 kN/m → 反力 30 kN → Q 最大 30 kN、M 最大 45 kN・m と求めます。</p>
+        <p>M から σ 約93.6 N/mm<sup>2</sup> を、荷重と断面から δ 約11.4 mm を求め、それぞれ限界と比べます。</p>
+        <p>つり合いだけで解ける<strong>静定</strong>の梁や骨組なら、この順番で進められます。つり合いだけで解けない<strong>不静定</strong>構造（地図⑮）では、変形の条件も合わせて反力と応力を求めます。</p>
+      </div>
+
+      <h2 id="s5">学ぶ順番の地図</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kouzou-rikigaku-chizu.webp" alt="力、モーメントから不静定、塑性までの16段階を、4つの段に分けて小さな絵で並べた地図" width="1600" height="1237" loading="lazy">
+        <figcaption>図10　構造力学を学ぶ16段階<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>教科書を前から全部読む必要はありません。上の段から順に進むと、前に学んだことが次の段で道具になります。最初の目標は<strong>⑦反力と⑧応力図</strong>です。ここまで解けると、残りの内容が理解しやすくなります。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>段階</th><th>学ぶこと</th><th>読む記事</th></tr></thead>
+        <tbody>
+          <tr><td><strong>① 力</strong></td><td>大きさ・向き・作用点</td><td><a href="chikara.html">力とは</a>／<a href="chikara-gousei.html">力の合成</a></td></tr>
+          <tr><td><strong>② モーメント</strong></td><td>回そうとするはたらき</td><td><a href="moment.html">力のモーメント</a>／<a href="guuryoku.html">偶力</a></td></tr>
+          <tr><td><strong>③ つり合い</strong></td><td>動かず、回らない条件</td><td><a href="moment-tsuriai.html">モーメントのつり合い</a></td></tr>
+          <tr><td><strong>④ 支点と節点</strong></td><td>支え方とつなぎ方</td><td><a href="shiten-setten.html">支点と節点</a></td></tr>
+          <tr><td><strong>⑤ モデル化</strong></td><td>建物を線と記号に直す</td><td><a href="model-ka.html">構造物のモデル化</a></td></tr>
+          <tr><td><strong>⑥ 荷重</strong></td><td>載る力の種類と置き換え</td><td><a href="gairyoku.html">外力とは</a>／<a href="bunpu-kajuu.html">分布荷重と置き換え</a></td></tr>
+          <tr><td><strong>⑦ 反力</strong></td><td>支点が支える力（問い①）</td><td><a href="hanryoku.html">反力の求め方</a></td></tr>
+          <tr><td><strong>⑧ 応力図</strong></td><td>N・Q・M と図の描き方（問い②）</td><td><a href="ouryoku.html">応力とは</a>／<a href="qm-zu.html">Q図とM図の描き方</a></td></tr>
+          <tr><td><strong>⑨ 梁の種類</strong></td><td>支え方による違い</td><td><a href="tanjun-bari.html">単純梁</a>／<a href="haridashi-gerber.html">張り出し梁とゲルバー梁</a></td></tr>
+          <tr><td><strong>⑩ トラス・ラーメン</strong></td><td>骨組の解き方</td><td><a href="truss.html">トラス</a>／<a href="seitei-rahmen.html">静定ラーメン</a></td></tr>
+          <tr><td><strong>⑪ 断面の性質</strong></td><td>形による強さとかたさ</td><td><a href="danmen-niji-moment.html">断面二次モーメント</a>／<a href="danmen-keisu.html">断面係数</a></td></tr>
+          <tr><td><strong>⑫ 応力度</strong></td><td>断面のきつさ（問い③）</td><td><a href="oryokudo-hizumi.html">応力度とひずみ度</a>／<a href="sendan-ouryokudo.html">せん断応力度</a></td></tr>
+          <tr><td><strong>⑬ たわみ</strong></td><td>変形の大きさ（問い④）</td><td><a href="tawami.html">梁のたわみ</a>／<a href="mohr-teiri.html">モールの定理</a></td></tr>
+          <tr><td><strong>⑭ 座屈</strong></td><td>細長い部材の限界（問い⑤）</td><td><a href="zakutsu.html">座屈</a>／<a href="yokozakutsu-yokohogou.html">横座屈と横補剛</a></td></tr>
+          <tr><td><strong>⑮ 不静定</strong></td><td>つり合いだけで解けない構造</td><td><a href="fuseitei.html">静定・不静定の判別</a>／<a href="fuseitei-tokikata.html">不静定構造の解き方</a></td></tr>
+          <tr><td><strong>⑯ 塑性</strong></td><td>降伏したあとの強さ（問い⑤）</td><td><a href="zensosei-moment.html">全塑性モーメント</a>／<a href="houkai-kajuu.html">崩壊荷重</a></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <h3>試験では、どう問われるか</h3>
+      <p>一級建築士の学科試験の「構造」は全30問で、そのうち構造力学の計算問題は<strong>6〜7問</strong>がおおよその目安です。断面の性質、たわみ、座屈、静定・不静定、固有周期が頻出テーマです。たわみ、座屈、静定・不静定の問題では、地図の⑦と⑧が土台になります。</p>
+      <p><strong>固有周期</strong>は、建物が1往復ゆれる時間のことです。この地図のあとに学ぶ振動の内容なので、<a href="koyu-shuki.html">固有周期</a>の記事で確認してください。</p>
+      <p>出題数や制度は年度によって変わります。受験する年の公式情報を確認してください。</p>
+
+      <h2 id="s6">必要な数学は、どこまでか</h2>
+      <p>数学が苦手で不安な人もいると思います。静定の梁やトラスまでなら、使うのは次の範囲です。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>使う数学</th><th>使う場面</th><th>例</th></tr></thead>
+        <tbody>
+          <tr><td><strong>四則計算</strong></td><td>ほぼすべて</td><td>60 ÷ 2 ＝ 30 kN</td></tr>
+          <tr><td><strong>比</strong></td><td>三角形の辺の比で力を分ける</td><td>辺の比が 3：4：5 なら、50 kN の力は 30 kN と 40 kN に分かれる</td></tr>
+          <tr><td><strong>三角比</strong></td><td>角度から力を分ける</td><td>水平から角度 θ で引く力 P の、横向きの分は P × cosθ</td></tr>
+          <tr><td><strong>1次方程式</strong></td><td>つり合いから反力を求める</td><td>スパン6mの単純梁で、左端から2mの点に 30 kN が載るときの右端の反力 R：30 × 2 ＝ R × 6 だから R ＝ 10 kN</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kouzou-rikigaku-bibun.webp" alt="Q図の左半分の三角形の面積45と、M図の左端の傾き30・中央の傾き0を示した図" width="1600" height="822" loading="lazy">
+        <figcaption>図11　積分は面積、微分は傾きと読みかえる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>微分や積分も教科書に出てきますが、はじめは計算の技術より<strong>図の見方</strong>が大切です。例題の Q図で、左半分の三角形の面積を求めてみます。3 × 30 ÷ 2 ＝ 45。中央の曲げモーメント 45 kN・m と同じ値になりました。</p>
+      <p>なぜ同じになるのでしょうか。Q が 30 kN の場所では、右へ 1 m 進むごとに M が 30 kN・m ずつ増える勢いです。その増え方を端から中央まで足し合わせると、Q図の面積になります。</p>
+      <p>反対に、M図の傾きを読むと Q がわかります。M図は下向きをプラスに描いているので、右下がりがプラスの傾きです。左端では傾きが 30、中央では傾きが 0 です。<strong>Q が 0 になる中央で M が最大</strong>になるのも、このためです。</p>
+
+      <h2 id="s7">つまずきやすい3つのポイント</h2>
+      <h3>1. モーメントの腕の長さ</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kouzou-rikigaku-ude.webp" alt="斜めの部材の先に10kNがかかる図。部材の長さ5mで測る誤りと、水平距離4mで測る正しい例" width="1600" height="890" loading="lazy">
+        <figcaption>図12　腕の長さは、力の線までの最短距離<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>モーメントは「力 × 腕の長さ」です。腕の長さは、部材に沿った長さではありません。力の矢印を延長した線を引き、支点からその線へ<strong>直角に下ろした距離</strong>を測ります。</p>
+      <p>図の部材は長さ 5 m ですが、力の線までは水平に 4 m です。モーメントは 10 × 4 ＝ <strong>40 kN・m</strong> になります。</p>
+      <h3>2. M図を描く向き</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kouzou-rikigaku-muki.webp" alt="両端で支えた梁は下側、片持ち梁は上側にM図を描くことを、正しい例と誤りの例で比べた図" width="1600" height="870" loading="lazy">
+        <figcaption>図13　M図は、伸びる側に描く<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>日本の建築では、M図を<strong>引張側</strong>（曲げられて伸びる側）に描きます。両端で支えた梁に下向きの荷重が載ると下側が伸びるので、M図は下側です。片方だけを固定した片持ち梁では、上側が伸びるので上側に描きます。</p>
+      <p>この向きは、実務でも役に立ちます。コンクリートは引張に弱いので、鉄筋コンクリートの梁では、<strong>引張側に鉄筋を多く入れて</strong>補います。M図を見れば、主な鉄筋を梁の上下どちらに多く入れるかがわかります。</p>
+      <h3>3. 単位換算</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kouzou-rikigaku-tani.webp" alt="1cm3が1000mm3になる立方体、45kN・mをN・mmに直す手順、換算しない場合と換算した場合の答えの違い" width="1600" height="817" loading="lazy">
+        <figcaption>図14　kN と m を、N と mm にそろえてから割る<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>曲げモーメントは kN・m、断面係数は cm<sup>3</sup> で表すことが多いので、そのまま割ると答えが合いません。45 ÷ 481 ＝ 約0.094 となり、正しい値と1000倍ずれてしまいます。</p>
+      <p>式に入れる前に、<strong>力は N、長さは mm</strong> にそろえます。1 kN・m は 10<sup>6</sup> N・mm、1 cm<sup>3</sup> は 10<sup>3</sup> mm<sup>3</sup>、1 cm<sup>4</sup> は 10<sup>4</sup> mm<sup>4</sup> です。1 kN/m は 1 N/mm なので、分布荷重の数字はそのまま使えます。</p>
+
+      <h2 id="s8">練習問題</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kouzou-rikigaku-mondai.webp" alt="もとの梁、荷重を20kN/mにした梁、スパンを12mにした梁の3つを並べた問題図" width="1600" height="545" loading="lazy">
+        <figcaption>図15　練習問題。荷重だけ2倍、スパンだけ2倍の梁<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="note-box">
+        <span class="label">練習問題</span>
+        <p>例題の梁（スパン6m、10 kN/m、中央の M ＝ 45 kN・m）の条件を変えます。中央の曲げモーメントは、それぞれ何 kN・m で、もとの何倍になりますか。</p>
+        <p>（1）荷重を2倍の 20 kN/m にしたとき</p>
+        <p>（2）スパンを2倍の 12 m にしたとき（荷重は 10 kN/m のまま）</p>
+        <p>ヒント：中央の M は wL<sup>2</sup>/8 です。</p>
+        <p>自分で解いてから、次の解答へ進んでください。</p>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kouzou-rikigaku-kaitou.webp" alt="3つの梁のM図を同じ縮尺で並べた図。45、90、180kN・m" width="1600" height="860" loading="lazy">
+        <figcaption>図16　解答。同じ縮尺で描いた M図<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="point-box">
+        <span class="label">解答</span>
+        <p>（1）20 × 6<sup>2</sup> ÷ 8 ＝ 20 × 36 ÷ 8 ＝ <strong>90 kN・m</strong>。もとの<strong>2倍</strong>。</p>
+        <p>（2）10 × 12<sup>2</sup> ÷ 8 ＝ 10 × 144 ÷ 8 ＝ <strong>180 kN・m</strong>。もとの<strong>4倍</strong>。</p>
+        <p>スパンを2倍にすると、荷重の合計が2倍になり、腕の長さも2倍になります。だから 2 × 2 ＝ 4倍です。</p>
+        <p>たわみの式には L<sup>4</sup> が入っているので、断面が同じなら、スパン2倍でたわみは16倍になります。柱の間隔を広げる計画では、力だけでなくたわみにも注意します。</p>
+      </div>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 構造力学とは、簡単にいうと何ですか？</h3>
+      <p>建物に力がかかったとき、力がどこを通り、部材にどれだけの負担がかかり、どれだけ変形するかを計算で確かめる学問です。反力・応力・応力度・たわみ・壊れ方の5つを順に学びます。</p>
+      <h3>Q2. 構造力学と構造設計はどう違いますか？</h3>
+      <p>構造力学は、部材に生じる力や変形を計算する道具です。構造設計は、その結果を材料の強さや使いやすさと照らし合わせて、柱や梁の寸法を決める仕事です。</p>
+      <h3>Q3. 構造力学は、何から勉強すればよいですか？</h3>
+      <p>力とモーメントのつり合いから始め、反力、Q図・M図の順に進みます。この3つは、ほとんどの問題の土台になります。応力度やたわみは、そのあとで学ぶと理解しやすくなります。</p>
+      <h3>Q4. 数学が苦手でも学べますか？</h3>
+      <p>はじめに使うのは、四則計算、比、三角比、1次方程式です。微分と積分は、傾きと面積の意味がわかれば読み進められます。計算の速さより、図を描いて考えることが役に立ちます。</p>
+      <h3>Q5. 応力と応力度は、どう違いますか？</h3>
+      <p>応力は部材の切り口にかかる力の全体で、N・Q・M の3つがあります。応力度は、断面の小さな面積（1 mm<sup>2</sup>）あたりの力で表した値です。応力度を許容応力度と比べるのは、安全を確かめる基本の1つです。ほかに、座屈やたわみなども別に確かめます。</p>
+      <h3>Q6. 計算ソフトがあれば、構造力学は不要ですか？</h3>
+      <p>必要です。ソフトの答えが正しいかを判断するには、手計算でおおよその値をつかむ力が欠かせません。この記事の例題のように wL<sup>2</sup>/8 で概算し、桁と向きを見比べる使い方が基本です。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>構造力学は、建物にかかった力の<strong>流れ・負担・変形</strong>を数字で確かめる道具。</li>
+        <li>静定の構造では、<strong>反力 → 応力 → 応力度・たわみ → 限界との比較</strong>の順に進む。</li>
+        <li>例題の梁では、反力 30 kN、M 45 kN・m、σ 約93.6 N/mm<sup>2</sup>、たわみ 約11.4 mm になった。</li>
+        <li>最初の目標は、<strong>反力と応力図</strong>を自分の手で描けるようになること。</li>
+        <li>腕の長さは力の線まで直角に測る。M図は伸びる側に描く。単位は N と mm にそろえる。</li>
+        <li>次は、地図の①「力とは」から始める。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <ul>
+          <li><a href="chikara.html"><strong>力とは</strong></a>：地図①。次に読む記事</li>
+          <li><a href="chikara-gousei.html"><strong>力の合成</strong></a>：地図①</li>
+          <li><a href="moment.html"><strong>力のモーメント</strong></a>：地図②。腕の長さ</li>
+          <li><a href="guuryoku.html"><strong>偶力</strong></a>：地図②</li>
+          <li><a href="moment-tsuriai.html"><strong>モーメントのつり合い</strong></a>：地図③</li>
+          <li><a href="shiten-setten.html"><strong>支点と節点</strong></a>：地図④</li>
+          <li><a href="model-ka.html"><strong>構造物のモデル化</strong></a>：地図⑤</li>
+          <li><a href="gairyoku.html"><strong>外力とは</strong></a>：地図⑥</li>
+          <li><a href="bunpu-kajuu.html"><strong>分布荷重と置き換え</strong></a>：地図⑥</li>
+          <li><a href="hanryoku.html"><strong>反力の求め方</strong></a>：地図⑦。例題の問い①</li>
+          <li><a href="ouryoku.html"><strong>応力とは</strong></a>：地図⑧。N・Q・M の意味</li>
+          <li><a href="qm-zu.html"><strong>Q図とM図の描き方</strong></a>：地図⑧。例題の問い②</li>
+          <li><a href="tanjun-bari.html"><strong>単純梁</strong></a>：地図⑨。例題と同じ形の梁</li>
+          <li><a href="haridashi-gerber.html"><strong>張り出し梁とゲルバー梁</strong></a>：地図⑨</li>
+          <li><a href="truss.html"><strong>トラス</strong></a>：地図⑩</li>
+          <li><a href="seitei-rahmen.html"><strong>静定ラーメン</strong></a>：地図⑩</li>
+          <li><a href="danmen-niji-moment.html"><strong>断面二次モーメント</strong></a>：地図⑪。たわみの式の I</li>
+          <li><a href="danmen-keisu.html"><strong>断面係数</strong></a>：地図⑪。応力度の式の Z</li>
+          <li><a href="oryokudo-hizumi.html"><strong>応力度とひずみ度</strong></a>：地図⑫。例題の問い③</li>
+          <li><a href="sendan-ouryokudo.html"><strong>せん断応力度</strong></a>：地図⑫</li>
+          <li><a href="tawami.html"><strong>梁のたわみ</strong></a>：地図⑬。例題の問い④</li>
+          <li><a href="mohr-teiri.html"><strong>モールの定理</strong></a>：地図⑬</li>
+          <li><a href="zakutsu.html"><strong>座屈</strong></a>：地図⑭。例題の問い⑤</li>
+          <li><a href="yokozakutsu-yokohogou.html"><strong>横座屈と横補剛</strong></a>：地図⑭。例題の梁の確認</li>
+          <li><a href="fuseitei.html"><strong>静定・不静定の判別</strong></a>：地図⑮</li>
+          <li><a href="fuseitei-tokikata.html"><strong>不静定構造の解き方</strong></a>：地図⑮</li>
+          <li><a href="zensosei-moment.html"><strong>全塑性モーメント</strong></a>：地図⑯</li>
+          <li><a href="houkai-kajuu.html"><strong>崩壊荷重</strong></a>：地図⑯</li>
+          <li><a href="koyu-shuki.html"><strong>固有周期</strong></a>：地図のあとに学ぶ振動の内容</li>
+          <li><a href="h-danmenseinou.html"><strong>H形鋼の断面性能表</strong></a>：例題の Z と I の出どころ</li>
+          <li><a href="benkyo-hou.html"><strong>「構造」の勉強法</strong></a>：試験での位置づけ</li>
+        </ul>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「構造用教材」</li>
+        <li>日本建築学会「鋼構造許容応力度設計規準」</li>
+        <li>構造力学の教科書（静定梁・断面の性質・たわみの章）</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>この記事は、構造力学の全体像をつかむための解説です。例題は、せん断応力度や横座屈の検討などを省いた簡単な条件で示しています。実際の設計では、採用する規準の原文に沿って確認してください。図は説明用の模式図です。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>構造力学の記事</h4>
+        <ul>
+          <li><a href="chikara.html">力とは</a></li>
+          <li><a href="chikara-gousei.html">力の合成</a></li>
+          <li><a href="moment.html">力のモーメント</a></li>
+          <li><a href="guuryoku.html">偶力</a></li>
+          <li><a href="moment-tsuriai.html">モーメントのつり合い</a></li>
+          <li><a href="shiten-setten.html">支点と節点</a></li>
+          <li><a href="model-ka.html">構造物のモデル化</a></li>
+          <li><a href="gairyoku.html">外力とは</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

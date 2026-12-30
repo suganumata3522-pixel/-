@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>仮想仕事法とは？単位荷重法でたわみを求める手順｜構造設計ナビ</title>
+<meta name="description" content="仮想仕事法は、変位を知りたい点に大きさ1の力を仮にかけ、本物の曲げMと仮の曲げmを掛けて足す方法です。式 δ＝∫Mm/EI dx の意味、積分の早見図、片持ち梁・単純梁・門形ラーメン・トラスの例題、たわみ角の求め方を図で解説します。">
+<meta property="og:title" content="仮想仕事法とは？単位荷重法でたわみを求める手順">
+<meta property="og:description" content="知りたい点に「1の力」をかけ、M×m を足すだけ。ラーメンやトラスの変位も同じ手順です。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/kasou-shigoto.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-kasou-shigoto.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-kasou-shigoto.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/kasou-shigoto.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "仮想仕事法とは？単位荷重法でたわみを求める手順をわかりやすく解説",
+   "description": "知りたい点に「1の力」をかけ、M×m を足すだけ。ラーメンやトラスの変位も同じ手順です。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/kasou-shigoto.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/kasou-shigoto.html",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-kasou-shigoto.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造力学の基礎",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "仮想仕事法とは？単位荷重法でたわみを求める手順をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/kasou-shigoto.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "仮想仕事法と単位荷重法は違うものですか？", "acceptedAnswer": {"@type": "Answer", "text": "変位を求める場面では、ほぼ同じ意味で使われます。もとになる考え方が仮想仕事の原理で、仮の力の大きさを1にして変位を求めるやり方が単位荷重法です。"}},
+ {"@type": "Question", "name": "なぜ仮の力の大きさは1なのですか？", "acceptedAnswer": {"@type": "Answer", "text": "外でした仕事が「1 × δ」になり、答えがそのまま変位になるからです。2の力をかけると m も2倍になるので、最後に2で割れば同じ答えになります。1なら、割る手間がありません。"}},
+ {"@type": "Question", "name": "仮の力をかけると、実際の変位が変わってしまいませんか？", "acceptedAnswer": {"@type": "Answer", "text": "変わりません。仮の力は計算の道具で、実際にかけるわけではないからです。求まるのは、本物の荷重だけによる変位です。"}},
+ {"@type": "Question", "name": "荷重が載っていない点の変位も求められますか？", "acceptedAnswer": {"@type": "Answer", "text": "求められます。知りたい点に1をかければ、荷重の位置とは関係なく計算できます。骨組やトラスでも、荷重の載っていない点の変位を、縦・横どちらの向きでも同じ手順で求められます。"}},
+ {"@type": "Question", "name": "不静定の骨組にも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "使えます。ただし、本物の M図が先に必要です。逆に、余分な支点を外した骨組の変位を仮想仕事法で求め、支点の位置で変位が0になる条件から、不静定の反力を求めることもできます。"}},
+ {"@type": "Question", "name": "答えがマイナスになったら、計算間違いですか？", "acceptedAnswer": {"@type": "Answer", "text": "間違いとは限りません。1をかけた向きと逆に動くという意味です。引張側の符号を確かめて、問題がなければそのまま使えます。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso">構造力学の基礎</a> › 仮想仕事法</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造力学の基礎</span>
+        <span>公開日：2026年12月30日</span>
+      </div>
+      <h1>仮想仕事法とは？単位荷重法でたわみを求める手順をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-kasou-shigoto.jpg" alt="仮想仕事法とは？単位荷重法でたわみを求める手順をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>仮想仕事法（かそうしごとほう）</strong>は、骨組がどれだけ動くかを求める方法です。知りたい点に、知りたい向きの<strong>「大きさ1の力」を仮にかけて</strong>計算します。1の力を使うので、<strong>単位荷重法</strong>とも呼びます。</p>
+      <p>やることは、M図を2枚描いて、掛けて足すだけです。梁のたわみはもちろん、門形の骨組の横揺れや、トラスの下がりも同じ手順で求められます。</p>
+      <p>この記事では、まず「なぜ1の力をかけると変位がわかるのか」を、ばねの例で確かめます。そのあと、<strong>片持ち梁・単純梁・門形ラーメン・トラス</strong>の順に解いていきます。</p>
+      <p class="study-route">学ぶ順番：<a href="mohr-teiri.html">モールの定理</a> → <strong>仮想仕事法</strong> → <a href="houkai-kajuu.html">崩壊荷重</a></p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>変位を知りたい点に、知りたい向きで<strong>大きさ1の力</strong>を仮にかける。</li>
+          <li>本物の荷重による曲げ M と、仮の力による曲げ m を<strong>掛けて足し、EI で割る</strong>と変位になる。</li>
+          <li>根拠は<strong>仕事のつり合い</strong>。外で「1 × 変位」、部材の中で「仮の曲げ × 本物の曲がり角」の合計が等しい。</li>
+          <li>M図と m図が三角形や放物線なら、積分は<strong>早見図</strong>の掛け算で済む。</li>
+          <li><strong>たわみ角</strong>がほしいときはモーメント1をかける。<strong>トラス</strong>では、曲げの代わりに軸力を使う。</li>
+          <li>M と m で<strong>引張側が反対</strong>の部分は、マイナスとして足す。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#s1">仮想仕事法とは</a></li>
+          <li><a href="#s2">なぜ「1の力」で変位がわかるのか</a></li>
+          <li><a href="#s3">仮想仕事法の式と記号</a></li>
+          <li><a href="#s4">解く手順と、積分の早見図</a></li>
+          <li><a href="#s5">例題1 片持ち梁の先端のたわみ</a></li>
+          <li><a href="#s6">例題2 単純梁の中央のたわみ</a></li>
+          <li><a href="#s7">例題3 門形ラーメンの柱頭の横変位</a></li>
+          <li><a href="#s8">たわみ角は、モーメント1で求める</a></li>
+          <li><a href="#s9">トラスは、軸力で同じことをする</a></li>
+          <li><a href="#s10">モールの定理との使い分け</a></li>
+          <li><a href="#s11">間違えやすいポイント</a></li>
+          <li><a href="#s12">練習問題</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="s1">仮想仕事法とは</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kasou-shigoto-toha.webp" alt="左は荷重Pが載る単純梁とC点の下がりδ、右は同じ梁のC点に大きさ1の力だけをかけた図" width="1600" height="720" loading="lazy">
+        <figcaption>図1　知りたい点に、大きさ1の力だけを仮にかける<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>ものさしの両端を支えて、真ん中から少し外れた所を押すとします。押していない別の点は、どれだけ下がるでしょうか。それを、実際に測らずに計算で求めるのが仮想仕事法です。</p>
+      <p>図1の左が、本物の状態です。荷重 P で梁がたわみ、<strong>C点が δ（デルタ）だけ下がります</strong>。知りたいのはこの δ です。</p>
+      <p>図1の右では、P を外して、C点に大きさ1の力だけをかけます。実際にはかかっていない、計算のための力です。そこで、<strong>仮の力</strong>（仮想の荷重）と呼びます。この2つの状態の曲げモーメントを組み合わせると、δ が求められます。</p>
+      <div class="note-box">
+        <span class="label">この記事の色と記号</span>
+        <p><strong>橙と赤</strong>は本物の荷重と、その M図です。<strong>青</strong>は仮の力1と、その m図です。図の見出しも、本物は薄い赤、仮は薄い青、結果は薄い緑にそろえました。緑の矢印は支点の反力です。トラスの部材だけは、引張を緑、圧縮を紫で塗り分けます。</p>
+        <p>曲げモーメントは、本物を大文字の <strong>M</strong>、仮を小文字の <strong>m</strong> で書きます。数字のすぐ後ろにある m は、長さの単位メートルです。</p>
+      </div>
+
+      <h2 id="s2">なぜ「1の力」で変位がわかるのか</h2>
+      <h3>ばねで支えた棒で考える</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kasou-shigoto-bane.webp" alt="左端をピンで支え、途中をばねで吊った棒。本物の荷重10kNでばねが10mm伸び、先端が30mm下がる図" width="1600" height="898" loading="lazy">
+        <figcaption>図2　ばねの力3と、ばねの伸び10mmを掛けると、先端の下がりになる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>図2は、左端Aをピンで支え、Aから1mの位置をばねで吊った棒です。棒は曲がらず、重さもないものとします。ばねの硬さは k ＝ 2000 kN/m です。1m伸ばすのに2000kN必要、という意味です。</p>
+      <p><strong>本物の荷重</strong>は、Aから2mの位置に載る10kNです。A点まわりのつり合いは 10 × 2 ＝ ばねの力 × 1 なので、ばねの力は20kNです。伸びは 20 ÷ 2000 ＝ 0.01 m、つまり<strong>10mm</strong>です。</p>
+      <p>次に、10kNを外して、先端に<strong>仮の力1</strong>をかけます。つり合いは 1 × 3 ＝ ばねの力 × 1 なので、ばねの力は<strong>3</strong>です。</p>
+      <p>先端はAから3m、ばねはAから1mの位置です。棒はまっすぐなままなので、先端はばねの位置の3倍、10 × 3 ＝ <strong>30mm</strong> 下がります。この「3」は、仮の力によるばねの力と同じ数です。偶然ではなく、仕事が等しいことから必ずこうなります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="1× 30=3× 10">1 × 30 = 3 × 10</span>
+        <span class="note">仮の力1 × 先端の動き ＝ 仮のばねの力 × ばねの本物の伸び</span>
+      </div>
+      <h3>仕事が等しいとは</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kasou-shigoto-shigoto.webp" alt="少しずつ増やす力の仕事は三角形の面積、先に載っている仮の力1の仕事は1×δの長方形の面積になるグラフ" width="1600" height="769" loading="lazy">
+        <figcaption>図3　先に載っている力の仕事は、長方形の面積になる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>仕事</strong>は「力 × その向きに動いた距離」です。力をかけて物を動かすと、力は仕事をします。ばねにした仕事は、ばねの中にたくわえられます。</p>
+      <p>頭の中で、次の順番に載せてみます。まず仮の力1を先端にかけておき、そのあとから本物の10kNを載せます。</p>
+      <ul>
+        <li>本物の荷重を載せる間、仮の力は大きさ1のまま、先端といっしょに30mm動きます。仕事は <strong>1 × 30</strong> です。</li>
+        <li>その間、ばねは10mm伸びます。仮の力によるばねの力3は、大きさを変えずにその10mmを動くので、仕事は <strong>3 × 10</strong> です。</li>
+      </ul>
+      <p>仮の力1と、仮のばねの力3は、棒の上でつり合っている一組の力です。つり合っている力どうしなので、棒が動いても、仕事の差し引きは0になります。A点の反力もありますが、A点は動かないので仕事をしません。だから、<strong>仮の力が外でした仕事と、仮のばねの力がした仕事は等しくなります</strong>。これが<strong>仮想仕事の原理</strong>です。</p>
+      <p>10kN自身の仕事もありますが、それは本物のばねの力がする仕事と、別につり合っています。10kNの点は20mm下がるので 10 × 20 ÷ 2 ＝ 100、ばねのほうも 20 × 10 ÷ 2 ＝ 100 です。そのため、仮の力の仕事だけを取り出して比べられます。</p>
+      <p>図3のように、0から少しずつ増やす力の仕事は三角形の面積なので、1/2 が付きます。仮の力は<strong>はじめから載っている</strong>ため、長方形の面積です。仮想仕事法の式に 1/2 が出てこないのは、このためです。</p>
+      <h3>梁は、曲げのばねが並んだもの</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kasou-shigoto-kizami.webp" alt="梁を短い長さdxに切り、本物の曲げで角度dθだけ曲がり、仮の曲げmが仕事をする様子を示した図" width="1600" height="836" loading="lazy">
+        <figcaption>図4　1切れごとに「仮の曲げ × 本物の曲がり角」を考える<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>梁にはばねが付いていませんが、梁そのものが曲げに対するばねの役をします。図4のように、梁を短い長さ <strong>dx</strong> に切ります。d は「ごく小さな」という印です。</p>
+      <p>本物の曲げ M を受けた1切れは、両側の切り口が少し傾いて、扇形になります。図4の M と m は、下側が引っ張られる向きで描いています。両側の切り口がなす角度を <strong>dθ</strong> とすると、次の式になります。E はヤング係数（材料の変形しにくさ）、I は断面二次モーメント（断面の形で決まる曲がりにくさ）です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="dθ=M/EIdx">dθ = <span class="frac"><span>M</span><i>/</i><span>EI</span></span>dx</span>
+        <span class="note">M が大きいほど、EI が小さいほど、よく曲がります。M/EI になる理由は「<a href="mohr-teiri.html">モールの定理</a>」の記事で説明しています</span>
+      </div>
+      <p>ばねでは「仮の力 × 本物の伸び」でした。曲げでは、力がモーメントに、伸びが角度に変わります。そのため、1切れの仕事は「<strong>仮の曲げ m × 本物の曲がり角 dθ</strong>」です。これを梁の端から端まで足したものが、1 × δ と等しくなります。</p>
+
+      <h2 id="s3">仮想仕事法の式と記号</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kasou-shigoto-shiki.webp" alt="本物の曲げM、仮の曲げm、曲がりにくさEI、足し合わせの記号を小さな図で示し、δ＝∫(M×m/EI)dxにつなげた図" width="1600" height="845" loading="lazy">
+        <figcaption>図5　式の記号と図の対応<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>ここまでの内容を1つの式にまとめます。∫（インテグラル）は、細かく切ったものを端から端まで足すという記号です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="1× δ=∫ m× M/EIdx　→　 δ=∫ Mm/EIdx">1 × δ = ∫ m × <span class="frac"><span>M</span><i>/</i><span>EI</span></span>dx&emsp;→&emsp; δ = ∫ <span class="frac"><span>Mm</span><i>/</i><span>EI</span></span>dx</span>
+        <span class="note">左が外でした仕事、右が部材の中の仕事です</span>
+      </div>
+      <ul>
+        <li><strong>δ</strong>：知りたい点の変位〔m〕。仮の力1と同じ向きが＋です。</li>
+        <li><strong>M</strong>：本物の荷重による曲げモーメント〔kN・m〕</li>
+        <li><strong>m</strong>：仮の力1による曲げモーメント。1 に単位を付けないので、m の単位は長さ〔m〕になります。</li>
+        <li><strong>EI</strong>：曲がりにくさ〔kN・m<sup>2</sup>〕。kN と m でそろえて計算すると、答えは m（メートル）で出ます。</li>
+      </ul>
+      <p>骨組では、柱と梁のそれぞれでこの計算をして、すべて足します。なお、部材は曲げのほかに、軸方向の伸び縮みやせん断でも変形します。細長い部材でできた梁やラーメンでは、曲げに比べて小さいことが多いので、この記事では省きます。</p>
+      <div class="note-box">
+        <span class="label">使える条件</span>
+        <p>力を抜くと元に戻る範囲（弾性）で、変形が小さいことが前提です。M/EI で曲がる角度を求めているからです。</p>
+      </div>
+
+      <h2 id="s4">解く手順と、積分の早見図</h2>
+      <p>この記事の例題は、すべて次の4つの手順で解けます。曲げではなく軸力を使うトラスも、流れは同じです。</p>
+      <p><strong>（1）本物の M図を描く</strong>：実際の荷重で反力を求め、M図を描きます。</p>
+      <p><strong>（2）仮の m図を描く</strong>：実際の荷重をすべて外し、知りたい点に、知りたい向きで1をかけて m図を描きます。</p>
+      <p><strong>（3）掛けて足す</strong>：同じ位置の M と m を掛け、部材の端から端まで足します（積分）。</p>
+      <p><strong>（4）EI で割る</strong>：全部材の合計が変位です。EI が部材ごとに違うときは、部材ごとに割ってから足します。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kasou-shigoto-kakete.webp" alt="高さaの三角形と高さbの三角形を掛けると、端の高さがabの放物線になり、面積が長方形の3分の1になる図" width="1600" height="741" loading="lazy">
+        <figcaption>図6　三角形どうしを掛けると、放物線になる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>手順3の「掛けて足す」を図で見ます。図6は、高い側が同じ三角形どうしの例です。値の大きさを比べやすいように、上向きに描いています。右端では a × b ＝ ab ですが、中央では a/2 × b/2 ＝ ab/4 と、1/4 まで小さくなります。</p>
+      <p>そのため M × m のグラフは、直線よりへこんだ放物線になります。低い端から測った位置を x とすると、M ＝ ax/L、m ＝ bx/L なので、積分は次のとおりです。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="∫0^L ax/L× bx/Ldx=ab/L^2× L^3/3=abL/3">∫<sub>0</sub><sup>L</sup> <span class="frac"><span>ax</span><i>/</i><span>L</span></span> × <span class="frac"><span>bx</span><i>/</i><span>L</span></span>dx = <span class="frac"><span>ab</span><i>/</i><span>L<sup>2</sup></span></span> × <span class="frac"><span>L<sup>3</sup></span><i>/</i><span>3</span></span> = <span class="frac"><span>abL</span><i>/</i><span>3</span></span></span>
+        <span class="note">x<sup>2</sup> を 0 から L まで積分すると L<sup>3</sup>/3 です</span>
+      </div>
+      <p>長さ L、高さ ab の長方形の面積は abL です。答えは、そのちょうど 1/3 になりました。よく出る形の答えをまとめておくと、毎回積分しなくて済みます。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kasou-shigoto-hayami.webp" alt="長方形、三角形、放物線のM図とm図の組合せ6種類と、積分の答え2分の1abLから12分の5abLまでの一覧" width="1600" height="1003" loading="lazy">
+        <figcaption>図7　掛けて足した答えの早見図<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>a</strong> は M図のいちばん大きい値、<strong>b</strong> は m図のいちばん大きい値、<strong>L</strong> はその区間の長さです。最後に EI で割ります。1つの区間の中で EI が変わらないときに使えます。</li>
+        <li>両端とも0でない<strong>台形</strong>には、そのままでは使えません。長方形と三角形（または2つの三角形）に分けて足します。</li>
+        <li>M図と m図の形が入れ替わっても、答えは同じです。掛け算なので、順番は関係ありません。</li>
+        <li><strong>端が高い放物線</strong>は、低い側の端で基線に接する形です。先端が自由な片持ち梁の、等分布荷重の M図がこれにあたります。早見図の abL/4 は、三角形も同じ側が高いときの値です。反対向きなら abL/12 になります。</li>
+      </ul>
+      <div class="note-box">
+        <span class="label">早見図を忘れたとき</span>
+        <p>m図がまっすぐな1本の線なら、「<strong>M図の面積 × M図の重心の位置での m の値</strong>」でも求められます。</p>
+        <p>三角形どうしなら、面積は aL/2 です。重心は低い端から 2/3 の位置にあり、そこでの m は 2b/3 です。掛けると aL/2 × 2b/3 ＝ abL/3 で、早見図と一致します。</p>
+        <p>m図が途中で折れているときは、折れ目で区間を分けてから使います。</p>
+      </div>
+
+      <h2 id="s5">例題1　片持ち梁の先端のたわみ</h2>
+      <p>長さ L の片持ち梁の先端に、荷重 P が載っています。先端の下がり δ を求めます。EI は一定です。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kasou-shigoto-rei1.webp" alt="先端に荷重Pが載る片持ち梁のM図と、先端に1をかけたm図。どちらも上側の三角形" width="1600" height="887" loading="lazy">
+        <figcaption>図8　M図も m図も、固定端で最大になる三角形<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <h3 class="step-ttl"><span>STEP 1</span>本物の M を求める</h3>
+      <p>位置 x は、<strong>先端から</strong>測ります。固定端から測るより式が短くなるからです。先端から x の位置では、P までの腕の長さが x なので、曲げの大きさは <strong>M ＝ Px</strong> です。</p>
+      <h3 class="step-ttl"><span>STEP 2</span>仮の m を求める</h3>
+      <p>P を外し、先端に下向きの1をかけます。P が1に変わっただけなので、<strong>m ＝ x</strong> です。M も m も上側が引っ張られます。引張側が同じなので、掛けた値は＋です。</p>
+      <p>下側引張を＋と決めて M ＝ −Px、m ＝ −x としても、掛けると Px<sup>2</sup> で同じです。大事なのは、<strong>M と m で同じ符号の決め方を使う</strong>ことです。</p>
+      <h3 class="step-ttl"><span>STEP 3</span>掛けて足し、EI で割る</h3>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="δ=1/EI∫0^L Px× x dx=P/EI∫0^L x^2dx=P/EI× L^3/3=PL^3/3EI">δ = <span class="frac"><span>1</span><i>/</i><span>EI</span></span>∫<sub>0</sub><sup>L</sup> Px × x dx = <span class="frac"><span>P</span><i>/</i><span>EI</span></span>∫<sub>0</sub><sup>L</sup> x<sup>2</sup>dx = <span class="frac"><span>P</span><i>/</i><span>EI</span></span> × <span class="frac"><span>L<sup>3</sup></span><i>/</i><span>3</span></span> = <span class="frac"><span>PL<sup>3</sup></span><i>/</i><span>3EI</span></span></span>
+        <span class="note">早見図でも、a ＝ PL、b ＝ L として PL × L × L ÷ 3 ＝ PL<sup>3</sup>/3</span>
+      </div>
+      <p>公式集に載っている片持ち梁のたわみが、自分で導けました。</p>
+      <p>数値も入れてみます。L ＝ 3 m、P ＝ 10 kN、梁は H-300×150×6.5×9 の鉄骨とします。E ＝ 205000 N/mm<sup>2</sup>、I ＝ 7210 cm<sup>4</sup> です。単位を N と mm にそろえます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="δ=(10000× 3000^3)/(3× 205000× 7210× 10^4)≒ 6.1 mm">δ = <span class="frac"><span>10000 × 3000<sup>3</sup></span><i>/</i><span>3 × 205000 × 7210 × 10<sup>4</sup></span></span> ≒ 6.1 mm</span>
+        <span class="note">10 kN ＝ 10000 N、3 m ＝ 3000 mm、7210 cm<sup>4</sup> ＝ 7210 × 10<sup>4</sup> mm<sup>4</sup></span>
+      </div>
+
+      <h2 id="s6">例題2　単純梁の中央のたわみ</h2>
+      <p>スパン L の単純梁の全体に、等分布荷重 w が載っています。中央の下がりを求めます。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kasou-shigoto-rei2.webp" alt="等分布荷重の単純梁の放物線のM図と、中央に1をかけた三角形のm図" width="1600" height="1006" loading="lazy">
+        <figcaption>図9　本物は放物線、仮は中央が山の三角形<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <h3 class="step-ttl"><span>STEP 1</span>本物の M を求める</h3>
+      <p>荷重の合計は wL なので、反力は wL/2 ずつです。左端から x の位置で切ると、左側には反力 wL/2 と、長さ x の分の荷重 wx があります。荷重の合力は、切り口から x/2 の位置に働きます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M=wL/2× x−wx× x/2=wLx/2−wx^2/2">M = <span class="frac"><span>wL</span><i>/</i><span>2</span></span> × x − wx × <span class="frac"><span>x</span><i>/</i><span>2</span></span> = <span class="frac"><span>wLx</span><i>/</i><span>2</span></span> − <span class="frac"><span>wx<sup>2</sup></span><i>/</i><span>2</span></span></span>
+      </div>
+      <h3 class="step-ttl"><span>STEP 2</span>仮の m を求める</h3>
+      <p>中央に下向きの1をかけると、反力は 1/2 ずつです。左半分では <strong>m ＝ x/2</strong> となります。中央では L/2 × 1/2 ＝ L/4 です。M も m も下側が引っ張られるので、掛けた値は＋です。</p>
+      <h3 class="step-ttl"><span>STEP 3</span>左半分で掛けて足し、2倍する</h3>
+      <p>m の式は中央で変わります。左右が対称なので、左半分（x ＝ 0 から L/2 まで）だけを計算して2倍します。まず、掛け算です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="Mm=(wLx/2−wx^2/2)× x/2=wLx^2/4−wx^3/4">Mm = (<span class="frac"><span>wLx</span><i>/</i><span>2</span></span> − <span class="frac"><span>wx<sup>2</sup></span><i>/</i><span>2</span></span>) × <span class="frac"><span>x</span><i>/</i><span>2</span></span> = <span class="frac"><span>wLx<sup>2</sup></span><i>/</i><span>4</span></span> − <span class="frac"><span>wx<sup>3</sup></span><i>/</i><span>4</span></span></span>
+      </div>
+      <p>これを積分します。x<sup>2</sup> は x<sup>3</sup>/3 に、x<sup>3</sup> は x<sup>4</sup>/4 になり、x に L/2 を入れます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="∫0^L/2Mm dx=wL/12× L^3/8−w/16× L^4/16=wL^4/96−wL^4/256">∫<sub>0</sub><sup>L/2</sup>Mm dx = <span class="frac"><span>wL</span><i>/</i><span>12</span></span> × <span class="frac"><span>L<sup>3</sup></span><i>/</i><span>8</span></span> − <span class="frac"><span>w</span><i>/</i><span>16</span></span> × <span class="frac"><span>L<sup>4</sup></span><i>/</i><span>16</span></span> = <span class="frac"><span>wL<sup>4</sup></span><i>/</i><span>96</span></span> − <span class="frac"><span>wL<sup>4</sup></span><i>/</i><span>256</span></span></span>
+        <span class="note">(L/2)<sup>3</sup> ＝ L<sup>3</sup>/8、(L/2)<sup>4</sup> ＝ L<sup>4</sup>/16</span>
+      </div>
+      <p>引き算は、分母を 768（＝ 96 × 8 ＝ 256 × 3）にそろえて行います。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="wL^4/96−wL^4/256=(8wL^4−3wL^4)/768=5wL^4/768"><span class="frac"><span>wL<sup>4</sup></span><i>/</i><span>96</span></span> − <span class="frac"><span>wL<sup>4</sup></span><i>/</i><span>256</span></span> = <span class="frac"><span>8wL<sup>4</sup> − 3wL<sup>4</sup></span><i>/</i><span>768</span></span> = <span class="frac"><span>5wL<sup>4</sup></span><i>/</i><span>768</span></span></span>
+      </div>
+      <p>右半分も同じ値なので2倍し、EI で割ります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="δ=1/EI× 2× 5wL^4/768=5wL^4/384EI">δ = <span class="frac"><span>1</span><i>/</i><span>EI</span></span> × 2 × <span class="frac"><span>5wL<sup>4</sup></span><i>/</i><span>768</span></span> = <span class="frac"><span>5wL<sup>4</sup></span><i>/</i><span>384EI</span></span></span>
+      </div>
+      <p>早見図なら1行です。「放物線 × 中央が山の三角形」に a ＝ wL<sup>2</sup>/8、b ＝ L/4 を入れます。5/12 × wL<sup>2</sup>/8 × L/4 × L ＝ <strong>5wL<sup>4</sup>/384</strong> となり、同じ答えです。</p>
+
+      <h2 id="s7">例題3　門形ラーメンの柱頭の横変位</h2>
+      <p>ここからが、仮想仕事法の得意な問題です。高さ4m、スパン6mの門形の骨組で、左の柱の上（C点）に12kNの水平力がかかっています。左の柱脚Aはピン、右の柱脚Bはローラーです。C点が横にどれだけ動くかを求めます。</p>
+      <p>曲がりにくさは、柱も梁も EI ＝ 32000 kN・m<sup>2</sup> とします。計算しやすくした仮の値です。部材の伸び縮みは無視します。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kasou-shigoto-rei3.webp" alt="門形骨組のC点に、本物の水平力12kNと仮の水平力1をかけ、それぞれの反力を示した図" width="1600" height="902" loading="lazy">
+        <figcaption>図10　本物の荷重と、仮の荷重<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <h3 class="step-ttl"><span>STEP 1</span>本物の反力と M図を求める</h3>
+      <p>横のつり合いから、Aの横の反力は12kNで左向きです。Bはローラーなので、横の反力はありません。A点まわりでは 12 × 4 ＝ 反力 × 6 となるので、Bの縦の反力は 48 ÷ 6 ＝ <strong>8 kN</strong>（上向き）です。Aの縦の反力は、上下のつり合いから8kNの下向きです。</p>
+      <p>曲げは、柱では柱脚Aから上へ y、梁では<strong>右端Dから左へ</strong> s を測って表します（図10）。右の柱の曲げが0なので、梁はDから測ると式が短くなります。</p>
+      <ul>
+        <li><strong>左の柱</strong>：柱脚Aから y の位置で M ＝ 12y。柱脚で0、柱頭Cで 12 × 4 ＝ <strong>48 kN・m</strong>。</li>
+        <li><strong>梁</strong>：右端Dから s の位置で M ＝ 8s。Dで0、左端Cで 8 × 6 ＝ <strong>48 kN・m</strong>。</li>
+        <li><strong>右の柱</strong>：Bに横の反力がないので、M ＝ 0。</li>
+      </ul>
+      <p>C点で柱と梁の値が48でそろいました。柱1本と梁1本だけがつながる角では、外からモーメントをかけない限り、同じ大きさの曲げを受け渡すからです。</p>
+      <p>図11で色が濃い所は、柱のM図と梁のM図が重なった部分です。柱の値は柱から横へ、梁の値は梁から下へ測ります。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kasou-shigoto-rei3m.webp" alt="門形骨組の本物のM図、仮のm図、右へ20mm動いた変形図" width="1600" height="814" loading="lazy">
+        <figcaption>図11　M図と m図は同じ形で、大きさが違う<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <h3 class="step-ttl"><span>STEP 2</span>仮の m図を求める</h3>
+      <p>12kNを外し、C点に横向きの1をかけます。本物と同じ位置・同じ向きなので、値はすべて 1/12 になります。Bの反力は 1 × 4 ÷ 6 ＝ 2/3 です。</p>
+      <p>左の柱は m ＝ y で、柱頭で <strong>4</strong> になります。梁は m ＝ 2s/3 で、C点で 2/3 × 6 ＝ <strong>4</strong> です。右の柱は0です。M と m は、どちらも骨組の内側が引っ張られます。</p>
+      <h3 class="step-ttl"><span>STEP 3</span>部材ごとに掛けて足す</h3>
+      <p>柱も梁も「高い側が同じ三角形どうし」なので、早見図の abL/3 が使えます。L には、それぞれの部材の長さを入れます。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>部材</th><th>M の最大 a</th><th>m の最大 b</th><th>長さ L</th><th>abL/3</th></tr></thead>
+        <tbody>
+          <tr><td><strong>左の柱</strong></td><td>48</td><td>4</td><td>4</td><td>48 × 4 × 4 ÷ 3 ＝ 256</td></tr>
+          <tr><td><strong>梁</strong></td><td>48</td><td>4</td><td>6</td><td>48 × 4 × 6 ÷ 3 ＝ 384</td></tr>
+          <tr><td><strong>右の柱</strong></td><td>0</td><td>0</td><td>4</td><td>0</td></tr>
+          <tr><td><strong>合計</strong></td><td></td><td></td><td></td><td><strong>640</strong></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="δ=640/EI=640/32000=0.02 m=20 mm">δ = <span class="frac"><span>640</span><i>/</i><span>EI</span></span> = <span class="frac"><span>640</span><i>/</i><span>32000</span></span> = 0.02 m = 20 mm</span>
+        <span class="note">640 の単位は kN・m<sup>3</sup>。kN・m<sup>2</sup> で割ると m になります</span>
+      </div>
+      <p>答えが＋なので、C点は仮の力1と同じ右向きに<strong>20mm</strong>動きます。高さ4000mmに対して 20/4000 ＝ 1/200 の傾きです。</p>
+      <h3>どの部材を太くすると効くか</h3>
+      <p>部材ごとに足したので、内訳が残っています。合計640のうち、柱の曲がりによる分は256（40%）、梁の曲がりによる分は384（60%）です。この骨組では、梁のほうが横揺れに大きく効いています。</p>
+      <p>梁の EI だけを2倍にすると、梁の分が半分の192になります。合計は 256 ＋ 192 ＝ 448、動きは 448 ÷ 32000 ＝ 0.014 m、つまり <strong>14mm</strong> です。柱（EI を2倍）なら 128 ＋ 384 ＝ 512 で、<strong>16mm</strong> までしか減りません。</p>
+      <p>設計で横揺れが大きすぎるとき、<strong>どの部材を太くすると効くか</strong>の見当を付けるのに役立ちます。この割合は、骨組の形や支点によって変わります。構造計算ソフトで求めた変位を、手計算で確かめるときにも使えます。</p>
+
+      <h2 id="s8">たわみ角は、モーメント1で求める</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kasou-shigoto-kaku.webp" alt="片持ち梁の先端のたわみ角θ、三角形のM図、先端にモーメント1をかけた一定のm図" width="1600" height="782" loading="lazy">
+        <figcaption>図12　角度が知りたいときは、モーメント1をかける<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>たわみ角 θ（シータ）</strong>は、たわんだ梁の傾きです。角度を求めるときは、仮の力1の代わりに、<strong>仮のモーメント1</strong>をかけます。</p>
+      <p>理由は仕事の形にあります。力の仕事は「力 × 動いた距離」ですが、モーメントの仕事は「<strong>モーメント × 回った角度</strong>」です。モーメント1をかければ、外でした仕事が 1 × θ になり、角度がそのまま出ます。</p>
+      <p>例題1の片持ち梁で、先端のたわみ角を求めます。本物の曲げは M ＝ Px のままです。先端にモーメント1をかけると、どこで切っても曲げは同じなので、<strong>m ＝ 1</strong> です。このときの m は、単位の付かない数です。そのため、答えは長さではなく角度（ラジアン）になります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="θ=1/EI∫0^L Px× 1 dx=P/EI× L^2/2=PL^2/2EI">θ = <span class="frac"><span>1</span><i>/</i><span>EI</span></span>∫<sub>0</sub><sup>L</sup> Px × 1 dx = <span class="frac"><span>P</span><i>/</i><span>EI</span></span> × <span class="frac"><span>L<sup>2</sup></span><i>/</i><span>2</span></span> = <span class="frac"><span>PL<sup>2</sup></span><i>/</i><span>2EI</span></span></span>
+        <span class="note">答えの単位はラジアン（rad）です</span>
+      </div>
+      <p>モーメントは、回ると予想する向きにかけます。この梁では、先端が下がるので右回りです。向きを逆にすると、答えがマイナスになるだけで、大きさは変わりません。</p>
+
+      <h2 id="s9">トラスは、軸力で同じことをする</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kasou-shigoto-truss.webp" alt="3本部材の三角形トラスの頂点に80kNをかけた軸力と、頂点に1をかけた軸力を並べた図" width="1600" height="998" loading="lazy">
+        <figcaption>図13　本物の軸力 N と、仮の軸力 n<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>トラス</strong>は、部材をピンでつないだ三角形の骨組です。節点に荷重が載る場合、部材には<strong>軸力</strong>（引っ張る力・押す力）だけが生じます。曲げがないので、曲げの代わりに軸力で仕事を計算します。</p>
+      <p>本物の軸力を <strong>N</strong> とします。長さ L の部材は NL/EA だけ伸びます。A は断面積、EA は部材の伸びにくさです。仮の軸力を <strong>n</strong> とすると、1本の仕事は「仮の軸力 n × 本物の伸び NL/EA」です。これを全部材で足します。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="δ=ΣNnL/EA">δ = Σ<span class="frac"><span>NnL</span><i>/</i><span>EA</span></span></span>
+        <span class="note">Σ（シグマ）は全部材の合計。N と n は引張を＋、圧縮を−とします</span>
+      </div>
+      <p>図13のトラスで、頂点Cの下がりを求めます。スパン6m、高さ4mで、斜めの部材の長さは 3<sup>2</sup> ＋ 4<sup>2</sup> ＝ 5<sup>2</sup> から5mです。EA ＝ 200000 kN とします。計算しやすくした仮の値です。</p>
+      <h3 class="step-ttl"><span>STEP 1</span>本物の軸力 N を求める</h3>
+      <p>左右対称なので、反力は40kNずつです。A点の上下のつり合いを考えます。斜材の軸力のうち、縦の成分は 4/5（＝ 0.8）です。これが反力40kNとつり合うので、大きさは 40 ÷ 0.8 ＝ 50 kN です。斜材はA点を下へ押すので圧縮、つまり <strong>−50 kN</strong> です。</p>
+      <p>斜材がA点を左へ押す力は 50 × 3/5 ＝ 30 kN です。下の部材ABがこれを右へ引き戻すので、<strong>＋30 kN</strong>（引張）です。</p>
+      <h3 class="step-ttl"><span>STEP 2</span>仮の軸力 n を求める</h3>
+      <p>80kNを外し、頂点Cに下向きの1をかけます。荷重が 1/80 になったので、軸力も 1/80 です。斜材は −50 ÷ 80 ＝ <strong>−0.625</strong>、下の部材は 30 ÷ 80 ＝ <strong>＋0.375</strong> です。</p>
+      <h3 class="step-ttl"><span>STEP 3</span>掛けて足し、EA で割る</h3>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>部材</th><th>N〔kN〕</th><th>n</th><th>L〔m〕</th><th>N × n × L</th></tr></thead>
+        <tbody>
+          <tr><td><strong>斜材 AC</strong></td><td>−50</td><td>−0.625</td><td>5</td><td>156.25</td></tr>
+          <tr><td><strong>斜材 CB</strong></td><td>−50</td><td>−0.625</td><td>5</td><td>156.25</td></tr>
+          <tr><td><strong>下の部材 AB</strong></td><td>＋30</td><td>＋0.375</td><td>6</td><td>67.5</td></tr>
+          <tr><td><strong>合計</strong></td><td></td><td></td><td></td><td><strong>380</strong></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="δ=380/EA=380/200000=0.0019 m=1.9 mm">δ = <span class="frac"><span>380</span><i>/</i><span>EA</span></span> = <span class="frac"><span>380</span><i>/</i><span>200000</span></span> = 0.0019 m = 1.9 mm</span>
+        <span class="note">圧縮どうしは、マイナス × マイナスでプラスになります</span>
+      </div>
+      <p>同じトラスで、右の支点Bが横に動く量も知りたいとします。このとき、本物の N はそのまま使えます。Bに右向きの1をかけると、n は下の部材だけが1で、斜材は0です。1 は A と B を結ぶ線の上に働くので、縦の反力は0です。そのため斜材には力が入らず、下の部材が1の引張になって、Aの横の反力（左向き1）とつり合います。答えは 30 × 1 × 6 ÷ 200000 ＝ 0.0009 m、つまり<strong>0.9mm</strong>です。<strong>知りたい点が変わっても、描き直すのは仮の状態だけ</strong>です。</p>
+
+      <h2 id="s10">モールの定理との使い分け</h2>
+      <p>たわみの求め方には、<strong>モールの定理</strong>もあります。M/EI を荷重とみなして梁に載せ、もう一度 Q と M を求める方法です。どちらでも同じ答えになるので、構造の形で選びます。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th></th><th>モールの定理</th><th>仮想仕事法（単位荷重法）</th></tr></thead>
+        <tbody>
+          <tr><td><strong>向いている構造</strong></td><td>まっすぐな梁1本</td><td>折れ曲がった骨組、トラス、梁</td></tr>
+          <tr><td><strong>1回の計算でわかること</strong></td><td>梁のどの位置の傾きとたわみも</td><td>1つの点の、1つの向きの変位</td></tr>
+          <tr><td><strong>作業</strong></td><td>M/EI を荷重として載せ、Q と M を求める</td><td>仮の m図（n）を描き、掛けて足す</td></tr>
+          <tr><td><strong>気をつける点</strong></td><td>固定端と自由端などの読み替え</td><td>1をかける位置と向き、引張側の符号</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2 id="s11">間違えやすいポイント</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kasou-shigoto-machigai.webp" alt="1をかける向き、引張側による符号、たわみ角のときのモーメント1について、誤りと正しい例を並べた図" width="1600" height="960" loading="lazy">
+        <figcaption>図14　かける向き・符号・かけるものの種類<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>1をかける位置と向きを、荷重に合わせてしまう</strong>：合わせる相手は、荷重ではなく知りたい変位です。図14の左の骨組で縦に1をかけると、真下の柱がそのまま受けて m はすべて0になります。横の動きはわかりません。</li>
+        <li><strong>本物の荷重を残したまま1をかける</strong>：m図は、1だけを載せて描きます。</li>
+        <li><strong>引張側を見ずに足す</strong>：M と m の引張側が同じなら＋、反対なら−です。図14の中央は、右へ張り出した梁の先に P が載る例です。スパンの中では M が上側、m が下側なので、答えは−になります。</li>
+        <li><strong>マイナスの答えを間違いだと思う</strong>：1をかけた向きと<strong>逆に動く</strong>という意味です。図14の中央では下向きに1をかけたので、実際には上がります。</li>
+        <li><strong>たわみ角なのに力1をかける</strong>：角度のときはモーメント1です。</li>
+        <li><strong>単位を混ぜる</strong>：kN と m か、N と mm のどちらかにそろえてから代入します。</li>
+      </ul>
+
+      <h2 id="s12">練習問題</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kasou-shigoto-mondai.webp" alt="長さLの片持ち梁の全体に等分布荷重wが載る図" width="1600" height="557" loading="lazy">
+        <figcaption>図15　練習問題<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="note-box">
+        <span class="label">練習問題</span>
+        <p>長さ L の片持ち梁に、等分布荷重 w が載っています。EI は一定です。先端 B について、次の2つを求めてください。</p>
+        <p>（1）たわみ δ　　（2）たわみ角 θ</p>
+        <p>ヒント：位置 x は先端 B から測ります。自分で解いてから、次の解答へ進んでください。</p>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kasou-shigoto-kaitou.webp" alt="等分布荷重の片持ち梁のM図、先端に1をかけた三角形のm図、先端にモーメント1をかけた一定のm図" width="1600" height="887" loading="lazy">
+        <figcaption>図16　解答の M図と m図<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="point-box">
+        <span class="label">解答</span>
+        <p>本物の M：先端から x の範囲に載る荷重は wx、その合力は切り口から x/2 の位置です。よって M ＝ wx × x/2 ＝ <strong>wx<sup>2</sup>/2</strong>。固定端では wL<sup>2</sup>/2 です。</p>
+        <p>（1）先端に下向きの1をかけると m ＝ x。M × m ＝ wx<sup>3</sup>/2 で、x<sup>3</sup> を 0 から L まで積分すると L<sup>4</sup>/4 です。よって δ ＝ w/2 × L<sup>4</sup>/4 ÷ EI ＝ <strong>wL<sup>4</sup>/(8EI)</strong>。</p>
+        <p>早見図の確かめ：「端が高い放物線 × 三角形」を使います。どちらも固定端の側が高いので条件に合います。a ＝ wL<sup>2</sup>/2、b ＝ L なので、1/4 × wL<sup>2</sup>/2 × L × L ＝ wL<sup>4</sup>/8 で一致します。</p>
+        <p>（2）先端に右回りのモーメント1をかけると m ＝ 1。x<sup>2</sup> を積分すると L<sup>3</sup>/3 なので、θ ＝ w/2 × L<sup>3</sup>/3 ÷ EI ＝ <strong>wL<sup>3</sup>/(6EI)</strong>。</p>
+      </div>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 仮想仕事法と単位荷重法は違うものですか？</h3>
+      <p>変位を求める場面では、ほぼ同じ意味で使われます。もとになる考え方が仮想仕事の原理で、仮の力の大きさを1にして変位を求めるやり方が単位荷重法です。</p>
+      <h3>Q2. なぜ仮の力の大きさは1なのですか？</h3>
+      <p>外でした仕事が「1 × δ」になり、答えがそのまま変位になるからです。2の力をかけると m も2倍になるので、最後に2で割れば同じ答えになります。1なら、割る手間がありません。</p>
+      <h3>Q3. 仮の力をかけると、実際の変位が変わってしまいませんか？</h3>
+      <p>変わりません。仮の力は計算の道具で、実際にかけるわけではないからです。求まるのは、本物の荷重だけによる変位です。</p>
+      <h3>Q4. 荷重が載っていない点の変位も求められますか？</h3>
+      <p>求められます。知りたい点に1をかければ、荷重の位置とは関係なく計算できます。骨組やトラスでも、荷重の載っていない点の変位を、縦・横どちらの向きでも同じ手順で求められます。</p>
+      <h3>Q5. 不静定の骨組にも使えますか？</h3>
+      <p>使えます。ただし、本物の M図が先に必要です。逆に、余分な支点を外した骨組の変位を仮想仕事法で求め、支点の位置で変位が0になる条件から、不静定の反力を求めることもできます。</p>
+      <h3>Q6. 答えがマイナスになったら、計算間違いですか？</h3>
+      <p>間違いとは限りません。1をかけた向きと逆に動くという意味です。引張側の符号を確かめて、問題がなければそのまま使えます。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>仮想仕事法（単位荷重法）は、<strong>知りたい点に、知りたい向きで1</strong>をかけて変位を求める方法。</li>
+        <li>曲げの式は <strong>δ ＝ ∫(Mm/EI)dx</strong>。外の仕事と、部材の中の仕事が等しいことから出る。</li>
+        <li>手順は、本物の M図 → 仮の m図 → 掛けて足す → EI で割る。</li>
+        <li>高い側が同じ三角形どうしは <strong>abL/3</strong>、反対なら <strong>abL/6</strong>。早見図を使うと積分を省ける。</li>
+        <li>骨組では部材ごとに足す。<strong>どの部材が変位に効いているか</strong>もわかる。</li>
+        <li>たわみ角にはモーメント1、トラスには軸力の式 <strong>Σ(NnL/EA)</strong> を使う。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <ul>
+          <li><a href="mohr-teiri.html"><strong>モールの定理</strong></a>：梁のたわみを求める、もう1つの方法</li>
+          <li><a href="tawami.html"><strong>梁のたわみの計算方法</strong></a>：求めたたわみの使い方と対策</li>
+          <li><a href="hari-koushiki.html"><strong>はりの公式一覧</strong></a>：例題1・2と練習問題の答えの確認</li>
+          <li><a href="qm-zu.html"><strong>Q図とM図の描き方</strong></a>：手順の最初に必要な M図</li>
+          <li><a href="danmen-niji-moment.html"><strong>断面二次モーメントとは</strong></a>：EI の I</li>
+          <li><a href="seitei-rahmen.html"><strong>静定ラーメン</strong></a>：例題3の反力と M図をくわしく</li>
+          <li><a href="truss.html"><strong>トラス</strong></a>：軸力の求め方</li>
+          <li><a href="sokan-henkei.html"><strong>層間変形角・剛性率・偏心率</strong></a>：横変位と高さの比の使い道</li>
+          <li><a href="fuseitei-tokikata.html"><strong>不静定構造の解き方</strong></a>：変位が0になる条件で反力を求める</li>
+          <li><a href="houkai-kajuu.html"><strong>崩壊荷重</strong></a>：次に読む記事。仕事のつり合いを別の形で使う</li>
+        </ul>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「構造用教材」</li>
+        <li>構造力学の教科書（仮想仕事の原理・静定構造物の変形の章）</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>この記事は、構造力学の考え方を理解するための解説です。計算例は、部材の自重、せん断変形、骨組の軸方向の変形などを省いた簡単な条件で示しています。実際の設計では、採用する規準の原文に沿って確認してください。図は説明用の模式図で、変形は大きく誇張しています。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>構造力学の記事</h4>
+        <ul>
+          <li><a href="mohr-teiri.html">モールの定理</a></li>
+          <li><a href="tawami.html">梁のたわみの計算方法</a></li>
+          <li><a href="hari-koushiki.html">はりの公式一覧</a></li>
+          <li><a href="qm-zu.html">Q図とM図の描き方</a></li>
+          <li><a href="danmen-niji-moment.html">断面二次モーメントとは</a></li>
+          <li><a href="seitei-rahmen.html">静定ラーメン</a></li>
+          <li><a href="truss.html">トラス</a></li>
+          <li><a href="sokan-henkei.html">層間変形角・剛性率・偏心率</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

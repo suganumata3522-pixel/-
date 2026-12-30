@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>単純梁とは？反力・Q図・M図・たわみの求め方｜構造設計ナビ</title>
+<meta name="description" content="単純梁は、片方をピン支点、もう片方をローラー支点で支えた梁です。集中荷重と等分布荷重の例題で、反力・せん断力図・曲げモーメント図・たわみを順番に求めます。PL/4、wL²/8、Pab/L の公式と、スパンの影響、間違えやすい点も図解します。">
+<meta property="og:title" content="単純梁とは？反力・Q図・M図・たわみの求め方">
+<meta property="og:description" content="ピンとローラーで支えた、いちばん基本の梁。反力からたわみまで、4つの手順で解きます。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/tanjun-bari.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-tanjun-bari.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-tanjun-bari.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/tanjun-bari.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "単純梁とは？反力・Q図・M図・たわみの求め方を例題でわかりやすく解説",
+   "description": "ピンとローラーで支えた、いちばん基本の梁。反力からたわみまで、4つの手順で解きます。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/tanjun-bari.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/tanjun-bari.html",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-tanjun-bari.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造力学の基礎",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "単純梁とは？反力・Q図・M図・たわみの求め方を例題でわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/tanjun-bari.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "単純梁とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "片方をピン支点、もう片方をローラー支点で支えた梁です。両端が回転できるため、端の曲げモーメントが0になります。反力が3つなので、つり合い式だけで解けます。"}},
+ {"@type": "Question", "name": "単純梁の曲げモーメントの公式は？", "acceptedAnswer": {"@type": "Answer", "text": "中央に集中荷重Pが載るときは PL/4、等分布荷重wが載るときは wL2/8 です。A点から a、B点から b の位置に集中荷重が載るときは Pab/L です。"}},
+ {"@type": "Question", "name": "曲げモーメントが最大になる位置はどう見つけますか？", "acceptedAnswer": {"@type": "Answer", "text": "せん断力 Q が0になる位置、または符号が＋から−に変わる位置です。集中荷重なら荷重の真下、等分布荷重なら中央になります。Q は M の傾きなので、Q が＋の間は M が増え、−になると減るからです。"}},
+ {"@type": "Question", "name": "単純梁と両端固定梁はどう違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "端が回転できるかどうかが違います。両端固定梁は端が回転できないので、端にも曲げモーメントが生じます。そのぶん中央の曲げモーメントとたわみは小さくなります。"}},
+ {"@type": "Question", "name": "実際の建物で、完全な単純梁はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "完全に回転自由な接合はほとんどありません。ウェブだけを留めた鉄骨小梁のように、端の曲げが小さいものを単純梁とみなして設計します。"}},
+ {"@type": "Question", "name": "片持ち梁との違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "支え方が違います。単純梁は両端で支え、片持ち梁は片方の端だけを固定します。片持ち梁は固定した付け根で曲げモーメントが最大になります。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso">構造力学の基礎</a> › 単純梁</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造力学の基礎</span>
+        <span>公開日：2026年12月30日</span>
+      </div>
+      <h1>単純梁とは？反力・Q図・M図・たわみの求め方を例題でわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-tanjun-bari.jpg" alt="単純梁とは？反力・Q図・M図・たわみの求め方を例題でわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>単純梁（たんじゅんばり）</strong>とは、片方をピン支点、もう片方をローラー支点で支えた梁です。両端が自由に回転できるので、端に曲げモーメントが生じません。</p>
+      <p>形はいちばん単純ですが、梁の計算の土台になります。張り出し梁や連続梁を解くときにも、単純梁の結果を使うからです。この記事では、スパン6mの梁を使って、<strong>反力 → せん断力 → 曲げモーメント → たわみ</strong>の順に、最後まで解いてみます。</p>
+      <p class="study-route">学ぶ順番：<a href="hanryoku.html">反力の求め方</a> → <strong>単純梁</strong> → <a href="haridashi-gerber.html">張り出し梁とゲルバー梁</a></p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>単純梁は<strong>ピン支点＋ローラー支点</strong>。両端の曲げモーメントは <strong>0</strong>。</li>
+          <li>解く順番は<strong>反力 → Q図 → M図 → たわみ</strong>。単純梁なら、荷重が変わっても同じ。</li>
+          <li>曲げモーメントの最大値は、中央に集中荷重なら <strong>PL/4</strong>、等分布荷重なら <strong>wL<sup>2</sup>/8</strong>。</li>
+          <li>曲げモーメントが最大になるのは、<strong>せん断力 Q が 0 になる（符号が変わる）位置</strong>。</li>
+          <li>1mあたりの荷重 w と断面が同じなら、スパンが2倍になると、等分布荷重の曲げは<strong>4倍</strong>、たわみは<strong>16倍</strong>。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#s1">単純梁とは</a></li>
+          <li><a href="#s2">建物のどこにあるか</a></li>
+          <li><a href="#s3">解く順番は4つ</a></li>
+          <li><a href="#s4">例題1 集中荷重を受ける単純梁</a></li>
+          <li><a href="#s5">例題2 等分布荷重を受ける単純梁</a></li>
+          <li><a href="#s6">覚えておく公式は3つ</a></li>
+          <li><a href="#s7">荷重の載り方とスパンで、これだけ変わる</a></li>
+          <li><a href="#s8">たわみを求める</a></li>
+          <li><a href="#s9">荷重が2つ載ったら、足し算する</a></li>
+          <li><a href="#s10">間違えやすいポイント</a></li>
+          <li><a href="#s11">練習問題</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="s1">単純梁とは</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/tanjun-bari-toha.webp" alt="丸太の橋と、ピン支点・ローラー支点で表した単純梁のモデル" width="1600" height="694" loading="lazy">
+        <figcaption>図1　単純梁は、両端の支点で支えられた梁<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>川に渡した丸太を思い浮かべてください。両端が岸に載っていて、人が乗ると真ん中がたわみます。丸太の端は岸に固定されていないので、たわみに合わせて少し回転します。</p>
+      <p>これを力学のモデルにしたものが単純梁です。<strong>ピン支点</strong>は横にも縦にも動きませんが、回転はできます。<strong>ローラー支点</strong>は縦には動きませんが、横への移動と回転はできます。</p>
+      <h3>なぜ片方だけローラーなのか</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/tanjun-bari-roller.webp" alt="両端ピンの梁は温度で伸びようとすると圧縮力がたまり、片方がローラーなら横に動いて力がたまらない" width="1600" height="662" loading="lazy">
+        <figcaption>図2　両方をピンにすると、伸びようとする力が逃げられない<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>梁は、温度が上がるとわずかに伸びます。両端を動かないように留めると、伸びようとした分だけ梁に圧縮力が生じます。片方をローラーにしておけば、伸びた分だけ支点が動くので、余計な力がたまりません。</p>
+      <p>計算のうえでも都合がよくなります。未知の反力は横1つ・縦2つの<strong>合計3つ</strong>になり、つり合い式の数（横の力・縦の力・モーメントの3つ）と同じです。そのため、<strong>つり合い式だけで解けます</strong>。このような構造を静定構造といいます。</p>
+
+      <h2 id="s2">建物のどこにあるか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/tanjun-bari-kobari.webp" alt="鉄骨小梁のウェブだけをボルト接合した図と、両端の曲げモーメントが0の単純梁モデル" width="1600" height="762" loading="lazy">
+        <figcaption>図3　鉄骨の小梁は、ウェブだけをボルトで留めることが多い<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>身近な例は、鉄骨造の<strong>小梁</strong>です。小梁の端は、ウェブ（縦の板）だけを大梁にボルトで留める納まりがよく使われます。上下のフランジは大梁につながっていません。</p>
+      <p>曲げモーメントは主にフランジが受け持つので、フランジが切れていれば曲げはほとんど伝わりません。そこで両端の曲げモーメントを0とみなし、<strong>単純梁として設計するのが基本</strong>です。フランジもつないだ小梁は端に曲げが生じるので、単純梁とは別に扱います。</p>
+      <p>図3では、両端が同じ納まりなのに、モデルの片方だけがローラーです。荷重が縦向きだけなら横の反力は0なので、どちらをローラーとしても答えは変わりません。</p>
+
+      <h2 id="s3">解く順番は4つ</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/tanjun-bari-junban.webp" alt="同じ荷重を受ける単純梁について、反力、Q図、M図、たわみ曲線を順に並べた図" width="1600" height="1389" loading="lazy">
+        <figcaption>図4　反力、せん断力、曲げモーメント、たわみの順に求める<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>覚えることは多く見えますが、単純梁なら、荷重が変わってもやることは同じです。前の答えを使って次を求めるので、<strong>順番を飛ばさないこと</strong>がいちばんの近道です。</p>
+
+      <h2 id="s4">例題1　集中荷重を受ける単純梁</h2>
+      <p>スパン6mの単純梁の、左端Aから2mの位置に、30kNの荷重が載っています。</p>
+      <h3 class="step-ttl"><span>STEP 1</span>反力を求める</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/tanjun-bari-hanryoku.webp" alt="A点から2mの位置に30kNが載る単純梁と、R_B＝10kN・R_A＝20kNを求める式" width="1600" height="833" loading="lazy">
+        <figcaption>図5　A点まわりのモーメントのつり合いから R<sub>B</sub> を求める<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>横向きの荷重がないので、A点の横の反力は 0 です。残る縦の反力 R<sub>A</sub> と R<sub>B</sub> を求めます。</p>
+      <p>A点を中心に考えます。30kNの荷重は梁を右回りに回そうとし、反力 R<sub>B</sub> は左回りに回そうとします。この2つがつり合うので、次の式になります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="30× 2=RB× 6　→　 RB=10 kN">30 × 2 = R<sub>B</sub> × 6&emsp;→&emsp; R<sub>B</sub> = 10 kN</span>
+        <span class="note">A点まわりでは R<sub>A</sub> の腕の長さが 0 なので、R<sub>A</sub> は式に出てきません</span>
+      </div>
+      <p>上下のつり合いから、R<sub>A</sub> ＝ 30 − 10 ＝ <strong>20 kN</strong> です。荷重に近いA側のほうが大きくなりました。</p>
+      <h3 class="step-ttl"><span>STEP 2</span>切って、せん断力 Q と曲げモーメント M を求める</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/tanjun-bari-kiru.webp" alt="梁をxの位置で切って左側を取り出し、切り口のQとMを示した図" width="1600" height="870" loading="lazy">
+        <figcaption>図6　切り口には、せん断力 Q と曲げモーメント M が現れる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>梁の中の力は、外からは見えません。そこで<strong>梁を切ったと考えて</strong>、片側だけのつり合いを調べます。切り口には、切る前にとなりの部分から受けていた力が現れます。これがせん断力 Q と曲げモーメント M です。</p>
+      <p>切る位置は、A点からの距離 x〔m〕で表します。左側を取り出したとき、Q は切り口で<strong>下向き</strong>、M は梁の<strong>下側を引っ張る向き</strong>を＋とします（図6の右の矢印）。M は、切り口まわりのモーメントのつり合いから求めます。</p>
+      <p><strong>荷重より左で切る場合（x が2mより小さい）</strong>　左側にある力は、反力20kNだけです。上下のつり合いは 20 − Q ＝ 0 です。反力から切り口までの距離（腕の長さ）は x なので、反力は切り口まわりに 20 × x のモーメントを生じます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="Q=20 kN　　 M=20× x=20x">Q = 20 kN&emsp;&emsp; M = 20 × x = 20x</span>
+        <span class="note">x の単位は m、M の単位は kN・m</span>
+      </div>
+      <p><strong>荷重より右で切る場合（x が2mより大きい）</strong>　左側に30kNの荷重も入ります。上下のつり合いは 20 − 30 − Q ＝ 0 です。荷重から切り口までの距離は x − 2 で、荷重は反力と逆向きに回そうとするので、30 × (x − 2) を引きます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="Q=20−30=−10 kN　　 M=20x−30(x−2)">Q = 20 − 30 = −10 kN&emsp;&emsp; M = 20x − 30(x − 2)</span>
+        <span class="note">Q のマイナスは、＋と決めた向きと反対、つまり切り口で上向きに働くという意味です</span>
+      </div>
+      <h3 class="step-ttl"><span>STEP 3</span>Q図とM図を描く</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/tanjun-bari-qm.webp" alt="集中荷重を受ける単純梁の荷重図、Q図、M図を縦にそろえた図" width="1600" height="1094" loading="lazy">
+        <figcaption>図7　荷重の位置で Q が段差になり、M が最大になる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>切る位置 x を左から右へ動かし、そのときの Q と M を並べたものが Q図と M図です。荷重の真下で、Q は 20 から −10 へ30kNぶん下がります。M はその位置で最大になり、20 × 2 ＝ <strong>40 kN・m</strong> です。</p>
+      <p>なぜ、そこで最大になるのでしょうか。<strong>Q は M の傾き</strong>だからです。荷重より左の M ＝ 20x は、1m進むごとに20ずつ増えます。荷重より右の式を整理すると M ＝ 60 − 10x となり、1m進むごとに10ずつ減ります。この 20 と −10 は、Q の値そのものです。Q が＋の間は M が増え、−になると減るので、<strong>Q の符号が＋から−に変わる位置で M が最大</strong>になります。</p>
+      <p>日本の建築では、M図は<strong>引張になる側</strong>に描きます。単純梁は下に凸にたわんで下側が引っ張られるので、M図は梁の下側に描きます。</p>
+
+      <h2 id="s5">例題2　等分布荷重を受ける単純梁</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/tanjun-bari-toubunpu.webp" alt="10kN/mの等分布荷重を受けるスパン6mの単純梁の荷重図、Q図、M図" width="1600" height="1094" loading="lazy">
+        <figcaption>図8　等分布荷重では、Q は斜めの直線、M は放物線になる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>今度は、同じ梁の全体に 10 kN/m の荷重が載っているとします。床の重さを受ける梁は、この形になります。</p>
+      <p>荷重の合計は 10 × 6 ＝ 60 kN です。左右対称なので、反力は半分ずつの <strong>30 kN</strong> です。Q は左端の30kNから始まり、1m進むごとに10kNずつ減って、中央で0になります。</p>
+      <p>Q が＋から−に変わる中央で、M は最大です。中央で切って左側を取り出し、切り口まわりのモーメントを考えます。左半分に載る荷重は 10 × 3 ＝ 30 kN で、その重心は切り口から 3 ÷ 2 ＝ <strong>1.5 m</strong> の位置にあります。</p>
+      <ul>
+        <li>反力によるモーメント：反力 30 kN × 3 m ＝ 90 kN・m</li>
+        <li>荷重によるモーメント：左半分の荷重 30 kN × 1.5 m ＝ 45 kN・m（反力と逆向き）</li>
+        <li>差し引き：M ＝ 90 − 45 ＝ <strong>45 kN・m</strong></li>
+      </ul>
+      <p>同じことを、A点から x〔m〕の位置で切って行うと、図8の線の形がわかります。左側に載る荷重は 10x〔kN〕、その重心は切り口から x/2 の位置です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="Q=30−10x　　 M=30x−10x× x/2=30x−5x^2">Q = 30 − 10x&emsp;&emsp; M = 30x − 10x × <span class="frac"><span>x</span><i>/</i><span>2</span></span> = 30x − 5x<sup>2</sup></span>
+        <span class="note">x ＝ 3 を入れると、Q ＝ 30 − 30 ＝ 0、M ＝ 90 − 45 ＝ 45 kN・m</span>
+      </div>
+      <p>Q の式は x の1次式なので<strong>直線</strong>、M の式には x<sup>2</sup> が入るので<strong>放物線</strong>になります。</p>
+
+      <h2 id="s6">覚えておく公式は3つ</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/tanjun-bari-koushiki.webp" alt="中央集中荷重PL/4、任意位置の集中荷重Pab/L、等分布荷重wL2乗/8の公式とM図" width="1600" height="789" loading="lazy">
+        <figcaption>図9　単純梁の曲げモーメントの最大値<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>例題1を真ん中の公式で確かめてみましょう。a ＝ 2m、b ＝ 4m なので、30 × 2 × 4 ÷ 6 ＝ 40 kN・m。計算で求めた値と一致します。例題2も、右の公式で 10 × 6<sup>2</sup> ÷ 8 ＝ 45 kN・m となり、一致します。</p>
+      <p>表の記号の意味は次のとおりです。単位は、たわみを計算するときのものです。反力と曲げモーメントだけなら、例題のように kN と m でそろえてもかまいません。</p>
+      <ul>
+        <li><strong>P</strong>：集中荷重〔N〕、<strong>w</strong>：長さあたりの荷重〔N/mm〕（1 kN/m ＝ 1 N/mm）</li>
+        <li><strong>L</strong>：スパン〔mm〕、<strong>a</strong>・<strong>b</strong>：A点・B点から荷重までの距離〔mm〕</li>
+        <li><strong>E</strong>：ヤング係数（材料の変形しにくさ）〔N/mm<sup>2</sup>〕、<strong>I</strong>：断面二次モーメント（断面の形で決まる曲がりにくさ）〔mm<sup>4</sup>〕</li>
+      </ul>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>荷重</th><th>反力</th><th>曲げモーメントの最大値</th><th>たわみの最大値</th></tr></thead>
+        <tbody>
+          <tr><td><strong>中央に集中荷重 P</strong></td><td>P/2 ずつ</td><td><span class="eq" role="math" aria-label="PL/4"><span class="frac"><span>PL</span><i>/</i><span>4</span></span></span></td><td><span class="eq" role="math" aria-label="PL^3/48EI"><span class="frac"><span>PL<sup>3</sup></span><i>/</i><span>48EI</span></span></span></td></tr>
+          <tr><td><strong>等分布荷重 w</strong></td><td>wL/2 ずつ</td><td><span class="eq" role="math" aria-label="wL^2/8"><span class="frac"><span>wL<sup>2</sup></span><i>/</i><span>8</span></span></span></td><td><span class="eq" role="math" aria-label="5wL^4/384EI"><span class="frac"><span>5wL<sup>4</sup></span><i>/</i><span>384EI</span></span></span></td></tr>
+          <tr><td><strong>A から a の位置に P</strong></td><td>R<sub>A</sub> ＝ Pb/L、R<sub>B</sub> ＝ Pa/L</td><td><span class="eq" role="math" aria-label="Pab/L"><span class="frac"><span>Pab</span><i>/</i><span>L</span></span></span></td><td><a href="hari-koushiki.html">公式一覧</a>の記事へ</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2 id="s7">荷重の載り方とスパンで、これだけ変わる</h2>
+      <h3>集まるほど厳しい</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/tanjun-bari-atsumaru.webp" alt="60kNが中央に集まった場合の90kN・mと、全体に散らばった場合の45kN・mの比較" width="1600" height="798" loading="lazy">
+        <figcaption>図10　合計が同じでも、中央に集まると曲げモーメントは2倍<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>合計60kNが同じでも、中央の1点に集まると 90 kN・m、全体に散らばると 45 kN・m です。重い機器を梁の中央に置くときは、床の荷重に含めたつもりで済ませず、<strong>集中荷重として別に確かめる</strong>必要があります。</p>
+      <p>支点の近くに置いた場合は、端のせん断力と接合部も確かめます。たとえば60kNをA点から0.5mの位置に置くと、最大の曲げモーメントは 27.5 kN・m に減ります。しかし、A点の反力とせん断力は、中央に置いたときの30kNから55kNに増えます。図3のようにウェブだけを留めた端部は、このせん断力を受け持つ所です。</p>
+      <h3>長いほど厳しい</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/tanjun-bari-span.webp" alt="スパンがL、1.5L、2Lのときの曲げモーメントとたわみの倍率を示した棒グラフ" width="1600" height="782" loading="lazy">
+        <figcaption>図11　荷重 w と断面が同じなら、スパン2倍で曲げは4倍、たわみは16倍<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>等分布荷重の公式には、曲げはスパンの2乗、たわみは4乗が入っています。<strong>1mあたりの荷重 w と断面が同じなら</strong>、スパンが2倍になると曲げは4倍、たわみは16倍です。長い梁は、強さよりも<strong>たわみ</strong>で断面が決まりやすくなります。</p>
+
+      <h2 id="s8">たわみを求める</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/tanjun-bari-tawami.webp" alt="中央集中荷重と等分布荷重のたわみ曲線と、たわみの公式" width="1600" height="786" loading="lazy">
+        <figcaption>図12　たわみの公式。分母の EI が大きいほど、たわみは小さい<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>たわみ δ（デルタ）</strong>は、荷重を受けた梁が下がった量です。E と I をかけた EI は、梁の曲がりにくさです。EI が大きい梁ほど下がりにくいので、EI は分母に入ります。</p>
+      <p>例題2の梁を、H-300×150×6.5×9 の鉄骨で造るとします。断面二次モーメントは I ＝ 7210 cm<sup>4</sup>、鋼材のヤング係数は E ＝ 205000 N/mm<sup>2</sup> です。単位を N と mm にそろえて代入します。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="δ=(5× 10× 6000^4)/(384× 205000× 7210× 10^4)≒ 11.4 mm">δ = <span class="frac"><span>5 × 10 × 6000<sup>4</sup></span><i>/</i><span>384 × 205000 × 7210 × 10<sup>4</sup></span></span> ≒ 11.4 mm</span>
+        <span class="note">10 kN/m ＝ 10 N/mm、6 m ＝ 6000 mm、7210 cm<sup>4</sup> ＝ 7210 × 10<sup>4</sup> mm<sup>4</sup></span>
+      </div>
+      <p>スパン6000mmに対して 11.4mm なので、スパンの約 1/525 です。たわみの制限値は、部材や仕上げ、採用する規準によって異なります。設計では、その値と比べて判断します。</p>
+
+      <h2 id="s9">荷重が2つ載ったら、足し算する</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/tanjun-bari-kasane.webp" alt="集中荷重だけの40kN・mと等分布荷重だけの40kN・mを足すと、両方載ったときの80kN・mになる図" width="1600" height="734" loading="lazy">
+        <figcaption>図13　別々に求めた M図は、同じ位置どうしで足せる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>例題1と例題2の荷重が同時に載る場合は、別々に求めた結果を足し合わせます。これを<strong>重ね合わせの原理</strong>といいます。A から2mの位置では、集中荷重で 40、等分布荷重でも 40 なので、合計 <strong>80 kN・m</strong> です。</p>
+      <p>気をつけたいのは、足すのは<strong>同じ位置の値</strong>だということです。最大値どうしの 40 ＋ 45 ＝ 85 とすると、位置がずれているので正しい答えになりません。</p>
+
+      <h2 id="s10">間違えやすいポイント</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/tanjun-bari-machigai.webp" alt="M図を描く側、反力の大小、分布荷重の置き換えについて、誤りと正しい例を並べた図" width="1600" height="786" loading="lazy">
+        <figcaption>図14　よくある間違いと、正しい考え方<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>M図を上側に描く</strong>：M図は引張側に描きます。下向きの荷重を受ける単純梁なら、下側です。</li>
+        <li><strong>反力の大小を逆にする</strong>：荷重に近い支点のほうが、反力は大きくなります。計算のあとに必ず見直します。</li>
+        <li><strong>切る前に、梁全体の分布荷重を1本にまとめて M を求める</strong>：反力の計算ならまとめてかまいません。しかしM図は三角形になり、例題2のように全体に載る等分布荷重なら、最大値が2倍（45 → 90 kN・m）になってしまいます。例題2で行ったように、<strong>切ったあと、取り出した側の荷重だけを合力にまとめる</strong>のは正しい方法です。</li>
+      </ul>
+
+      <h2 id="s11">練習問題</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/tanjun-bari-mondai.webp" alt="スパン8mの単純梁で、A点から3mの位置に24kNの集中荷重が載る図" width="1600" height="626" loading="lazy">
+        <figcaption>図15　練習問題<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="note-box">
+        <span class="label">練習問題</span>
+        <p>スパン8mの単純梁で、A点から3mの位置に24kNの荷重が載っています。次の3つを求めてください。</p>
+        <p>（1）反力 R<sub>A</sub> と R<sub>B</sub>　　（2）Q図　　（3）曲げモーメントの最大値</p>
+        <p>自分で解いてから、次の解答へ進んでください。</p>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/tanjun-bari-kaitou.webp" alt="練習問題の解答。反力15kNと9kN、最大曲げモーメント45kN・m" width="1600" height="1043" loading="lazy">
+        <figcaption>図16　解答の Q図と M図<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="point-box">
+        <span class="label">解答</span>
+        <p>（1）A点まわりのつり合いから、24 × 3 ＝ R<sub>B</sub> × 8。よって R<sub>B</sub> ＝ <strong>9 kN</strong>、R<sub>A</sub> ＝ 24 − 9 ＝ <strong>15 kN</strong>。</p>
+        <p>（2）A から荷重までは ＋15 kN、荷重から B までは −9 kN。段差は荷重と同じ24kN。</p>
+        <p>（3）荷重の位置で最大になり、15 × 3 ＝ <strong>45 kN・m</strong>。公式でも 24 × 3 × 5 ÷ 8 ＝ 45 で一致します。</p>
+      </div>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 単純梁とは何ですか？</h3>
+      <p>片方をピン支点、もう片方をローラー支点で支えた梁です。両端が回転できるため、端の曲げモーメントが0になります。反力が3つなので、つり合い式だけで解けます。</p>
+      <h3>Q2. 単純梁の曲げモーメントの公式は？</h3>
+      <p>中央に集中荷重Pが載るときは PL/4、等分布荷重wが載るときは wL<sup>2</sup>/8 です。A点から a、B点から b の位置に集中荷重が載るときは Pab/L です。</p>
+      <h3>Q3. 曲げモーメントが最大になる位置はどう見つけますか？</h3>
+      <p>せん断力 Q が0になる位置、または符号が＋から−に変わる位置です。集中荷重なら荷重の真下、等分布荷重なら中央になります。Q は M の傾きなので、Q が＋の間は M が増え、−になると減るからです。</p>
+      <h3>Q4. 単純梁と両端固定梁はどう違いますか？</h3>
+      <p>端が回転できるかどうかが違います。両端固定梁は端が回転できないので、端にも曲げモーメントが生じます。そのぶん中央の曲げモーメントとたわみは小さくなります。</p>
+      <h3>Q5. 実際の建物で、完全な単純梁はありますか？</h3>
+      <p>完全に回転自由な接合はほとんどありません。ウェブだけを留めた鉄骨小梁のように、端の曲げが小さいものを単純梁とみなして設計します。</p>
+      <h3>Q6. 片持ち梁との違いは何ですか？</h3>
+      <p>支え方が違います。単純梁は両端で支え、片持ち梁は片方の端だけを固定します。片持ち梁は固定した付け根で曲げモーメントが最大になります。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>単純梁は、<strong>ピン支点とローラー支点</strong>で支えた梁。両端の M は 0。</li>
+        <li><strong>反力 → Q図 → M図 → たわみ</strong>の順に解く。</li>
+        <li>最大の曲げモーメントは、中央集中で <strong>PL/4</strong>、等分布で <strong>wL<sup>2</sup>/8</strong>。</li>
+        <li><strong>Q が 0 になる位置で M が最大</strong>になる。Q は M の傾きだから。</li>
+        <li>荷重 w と断面が同じなら、スパンが2倍で、等分布荷重の M は4倍、たわみは16倍。</li>
+        <li>荷重が複数あるときは、<strong>同じ位置の値を足し合わせる</strong>。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <ul>
+          <li><a href="hanryoku.html"><strong>反力の求め方</strong></a>：例題1の STEP 1 をくわしく</li>
+          <li><a href="qm-zu.html"><strong>Q図とM図の描き方</strong></a>：STEP 3 をくわしく</li>
+          <li><a href="hari-koushiki.html"><strong>はりの公式一覧</strong></a>：ほかの荷重・支点の公式</li>
+          <li><a href="tawami.html"><strong>梁のたわみの計算方法</strong></a>：たわみの制限と対策</li>
+          <li><a href="danmen-niji-moment.html"><strong>断面二次モーメントとは</strong></a>：たわみの式の I</li>
+          <li><a href="haridashi-gerber.html"><strong>張り出し梁とゲルバー梁</strong></a>：次に読む記事</li>
+          <li><a href="ryoutan-kotei-bari.html"><strong>両端固定梁</strong></a>：端が回転できない梁との比較</li>
+        </ul>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「構造用教材」</li>
+        <li>日本建築学会「鋼構造許容応力度設計規準」</li>
+        <li>構造力学の教科書（静定梁の章）</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>この記事は、構造力学の考え方を理解するための解説です。計算例は、梁の自重や横座屈などを省いた簡単な条件で示しています。実際の設計では、採用する規準の原文に沿って確認してください。図は説明用の模式図です。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>構造力学の記事</h4>
+        <ul>
+          <li><a href="hanryoku.html">反力の求め方</a></li>
+          <li><a href="qm-zu.html">Q図とM図の描き方</a></li>
+          <li><a href="hari-koushiki.html">はりの公式一覧</a></li>
+          <li><a href="tawami.html">梁のたわみの計算方法</a></li>
+          <li><a href="danmen-niji-moment.html">断面二次モーメントとは</a></li>
+          <li><a href="haridashi-gerber.html">張り出し梁とゲルバー梁</a></li>
+          <li><a href="ryoutan-kotei-bari.html">両端固定梁</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

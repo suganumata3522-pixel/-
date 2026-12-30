@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>軸力と曲げの組合せ応力度とは？断面の核も解説｜構造設計ナビ</title>
+<meta name="description" content="組合せ応力度は、軸力による N/A と曲げによる M/Z を足した応力度です。ずれた荷重を M＝N×e に直す方法、端に引張が出る境目 h/6、断面の核の形と求め方、2方向にずれたとき、石積みや基礎での使い方を例題と図で解説します。">
+<meta property="og:title" content="軸力と曲げの組合せ応力度とは？断面の核も解説">
+<meta property="og:description" content="σ＝−N/A ± M/Z。荷重のずれが h/6 を超えると、反対の端に引張が生じる理由を図解します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/kumiawase-ouryokudo.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-kumiawase-ouryokudo.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-kumiawase-ouryokudo.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/kumiawase-ouryokudo.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "軸力と曲げの組合せ応力度とは？断面の核もわかりやすく解説",
+   "description": "σ＝−N/A ± M/Z。荷重のずれが h/6 を超えると、反対の端に引張が生じる理由を図解します。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/kumiawase-ouryokudo.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/kumiawase-ouryokudo.html",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-kumiawase-ouryokudo.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造力学の基礎",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "軸力と曲げの組合せ応力度とは？断面の核もわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/kumiawase-ouryokudo.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "組合せ応力度とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "軸力による応力度と曲げによる応力度を、同じ位置どうしで足したものです。引張を＋、圧縮を−とすると、圧縮の軸力 N と曲げモーメント M を受ける断面の両端は −N/A ± M/Z になります。"}},
+ {"@type": "Question", "name": "断面の核とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "圧縮の荷重をかけても、断面のどこにも引張が生じない荷重位置の範囲です。長方形ではひし形、円では直径が断面の 4分の1の円になります。圧縮の大きさは、核の中でも別に確かめます。"}},
+ {"@type": "Question", "name": "なぜ h/6 なのですか？", "acceptedAnswer": {"@type": "Answer", "text": "軸力の圧縮 N/A と曲げの引張 N × e/Z が等しくなるずれが、e ＝ Z/A だからです。長方形では Z ＝ bh2/6、A ＝ bh なので、割り算をすると h/6 が残ります。"}},
+ {"@type": "Question", "name": "h/6 と h/3 は、どう違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "h/6 は中心から核の端までの距離です。h/3 は核の端から端までの長さです。中心の左右に h/6 ずつあるので、合わせて h/3 になります。"}},
+ {"@type": "Question", "name": "荷重が断面の核を外れたら、危険ですか？", "acceptedAnswer": {"@type": "Answer", "text": "材料によります。石積みや地盤のように引張を伝えられないものでは、端が開いたり浮いたりし、残った側の圧力が足し算の式より大きくなります。すぐに倒れるとは限りませんが、その圧力に耐えられるか、倒れないかを確かめる必要があります。鉄骨や鉄筋コンクリートの柱は引張にも抵抗できるので、引張を見込んだ計算で耐えられるかを確かめます。"}},
+ {"@type": "Question", "name": "基礎の計算では、同じ式を使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "長方形の底面で、荷重が核の中にあるときは同じ式を使えます。2方向にずれるときは、曲げの項を2つ足します。核を外れると底面の一部が浮くので、残った範囲で押し返す三角形分布として計算します。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso">構造力学の基礎</a> › 組合せ応力度と断面の核</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造力学の基礎</span>
+        <span>公開日：2026年12月30日</span>
+      </div>
+      <h1>軸力と曲げの組合せ応力度とは？断面の核もわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-kumiawase-ouryokudo.jpg" alt="軸力と曲げの組合せ応力度とは？断面の核もわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p>柱は、建物の重さで押されながら、同時に曲げられています。このとき断面には、押される分と曲げられる分を足した応力度が生じます。これが<strong>組合せ応力度</strong>です。応力度とは、断面の 1 mm<sup>2</sup> あたりに働く力の大きさを指します。</p>
+      <p>荷重の位置が中心からずれていくと、やがて反対側の端に引張が現れます。引張が現れない荷重位置の範囲が<strong>断面の核</strong>です。この記事では1本の柱を例に、足し算のしかたと、よく出てくる「h/6」の理由を順に確かめます。</p>
+      <p class="study-route">学ぶ順番：<a href="mage-ouryokudo.html">断面係数と曲げ応力度</a> → <strong>組合せ応力度と断面の核</strong> → <a href="setchiatsu-henshin.html">基礎の接地圧と偏心</a></p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>軸力と曲げによる応力度は、<strong>同じ位置どうしで足し算</strong>できる。</li>
+          <li>引張を＋、圧縮を−とすると、柱の両端の応力度は <strong>−N/A ± M/Z</strong>。</li>
+          <li>中心から e ずれた荷重 N は、<strong>中心の荷重 N と曲げ M ＝ N × e</strong> に置き換えられる。</li>
+          <li>長方形断面で1方向にずれる場合、引張が出始める境目は <strong>e ＝ h/6</strong>。</li>
+          <li>断面の核は、長方形なら<strong>ひし形</strong>、円なら<strong>直径が 1/4 の円</strong>になる。核の中でも、圧縮の大きさは別に確かめる。</li>
+          <li>核を外れたあとの扱いは、<strong>引張に抵抗できる材料かどうか</strong>で変わる。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#s1">組合せ応力度とは</a></li>
+          <li><a href="#s2">計算の前に、向きの約束をする</a></li>
+          <li><a href="#s3">応力度は足し算できる</a></li>
+          <li><a href="#s4">ずれた荷重は「中心の荷重＋曲げ」に直す</a></li>
+          <li><a href="#s5">例題1 軸力と曲げを受ける柱</a></li>
+          <li><a href="#s6">ずれ e を変えると、分布はどう変わるか</a></li>
+          <li><a href="#s7">なぜ h/6 が境目になるのか</a></li>
+          <li><a href="#s8">断面の核とは</a></li>
+          <li><a href="#s9">どこで使うか</a></li>
+          <li><a href="#s10">核を外れたとき、断面と地盤で何が違うか</a></li>
+          <li><a href="#s11">間違えやすいポイント</a></li>
+          <li><a href="#s12">練習問題</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="s1">組合せ応力度とは</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kumiawase-ouryokudo-toha.webp" alt="スポンジに載せた板を真ん中、少し端、もっと端で押したときの沈み方。端に寄せると板が傾き、反対側が浮き上がる" width="1600" height="780" loading="lazy">
+        <figcaption>図1　スポンジに載せた板を、押す位置を変えて押す<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>スポンジに板を載せて、手で押すところを想像してください。真ん中を押すと、全体が同じだけ沈みます。少し端を押すと板が傾き、押した側が多く沈みます。もっと端を押すと、反対側はスポンジから離れて浮き上がります。</p>
+      <p>柱の断面でも、押され方のかたよりは同じように考えられます。真ん中に力がかかれば、断面全体が同じ強さで押されます。力がずれると、近い側は強く、遠い側は弱く押されます。この<strong>かたよった押され方</strong>を数字で表すのが、組合せ応力度の計算です。</p>
+      <p>ただし、違う点もあります。スポンジは板を引き止められないので、反対側が浮きます。柱のように一体の材料なら、浮く代わりに引っぱる力（引張）が生じます。この違いは後半でくわしく見ます。</p>
+      <h3>柱には、軸力と曲げが同時に生じる</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kumiawase-ouryokudo-hashira.webp" alt="20kN/mを受けるスパン6m、高さ4mの骨組と、その曲げモーメント図、左の柱の上端に働く軸力60kNと曲げモーメント45kN・m" width="1600" height="774" loading="lazy">
+        <figcaption>図2　床の重さを受ける骨組では、柱に N と M が同時に生じる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>柱は床の重さを支えるので、縮める向きの力を受けます。部材の軸に沿った力を<strong>軸力 N</strong> といいます。さらに、梁と柱が曲げを伝えるように一体でつながっていると、梁が曲がるときに柱の上端も一緒に曲げられます。これが<strong>曲げモーメント M</strong> です。</p>
+      <p>図2は、梁と柱の断面が同じで、柱の足元を固定した骨組を計算した例です。左の柱の上端には、N ＝ 60 kN と M ＝ 45 kN・m が同時に生じています。地震や風の横向きの力を受けると、曲げはさらに加わります。なお、切り口にはせん断力（断面に沿ってずらす力）も働きますが、断面に垂直な応力度を求めるこの記事では省いています。</p>
+
+      <h2 id="s2">計算の前に、向きの約束をする</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kumiawase-ouryokudo-yakusoku.webp" alt="断面を真上から見て幅b、曲がる方向の寸法hを示した図と、引張をプラス、圧縮をマイナスとする約束の図" width="1600" height="781" loading="lazy">
+        <figcaption>図3　符号と寸法の約束<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>計算で迷いやすいのは、式よりも向きです。先に3つの約束をしておきます。</p>
+      <ul>
+        <li>応力度は <strong>σ（シグマ）</strong> と書き、単位は N/mm<sup>2</sup> です。断面に垂直な向き、つまり柱の軸の向きに働きます。<strong>引張を＋、圧縮を−</strong>とします。</li>
+        <li>軸力 N は、押す力の大きさを<strong>正の数</strong>で書きます。圧縮であることは、式の頭のマイナスで表します。</li>
+        <li>荷重がずれる方向（曲がる方向）の寸法を <strong>h</strong>、それと直角な方向の寸法を <strong>b</strong> とします。図では h を左右に描きます。</li>
+      </ul>
+      <p>図3の赤い破線は、曲げの中心軸です。曲げだけを受けるとき、この線の上では応力度が 0 になります。このように応力度が 0 になる線を、<strong>中立軸</strong>といいます。線から離れるほど応力度は大きく、両端で最大になります。N が加わると、0 になる位置は赤い破線からずれます。</p>
+
+      <h2 id="s3">応力度は足し算できる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kumiawase-ouryokudo-tashizan.webp" alt="軸力による一様な圧縮の分布と、曲げによる三角形の分布を足すと、右端が大きい台形の圧縮分布になる図" width="1600" height="898" loading="lazy">
+        <figcaption>図4　長方形の分布と三角形の分布を足す<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>柱に N だけが働くと、断面のどこも同じ強さで押されます。その大きさは、力 N を断面積 A で割った <strong>N/A</strong> です。分布の形は長方形になります。</p>
+      <p>M だけが働くと、片側は引っぱられ、反対側は押されます。端の大きさは、M を断面係数 Z で割った <strong>M/Z</strong> です。<strong>断面係数 Z</strong> は、断面の形と寸法で決まる曲げへの強さで、長方形なら Z ＝ bh<sup>2</sup>/6 です。</p>
+      <p>両方が同時に働くときは、同じ位置の値を足します。図4の右端では、押す力どうしが重なって圧縮が増えます。左端では、軸力の圧縮を曲げの引張が打ち消すので、圧縮が減ります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="σ=−N/A±M/Z">σ = −<span class="frac"><span>N</span><i>/</i><span>A</span></span> ± <span class="frac"><span>M</span><i>/</i><span>Z</span></span></span>
+        <span class="note">σ：端の応力度〔N/mm<sup>2</sup>〕　N：圧縮の軸力〔N〕　A：断面積〔mm<sup>2</sup>〕　M：曲げモーメント〔N・mm〕　Z：断面係数〔mm<sup>3</sup>〕</span>
+      </div>
+      <p>±は「どちらかを選ぶ」という意味ではありません。＋は曲げで引っぱられる側の端、−は曲げで押される側の端を表します。<strong>両方の端を計算して、1組の答え</strong>になります。この式は、長方形・円・H形のように、図の左右で対称な断面で使います。T形などでは、左右の端で Z が違うことがあります。</p>
+      <p>足し算できるのは、変形が小さく、力と変形が比例する範囲（弾性の範囲）にあるときです。力が2倍なら変形も2倍になり、力を除けば元の形に戻ります。この条件なら、別々に求めた結果を足す<strong>重ね合わせの原理</strong>が使えます。</p>
+
+      <h2 id="s4">ずれた荷重は「中心の荷重＋曲げ」に直す</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kumiawase-ouryokudo-henshin.webp" alt="中心からeずれた荷重Nに、中心で上下のNを足し、中心の荷重Nと曲げモーメントN×eに置き換える3段の図" width="1600" height="814" loading="lazy">
+        <figcaption>図5　偏心荷重の置き換えの3段階<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>中心からずれた位置にかかる荷重を<strong>偏心荷重</strong>、ずれの距離 e を<strong>偏心距離</strong>といいます。偏心荷重があると、柱の上から曲げを加えていなくても、断面には曲げが生じます。その理由を図5で追ってみましょう。</p>
+      <p><strong>①</strong>　荷重 N が、中心から右に e だけずれてかかっています。</p>
+      <p><strong>②</strong>　中心に、下向きの N（灰色）と上向きの N（赤）を足します。足しても 0 なので、柱への影響は変わりません。</p>
+      <p><strong>③</strong>　赤の上向きと橙の下向きは、大きさが同じで向きが逆です。この組は柱を右回りに回そうとし、その強さは N × e です。そこで、赤と橙の組を曲げ M ＝ N × e に置き換えます。残った灰色の N が、中心の荷重です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M=N× e　→　 e=M/N">M = N × e&emsp;→&emsp; e = <span class="frac"><span>M</span><i>/</i><span>N</span></span></span>
+        <span class="note">右の式は、N と M がわかっているときに、ずれ e に直す形です</span>
+      </div>
+      <p>右の式も大切です。柱に N と M が働いていれば、e ＝ M/N だけずれた1つの荷重と同じだとみなせます。以下では、この e を使って「曲げがどれくらい効いているか」を考えます。</p>
+
+      <h2 id="s5">例題1　軸力と曲げを受ける柱</h2>
+      <p>断面 300 × 600 mm の柱に、軸力 N ＝ 900 kN と曲げモーメント M ＝ 90 kN・m が働いています。曲がる方向は 600 mm の向きです。両端の応力度を求めます。</p>
+      <h3 class="step-ttl"><span>STEP 1</span>断面積 A と断面係数 Z を求める</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kumiawase-ouryokudo-reidai.webp" alt="軸力900kNと曲げモーメント90kN・mを受ける柱と、幅300mm、高さ600mmの断面、断面積と断面係数の値" width="1600" height="762" loading="lazy">
+        <figcaption>図6　例題1の条件と断面の性能<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>曲がる方向が 600 mm なので、h ＝ 600 mm、b ＝ 300 mm です。</p>
+      <ul>
+        <li>A ＝ 300 × 600 ＝ <strong>180000 mm<sup>2</sup></strong></li>
+        <li>Z ＝ 300 × 600<sup>2</sup> ÷ 6 ＝ 108000000 ÷ 6 ＝ <strong>18000000 mm<sup>3</sup></strong></li>
+      </ul>
+      <h3 class="step-ttl"><span>STEP 2</span>軸力による N/A を求める</h3>
+      <p>単位を N と mm にそろえます。900 kN ＝ 900000 N です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="N/A=900000/180000=5 N/mm^2"><span class="frac"><span>N</span><i>/</i><span>A</span></span> = <span class="frac"><span>900000</span><i>/</i><span>180000</span></span> = 5 N/mm<sup>2</sup></span>
+        <span class="note">断面のどこでも、圧縮 5 N/mm<sup>2</sup>（−5）</span>
+      </div>
+      <h3 class="step-ttl"><span>STEP 3</span>曲げによる M/Z を求める</h3>
+      <p>1 kN は 1000 N、1 m は 1000 mm なので、1 kN・m ＝ 1000000 N・mm です。90 kN・m は 90000000 N・mm（90 × 10<sup>6</sup> N・mm）になります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M/Z=90000000/18000000=5 N/mm^2"><span class="frac"><span>M</span><i>/</i><span>Z</span></span> = <span class="frac"><span>90000000</span><i>/</i><span>18000000</span></span> = 5 N/mm<sup>2</sup></span>
+        <span class="note">左端では引張 5（＋5）、右端では圧縮 5（−5）</span>
+      </div>
+      <h3 class="step-ttl"><span>STEP 4</span>両端で足し算する</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kumiawase-ouryokudo-kekka.webp" alt="軸力による一様な圧縮5と、曲げによる左端の引張5・右端の圧縮5を足し、左端0・右端圧縮10になる図" width="1600" height="741" loading="lazy">
+        <figcaption>図7　例題1の応力度の足し算<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li>右端（曲げで押される側）：−5 − 5 ＝ −10　→　<strong>圧縮 10 N/mm<sup>2</sup></strong></li>
+        <li>左端（曲げで引っぱられる側）：−5 ＋ 5 ＝ <strong>0</strong></li>
+      </ul>
+      <p>左端がちょうど 0 になりました。引張が出るか出ないかの<strong>境目</strong>です。このときのずれを計算すると、e ＝ M/N ＝ 90 ÷ 900 ＝ 0.1 m ＝ <strong>100 mm</strong> です。h ＝ 600 mm のちょうど 1/6 にあたります。</p>
+
+      <h2 id="s6">ずれ e を変えると、分布はどう変わるか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kumiawase-ouryokudo-zure.webp" alt="同じ柱で偏心距離を50mm、100mm、150mmと変えたときの応力度分布。右端の圧縮は7.5、10、12.5、左端は圧縮2.5、0、引張2.5" width="1600" height="990" loading="lazy">
+        <figcaption>図8　ずれが 50・100・150 mm のときの応力度<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>例題1と同じ柱に、N ＝ 900 kN をずらしてかけます。N と A は変わらないので、N/A は3つとも 5 N/mm<sup>2</sup> です。変わるのは曲げの分だけです。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>ずれ e</th><th>M ＝ N × e</th><th>M/Z</th><th>右端の応力度</th><th>左端の応力度</th></tr></thead>
+        <tbody>
+          <tr><td><strong>50 mm</strong></td><td>45 kN・m</td><td>2.5</td><td>−5 − 2.5 ＝ −7.5</td><td>−5 ＋ 2.5 ＝ −2.5</td></tr>
+          <tr><td><strong>100 mm</strong></td><td>90 kN・m</td><td>5</td><td>−5 − 5 ＝ −10</td><td>−5 ＋ 5 ＝ 0</td></tr>
+          <tr><td><strong>150 mm</strong></td><td>135 kN・m</td><td>7.5</td><td>−5 − 7.5 ＝ −12.5</td><td>−5 ＋ 7.5 ＝ ＋2.5</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>応力度の単位は N/mm<sup>2</sup> です。ずれが 50 mm なら、断面の全体が圧縮のままです。100 mm で左端が 0 になり、150 mm では左端に 2.5 N/mm<sup>2</sup> の<strong>引張</strong>が現れます。このとき応力度が 0 になる位置は、左端から 100 mm の所です。曲げだけなら中心にあった 0 の位置が、N の圧縮が加わって左へ寄りました。</p>
+      <p>平均の応力度は、3つとも圧縮 5 N/mm<sup>2</sup> で同じです。それでも右端の圧縮は 7.5 から 12.5 まで増えます。<strong>平均だけを見ていると、端の厳しさを見落とします。</strong></p>
+
+      <h2 id="s7">なぜ h/6 が境目になるのか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kumiawase-ouryokudo-naze.webp" alt="左端で軸力の圧縮N/Aと曲げの引張M/Zが同じ大きさになる図と、eイコールZ/Aイコールh/6を導く式" width="1600" height="771" loading="lazy">
+        <figcaption>図9　左端で N/A と M/Z が打ち消し合うときが境目<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>引張が出始める境目では、左端の応力度が 0 です。つまり、軸力の圧縮 N/A と、曲げの引張 M/Z が同じ大きさになっています。M を N × e に置き換えると、次の式になります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="N/A=M/Z=(N× e)/Z"><span class="frac"><span>N</span><i>/</i><span>A</span></span> = <span class="frac"><span>M</span><i>/</i><span>Z</span></span> = <span class="frac"><span>N × e</span><i>/</i><span>Z</span></span></span>
+        <span class="note">左端で、圧縮の応力度と引張の応力度がちょうど同じ大きさ</span>
+      </div>
+      <p>両側を N で割ると 1/A ＝ e/Z です。両側に Z を掛けると、e ＝ Z/A になります。長方形の A ＝ bh と Z ＝ bh<sup>2</sup>/6 を入れます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="e=Z/A=bh^2/6/bh=h/6">e = <span class="frac"><span>Z</span><i>/</i><span>A</span></span> = <span class="frac"><span>bh<sup>2</sup>/6</span><i>/</i><span>bh</span></span> = <span class="frac"><span>h</span><i>/</i><span>6</span></span></span>
+        <span class="note">b と h が1つずつ約分されて、h/6 が残ります</span>
+      </div>
+      <p>途中で <strong>N が消えた</strong>ことに注目してください。境目の位置は、荷重の大きさに関係なく、断面の形と寸法だけで決まります。1/6 という数字は、長方形の断面係数 bh<sup>2</sup>/6 の 6 から来ています。そのため、H形鋼などには h/6 を使えません。その断面の <strong>Z/A</strong> を計算します。</p>
+
+      <h2 id="s8">断面の核とは</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kumiawase-ouryokudo-kaku.webp" alt="長方形断面の中央にある、対角線がh/3とb/3のひし形の核と、直径Dの円形断面の中央にある直径D/4の円形の核" width="1600" height="825" loading="lazy">
+        <figcaption>図10　長方形と円の断面の核<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>圧縮の荷重がその中にかかれば、断面のどこにも引張が生じない範囲を<strong>断面の核</strong>といいます。長方形では、中心から左右に h/6 ずつなので、横幅は合わせて h/3 です。b の方向も同じ計算で、中心から b/6 ずつ、合わせて b/3 になります。</p>
+      <p>h の方向だけにずれるなら、断面の中央 3分の1に荷重があれば引張は生じません。この範囲は<strong>ミドルサード</strong>（中央の3分の1）とも呼ばれます。</p>
+      <p>直径 D の円では、A ＝ πD<sup>2</sup>/4、Z ＝ πD<sup>3</sup>/32 です。同じように Z を A で割ります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="e=Z/A=(π D^3/32)/(π D^2/4)=4D/32=D/8">e = <span class="frac"><span>Z</span><i>/</i><span>A</span></span> = <span class="frac"><span>π D<sup>3</sup>/32</span><i>/</i><span>π D<sup>2</sup>/4</span></span> = <span class="frac"><span>4D</span><i>/</i><span>32</span></span> = <span class="frac"><span>D</span><i>/</i><span>8</span></span></span>
+        <span class="note">割り算なので、分母の 4 が上にかかり、π と D<sup>2</sup> は約分されます</span>
+      </div>
+      <p>中心から D/8 までなので、核の<strong>直径</strong>はその2倍の <strong>D/4</strong> です。円はどの方向にも同じ形なので、核も円になります。</p>
+      <p><strong>核の中に入っていれば安全、という意味ではありません。</strong>境目の h/6 では、押される側の端の圧縮は平均 N/A の2倍になっています。その大きさに耐えられるか（材料や地盤の許容応力度以下か）は、別に確かめます。</p>
+      <h3>2方向にずれると、なぜひし形になるか</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kumiawase-ouryokudo-hishigata.webp" alt="長方形断面の右の頂点P1、ひし形の辺の上のP2、ひし形の外のP3に荷重があるとき、左下の角の応力度がそれぞれ0、0、プラス1になる図。棒グラフはマイナス1の高さから曲げの引張を上へ積み上げている" width="1600" height="828" loading="lazy">
+        <figcaption>図11　2方向のずれと、角に残る応力度<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>左右に h/6、上下に b/6 までずれてよいのなら、核は長方形（図11の点線）になりそうです。ところが、右上の P3 に荷重をかけると、左下の角に引張が生じます。左右の曲げと上下の曲げが、<strong>同じ角を2回引っぱる</strong>からです。</p>
+      <p>h 方向のずれを e<sub>h</sub>、b 方向のずれを e<sub>b</sub> とします。断面係数も方向ごとに Z<sub>h</sub> ＝ bh<sup>2</sup>/6、Z<sub>b</sub> ＝ hb<sup>2</sup>/6 と分けます。左下の角に引張が出ない条件は、次のとおりです。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="−N/A+(N eh)/Zh+(N eb)/Zb≦ 0">−<span class="frac"><span>N</span><i>/</i><span>A</span></span> + <span class="frac"><span>N e<sub>h</sub></span><i>/</i><span>Z<sub>h</sub></span></span> + <span class="frac"><span>N e<sub>b</sub></span><i>/</i><span>Z<sub>b</sub></span></span> ≦ 0</span>
+        <span class="note">角の応力度が 0 以下（圧縮か 0）</span>
+      </div>
+      <p>−N/A を右側に移し、両側を N/A で割ります。A/Z<sub>h</sub> ＝ bh ÷ (bh<sup>2</sup>/6) ＝ 6/h、A/Z<sub>b</sub> ＝ bh ÷ (hb<sup>2</sup>/6) ＝ 6/b なので、式はすっきりします。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="6eh/h+6eb/b≦ 1"><span class="frac"><span>6e<sub>h</sub></span><i>/</i><span>h</span></span> + <span class="frac"><span>6e<sub>b</sub></span><i>/</i><span>b</span></span> ≦ 1</span>
+        <span class="note">ずれが左や下の向きでも、e<sub>h</sub> と e<sub>b</sub> に距離（正の数）を入れれば同じ式が使えます</span>
+      </div>
+      <p>図11の3点を入れてみましょう。右の棒グラフでは、紫が軸力の −1 です。緑の曲げの引張を、−1 の高さから上へ積み上げます。0 の線を超えた分が、引張として残ります。</p>
+      <p>P1 は e<sub>h</sub> ＝ h/6、e<sub>b</sub> ＝ 0 なので、1 ＋ 0 ＝ 1 で境目です。P2 は両方が半分ずつなので、0.5 ＋ 0.5 ＝ 1 で、これも境目です。P3 は 1 ＋ 1 ＝ 2 で 1 を超えるので、核の外です。</p>
+      <p>合計が 1 になる点を結ぶと、P1 と上の頂点を結ぶ直線になります。左右と上下で同じことがいえるので、4本の直線に囲まれた<strong>ひし形</strong>になります。</p>
+
+      <h2 id="s9">どこで使うか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kumiawase-ouryokudo-tsukaimichi.webp" alt="石積みの柱、独立基礎、擁壁の底面で、下から押し返す圧力が片側に偏っている図。石積みの荷重は中心からeだけ右へずれている" width="1600" height="873" loading="lazy">
+        <figcaption>図12　断面の核を気にする場所<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>断面の核が役に立つのは、<strong>引張に抵抗できない、または抵抗を期待しない</strong>場所です。</p>
+      <ul>
+        <li><strong>石積み・煉瓦</strong>：石と石の継ぎ目は、押す力なら伝えますが、引っぱる力はほとんど伝えません。荷重が核を外れると、端の継ぎ目が開きます。</li>
+        <li><strong>無筋コンクリート</strong>：鉄筋が入っていないコンクリートです。コンクリートは引張に弱いので、引張が出ない形にするのが基本の考え方です。</li>
+        <li><strong>独立基礎の底面</strong>：柱から伝わる曲げで、地盤を押す力がかたよります。地盤は基礎を引き止められません。</li>
+        <li><strong>擁壁の底面</strong>：土が横から押すので、壁は前に倒れようとします。その分、つま先側（図12では左）の圧力が大きくなります。</li>
+      </ul>
+      <p>基礎や擁壁では、図の左右の長さを底面の長さと読み替えれば、同じ式が使えます。このとき N には、上の建物の重さだけでなく、基礎の自重や、基礎の上に載る土の重さも含めます。</p>
+      <h3>鉄筋コンクリートの柱や鉄骨の柱では</h3>
+      <p>鉄骨は引張にも強い材料です。鉄筋コンクリートの柱では、引張を鉄筋が受け持ちます。そのため、荷重が核を外れても、<strong>それだけで危険とはいえません</strong>。地震のときに柱の片側が引張になるのは、設計で見込むことの多い状態です。</p>
+      <p>実務の柱の設計では、軸力と曲げを<strong>同時に</strong>受ける状態で、材料や接合部が耐えられるかを確かめます。鉄筋コンクリートでは、ひび割れが入ると分布が −N/A ± M/Z の形から変わるので、鉄筋の働きを含めた計算に切り替えます。細長い柱では、これとは別に座屈（急に横へ曲がる現象）の検討も必要です。</p>
+
+      <h2 id="s10">核を外れたとき、断面と地盤で何が違うか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kumiawase-ouryokudo-jiban.webp" alt="偏心距離h/4のとき、引張に抵抗できる断面では左端に引張0.5倍が残り、地盤では左側が浮いて残りの範囲の三角形分布になる図" width="1600" height="950" loading="lazy">
+        <figcaption>図13　同じずれでも、引張を伝えられるかどうかで分布が違う<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>e ＝ h/4 まで、核の外にずらして比べます。h/4 は h/6 より大きいので、核の外です。長方形の M/Z を、N/A の何倍かという形に直します。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M/Z=(N× e)/bh^2/6=6e/h×N/bh=6e/h×N/A"><span class="frac"><span>M</span><i>/</i><span>Z</span></span> = <span class="frac"><span>N × e</span><i>/</i><span>bh<sup>2</sup>/6</span></span> = <span class="frac"><span>6e</span><i>/</i><span>h</span></span> × <span class="frac"><span>N</span><i>/</i><span>bh</span></span> = <span class="frac"><span>6e</span><i>/</i><span>h</span></span> × <span class="frac"><span>N</span><i>/</i><span>A</span></span></span>
+        <span class="note">e ＝ h/4 を入れると 6 ÷ 4 ＝ 1.5。M/Z は N/A の 1.5 倍です</span>
+      </div>
+      <p><strong>引張に抵抗できる断面</strong>では、足し算の式がそのまま使えます。N/A を 1 とすると、右端は −1 − 1.5 ＝ <strong>−2.5</strong>、左端は −1 ＋ 1.5 ＝ <strong>＋0.5</strong> です。</p>
+      <p><strong>地盤や石積み</strong>では、左端の ＋0.5 を受け持つ相手がいません。底面の左側は浮き、残った範囲だけで N を支えることになります。圧力の分布は台形から<strong>三角形</strong>に変わります。</p>
+      <p>ここでは、基礎の底面は平らなまま傾き、地盤は沈んだ量に比例して押し返すと考えます。すると圧力は直線的に変わり、浮いた所は 0 なので、三角形になります。三角形の長さと大きさは、次の2つのつり合いで決まります。</p>
+      <ul>
+        <li><strong>位置</strong>：三角形の圧力の合力は、右端から「接している長さ」の 3分の1の所に働きます。ここが荷重の位置と一致します。右端から荷重までは h/2 − h/4 ＝ h/4 なので、接している長さは 3 × h/4 ＝ <strong>0.75h</strong> です。</li>
+        <li><strong>大きさ</strong>：三角形の合計が N と等しくなります。右端の圧力を σ<sub>max</sub> とすると、0.75h × b × σ<sub>max</sub> ÷ 2 ＝ N です。</li>
+      </ul>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="σmax=2N/0.75bh≒ 2.67×N/A">σ<sub>max</sub> = <span class="frac"><span>2N</span><i>/</i><span>0.75bh</span></span> ≒ 2.67 × <span class="frac"><span>N</span><i>/</i><span>A</span></span></span>
+        <span class="note">底面の面積は A ＝ bh。σ<sub>max</sub> は圧縮の大きさです（図13では −2.67 と表示）</span>
+      </div>
+      <p>足し算の式の 2.5 倍より、少し大きくなりました。地盤が引っぱれない分を、押す側が余分に受け持つためです。</p>
+      <p>荷重が底面の端に近づくと、接する長さは 0 に近づき、端の圧力は急に大きくなります。e ＝ 0.4h では、N/A の約 6.7 倍です。計算上倒れるのは e ＝ h/2 ですが、<strong>実際にはその前に地盤が耐えられなくなります</strong>。くわしい計算は「<a href="setchiatsu-henshin.html">接地圧と偏心</a>」の記事で扱っています。</p>
+
+      <h2 id="s11">間違えやすいポイント</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kumiawase-ouryokudo-machigai.webp" alt="断面係数に入れるhの向き、応力度が大きくなる側、断面の核の大きさについて、誤りと正しい例を並べた図" width="1600" height="976" loading="lazy">
+        <figcaption>図14　よくある間違いと、正しい考え方<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>Z に入れる h の向きを逆にする</strong>：例題1で 600 × 300<sup>2</sup> ÷ 6 とすると 9000000 mm<sup>3</sup> になり、正しい値の半分です。2乗するのは、<strong>曲がる方向の寸法</strong>です。</li>
+        <li><strong>＋と−を取り違える</strong>：計算のあとで、荷重がずれた側の圧縮が大きくなっているかを見ます。逆なら、符号の付け方が違っています。</li>
+        <li><strong>「中心から h/3 までずれてよい」と読む</strong>：h/3 はひし形の端から端までの長さです。中心からの距離は、その半分の <strong>h/6</strong> です。</li>
+        <li><strong>「核の中なら安全」と思い込む</strong>：核でわかるのは、引張が生じないことだけです。端の圧縮の大きさは、別に確かめます。</li>
+      </ul>
+
+      <h2 id="s12">練習問題</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kumiawase-ouryokudo-mondai.webp" alt="400mm角の柱に、中心から50mmずれた位置で800kNの荷重がかかる図" width="1600" height="753" loading="lazy">
+        <figcaption>図15　練習問題<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="note-box">
+        <span class="label">練習問題</span>
+        <p>断面 400 × 400 mm の柱に、中心から右へ 50 mm ずれた位置で、800 kN の荷重がかかっています。</p>
+        <p>（1）左右の端の応力度を求めてください。</p>
+        <p>（2）引張は生じますか。</p>
+        <p>（3）同じ右の向きに何 mm を超えてずれると、引張が生じ始めますか。</p>
+        <p>自分で解いてから、次の解答へ進んでください。</p>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/kumiawase-ouryokudo-kaitou.webp" alt="練習問題の解答。軸力による圧縮5と曲げによる3.75を足し、右端は圧縮8.75、左端は圧縮1.25N/mm2" width="1600" height="715" loading="lazy">
+        <figcaption>図16　解答の応力度分布<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="point-box">
+        <span class="label">解答</span>
+        <p>（1）A ＝ 400 × 400 ＝ 160000 mm<sup>2</sup> なので、N/A ＝ 800000 ÷ 160000 ＝ 5 N/mm<sup>2</sup>。</p>
+        <p>M ＝ 800 kN × 0.05 m ＝ 40 kN・m ＝ 40000000 N・mm。Z ＝ 400 × 400<sup>2</sup> ÷ 6 ＝ 約 10.67 × 10<sup>6</sup> mm<sup>3</sup>。M/Z ＝ 40 ÷ 10.67 ＝ 3.75 N/mm<sup>2</sup>（10<sup>6</sup> どうしは約分）。</p>
+        <p>右端は −5 − 3.75 ＝ −8.75 で <strong>圧縮 8.75 N/mm<sup>2</sup></strong>、左端は −5 ＋ 3.75 ＝ −1.25 で <strong>圧縮 1.25 N/mm<sup>2</sup></strong>。</p>
+        <p>（2）両端とも圧縮なので、<strong>引張は生じません</strong>。</p>
+        <p>（3）h/6 ＝ 400 ÷ 6 ＝ <strong>約 66.7 mm</strong>。50 mm はこれより小さいので、（2）の答えとも合います。</p>
+      </div>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 組合せ応力度とは何ですか？</h3>
+      <p>軸力による応力度と曲げによる応力度を、同じ位置どうしで足したものです。引張を＋、圧縮を−とすると、圧縮の軸力 N と曲げモーメント M を受ける断面の両端は −N/A ± M/Z になります。</p>
+      <h3>Q2. 断面の核とは何ですか？</h3>
+      <p>圧縮の荷重をかけても、断面のどこにも引張が生じない荷重位置の範囲です。長方形ではひし形、円では直径が断面の 4分の1の円になります。圧縮の大きさは、核の中でも別に確かめます。</p>
+      <h3>Q3. なぜ h/6 なのですか？</h3>
+      <p>軸力の圧縮 N/A と曲げの引張 N × e/Z が等しくなるずれが、e ＝ Z/A だからです。長方形では Z ＝ bh<sup>2</sup>/6、A ＝ bh なので、割り算をすると h/6 が残ります。</p>
+      <h3>Q4. h/6 と h/3 は、どう違いますか？</h3>
+      <p>h/6 は中心から核の端までの距離です。h/3 は核の端から端までの長さです。中心の左右に h/6 ずつあるので、合わせて h/3 になります。</p>
+      <h3>Q5. 荷重が断面の核を外れたら、危険ですか？</h3>
+      <p>材料によります。石積みや地盤のように引張を伝えられないものでは、端が開いたり浮いたりし、残った側の圧力が足し算の式より大きくなります。すぐに倒れるとは限りませんが、その圧力に耐えられるか、倒れないかを確かめる必要があります。鉄骨や鉄筋コンクリートの柱は引張にも抵抗できるので、引張を見込んだ計算で耐えられるかを確かめます。</p>
+      <h3>Q6. 基礎の計算では、同じ式を使えますか？</h3>
+      <p>長方形の底面で、荷重が核の中にあるときは同じ式を使えます。2方向にずれるときは、曲げの項を2つ足します。核を外れると底面の一部が浮くので、残った範囲で押し返す三角形分布として計算します。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>柱の断面では、<strong>軸力の圧縮と曲げの押し引きが重なる</strong>。同じ位置の値を足せばよい。</li>
+        <li>引張＋・圧縮−の約束で、両端の応力度は <strong>−N/A ± M/Z</strong>。</li>
+        <li>ずれた荷重は、<strong>中心の N と M ＝ N × e</strong> に分けて考える。</li>
+        <li>長方形で1方向のずれなら、<strong>e ＝ Z/A ＝ h/6</strong> で反対側の端が 0 になる。</li>
+        <li>2方向のずれでは<strong>角の引張が2つ重なる</strong>ので、核はひし形になる。</li>
+        <li>地盤や石積みでは、核を外れた端が浮き、残った側の圧力が増える。<strong>核の中でも、圧縮の大きさは別に確かめる</strong>。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <ul>
+          <li><a href="danmen-keisu.html"><strong>断面係数とは</strong></a>：M/Z の Z をくわしく</li>
+          <li><a href="oryokudo-hizumi.html"><strong>応力度とひずみ度</strong></a>：N/A の意味をくわしく</li>
+          <li><a href="guuryoku.html"><strong>偶力とは</strong></a>：ずれた荷重が曲げになる理由</li>
+          <li><a href="setchiatsu-henshin.html"><strong>接地圧と偏心</strong></a>：次に読む記事。核の外の計算</li>
+          <li><a href="youheki-doatsu.html"><strong>擁壁と土圧</strong></a>：底面の圧力がかたよる例</li>
+          <li><a href="zakutsu.html"><strong>座屈とは</strong></a>：細長い柱で必要になる検討</li>
+          <li><a href="seitei-rahmen.html"><strong>静定ラーメン</strong></a>：柱の N と M の求め方</li>
+        </ul>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「構造用教材」</li>
+        <li>日本建築学会「鉄筋コンクリート構造計算規準・同解説」</li>
+        <li>構造力学の教科書（断面の性質と応力度の章）</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>この記事は、構造力学の考え方を理解するための解説です。計算例は、ひび割れや座屈を考えない簡単な条件で示しています。実際の設計では、採用する規準の原文に沿って確認してください。図は説明用の模式図です。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>構造力学の記事</h4>
+        <ul>
+          <li><a href="danmen-keisu.html">断面係数とは</a></li>
+          <li><a href="oryokudo-hizumi.html">応力度とひずみ度</a></li>
+          <li><a href="guuryoku.html">偶力とは</a></li>
+          <li><a href="setchiatsu-henshin.html">接地圧と偏心</a></li>
+          <li><a href="youheki-doatsu.html">擁壁と土圧</a></li>
+          <li><a href="zakutsu.html">座屈とは</a></li>
+          <li><a href="seitei-rahmen.html">静定ラーメン</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

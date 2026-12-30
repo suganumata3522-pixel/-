@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>両端固定梁とは？曲げモーメントが端で大きくなる理由｜構造設計ナビ</title>
+<meta name="description" content="両端固定梁は、両端が回転しないように支えた梁です。等分布荷重では端が wL²/12、中央が wL²/24 になり、引っ張られる側も入れ替わります。公式の導き方、単純梁との比較、たわみ、変曲点、継手と鉄筋の位置とのつながりを図解します。">
+<meta property="og:title" content="両端固定梁とは？曲げモーメントが端で大きくなる理由">
+<meta property="og:description" content="端が wL²/12、中央が wL²/24。端の回転を止めると、曲げが端へ移る理由を図解します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/ryoutan-kotei-bari.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-ryoutan-kotei-bari.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-ryoutan-kotei-bari.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/ryoutan-kotei-bari.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "両端固定梁とは？曲げモーメントが端で大きくなる理由をわかりやすく解説",
+   "description": "端が wL²/12、中央が wL²/24。端の回転を止めると、曲げが端へ移る理由を図解します。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/ryoutan-kotei-bari.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/ryoutan-kotei-bari.html",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-ryoutan-kotei-bari.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造力学の基礎",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "両端固定梁とは？曲げモーメントが端で大きくなる理由をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/ryoutan-kotei-bari.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "両端固定梁とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "両方の端が、上下・左右に動かず、回転もしないように留められた梁です。端にも曲げモーメントが生じるので、中央の曲げモーメントとたわみは単純梁より小さくなります。"}},
+ {"@type": "Question", "name": "両端固定梁の曲げモーメントの公式は？", "acceptedAnswer": {"@type": "Answer", "text": "等分布荷重では、端が wL2/12、中央が wL2/24 です。中央に集中荷重Pが載るときは、端も中央も PL/8 です。端は上側引張、中央は下側引張になります。"}},
+ {"@type": "Question", "name": "なぜ端の曲げモーメントのほうが大きいのですか？", "acceptedAnswer": {"@type": "Answer", "text": "荷重で回ろうとする端を、回らないように引き戻しているからです。等分布荷重の場合、引き戻すのに必要なモーメントが wL2/12 で、中央に残る wL2/24 の2倍になります。"}},
+ {"@type": "Question", "name": "1/12 と 1/24 は、どう覚えればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "「端が2倍大きい」と「足すと 1/8」の2つを組にして覚えます。1/12 ＋ 1/24 ＝ 3/24 ＝ 1/8 です。忘れても、放物線の面積を長方形にならせば 1/12 を出せます。"}},
+ {"@type": "Question", "name": "両端固定梁のせん断力は、単純梁と違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "荷重と支え方が左右対称なら同じです。等分布荷重では、どちらも端で wL/2 になります。片方だけ固定にすると左右対称ではなくなるので、5wL/8 と 3wL/8 に変わります。"}},
+ {"@type": "Question", "name": "実際の建物に、完全な両端固定梁はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "完全に回転しない端は、ほとんどありません。柱や隣の梁も少し変形するからです。隣のスパンの影響が小さければ、実際の値は単純梁と両端固定梁のあいだになるので、手計算では両方の値を見て判断します。連続梁では、端が両端固定の値を超えることもあります。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso">構造力学の基礎</a> › 両端固定梁</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造力学の基礎</span>
+        <span>公開日：2026年12月30日</span>
+      </div>
+      <h1>両端固定梁とは？曲げモーメントが端で大きくなる理由をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-ryoutan-kotei-bari.jpg" alt="両端固定梁とは？曲げモーメントが端で大きくなる理由をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>両端固定梁（りょうたんこていばり）</strong>とは、両方の端が回転しないように留められた梁です。等分布荷重を受けると、曲げモーメントは中央よりも<strong>端で大きく</strong>なります。</p>
+      <p>公式は、端が wL<sup>2</sup>/12、中央が wL<sup>2</sup>/24 です。wは1mあたりの荷重、Lはスパン（支点の間の距離）を表します。似た数字なので、丸暗記だと取り違えやすいところです。この記事では、<strong>なぜ端が大きくなるのか</strong>を図で確かめてから、スパン6mの梁を解いてみます。</p>
+      <p class="study-route">学ぶ順番：<a href="mohr-teiri.html">モールの定理</a> → <strong>両端固定梁</strong> → <a href="fuseitei-tokikata.html">不静定構造の解き方</a></p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>両端固定梁は、両端が<strong>回転しない</strong>梁。端では上側、中央では下側が引っ張られる。</li>
+          <li>等分布荷重では、端が <strong>wL<sup>2</sup>/12</strong>、中央が <strong>wL<sup>2</sup>/24</strong>。端は中央の2倍。</li>
+          <li>左右の端の値が等しければ、端と中央の値を足すと、単純梁の中央の値 <strong>wL<sup>2</sup>/8</strong> になる。</li>
+          <li>中央の集中荷重では、端も中央も <strong>PL/8</strong>。</li>
+          <li>たわみは単純梁の <strong>5分の1</strong>（等分布荷重）、<strong>4分の1</strong>（中央の集中荷重）。</li>
+          <li>実際の梁は、隣のスパンの影響が小さければ、<strong>単純梁と両端固定梁のあいだ</strong>にある。端が完全に固定だと決めつけない。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#s1">両端固定梁とは</a></li>
+          <li><a href="#s2">引っ張られる側は、途中で入れ替わる</a></li>
+          <li><a href="#s3">単純梁と比べてみる</a></li>
+          <li><a href="#s4">なぜ端が wL2/12 になるのか</a></li>
+          <li><a href="#s5">中央に集中荷重が載るとき</a></li>
+          <li><a href="#s6">たわみは5分の1、4分の1になる</a></li>
+          <li><a href="#s7">例題 スパン6mの両端固定梁を解く</a></li>
+          <li><a href="#s8">M図の形は、継手と鉄筋の位置につながる</a></li>
+          <li><a href="#s9">片方がローラーだとどうなるか</a></li>
+          <li><a href="#s10">実際の梁の多くは、2つのあいだにある</a></li>
+          <li><a href="#s11">間違えやすいポイント</a></li>
+          <li><a href="#s12">練習問題</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="s1">両端固定梁とは</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ryoutan-kotei-bari-toha.webp" alt="定規の両端を手で握って真ん中を押した図と、両端を固定端で表した両端固定梁のモデル" width="1600" height="674" loading="lazy">
+        <figcaption>図1　両端固定梁は、端が回転しないように留められた梁<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>プラスチックの定規を用意して、両端を手でしっかり握り、真ん中を下に押すところを想像してください。両端を机の角に載せただけのときより、ずっとたわみにくくなります。手が<strong>端の回転を止めている</strong>からです。</p>
+      <p>このとき定規は、握った端では水平のまま、真ん中だけが下がります。力学では、このように上下・左右の動きと回転をすべて止める支点を<strong>固定端</strong>といいます。両方の端が固定端の梁が、両端固定梁です。</p>
+      <h3>つり合い式だけでは解けない</h3>
+      <p>固定端は、1か所で縦・横・回転の3つの反力を受け持ちます。反力とは、支点が梁を支え返す力のことです。両端では合計6つになります。</p>
+      <p>ところが、つり合い式は「縦・横・回転」の3本しかありません。未知の反力が3つ多いので、つり合いだけでは答えが決まりません。このような構造を<strong>不静定構造</strong>といいます。足りない分は「端が回転しない」という<strong>変形の条件</strong>で補います。</p>
+
+      <h2 id="s2">引っ張られる側は、途中で入れ替わる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ryoutan-kotei-bari-hippari.webp" alt="等分布荷重でたわんだ両端固定梁の端の上側と中央の下側を赤く示し、下にM図をそろえて描いた図" width="1600" height="1004" loading="lazy">
+        <figcaption>図2　端では上側、中央では下側が引っ張られる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>曲げモーメントとは、梁を曲げようとする力のはたらきです。単位は kN・m を使います。両端固定梁では、中央が下に凸に曲がり、端の近くは上に凸に曲がります。</p>
+      <p>上に凸に曲がった部分では、梁の上側が伸びます。つまり<strong>上側が引張</strong>です。日本の建築では、M図（曲げモーメントの図）を引張側に描く約束です。そのため両端固定梁のM図は、<strong>端では梁の上、中央では梁の下</strong>に描きます。</p>
+
+      <h2 id="s3">単純梁と比べてみる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ryoutan-kotei-bari-hikaku.webp" alt="20kN/m、スパン6mの単純梁と両端固定梁のM図を同じ縮尺で並べ、重ねると全体が60だけ持ち上がることを示した図" width="1600" height="946" loading="lazy">
+        <figcaption>図3　両端固定のM図は、単純梁のM図を持ち上げた形<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>スパン6m、等分布荷重 20 kN/m で比べます。単純梁とは、両端が自由に回転できる梁です。両端の曲げモーメントは0で、中央が 90 kN・m になります。</p>
+      <p>両端固定梁では、端が <strong>60 kN・m</strong>（上側引張）、中央が <strong>30 kN・m</strong>（下側引張）です。M図のカーブの形は、単純梁とまったく同じです。端の曲げモーメントのぶんだけ、<strong>全体が60持ち上がった</strong>だけです。</p>
+      <p>そのため、端と中央の差は 60 ＋ 30 ＝ 90 です。上側の60と下側の30なので、差をとると足し算になります。左右の端の値が等しければ、この合計は単純梁の中央の値 wL<sup>2</sup>/8 と同じになります。</p>
+      <p>左右の端の値が違うときは、<strong>両端の平均と中央を足す</strong>と wL<sup>2</sup>/8 になります。</p>
+      <h3>せん断力は変わらない</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ryoutan-kotei-bari-sendan.webp" alt="単純梁と両端固定梁の鉛直反力とQ図を並べ、どちらも60kNと-60kNになることと、両端固定梁の端には60kN・mのモーメント反力もあることを示した図" width="1600" height="854" loading="lazy">
+        <figcaption>図4　鉛直反力とQ図は、単純梁と同じ<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>せん断力とは、梁の切り口を上下にずらそうとする力です。荷重の合計は 20 × 6 ＝ 120 kN で、左右対称なので、鉛直反力は半分の<strong>60 kN</strong>ずつです。端を固定しても、この分け方は変わりません。</p>
+      <p>ただし、反力がすべて同じになるわけではありません。両端固定梁の端には、回転を止めるための<strong>モーメントの反力 60 kN・m</strong> も生じます。</p>
+      <p>M図の傾きがせん断力を表す、という関係からも説明できます。M図を上に平行移動しても、傾きは変わりません。だから、せん断力も同じ値になります。</p>
+
+      <h2 id="s4">なぜ端が wL<sup>2</sup>/12 になるのか</h2>
+      <p>いきなり両端固定梁を解こうとすると、手がかりがありません。そこで、<strong>いったん端を自由にして、あとから元に戻す</strong>と考えます。</p>
+      <p>余っている未知の反力は3つですが、荷重が鉛直だけなので、横の反力は0とみなせます（たわみが小さいとき）。さらに左右対称なので、両端のモーメントは同じ大きさです。残る未知数は、<strong>端のモーメント M の1つだけ</strong>になります。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ryoutan-kotei-bari-naze.webp" alt="端を自由にすると荷重でθ1だけ回り、端にモーメントMを加えるとθ2だけ戻り、足すと固定端になることを示した3段の図" width="1600" height="834" loading="lazy">
+        <figcaption>図5　荷重で回った端を、端のモーメントで元に戻す<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>（1）端を自由にする</strong>。単純梁になり、荷重で端が θ<sub>1</sub> だけ回ります。</p>
+      <p><strong>（2）端に逆向きのモーメント M を加える</strong>。梁は上にそり、端が θ<sub>2</sub> だけ逆に回ります。</p>
+      <p><strong>（3）θ<sub>1</sub> と θ<sub>2</sub> を等しくする</strong>。端の回転がちょうど0になり、固定端と同じ状態になります。</p>
+      <p>回転した角度は、公式で次のように表せます。E はヤング係数（材料のかたさ）、I は断面二次モーメント（断面のかたさ）です。2つをかけた EI は、梁の曲がりにくさを表します。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="θ1=wL^3/24EI　　 θ2=ML/2EI">θ<sub>1</sub> = <span class="frac"><span>wL<sup>3</sup></span><i>/</i><span>24EI</span></span>&emsp;&emsp; θ<sub>2</sub> = <span class="frac"><span>ML</span><i>/</i><span>2EI</span></span></span>
+        <span class="note">θ<sub>1</sub>：等分布荷重による端の回転　　θ<sub>2</sub>：両端に M を加えたときの端の回転</span>
+      </div>
+      <p>この2つを等しいとおきます。両辺に 2EI をかけて、L で割れば、M が求まります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="ML/2EI=wL^3/24EI　→　 ML=wL^3/12　→　 M=wL^2/12"><span class="frac"><span>ML</span><i>/</i><span>2EI</span></span> = <span class="frac"><span>wL<sup>3</sup></span><i>/</i><span>24EI</span></span>&emsp;→&emsp; ML = <span class="frac"><span>wL<sup>3</sup></span><i>/</i><span>12</span></span>&emsp;→&emsp; M = <span class="frac"><span>wL<sup>2</sup></span><i>/</i><span>12</span></span></span>
+        <span class="note">EI は両辺にあるので消えます。端の曲げモーメントは、梁のかたさによりません</span>
+      </div>
+      <p>20 kN/m、6m の梁なら、20 × 6<sup>2</sup> ÷ 12 ＝ <strong>60 kN・m</strong> です。端の曲げモーメントの正体は、<strong>回ろうとする端を引き戻すための力のはたらき</strong>だといえます。</p>
+      <h3>回転の角度は、M図の面積からわかる</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ryoutan-kotei-bari-menseki.webp" alt="荷重による放物線のM図と、端のモーメントによる長方形のM図の面積を比べ、等しくすると高さがwL²/12になることを示した図" width="1600" height="815" loading="lazy">
+        <figcaption>図6　放物線の面積を長方形にならすと、高さは wL<sup>2</sup>/12<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>θ<sub>1</sub> と θ<sub>2</sub> の公式は、<strong>モールの定理</strong>から求められます。M図を EI で割ったものを荷重とみなして、単純梁に載せます。このときの支点反力が、端の回転角になります。</p>
+      <p>左右対称なら、支点反力は全体の半分です。だから、端の回転角は「M図の面積の半分 ÷ EI」になります。</p>
+      <p>荷重によるM図は放物線です。放物線の面積は、まわりを囲む長方形の3分の2になります。その半分は 2/3 × wL<sup>2</sup>/8 × L/2 ＝ wL<sup>3</sup>/24 で、EI で割れば θ<sub>1</sub> です。</p>
+      <p>端に M を加えたときのM図は、高さ M の長方形です。面積の半分は M × L/2 で、EI で割れば θ<sub>2</sub> です。2つの面積が等しくなるとき、高さ M は wL<sup>2</sup>/8 の3分の2、つまり <strong>wL<sup>2</sup>/12</strong> になります。</p>
+      <h3>中央の値は、引き算で出る</h3>
+      <p>端が決まれば、中央はすぐに出ます。単純梁の中央の値から、持ち上がった分を引きます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="wL^2/8−wL^2/12=3wL^2/24−2wL^2/24=wL^2/24"><span class="frac"><span>wL<sup>2</sup></span><i>/</i><span>8</span></span> − <span class="frac"><span>wL<sup>2</sup></span><i>/</i><span>12</span></span> = <span class="frac"><span>3wL<sup>2</sup></span><i>/</i><span>24</span></span> − <span class="frac"><span>2wL<sup>2</sup></span><i>/</i><span>24</span></span> = <span class="frac"><span>wL<sup>2</sup></span><i>/</i><span>24</span></span></span>
+        <span class="note">20 × 6<sup>2</sup> ÷ 24 ＝ 30 kN・m</span>
+      </div>
+
+      <h2 id="s5">中央に集中荷重が載るとき</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ryoutan-kotei-bari-shuchu.webp" alt="40kNが中央に載るスパン6mの単純梁と両端固定梁のM図を同じ縮尺で比べた図" width="1600" height="949" loading="lazy">
+        <figcaption>図7　中央の集中荷重では、端も中央も PL/8<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>今度は、中央に P ＝ 40 kN の集中荷重が1つ載る場合です。単純梁なら、中央の曲げモーメントは PL/4 ＝ 60 kN・m です。</p>
+      <p>両端固定梁では、端も中央も <strong>PL/8 ＝ 30 kN・m</strong> になります。考え方は等分布荷重と同じです。荷重によるM図は三角形なので、その面積をならします。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="1/2×PL/4× L=ML　→　 M=PL/8"><span class="frac"><span>1</span><i>/</i><span>2</span></span> × <span class="frac"><span>PL</span><i>/</i><span>4</span></span> × L = ML&emsp;→&emsp; M = <span class="frac"><span>PL</span><i>/</i><span>8</span></span></span>
+        <span class="note">左辺：三角形の面積（高さ PL/4、底辺 L）　　右辺：長方形の面積（高さ M、底辺 L）</span>
+      </div>
+      <p>中央は PL/4 − PL/8 ＝ PL/8 です。端と中央が同じ値になるのは、中央に集中荷重が載るときの特徴です。等分布荷重の場合と混ぜないようにしましょう。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>荷重</th><th>支え方</th><th>端の曲げ（上側引張）</th><th>中央の曲げ（下側引張）</th><th>中央のたわみ</th></tr></thead>
+        <tbody>
+          <tr><td><strong>等分布荷重 w</strong></td><td>単純梁</td><td>0</td><td><span class="eq" role="math" aria-label="wL^2/8"><span class="frac"><span>wL<sup>2</sup></span><i>/</i><span>8</span></span></span></td><td><span class="eq" role="math" aria-label="5wL^4/384EI"><span class="frac"><span>5wL<sup>4</sup></span><i>/</i><span>384EI</span></span></span></td></tr>
+          <tr><td><strong>等分布荷重 w</strong></td><td>両端固定梁</td><td><span class="eq" role="math" aria-label="wL^2/12"><span class="frac"><span>wL<sup>2</sup></span><i>/</i><span>12</span></span></span></td><td><span class="eq" role="math" aria-label="wL^2/24"><span class="frac"><span>wL<sup>2</sup></span><i>/</i><span>24</span></span></span></td><td><span class="eq" role="math" aria-label="wL^4/384EI"><span class="frac"><span>wL<sup>4</sup></span><i>/</i><span>384EI</span></span></span></td></tr>
+          <tr><td><strong>中央に集中荷重 P</strong></td><td>単純梁</td><td>0</td><td><span class="eq" role="math" aria-label="PL/4"><span class="frac"><span>PL</span><i>/</i><span>4</span></span></span></td><td><span class="eq" role="math" aria-label="PL^3/48EI"><span class="frac"><span>PL<sup>3</sup></span><i>/</i><span>48EI</span></span></span></td></tr>
+          <tr><td><strong>中央に集中荷重 P</strong></td><td>両端固定梁</td><td><span class="eq" role="math" aria-label="PL/8"><span class="frac"><span>PL</span><i>/</i><span>8</span></span></span></td><td><span class="eq" role="math" aria-label="PL/8"><span class="frac"><span>PL</span><i>/</i><span>8</span></span></span></td><td><span class="eq" role="math" aria-label="PL^3/192EI"><span class="frac"><span>PL<sup>3</sup></span><i>/</i><span>192EI</span></span></span></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2 id="s6">たわみは5分の1、4分の1になる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ryoutan-kotei-bari-tawami.webp" alt="等分布荷重と中央集中荷重について、単純梁と両端固定梁のたわみ曲線を同じ倍率で上下に並べた図" width="1600" height="932" loading="lazy">
+        <figcaption>図8　端を固定すると、たわみは大きく減る<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>端の回転を止めると、たわみは目に見えて小さくなります。等分布荷重では単純梁の<strong>5分の1</strong>、中央の集中荷重では<strong>4分の1</strong>です。</p>
+      <p>ここでも「あとから戻す」考え方が使えます。端のモーメント M は、中央を ML<sup>2</sup>/8EI だけ持ち上げます。モールの定理では、M/EI を荷重とみなした単純梁の曲げモーメントが、たわみになります。等分布荷重の中央の値 wL<sup>2</sup>/8 の w を、M/EI に置きかえた形です。M ＝ wL<sup>2</sup>/12 を入れると wL<sup>4</sup>/96EI、つまり 4wL<sup>4</sup>/384EI です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="δ=5wL^4/384EI−4wL^4/384EI=wL^4/384EI">δ = <span class="frac"><span>5wL<sup>4</sup></span><i>/</i><span>384EI</span></span> − <span class="frac"><span>4wL<sup>4</sup></span><i>/</i><span>384EI</span></span> = <span class="frac"><span>wL<sup>4</sup></span><i>/</i><span>384EI</span></span></span>
+        <span class="note">δ：中央のたわみ。荷重で下がる分 5 から、端のモーメントで上がる分 4 を引く</span>
+      </div>
+      <p>数値でも見てみます。20 kN/m、6m の梁を H-300×150×6.5×9 の鉄骨で造るとします。I ＝ 7210 cm<sup>4</sup>、E ＝ 205000 N/mm<sup>2</sup> です。単位を N と mm にそろえます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="δ=(20× 6000^4)/(384× 205000× 7210× 10^4)≒ 4.6 mm">δ = <span class="frac"><span>20 × 6000<sup>4</sup></span><i>/</i><span>384 × 205000 × 7210 × 10<sup>4</sup></span></span> ≒ 4.6 mm</span>
+        <span class="note">20 kN/m ＝ 20 N/mm、6 m ＝ 6000 mm、7210 cm<sup>4</sup> ＝ 7210 × 10<sup>4</sup> mm<sup>4</sup></span>
+      </div>
+      <p>同じ条件の単純梁なら約22.8mmです。同じ断面でも、端の留め方でこれだけ差が出ます。ただし、これは端がまったく回らないとした場合の値です。</p>
+
+      <h2 id="s7">例題　スパン6mの両端固定梁を解く</h2>
+      <p>スパン6m、等分布荷重 20 kN/m の両端固定梁について、順番に解いてみましょう。</p>
+      <h3 class="step-ttl"><span>STEP 1</span>反力を求める</h3>
+      <p>荷重の合計は 20 × 6 ＝ 120 kN です。左右対称なので、鉛直反力は 120 ÷ 2 ＝ <strong>60 kN</strong> ずつです。</p>
+      <h3 class="step-ttl"><span>STEP 2</span>端の曲げモーメントを求める</h3>
+      <p>公式から、20 × 6<sup>2</sup> ÷ 12 ＝ 720 ÷ 12 ＝ <strong>60 kN・m</strong> です。上側が引張になります。端には、この大きさのモーメントの反力も生じています。</p>
+      <h3 class="step-ttl"><span>STEP 3</span>中央で切って、つり合いで確かめる</h3>
+      <p>公式の 20 × 6<sup>2</sup> ÷ 24 ＝ 30 kN・m が正しいか、中央で切って左半分のつり合いから確かめます（図9）。<strong>下側引張を＋</strong>とします。</p>
+      <p>左半分に載る荷重は 20 × 3 ＝ 60 kN で、その重心は切り口から1.5mの位置にあります。切り口まわりのモーメントは、次の3つです。</p>
+      <ul>
+        <li>反力：60 × 3 ＝ 180 kN・m。下側を引っ張る向きなので<strong>＋</strong>。</li>
+        <li>荷重：60 × 1.5 ＝ 90 kN・m。上側を引っ張る向きなので<strong>−</strong>。</li>
+        <li>端のモーメント：60 kN・m。上側を引っ張る向きなので<strong>−</strong>。どこで切っても、大きさは60のままです。</li>
+      </ul>
+      <p><span class="eq" role="math" aria-label="M=180−90−60=30 kN・m">M = 180 − 90 − 60 = 30 kN・m</span></p>
+      <p>公式と同じ <strong>30 kN・m</strong> になりました。答えが＋なので、下側が引張です。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ryoutan-kotei-bari-rkb08b-kirikuchi.webp" alt="両端固定梁の左半分を切り出し、反力60kN、荷重の合計60kN、端のモーメント60kN・m、切り口のモーメントMを矢印で示した図" width="1600" height="771" loading="lazy">
+        <figcaption>図9　左半分を切り出すと、中央の M が求まる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <h3 class="step-ttl"><span>STEP 4</span>曲げモーメントが0になる位置を求める</h3>
+      <p>左端から x の位置で切ると、曲げモーメントは次の式になります。符号は STEP 3 と同じです。</p>
+      <p><span class="eq" role="math" aria-label="M=60x−20x×x/2−60=60x−10x^2−60">M = 60x − 20x × <span class="frac"><span>x</span><i>/</i><span>2</span></span> − 60 = 60x − 10x<sup>2</sup> − 60</span></p>
+      <p>M ＝ 0 とおき、全体を −10 で割ると、二次方程式になります。</p>
+      <p><span class="eq" role="math" aria-label="x^2−6x+6=0　→　 x=3±√(3)">x<sup>2</sup> − 6x + 6 = 0&emsp;→&emsp; x = 3 ± <span class="sqrt">√<span>3</span></span></span></p>
+      <p>3 − 1.732 ≒ 1.27、3 ＋ 1.732 ≒ 4.73 なので、左端から<strong>約1.27m</strong>と約4.73mの位置です。右端から測ると、こちらも約1.27mです。</p>
+      <h3 class="step-ttl"><span>STEP 5</span>M図を描く</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ryoutan-kotei-bari-henkyoku.webp" alt="等分布荷重を受ける両端固定梁の荷重図、たわみ、M図を縦にそろえ、端から約1.27mの変曲点を示した図" width="1600" height="995" loading="lazy">
+        <figcaption>図10　変曲点は、端から約0.211Lの位置に2か所ある<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>端の60を上側に、中央の30を下側に取り、0になる2点を通るなめらかな曲線でつなげば完成です。</p>
+      <p>M が0になる点は、梁の曲がる向きが上に凸から下に凸へ変わる点でもあります。これを<strong>変曲点（へんきょくてん）</strong>といいます。等分布荷重の両端固定梁では、スパンによらず、端から約 <strong>0.211L</strong> の位置です。6mなら 0.211 × 6 ≒ 1.27 m で、上の答えと合います。</p>
+
+      <h2 id="s8">M図の形は、継手と鉄筋の位置につながる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ryoutan-kotei-bari-jitsumu.webp" alt="鉄骨梁の継手を変曲点の近くに置いた図と、RC梁の端に上端筋、中央に下端筋を多く入れた図を、M図とそろえて示した図" width="1600" height="887" loading="lazy">
+        <figcaption>図11　継手は M が小さい位置に、主筋は M が大きい側に<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>変曲点の近くは、曲げモーメントが小さい場所です。鉄骨の梁を途中でつなぐ<strong>継手</strong>をこの付近に置くと、継手が受け持つ曲げは小さくてすみます。せん断力は残るので、そちらの確認は必要です。</p>
+      <p>鉄筋コンクリート（RC）では、コンクリートが引張に弱いため、引っ張られる側に鉄筋を入れます。端は上側が引張なので<strong>上端筋（うわばきん）</strong>、中央は下側が引張なので<strong>下端筋（したばきん）</strong>を多くするのが基本です。配筋図（鉄筋の配置を示した図面）を見るときは、M図を思い浮かべると意味がわかります。</p>
+      <div class="note-box">
+        <span class="label">地震のときは、M図が変わる</span>
+        <p>図11は、床の重さなどの<strong>鉛直荷重</strong>だけを考えた場合です。地震の力が加わると、梁の端の曲げモーメントは左右で変わり、変曲点の位置も動きます。</p>
+        <p>継手の位置や鉄筋の長さは、地震時の応力と、採用する規準の決まりも合わせて確認します。</p>
+      </div>
+
+      <h2 id="s9">片方がローラーだとどうなるか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ryoutan-kotei-bari-ittan.webp" alt="左が固定端、右がローラー支点の梁に20kN/mが載り、固定端90、正の最大約50.6、反力75と45を示した図" width="1600" height="999" loading="lazy">
+        <figcaption>図12　一端固定・他端ローラーの梁では、固定端が wL<sup>2</sup>/8<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>片方の端が自由に回れるようになると、残った固定端に曲げが集まります。固定端は <strong>wL<sup>2</sup>/8 ＝ 90 kN・m</strong> で、両端固定の60より大きくなります。</p>
+      <p>求め方は同じで、固定端の回転だけを0に戻します。片方の端だけに M を加えると、その端は ML/3EI 回ります。M図は三角形で、面積は ML/2 です。これを荷重とみなすと、その3分の2が M を加えた側の反力になるからです。この回転を wL<sup>3</sup>/24EI と等しいとおけば、M ＝ wL<sup>2</sup>/8 です。</p>
+      <ul>
+        <li><strong>反力</strong>：固定端まわりのつり合いから、ローラー側は (120 × 3 − 90) ÷ 6 ＝ <strong>45 kN</strong>（3wL/8）。固定端は 120 − 45 ＝ <strong>75 kN</strong>（5wL/8）。</li>
+        <li><strong>正の最大の位置</strong>：ローラーから 45 ÷ 20 ＝ <strong>2.25 m</strong>（3L/8）。ここでせん断力が0になります。</li>
+        <li><strong>正の最大値</strong>：45 × 2.25 − 20 × 2.25<sup>2</sup> ÷ 2 ≒ <strong>50.6 kN・m</strong>（9wL<sup>2</sup>/128）。</li>
+      </ul>
+      <p>スパンの中央の値は 45 kN・m（wL<sup>2</sup>/16）で、最大値とは少し違います。<strong>中央が最大とは限らない</strong>ことに注意してください。両端の平均と中央を足すと (90 ＋ 0) ÷ 2 ＋ 45 ＝ 90 で、ここでも wL<sup>2</sup>/8 になります。</p>
+      <p>外側の支点が自由に回転でき（ピンやローラー）、断面とスパンが同じ梁が2つ続く場合も考えます。両方に同じ等分布荷重が載るなら、この形で考えられます。左右対称なので、真ん中の支点の上で梁が回転せず、固定端と同じ状態になるからです。</p>
+
+      <h2 id="s10">実際の梁の多くは、2つのあいだにある</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ryoutan-kotei-bari-koteido.webp" alt="単純梁、柱に支えられた梁、両端固定梁の変形とM図を同じ縮尺で並べ、端と中央の値の変化を示した図" width="1600" height="1116" loading="lazy">
+        <figcaption>図13　端の回転を止める力が弱いほど、中央の曲げが大きくなる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>建物の梁の端は、柱に取り付いています。柱も少し曲がるので、梁の端は<strong>少しだけ回転します</strong>。端の回転がどれだけ止められているかを、固定の度合い（<strong>固定度</strong>）といいます。</p>
+      <p>図13の真ん中は、柱脚を固定した門形の骨組を計算した例です。柱のかたさ（EI ÷ 長さ）を、梁の半分としました。端は30、中央は60 kN・m で、ちょうど単純梁と両端固定梁の中間になっています。</p>
+      <p>固定度を決める主なものは、次の3つです。</p>
+      <ul>
+        <li><strong>柱のかたさ</strong>：柱が梁よりかたいほど、端は回りにくくなり、両端固定に近づきます。</li>
+        <li><strong>隣のスパン</strong>：隣にも同じような荷重が載ると、曲げようとするはたらきが打ち消し合い、端は回りにくくなります。ただし、隣から余分な曲げが伝わり、端の曲げが両端固定の値を超えることもあります。</li>
+        <li><strong>接合部のつくり</strong>：ウェブだけをボルトで留めた鉄骨小梁のように、曲げを伝えにくい接合なら、単純梁に近づきます。</li>
+      </ul>
+      <h3>「端は固定」と決めつけると危険側になることがある</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ryoutan-kotei-bari-anzen.webp" alt="端を固定と決めつけて中央を30とした想定に対し実際は60になる例と、端は60、中央は90で確かめる考え方を並べた図" width="1600" height="824" loading="lazy">
+        <figcaption>図14　端と中央を、それぞれ厳しいほうの条件で確かめる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>両端固定として計算すると、中央の曲げモーメントもたわみも小さく出ます。ところが端が思ったより回ると、中央の値は大きくなります。図13の例では、想定30に対して実際は60で、<strong>2倍</strong>です。</p>
+      <p>たわみの差は、もっと大きくなります。先ほどの H-300×150×6.5×9 の梁なら、図13の例では両端固定の約4.6mmに対して約13.7mmで、<strong>約3倍</strong>です。</p>
+      <p>手計算で断面の見当をつけるときは、<strong>端は両端固定の60、中央は単純梁の90</strong>で確かめておく考え方があります。たわみも、単純梁の約22.8mmまで大きくなる可能性をみておきます。</p>
+      <p>この梁だけに荷重が載り、端の回転が柱などで抑えられている場合は、左右の端が同じ条件なら、どの固定度でもこの範囲に収まります。</p>
+      <p><strong>隣のスパンにも荷重が載る連続梁では、端が60を超えることがあります。</strong>たとえば、断面が同じ6mのスパンが3つ続き、全部に 20 kN/m が載るとします。外側の支点が自由に回転できるなら、真ん中のスパンの端は wL<sup>2</sup>/10 ＝ <strong>72 kN・m</strong> です。</p>
+      <p>片方の端だけが回りやすい場合は、反対の端が最大で wL<sup>2</sup>/8 ＝ 90 kN・m まで大きくなります。左右の条件が違うときは、一端固定の場合も合わせて確かめます。最終的には、隣のスパンも含めて柱と梁を組んだ骨組の計算で確認します。</p>
+
+      <h2 id="s11">間違えやすいポイント</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ryoutan-kotei-bari-machigai.webp" alt="端と中央の値の取り違え、M図を全部下側に描く誤り、支点が沈んだときの曲げモーメントの変化を並べた図" width="1600" height="883" loading="lazy">
+        <figcaption>図15　よくある間違いと、正しい考え方<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>端と中央の値を取り違える</strong>：等分布荷重では、端が 1/12、中央が 1/24 です。足して 1/8 になるかを確かめても、入れ替わりには気づけません。「端のほうが2倍大きい」と覚えます。</li>
+        <li><strong>M図を全部下側に描く</strong>：端は上側が引張なので、梁の上に描きます。途中の2か所で梁の線をまたぎます。</li>
+        <li><strong>支点が動いても同じ値だと思う</strong>：片方の支点が沈むと、沈まない側の端の曲げは大きくなり、沈む側は小さくなります。図15の例では端が90と30、中央は30です。支点が回転した場合も、値は変わります。</li>
+      </ul>
+      <p>支点の沈下で力が生じるのは、不静定構造の特徴です。支点が動かないことを前提にした公式だと、頭の片隅に置いておきましょう。</p>
+
+      <h2 id="s12">練習問題</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ryoutan-kotei-bari-mondai.webp" alt="スパン10mの両端固定梁に12kN/mの等分布荷重が載る図" width="1600" height="527" loading="lazy">
+        <figcaption>図16　練習問題<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="note-box">
+        <span class="label">練習問題</span>
+        <p>スパン10mの両端固定梁に、12 kN/m の等分布荷重が載っています。次の3つを求めてください。</p>
+        <p>（1）端の曲げモーメント　　（2）中央の曲げモーメント　　（3）端のせん断力の大きさ</p>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ryoutan-kotei-bari-kaitou.webp" alt="練習問題の解答。端の曲げモーメント100kN・m、中央50kN・m、せん断力60kNを示した荷重図・Q図・M図" width="1600" height="1120" loading="lazy">
+        <figcaption>図17　解答の Q図と M図<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="point-box">
+        <span class="label">解答</span>
+        <p>（1）12 × 10<sup>2</sup> ÷ 12 ＝ 1200 ÷ 12 ＝ <strong>100 kN・m</strong>（上側引張）。</p>
+        <p>（2）12 × 10<sup>2</sup> ÷ 24 ＝ 1200 ÷ 24 ＝ <strong>50 kN・m</strong>（下側引張）。</p>
+        <p>（3）荷重の合計は 12 × 10 ＝ 120 kN。左右対称なので 120 ÷ 2 ＝ <strong>60 kN</strong>。</p>
+        <p>確かめ：中央で切ると 60 × 5 − 60 × 2.5 − 100 ＝ 50 kN・m で、（2）と一致します。</p>
+      </div>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 両端固定梁とは何ですか？</h3>
+      <p>両方の端が、上下・左右に動かず、回転もしないように留められた梁です。端にも曲げモーメントが生じるので、中央の曲げモーメントとたわみは単純梁より小さくなります。</p>
+      <h3>Q2. 両端固定梁の曲げモーメントの公式は？</h3>
+      <p>等分布荷重では、端が wL<sup>2</sup>/12、中央が wL<sup>2</sup>/24 です。中央に集中荷重Pが載るときは、端も中央も PL/8 です。端は上側引張、中央は下側引張になります。</p>
+      <h3>Q3. なぜ端の曲げモーメントのほうが大きいのですか？</h3>
+      <p>荷重で回ろうとする端を、回らないように引き戻しているからです。等分布荷重の場合、引き戻すのに必要なモーメントが wL<sup>2</sup>/12 で、中央に残る wL<sup>2</sup>/24 の2倍になります。</p>
+      <h3>Q4. 1/12 と 1/24 は、どう覚えればよいですか？</h3>
+      <p>「端が2倍大きい」と「足すと 1/8」の2つを組にして覚えます。1/12 ＋ 1/24 ＝ 3/24 ＝ 1/8 です。忘れても、放物線の面積を長方形にならせば 1/12 を出せます。</p>
+      <h3>Q5. 両端固定梁のせん断力は、単純梁と違いますか？</h3>
+      <p>荷重と支え方が左右対称なら同じです。等分布荷重では、どちらも端で wL/2 になります。片方だけ固定にすると左右対称ではなくなるので、5wL/8 と 3wL/8 に変わります。</p>
+      <h3>Q6. 実際の建物に、完全な両端固定梁はありますか？</h3>
+      <p>完全に回転しない端は、ほとんどありません。柱や隣の梁も少し変形するからです。隣のスパンの影響が小さければ、実際の値は単純梁と両端固定梁のあいだになるので、手計算では両方の値を見て判断します。連続梁では、端が両端固定の値を超えることもあります。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>両端固定梁は、<strong>端が回転しない</strong>梁。M図は、端では上、中央では下に描く。</li>
+        <li>wL<sup>2</sup>/12 は、荷重で回った端を<strong>元の角度に戻すためのモーメント</strong>。</li>
+        <li>中央は、単純梁の wL<sup>2</sup>/8 から wL<sup>2</sup>/12 を引いた <strong>wL<sup>2</sup>/24</strong>。</li>
+        <li>中央の集中荷重なら、端も中央も PL/8。</li>
+        <li>変曲点は、等分布荷重で端から<strong>約0.211L</strong>。継手や鉄筋の位置を考える目安になる。</li>
+        <li>実際の端は少し回る。<strong>固定度が下がると、中央の曲げとたわみは大きくなる</strong>。連続梁では、端が wL<sup>2</sup>/12 を超えることもある。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <ul>
+          <li><a href="mohr-teiri.html"><strong>モールの定理</strong></a>：端の回転角を求める方法。前に読む記事</li>
+          <li><a href="fuseitei-tokikata.html"><strong>不静定構造の解き方</strong></a>：変形の条件で解く方法。次に読む記事</li>
+          <li><a href="tanjun-bari.html"><strong>単純梁</strong></a>：比べる相手になる梁の基本</li>
+          <li><a href="kotei-moment-hou.html"><strong>固定モーメント法</strong></a>：wL<sup>2</sup>/12 を出発点にして骨組を解く</li>
+          <li><a href="hari-koushiki.html"><strong>はりの公式一覧</strong></a>：ほかの荷重・支点の公式</li>
+          <li><a href="fuseitei.html"><strong>静定・不静定の判別</strong></a>：つり合い式だけで解けるかの見分け方</li>
+          <li><a href="tawami.html"><strong>梁のたわみの計算方法</strong></a>：たわみの制限と対策</li>
+          <li><a href="qm-zu.html"><strong>Q図とM図の描き方</strong></a>：M図を引張側に描く約束</li>
+        </ul>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「構造用教材」</li>
+        <li>日本建築学会「鉄筋コンクリート構造計算規準・同解説」</li>
+        <li>日本建築学会「鋼構造許容応力度設計規準」</li>
+        <li>構造力学の教科書（不静定梁の章）</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>この記事は、構造力学の考え方を理解するための解説です。計算例は、断面が一様で、支点が動かない簡単な条件で示しています。実際の設計では、採用する規準の原文に沿って確認してください。図は説明用の模式図で、たわみは拡大して描いています。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>構造力学の記事</h4>
+        <ul>
+          <li><a href="mohr-teiri.html">モールの定理</a></li>
+          <li><a href="fuseitei-tokikata.html">不静定構造の解き方</a></li>
+          <li><a href="tanjun-bari.html">単純梁</a></li>
+          <li><a href="kotei-moment-hou.html">固定モーメント法</a></li>
+          <li><a href="hari-koushiki.html">はりの公式一覧</a></li>
+          <li><a href="fuseitei.html">静定・不静定の判別</a></li>
+          <li><a href="tawami.html">梁のたわみの計算方法</a></li>
+          <li><a href="qm-zu.html">Q図とM図の描き方</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

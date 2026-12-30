@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>等分布荷重・三角形分布荷重とは？集中荷重への置き換え｜構造設計ナビ</title>
+<meta name="description" content="分布荷重は、部材に広がってかかる荷重です。合力の大きさは荷重図の面積、位置は図心で、三角形なら大きい側からL/3です。等分布・三角形・台形の反力の求め方、置き換えてよいときといけないとき、モーメント荷重を例題と図で解説します。">
+<meta property="og:title" content="等分布荷重・三角形分布荷重とは？集中荷重への置き換え">
+<meta property="og:description" content="合力の大きさは面積、位置は図心。置き換えてよいときと、いけないときの違いまで図解します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/bunpu-kajuu.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-bunpu-kajuu.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-bunpu-kajuu.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/bunpu-kajuu.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "等分布荷重・三角形分布荷重とは？集中荷重への置き換え方をわかりやすく解説",
+   "description": "合力の大きさは面積、位置は図心。置き換えてよいときと、いけないときの違いまで図解します。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/bunpu-kajuu.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/bunpu-kajuu.html",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-bunpu-kajuu.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造力学の基礎",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "等分布荷重・三角形分布荷重とは？集中荷重への置き換え方をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/bunpu-kajuu.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "等分布荷重とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "同じ強さで広がってかかる荷重です。床の重さを受ける梁などに使います。強さは長さ1mあたりの力で表し、単位は kN/m です。"}},
+ {"@type": "Question", "name": "等分布荷重を集中荷重に置き換えるには、どうしますか？", "acceptedAnswer": {"@type": "Answer", "text": "強さ w に、載っている長さ L を掛けて wL とします。位置は、載っている範囲の真ん中です。単純梁や片持ち梁など、静定の梁の反力を求めるときに使えます。"}},
+ {"@type": "Question", "name": "三角形分布荷重の合力はどこに働きますか？", "acceptedAnswer": {"@type": "Answer", "text": "強さが大きい側の端から L/3 の位置です。大きさは三角形の面積で、最大の強さを w0 とすると w0L/2 になります。"}},
+ {"@type": "Question", "name": "等変分布荷重と三角形分布荷重は違うものですか？", "acceptedAnswer": {"@type": "Answer", "text": "強さが直線的に変わる荷重をまとめて、等変分布荷重と呼びます。片方の端が0のものが三角形分布、両端とも0でないものが台形分布です。"}},
+ {"@type": "Question", "name": "置き換えると、曲げモーメントが変わるのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "荷重の集まり方が変わるからです。全体に等分布荷重が載る単純梁では、中央の1本に置き換えると最大値が2倍になります。知りたい位置で切ったあと、片側に載っている分だけをまとめれば、正しい値が求められます。"}},
+ {"@type": "Question", "name": "モーメント荷重の単位が kN・m なのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "回す働きが「力 × 距離」で決まるからです。力の kN と距離の m を掛けるので、kN・m になります。kN/m とは「掛ける」と「割る」の違いがあります。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso">構造力学の基礎</a> › 分布荷重と置き換え</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造力学の基礎</span>
+        <span>公開日：2026年12月30日</span>
+      </div>
+      <h1>等分布荷重・三角形分布荷重とは？集中荷重への置き換え方をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-bunpu-kajuu.jpg" alt="等分布荷重・三角形分布荷重とは？集中荷重への置き換え方をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>分布荷重</strong>とは、床や土のように、ある範囲に広がってかかる荷重です。範囲の中で強さが変わらないものを<strong>等分布荷重</strong>、強さが三角形に変わるものを<strong>三角形分布荷重</strong>といいます。</p>
+      <p>広がったままでは計算しにくいので、反力を求めるときは1本の力に置き換えます。大きさは<strong>分布図の面積</strong>、位置は<strong>分布図の図心</strong>です。ただし、この置き換えには使ってよい場面と、使うと答えが変わる場面があります。この記事では、図と例題でその境目まで確かめます。</p>
+      <p class="study-route">学ぶ順番：<a href="model-ka.html">構造物のモデル化</a> → <strong>荷重の種類と置き換え</strong> → <a href="hanryoku.html">反力の求め方</a></p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>荷重の形は、<strong>集中荷重・等分布荷重・等変分布荷重・モーメント荷重</strong>の4つを押さえる。</li>
+          <li>単位は、kN/m<sup>2</sup> に幅を掛けて <strong>kN/m</strong>、さらに長さを掛けて <strong>kN</strong> になる。</li>
+          <li>置き換えた力の大きさは<strong>面積</strong>、位置は<strong>図心</strong>。等分布なら中央、三角形なら<strong>大きい側から L/3</strong>。</li>
+          <li>台形分布は、<strong>長方形と三角形に分けて</strong>置き換える。</li>
+          <li><strong>静定の梁（単純梁や片持ち梁など）の反力は、置き換えて計算してよい</strong>。荷重が分布している範囲の中の Q と M には、そのまま使えない。</li>
+          <li>梁の中の力を求めるときは、<strong>切ったあと、取り出した側に載っている分だけ</strong>をまとめる。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#s1">荷重の形は4つ</a></li>
+          <li><a href="#s2">単位の流れ：面 → 線 → 力</a></li>
+          <li><a href="#s3">置き換えの原則：大きさは面積、位置は図心</a></li>
+          <li><a href="#s4">三角形の図心が L/3 になる理由</a></li>
+          <li><a href="#s5">例題1 三角形分布荷重の反力</a></li>
+          <li><a href="#s6">例題2 台形分布荷重の反力</a></li>
+          <li><a href="#s7">置き換えてよいとき・いけないとき</a></li>
+          <li><a href="#s8">例題3 一部だけに載る等分布荷重</a></li>
+          <li><a href="#s9">モーメント荷重を受ける梁</a></li>
+          <li><a href="#s10">間違えやすいポイント</a></li>
+          <li><a href="#s11">実務とのつながり</a></li>
+          <li><a href="#s12">練習問題</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="s1">荷重の形は4つ</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/bunpu-kajuu-toha.webp" alt="集中荷重、等分布荷重、三角形と台形の等変分布荷重、モーメント荷重を梁の上に描き、単位を添えた図" width="1600" height="1266" loading="lazy">
+        <figcaption>図1　荷重の形と単位<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>指1本で机を押すと、力は1点に集まります。手のひらを広げて押せば、力は面に広がります。荷重の形の違いは、この違いと同じです。</p>
+      <ul>
+        <li><strong>集中荷重 P〔kN〕</strong>：1点に集まってかかる力です。</li>
+        <li><strong>等分布荷重 w〔kN/m〕</strong>：同じ強さで広がる荷重です。w は、長さ1mあたりの力を表します。</li>
+        <li><strong>等変分布荷重〔kN/m〕</strong>：強さが直線的に変わる荷重です。片方の端が0なら三角形、両端とも0でなければ台形になります。</li>
+        <li><strong>モーメント荷重 M〔kN・m〕</strong>：押すのではなく、部材を回そうとする荷重です。</li>
+      </ul>
+      <h3>建物ではどこに出てくるか</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/bunpu-kajuu-jitsurei.webp" alt="梁に載る柱、梁に載る床、壁を押す土、柱から片側に張り出した看板の4つの例" width="1600" height="1360" loading="lazy">
+        <figcaption>図2　身近な建物の中の4つの荷重<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>梁の途中に載る柱は、接する範囲が梁の長さに比べて狭いので、集中荷重とみなします。床は梁の全長に載るので、等分布荷重です。</p>
+      <p>土は深いほど壁を強く押すので、三角形分布になります。プールの壁が受ける水圧も同じ形です。屋根の段差などにできる<strong>雪の吹きだまり</strong>も、壁ぎわが高く、離れるほど低くなる分布で考えることがあります。</p>
+      <p>柱から片側に張り出した看板は、重さで柱を下に押しながら、柱を曲げる向きに回そうとします。この回す働きがモーメント荷重です。大きさは<strong>看板の重さ × 柱の中心から看板の重心までの水平距離</strong>で求めます。</p>
+
+      <h2 id="s2">単位の流れ：面 → 線 → 力</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/bunpu-kajuu-tani.webp" alt="5kN/m2の床の荷重に幅2mを掛けて10kN/m、長さ6mを掛けて60kNになる流れの図" width="1600" height="818" loading="lazy">
+        <figcaption>図3　幅を掛け、長さを掛けると、床の荷重が1本の力になる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>床の重さは、床1m<sup>2</sup> あたりの力で表します。単位は <strong>kN/m<sup>2</sup></strong> です。床板が隣どうしの梁に架け渡されているとき、1本の梁は、両隣の梁との真ん中までの床を受け持つと考えます。</p>
+      <p>図3では、梁が2mおきに並んでいます。両側に1mずつなので、受け持つ幅は2mです。床の荷重5 kN/m<sup>2</sup> に幅2mを掛けると、梁の長さ1mあたりの荷重になります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="5 kN/m^2× 2 m=10 kN/m">5 kN/m<sup>2</sup> × 2 m = 10 kN/m</span>
+        <span class="note">面の荷重 × 受け持つ幅 ＝ 線の荷重</span>
+      </div>
+      <p>梁の長さは6mです。1mあたり10kNが6m分あるので、合計は次のとおりです。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="10 kN/m× 6 m=60 kN">10 kN/m × 6 m = 60 kN</span>
+        <span class="note">線の荷重 × 長さ ＝ 力</span>
+      </div>
+      <p>単位も掛け算でつながっています。途中で迷ったら、<strong>いま手元の数字は kN/m<sup>2</sup>、kN/m、kN のどれか</strong>を書き出してみてください。</p>
+
+      <h2 id="s3">置き換えの原則：大きさは面積、位置は図心</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/bunpu-kajuu-gensoku.webp" alt="等分布は中央にwL、三角形は大きい側からL/3の位置にw0L/2、台形は長方形と三角形の2本に置き換える図" width="1600" height="886" loading="lazy">
+        <figcaption>図4　分布荷重を合力に置き換える<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>分布荷重を1本にまとめた力を<strong>合力 W</strong> といいます。合力の大きさは、分布図の<strong>面積</strong>です。横が長さ〔m〕、縦が強さ〔kN/m〕なので、掛けると力〔kN〕になります。</p>
+      <p>合力の位置は、分布図の<strong>図心</strong>です。図心とは形の中心のことで、同じ厚さの紙を切り抜いたときの重心と一致します。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>分布の形</th><th>合力の大きさ</th><th>合力の位置</th></tr></thead>
+        <tbody>
+          <tr><td><strong>等分布（強さ w）</strong></td><td><span class="eq" role="math" aria-label="wL">wL</span></td><td>中央（端から L/2）</td></tr>
+          <tr><td><strong>三角形（最大の強さ w<sub>0</sub>）</strong></td><td><span class="eq" role="math" aria-label="w0L/2"><span class="frac"><span>w<sub>0</sub>L</span><i>/</i><span>2</span></span></span></td><td>大きい側から L/3</td></tr>
+          <tr><td><strong>台形（強さ w<sub>1</sub> から w<sub>2</sub>）</strong></td><td>長方形と三角形に分ける</td><td>それぞれの図心に1本ずつ</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>L は荷重が載っている長さ〔m〕です。台形は、図4の赤い点線で分けます。下が高さ w<sub>1</sub> の長方形、上が高さ w<sub>2</sub> − w<sub>1</sub> の三角形です。</p>
+      <h3>なぜ1本にまとめてよいのか</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/bunpu-kajuu-naze.webp" alt="等分布荷重を1mごとの10kN6本に分けた場合と60kN1本にまとめた場合の、A点まわりのモーメントが180kN・mで一致する図" width="1600" height="795" loading="lazy">
+        <figcaption>図5　細かく分けても、まとめても、A点を回す働きは同じ<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>図5は、片方をピン支点、もう片方をローラー支点で支えた梁です。このような梁を<strong>単純梁</strong>といいます。等分布荷重10 kN/m を、1mごとに区切ってみます。1区切りの荷重は10kNで、それぞれの真ん中に集まると考えます。A点からの距離は0.5m、1.5m、2.5mと続き、最後は5.5mです。</p>
+      <p>力が点のまわりに物を回そうとする働きを<strong>モーメント</strong>といい、「力 × 距離」で求めます。距離は、回転の中心から力の矢印の線へ垂直に測った長さで、<strong>腕の長さ</strong>と呼びます。A点まわりのモーメントを足すと、次のようになります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="10× (0.5+1.5+2.5+3.5+4.5+5.5)=10× 18=180 kN・m">10 × (0.5 + 1.5 + 2.5 + 3.5 + 4.5 + 5.5) = 10 × 18 = 180 kN・m</span>
+        <span class="note">1mごとに分けた場合</span>
+      </div>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="60× 3=180 kN・m">60 × 3 = 180 kN・m</span>
+        <span class="note">中央の1本にまとめた場合</span>
+      </div>
+      <p>力の合計はどちらも60kNで、A点を回す働きも同じです。単純梁の反力は「力の合計」と「回す働き」のつり合いだけで決まるので、<strong>どちらで計算しても同じ反力</strong>になります。</p>
+      <p>このように、つり合いの式だけで反力が決まる梁を<strong>静定</strong>の梁といいます。一端を固定した片持ち梁も静定です。この記事の例題は、すべて静定の梁で考えます。</p>
+
+      <h2 id="s4">三角形の図心が L/3 になる理由</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/bunpu-kajuu-juushin.webp" alt="厚紙の三角形を大きい側からL/3の位置で指で支える図と、三角形を小さな三角形2つと長方形1つに分けた図" width="1600" height="947" loading="lazy">
+        <figcaption>図6　三角形の図心は、大きい側から L/3<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>厚紙で直角三角形をつくり、縦に立てて底辺を指1本で支えると想像してください。真ん中では、背の高い側が重いので傾きます。指を大きい側へ寄せて、<strong>端から L/3</strong> の位置にくると、左右がつり合います。</p>
+      <p>なぜ、ちょうど3分の1なのでしょうか。図6の右のように、三角形を3つに分けると、積分を使わずに確かめられます。大きい側（右端）から図心までの距離を <strong>d</strong> とします。</p>
+      <p>①と③は、もとの三角形を縦も横も半分に縮めた形です。面積は 1/2 × 1/2 ＝ <strong>1/4</strong> ずつになります。残りの②は 1 − 1/4 − 1/4 ＝ <strong>1/2</strong> です。</p>
+      <p>次に、それぞれの図心が右端からどれだけ離れているかを書き出します。図6の右の、下に並べた寸法と見比べてください。半分に縮めた三角形では、図心までの距離も半分の d/2 です。</p>
+      <ul>
+        <li><strong>③</strong>：右端が大きい側なので、距離は d/2</li>
+        <li><strong>①</strong>：大きい側は右端から L/2 の位置なので、距離は L/2 ＋ d/2</li>
+        <li><strong>②</strong>：横が L/2 の長方形なので、距離はその半分の L/4</li>
+      </ul>
+      <p>全体の図心は、面積の割合で重みを付けた平均の位置です。そこで「割合 × 距離」を足すと、d になります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="d=1/4(L/2+d/2)+1/4× d/2+1/2× L/4">d = <span class="frac"><span>1</span><i>/</i><span>4</span></span>(<span class="frac"><span>L</span><i>/</i><span>2</span></span> + <span class="frac"><span>d</span><i>/</i><span>2</span></span>) + <span class="frac"><span>1</span><i>/</i><span>4</span></span> × <span class="frac"><span>d</span><i>/</i><span>2</span></span> + <span class="frac"><span>1</span><i>/</i><span>2</span></span> × <span class="frac"><span>L</span><i>/</i><span>4</span></span></span>
+        <span class="note">左から順に ①、③、②</span>
+      </div>
+      <p>両辺を4倍して整理します。右辺は L/2 が2つで L、d/2 が2つで d になります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="4d=L/2+d/2+d/2+L/2=L+d">4d = <span class="frac"><span>L</span><i>/</i><span>2</span></span> + <span class="frac"><span>d</span><i>/</i><span>2</span></span> + <span class="frac"><span>d</span><i>/</i><span>2</span></span> + <span class="frac"><span>L</span><i>/</i><span>2</span></span> = L + d</span>
+      </div>
+      <p>両辺から d を引くと 3d ＝ L なので、<strong>d ＝ L/3</strong> です。覚えるときは「重いほうへ寄るから、大きい側から3分の1」とすると、向きを間違えにくくなります。</p>
+
+      <h2 id="s5">例題1　三角形分布荷重の反力</h2>
+      <p>スパン6mの単純梁に、左端Aで0、右端Bで12 kN/m の三角形分布荷重がかかっています。ピン支点は回転だけでき、ローラー支点は回転と横への移動ができます。支点が梁を支える力、つまり反力 R<sub>A</sub> と R<sub>B</sub> を求めます。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/bunpu-kajuu-rei1.webp" alt="左0から右12kN/mの三角形分布荷重を、A点から4mの位置の36kNに置き換え、反力24kNと12kNを求める図" width="1600" height="856" loading="lazy">
+        <figcaption>図7　三角形分布を36kNの1本に置き換えて、反力を求める<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <h3 class="step-ttl"><span>STEP 1</span>合力の大きさを求める</h3>
+      <p>合力は三角形の面積です。底辺は6m、高さは12 kN/m です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="W=(12× 6)/2=36 kN">W = <span class="frac"><span>12 × 6</span><i>/</i><span>2</span></span> = 36 kN</span>
+        <span class="note">三角形の面積 ＝ 高さ × 底辺 ÷ 2</span>
+      </div>
+      <h3 class="step-ttl"><span>STEP 2</span>合力の位置を求める</h3>
+      <p>大きい側はBです。Bから 6 ÷ 3 ＝ 2m なので、Aからは 6 − 2 ＝ <strong>4m</strong> の位置になります。</p>
+      <h3 class="step-ttl"><span>STEP 3</span>つり合いから反力を求める</h3>
+      <p>A点を中心に考えます。合力36kNは梁を右回りに、R<sub>B</sub> は左回りに回そうとします。この2つがつり合います。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="36× 4=RB× 6　→　 RB=144/6=24 kN">36 × 4 = R<sub>B</sub> × 6&emsp;→&emsp; R<sub>B</sub> = <span class="frac"><span>144</span><i>/</i><span>6</span></span> = 24 kN</span>
+        <span class="note">R<sub>A</sub> はA点を通るので、腕の長さが0になり、式に出てきません</span>
+      </div>
+      <p>上下のつり合いから、R<sub>A</sub> ＝ 36 − 24 ＝ <strong>12 kN</strong> です。荷重の大きいB側の反力が、A側の2倍になりました。</p>
+
+      <h2 id="s6">例題2　台形分布荷重の反力</h2>
+      <p>今度は、左端Aで6 kN/m、右端Bで12 kN/m の台形分布です。スパンは同じ6mです。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/bunpu-kajuu-rei2.webp" alt="左6右12kN/mの台形分布を、6kN/mの等分布と0から6kN/mの三角形分布に分け、それぞれの反力を足す図" width="1600" height="759" loading="lazy">
+        <figcaption>図8　台形分布は、長方形の分と三角形の分の足し算<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <h3 class="step-ttl"><span>STEP 1</span>長方形と三角形に分ける</h3>
+      <p>強さ6 kN/m の長方形と、右端の高さが 12 − 6 ＝ 6 kN/m の三角形に分けます。</p>
+      <ul>
+        <li>長方形の合力：6 × 6 ＝ <strong>36 kN</strong>。位置は中央なので、Aから3m</li>
+        <li>三角形の合力：6 × 6 ÷ 2 ＝ <strong>18 kN</strong>。位置は大きい側から2mなので、Aから4m</li>
+      </ul>
+      <h3 class="step-ttl"><span>STEP 2</span>反力を求める</h3>
+      <p>A点まわりのモーメントを考えます。2本の合力の「力 × 距離」を足して、R<sub>B</sub> とつり合わせます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="36× 3+18× 4=RB× 6">36 × 3 + 18 × 4 = R<sub>B</sub> × 6</span>
+        <span class="note">108 ＋ 72 ＝ 180</span>
+      </div>
+      <p>R<sub>B</sub> ＝ 180 ÷ 6 ＝ <strong>30 kN</strong> です。荷重の合計は 36 ＋ 18 ＝ 54 kN なので、R<sub>A</sub> ＝ 54 − 30 ＝ <strong>24 kN</strong> となります。</p>
+      <p>図8のように、長方形と三角形の反力を別々に求めて足しても同じです。荷重ごとの結果を足せるこの性質を、<strong>重ね合わせの原理</strong>といいます。</p>
+
+      <h2 id="s7">置き換えてよいとき・いけないとき</h2>
+      <p>ここが、この記事でいちばん大切なところです。先に結論をまとめます。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>求めるもの</th><th>全体を1本に置き換えてよいか</th></tr></thead>
+        <tbody>
+          <tr><td><strong>支点の反力（単純梁・片持ち梁などの静定の梁）</strong></td><td>よい</td></tr>
+          <tr><td><strong>荷重が載っていない範囲の Q と M</strong></td><td>よい（静定の梁で、ひと続きの分布荷重を、その合力1本に置き換えた場合）</td></tr>
+          <tr><td><strong>荷重が載っている範囲の Q と M</strong></td><td>いけない（切ったあとに、片側の分だけをまとめる）</td></tr>
+          <tr><td><strong>たわみ</strong></td><td>いけない（曲がり方が変わる）</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>両端固定の梁や連続梁のように、つり合いの式だけでは反力が決まらない梁を<strong>不静定</strong>の梁といいます。不静定の梁では、曲がり方も反力に影響します。そのため、1本に置き換えると、反力や固定端の M が変わります。</p>
+      <p>2行目の「ひと続き」にも注意してください。荷重が離れて2か所にあるときは、<strong>それぞれ別の1本</strong>にまとめます。全部を1本にすると、荷重にはさまれた範囲の Q と M が違う値になります。</p>
+      <p>Q は<strong>せん断力</strong>（切り口をずらす力）、M は<strong>曲げモーメント</strong>（切り口を曲げる働き）です。どちらも梁の中に生じる力です。ここからの M は、外からかかるモーメント荷重ではなく、この曲げモーメントを指します。</p>
+      <p>梁の各位置での Q と M の大きさを並べて描いたものが、<strong>Q図・M図</strong>です。日本の建築では、M図を<strong>引っ張られる側</strong>に描くのが習慣です。図9では、梁の下側が引っ張られるので、下に描いています。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/bunpu-kajuu-kahi.webp" alt="10kN/mの等分布荷重と、中央の60kNの集中荷重について、反力、Q図、M図を比べた図。Mは45kN・mと90kN・m" width="1600" height="1090" loading="lazy">
+        <figcaption>図9　同じ60kNでも、梁の中の Q と M は変わる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>スパン6mの梁に、10 kN/m の等分布荷重が載っているとします。合計は60kNです。これを中央の60kNに置き換えても、反力は30kNずつで変わりません。</p>
+      <p>ところが、中央の M は2倍も違います。公式で計算すると、次のようになります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M=wL^2/8=(10× 6^2)/8=45 kN・m">M = <span class="frac"><span>wL<sup>2</sup></span><i>/</i><span>8</span></span> = <span class="frac"><span>10 × 6<sup>2</sup></span><i>/</i><span>8</span></span> = 45 kN・m</span>
+        <span class="note">分布のまま計算した、正しい値</span>
+      </div>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M=PL/4=(60× 6)/4=90 kN・m">M = <span class="frac"><span>PL</span><i>/</i><span>4</span></span> = <span class="frac"><span>60 × 6</span><i>/</i><span>4</span></span> = 90 kN・m</span>
+        <span class="note">中央の1本に置き換えた値。もとの梁とは違う値になります</span>
+      </div>
+      <p>棚板に本を並べる場面を思い浮かべてください。本を全体に並べたときと、同じ重さを真ん中に積み上げたときでは、棚を支える金具にかかる力は同じです。しかし、棚板の曲がり方は真ん中に積んだほうが大きくなります。<strong>荷重の集まり方が変わると、板の中の力が変わる</strong>からです。</p>
+      <h3>正しいまとめ方：切ってから、片側の分だけ</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/bunpu-kajuu-kiru.webp" alt="A点から2mで切り、左側に載る20kNだけをまとめた正しい計算40kN・mと、全体を先に60kNにまとめた誤った計算60kN・mの比較" width="1600" height="899" loading="lazy">
+        <figcaption>図10　切る順番で、答えが変わる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>梁の中の力を求めるときは、知りたい位置で梁を切り、片側だけを取り出します。A点から2mの位置で切って、左側を見てみましょう。</p>
+      <p>左側に載っている荷重は 10 × 2 ＝ 20 kN です。2mの真ん中にまとめるので、切り口からの距離は1mになります。反力30kNから切り口までは2mです。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M=30× 2−20× 1=40 kN・m">M = 30 × 2 − 20 × 1 = 40 kN・m</span>
+        <span class="note">反力は切り口まわりに右回り、荷重は左回りに働くので、差し引きます</span>
+      </div>
+      <p>先に全体を60kNにまとめてしまうと、この力は切り口の右側にあります。左側には荷重がないことになり、M ＝ 30 × 2 ＝ 60 kN・m という誤った値が出ます。</p>
+      <p>分布荷重をまとめる操作そのものは、M の計算でも使えます。守るのは順番です。<strong>①切る → ②取り出した側の荷重だけをまとめる → ③つり合いを立てる</strong>、と覚えてください。</p>
+      <h3>例題1の M を、この方法で求める</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/bunpu-kajuu-rei1qm.webp" alt="三角形分布荷重を受けるスパン6mの単純梁の荷重図、Q図、M図。左から約3.46mでQが0、Mは最大で約27.7kN・m" width="1600" height="1062" loading="lazy">
+        <figcaption>図11　三角形分布の Q図と M図<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>例題1の三角形分布に戻ります。反力は R<sub>A</sub> ＝ 12 kN でした。A点から x〔m〕の位置で切り、左側を取り出します。</p>
+      <p>荷重の強さは、6mで12 kN/m になるので、1m進むごとに 12 ÷ 6 ＝ 2 kN/m ずつ増えます。切り口での強さは 2x〔kN/m〕です。左側の荷重は、底辺 x、高さ 2x の小さな三角形になります。</p>
+      <ul>
+        <li>左側の荷重の合力：2x × x ÷ 2 ＝ <strong>x<sup>2</sup></strong>〔kN〕</li>
+        <li>切り口からの距離：切り口のほうが大きい側なので <strong>x/3</strong>〔m〕</li>
+      </ul>
+      <p>Q は、左側にある上向きの力から下向きの力を引いた値です。M は、「反力 × 切り口までの距離」から「荷重の合力 × 切り口までの距離」を引いて求めます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="Q=12−x^2　　 M=12x−x^2× x/3=12x−x^3/3">Q = 12 − x<sup>2</sup>&emsp;&emsp; M = 12x − x<sup>2</sup> × <span class="frac"><span>x</span><i>/</i><span>3</span></span> = 12x − <span class="frac"><span>x<sup>3</sup></span><i>/</i><span>3</span></span></span>
+        <span class="note">Q の単位は kN、M の単位は kN・m</span>
+      </div>
+      <p>Q は M の増え方（傾き）を表すので、Q が＋の間は M が増え、−になると減ります。つまり M が最大になるのは、Q が＋から−に変わる位置です。12 − x<sup>2</sup> ＝ 0 から x ＝ √12 ≒ 3.464 となり、<strong>左から約3.46m</strong>とわかります。この値を M の式に入れます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M=12× 3.464−3.464^3/3≒ 41.57−13.86=27.71 kN・m">M = 12 × 3.464 − <span class="frac"><span>3.464<sup>3</sup></span><i>/</i><span>3</span></span> ≒ 41.57 − 13.86 = 27.71 kN・m</span>
+        <span class="note">約27.7 kN・m</span>
+      </div>
+      <p>合力の位置は4mでしたが、M が最大になる位置は約3.46mです。<strong>合力の位置で M が最大になるとは限りません。</strong> ここも、1本に置き換えたままでは見えない違いです。</p>
+      <p>図11のM図も、引っ張られる側（ここでは下側）に描いています。</p>
+
+      <h2 id="s8">例題3　一部だけに載る等分布荷重</h2>
+      <p>スパン6mの梁の、左半分3mだけに12 kN/m の等分布荷重が載っています。面積を計算するときの長さは、スパンの6mではなく、<strong>荷重が載っている3m</strong>です。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/bunpu-kajuu-ichibu.webp" alt="左半分3mに12kN/mが載る単純梁の荷重図、Q図、M図。1本に置き換えたM図を灰色の点線で重ね、右半分だけ一致することを示す" width="1600" height="1199" loading="lazy">
+        <figcaption>図12　左半分だけの等分布荷重の Q図と M図<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <h3 class="step-ttl"><span>STEP 1</span>置き換えて反力を求める</h3>
+      <p>合力は 12 × 3 ＝ 36 kN、位置は載っている範囲の真ん中で、Aから 3 ÷ 2 ＝ 1.5m です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="36× 1.5=RB× 6　→　 RB=54/6=9 kN">36 × 1.5 = R<sub>B</sub> × 6&emsp;→&emsp; R<sub>B</sub> = <span class="frac"><span>54</span><i>/</i><span>6</span></span> = 9 kN</span>
+        <span class="note">R<sub>A</sub> ＝ 36 − 9 ＝ 27 kN</span>
+      </div>
+      <h3 class="step-ttl"><span>STEP 2</span>Q が 0 になる位置を求める</h3>
+      <p>荷重の載っている範囲で、A点から x の位置で切ります。左側の荷重は 12x なので、Q ＝ 27 − 12x です。Q ＝ 0 とすると、x ＝ 27 ÷ 12 ＝ <strong>2.25m</strong> です。</p>
+      <p>2.25mは3mより小さいので、確かに荷重の載っている範囲に入っています。もし3mを超えたら、使った式の範囲の外なので、右側の式で考え直します。</p>
+      <h3 class="step-ttl"><span>STEP 3</span>M の最大値を求める</h3>
+      <p>左側2.25mに載る荷重は 12 × 2.25 ＝ 27 kN、切り口までの距離は 2.25 ÷ 2 ＝ 1.125m です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M=27× 2.25−27× 1.125=60.75−30.375≒ 30.4 kN・m">M = 27 × 2.25 − 27 × 1.125 = 60.75 − 30.375 ≒ 30.4 kN・m</span>
+        <span class="note">前の27は反力、後ろの27は左側に載る荷重。たまたま同じ値です</span>
+      </div>
+      <p>荷重の端（左から3m）の M も確かめておきます。右側を取り出すと、力は反力9kNだけなので、M ＝ 9 × 3 ＝ <strong>27 kN・m</strong> です。最大値の約30.4 kN・m より小さく、M が最大になるのは荷重の端ではないとわかります。</p>
+      <p>図12の灰色の点線は、36kNの1本に置き換えたときのM図です。荷重の載っていない右半分では、正しいM図とぴったり重なります。左半分では形が違い、最大値も 27 × 1.5 ＝ 40.5 kN・m と大きく出てしまいます。前の表の「荷重が載っていない範囲ならよい」は、このことを指しています。</p>
+
+      <h2 id="s9">モーメント荷重を受ける梁</h2>
+      <p>最後に、少し変わった形のモーメント荷重を見ておきます。スパン6mの単純梁の中央に、<strong>時計回りに24 kN・m</strong> のモーメント荷重がかかっています。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/bunpu-kajuu-moment.webp" alt="中央に時計回り24kN・mのモーメント荷重を受ける単純梁の反力、M図、たわみの図。左の反力は下向き4kN、右は上向き4kN" width="1600" height="1089" loading="lazy">
+        <figcaption>図13　モーメント荷重では、M図に段差ができる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <h3 class="step-ttl"><span>STEP 1</span>反力を求める</h3>
+      <p>A点まわりで考えます。荷重は右回りに24 kN・m です。これを打ち消すには、R<sub>B</sub> が左回りに働く必要があるので、R<sub>B</sub> は<strong>上向き</strong>です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="24=RB× 6　→　 RB=24/6=4 kN">24 = R<sub>B</sub> × 6&emsp;→&emsp; R<sub>B</sub> = <span class="frac"><span>24</span><i>/</i><span>6</span></span> = 4 kN</span>
+        <span class="note">上下の荷重はないので、R<sub>A</sub> は下向きに4 kN</span>
+      </div>
+      <p>上向き4kNと下向き4kNは、合計すると0です。大きさが同じで向きが逆の、この1組の力を<strong>偶力</strong>（ぐうりょく）といいます。偶力は物を回す働きだけをもつので、回そうとする荷重と、うまくつり合います。</p>
+      <h3 class="step-ttl"><span>STEP 2</span>M を求める</h3>
+      <p>左側を取り出したときは、切り口のまわりに<strong>右回りの働きを＋、左回りの働きを−</strong>として足します。例題1で、上向きの反力の分を＋、下向きの荷重の分を−にしたのと同じ決め方です。</p>
+      <p>まず、中央のすぐ左で切ります。左側にある力は、下向きの反力4kNだけです。切り口のまわりに左回りなので、符号は−です。腕の長さは3mなので、M ＝ −4 × 3 ＝ <strong>−12 kN・m</strong> です。</p>
+      <p>マイナスは、梁の上側が引っ張られるという意味です。中央のすぐ右で切ると、左側にモーメント荷重24 kN・m も入ります。時計回り、つまり右回りなので、符号は＋です。M ＝ −12 ＋ 24 ＝ <strong>＋12 kN・m</strong> となり、今度は下側が引っ張られます。</p>
+      <p>このように、モーメント荷重の位置では、M図に荷重と同じ大きさの<strong>段差</strong>ができます。集中荷重の位置で Q図に段差ができるのと、よく似た関係です。</p>
+      <div class="note-box">
+        <span class="label">モーメント荷重は、位置が変わっても反力が同じ</span>
+        <p>単純梁では、24 kN・m の荷重を左端から1.5mの位置に移しても、反力は4kNのままです。A点まわりのつり合いの式に、荷重の位置が出てこないからです。ただし、M図の形は変わります。</p>
+      </div>
+
+      <h2 id="s10">間違えやすいポイント</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/bunpu-kajuu-machigai.webp" alt="三角形分布の合力の位置を中央や小さい側からL/3にする誤りと、kN/mをkNと読む誤りを、正しい例と並べた図" width="1600" height="858" loading="lazy">
+        <figcaption>図14　よくある間違いと、正しい考え方<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>三角形分布の合力を真ん中に置く</strong>：真ん中になるのは等分布荷重です。三角形では、重い側へ寄ります。</li>
+        <li><strong>L/3 を小さい側から測る</strong>：三角形の向きは問題によって左右が入れ替わります。「左から3分の2」と覚えず、大きい側を先に探してください。</li>
+        <li><strong>kN/m と kN を混同する</strong>：10 kN/m は、1mあたりの強さです。長さを掛けて、はじめて力になります。</li>
+        <li><strong>荷重の長さにスパンを使う</strong>：一部だけに載る荷重では、載っている範囲の長さを使います。</li>
+        <li><strong>合力を描いたあと、もとの分布荷重も数える</strong>：置き換えたら、もとの荷重は消して考えます。両方を式に入れると、荷重が2倍になります。</li>
+      </ul>
+      <p>計算が終わったら、<strong>反力の合計が荷重の合計と同じか</strong>を確かめます。例題1なら 12 ＋ 24 ＝ 36 kN で、合力と一致します。ただし、合力の位置を間違えても合計は合います。<strong>荷重の大きい側の反力が大きいか</strong>も、あわせて見てください。</p>
+
+      <h2 id="s11">実務とのつながり</h2>
+      <p>設計では、床の荷重を面の値〔kN/m<sup>2</sup>〕で決め、梁に伝わる線の荷重〔kN/m〕へ直します。小梁が大梁に載る所では、小梁の反力が大梁への<strong>集中荷重</strong>になります。面から線、線から点へと、荷重の形を変えながら下の部材へ渡していく流れです。</p>
+      <p>四方を梁で囲まれた床では、床の荷重を三角形や台形に分けて、まわりの梁へ割り振ることがあります。地下の壁や擁壁では、土圧と水圧の三角形分布が基本です。ただし、地表に載る荷重があると、土圧に等分布の分が加わって台形になります。水圧は、地下水位より下だけに働きます。どの形でも、この記事の「面積と図心」で合力を求められます。</p>
+
+      <h2 id="s12">練習問題</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/bunpu-kajuu-mondai.webp" alt="高さ3mの壁が土を支える図と、付け根を固定した片持ちの壁に、上端0から底30kN/mの三角形分布荷重がかかるモデル" width="1600" height="655" loading="lazy">
+        <figcaption>図15　練習問題<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="note-box">
+        <span class="label">練習問題</span>
+        <p>高さ3mの壁が、片側から土に押されています。土圧は上端で0、底で30 kN/m<sup>2</sup> の三角形分布です。壁の幅1mあたりで考えるので、線の荷重は底で 30 × 1 ＝ 30 kN/m になります。</p>
+        <p>壁は、付け根を固定した片持ち（上端は自由）とします。地下水や、地表に載る荷重はないものとします。</p>
+        <p>（1）合力の大きさ　（2）合力の位置　（3）付け根の曲げモーメント　（4）上から1.5mの深さの曲げモーメント</p>
+        <p>自分で解いてから、次の解答へ進んでください。</p>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/bunpu-kajuu-kaitou.webp" alt="合力45kNが底から1mにある図、付け根で45kN・mとなるM図、深さ1.5mで切って上側の11.25kNだけをまとめる図" width="1600" height="818" loading="lazy">
+        <figcaption>図16　解答の図<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="point-box">
+        <span class="label">解答</span>
+        <p>（1）三角形の面積なので、30 × 3 ÷ 2 ＝ <strong>45 kN</strong>（壁の幅1mあたり。以下も同じ）。</p>
+        <p>（2）大きい側は底です。底から 3 ÷ 3 ＝ <strong>1m</strong> の高さになります。</p>
+        <p>（3）付け根で切ると、壁に載る土圧はすべて切り口より上にあります。合力をそのまま使えるので、45 × 1 ＝ <strong>45 kN・m</strong> です。</p>
+        <p>（4）深さ1.5mで切り、上側だけをまとめます。強さは1mごとに 30 ÷ 3 ＝ 10 kN/m ずつ増えるので、切り口では 10 × 1.5 ＝ 15 kN/m です。</p>
+        <p>合力は 15 × 1.5 ÷ 2 ＝ 11.25 kN、切り口からの距離は 1.5 ÷ 3 ＝ 0.5m です。M ＝ 11.25 × 0.5 ＝ 5.625、つまり<strong>約5.6 kN・m</strong> です。</p>
+        <p>深さが半分になると、M は付け根の8分の1まで小さくなりました。壁は土の側が引っ張られるので、M図は土の側に描きます。</p>
+      </div>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 等分布荷重とは何ですか？</h3>
+      <p>同じ強さで広がってかかる荷重です。床の重さを受ける梁などに使います。強さは長さ1mあたりの力で表し、単位は kN/m です。</p>
+      <h3>Q2. 等分布荷重を集中荷重に置き換えるには、どうしますか？</h3>
+      <p>強さ w に、載っている長さ L を掛けて wL とします。位置は、載っている範囲の真ん中です。単純梁や片持ち梁など、静定の梁の反力を求めるときに使えます。</p>
+      <h3>Q3. 三角形分布荷重の合力はどこに働きますか？</h3>
+      <p>強さが大きい側の端から L/3 の位置です。大きさは三角形の面積で、最大の強さを w<sub>0</sub> とすると w<sub>0</sub>L/2 になります。</p>
+      <h3>Q4. 等変分布荷重と三角形分布荷重は違うものですか？</h3>
+      <p>強さが直線的に変わる荷重をまとめて、等変分布荷重と呼びます。片方の端が0のものが三角形分布、両端とも0でないものが台形分布です。</p>
+      <h3>Q5. 置き換えると、曲げモーメントが変わるのはなぜですか？</h3>
+      <p>荷重の集まり方が変わるからです。全体に等分布荷重が載る単純梁では、中央の1本に置き換えると最大値が2倍になります。知りたい位置で切ったあと、片側に載っている分だけをまとめれば、正しい値が求められます。</p>
+      <h3>Q6. モーメント荷重の単位が kN・m なのはなぜですか？</h3>
+      <p>回す働きが「力 × 距離」で決まるからです。力の kN と距離の m を掛けるので、kN・m になります。kN/m とは「掛ける」と「割る」の違いがあります。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>荷重の形は、<strong>単位</strong>を見ると見分けやすい。kN は点、kN/m は線、kN・m は回す働き。</li>
+        <li>分布荷重の合力は、<strong>面積</strong>が大きさ、<strong>図心</strong>が位置になる。</li>
+        <li>三角形の合力は、<strong>大きい側から L/3</strong>。台形は長方形と三角形に分ける。</li>
+        <li>静定の梁の<strong>反力</strong>は、全体を1本にまとめて求めてよい。<strong>ひと続きの荷重</strong>なら、荷重が載っていない範囲の Q・M も同じ値になる。</li>
+        <li>荷重が載っている範囲の Q・M は、<strong>切ってから、片側の分だけ</strong>をまとめて求める。</li>
+        <li>モーメント荷重の位置では、M図に同じ大きさの<strong>段差</strong>ができる。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <ul>
+          <li><a href="hanryoku.html"><strong>反力の求め方</strong></a>：次に読む記事。置き換えた合力を使う</li>
+          <li><a href="qm-zu.html"><strong>Q図とM図の描き方</strong></a>：切ったあとの計算をくわしく</li>
+          <li><a href="zushin.html"><strong>図心・断面一次モーメント</strong></a>：図心の求め方をくわしく</li>
+          <li><a href="guuryoku.html"><strong>偶力とは</strong></a>：モーメント荷重とつり合う反力</li>
+          <li><a href="kajuu.html"><strong>固定荷重・積載荷重</strong></a>：床の荷重〔kN/m<sup>2</sup>〕の決め方</li>
+          <li><a href="youheki-doatsu.html"><strong>擁壁と土圧</strong></a>：三角形分布を実際に使う例</li>
+          <li><a href="setchiatsu-henshin.html"><strong>接地圧と偏心</strong></a>：台形や三角形に分布する地盤の反力</li>
+          <li><a href="hari-koushiki.html"><strong>はりの公式一覧</strong></a>：wL<sup>2</sup>/8 や PL/4 の一覧</li>
+          <li><a href="fuseitei.html"><strong>静定と不静定</strong></a>：置き換えると反力が変わる梁の見分け方</li>
+          <li><a href="model-ka.html"><strong>構造物のモデル化</strong></a>：前に読む記事</li>
+          <li><a href="tanjun-bari.html"><strong>単純梁</strong></a>：同じ6mの梁を、たわみまで解く</li>
+        </ul>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「構造用教材」</li>
+        <li>日本建築学会「建築物荷重指針・同解説」</li>
+        <li>構造力学の教科書（力のつり合いと静定梁の章）</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>この記事は、構造力学の考え方を理解するための解説です。計算例の荷重は説明用の値で、部材の自重などは省いています。実際の設計で使う荷重の大きさや分布は、採用する規準の原文に沿って確認してください。図は説明用の模式図です。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>構造力学の記事</h4>
+        <ul>
+          <li><a href="hanryoku.html">反力の求め方</a></li>
+          <li><a href="qm-zu.html">Q図とM図の描き方</a></li>
+          <li><a href="zushin.html">図心・断面一次モーメント</a></li>
+          <li><a href="guuryoku.html">偶力とは</a></li>
+          <li><a href="kajuu.html">固定荷重・積載荷重</a></li>
+          <li><a href="youheki-doatsu.html">擁壁と土圧</a></li>
+          <li><a href="setchiatsu-henshin.html">接地圧と偏心</a></li>
+          <li><a href="hari-koushiki.html">はりの公式一覧</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
