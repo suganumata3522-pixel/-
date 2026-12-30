@@ -54,14 +54,24 @@
       <h2 class="section-title" id="kiso"><small>BASICS</small>構造力学の基礎</h2>
       <p class="section-lead">すべての土台。番号順に読むと、力の流れ→断面→変形→振動と無理なくつながります。</p>
       <nav class="subcat-nav">
+        <a href="#k-hajime">はじめに・モデル化<span>4</span></a>
         <a href="#k-chikara">力の合成・分解<span>10</span></a>
         <a href="#k-moment">モーメント<span>9</span></a>
         <a href="#k-tani">モーメントの単位・換算<span>3</span></a>
-        <a href="#k-nairyoku">内力・反力・応力図<span>4</span></a>
-        <a href="#k-ouryokudo">応力度・断面性能<span>4</span></a>
-        <a href="#k-henkei">変形・座屈・公式<span>3</span></a>
+        <a href="#k-nairyoku">内力・反力・応力図<span>6</span></a>
+        <a href="#k-hari">梁・骨組の解き方<span>7</span></a>
+        <a href="#k-ouryokudo">応力度・断面性能<span>12</span></a>
+        <a href="#k-henkei">変形・座屈・公式<span>5</span></a>
+        <a href="#k-sosei">塑性・崩壊<span>2</span></a>
         <a href="#k-seishitsu">構造物の性質<span>5</span></a>
       </nav>
+      <h3 class="subcat-title" id="k-hajime">はじめに・モデル化<span class="count">4</span></h3>
+      <ol class="article-list">
+        <li><a href="articles/kouzou-rikigaku.html"><div><h3>構造力学とは？何を学ぶのか、全体像と学ぶ順番</h3><p>学ぶ内容を5つの問いに整理。1本の鉄骨梁を最後まで解き、16段階の地図で学ぶ順番を示す入口の記事</p></div></a></li>
+        <li><a href="articles/model-ka.html"><div><h3>構造物のモデル化とは？建物を線と点に置き換える方法</h3><p>柱と梁は線に、つなぎ目は節点に、重さは矢印に。5つの手順と、端の決め方で答えが変わる計算例</p></div></a></li>
+        <li><a href="articles/shiten-setten.html"><div><h3>支点と節点とは？ピン・ローラー・固定の違い</h3><p>止めた動きの数が、そのまま反力の数。支点3種類と節点2種類を、柱脚や接合部の実物と並べて図解</p></div></a></li>
+        <li><a href="articles/bunpu-kajuu.html"><div><h3>等分布荷重・三角形分布荷重とは？集中荷重への置き換え方</h3><p>合力の大きさは面積、位置は図心。三角形・台形の反力と、置き換えてよいとき・いけないときを例題で</p></div></a></li>
+      </ol>
       <h3 class="subcat-title" id="k-chikara">力の合成・分解<span class="count">10</span></h3>
       <ol class="article-list">
         <li><a href="articles/chikara.html"><div><h3>力とは？移動・回転・変形を起こす作用</h3><p>力の3要素・ベクトル・モーメント・釣り合いまで図解で解説</p></div></a></li>
@@ -93,25 +103,52 @@
         <li><a href="articles/moment-tani-kansan.html"><div><h3>モーメントの単位換算</h3><p>N・m・kN・m・N・mm</p></div></a></li>
         <li><a href="articles/bending-tani-kansan.html"><div><h3>曲げモーメントの単位換算</h3><p>構造設計での使い分け</p></div></a></li>
       </ol>
-      <h3 class="subcat-title" id="k-nairyoku">内力・反力・応力図<span class="count">4</span></h3>
+      <h3 class="subcat-title" id="k-nairyoku">内力・反力・応力図<span class="count">6</span></h3>
       <ol class="article-list">
         <li><a href="articles/ouryoku.html"><div><h3>応力とは？軸力・せん断力・曲げモーメントの違い</h3><p>3つの内力N・Q・Mと「応力度」との違い。すべての出発点</p></div></a></li>
         <li><a href="articles/hanryoku.html"><div><h3>反力の求め方｜つり合い式の立て方</h3><p>ΣX=0・ΣY=0・ΣM=0。計算はここから始まる</p></div></a></li>
         <li><a href="articles/qm-zu.html"><div><h3>せん断力図（Q図）と曲げモーメント図（M図）の描き方</h3><p>5ステップの手順とPL/4・wL²/8などの代表値</p></div></a></li>
         <li><a href="articles/nejiri.html"><div><h3>ねじりとは？ねじりモーメントが生じる場所と避け方</h3><p>曲げは反らせ、ねじりはひねる。庇や片側の床で生じるしくみ、閉断面と開断面の差、生じさせない納まりまで図解</p></div></a></li>
+        <li><a href="articles/jikuryoku.html"><div><h3>軸力とは？引張力と圧縮力の違い・応力度の求め方</h3><p>引けば引張力、押せば圧縮力。矢印の見分け方、σ＝N/A、ボルト孔の引き算、伸びの計算まで例題で</p></div></a></li>
+        <li><a href="articles/sendan-ryoku.html"><div><h3>せん断力とは？向きと符号、曲げモーメントとの関係</h3><p>はさみのように、ずらす力。符号の決め方、Q図の段差と傾き、面積が曲げになる関係を例題で</p></div></a></li>
       </ol>
-      <h3 class="subcat-title" id="k-ouryokudo">応力度・断面性能<span class="count">4</span></h3>
+      <h3 class="subcat-title" id="k-hari">梁・骨組の解き方<span class="count">7</span></h3>
+      <ol class="article-list">
+        <li><a href="articles/tanjun-bari.html"><div><h3>単純梁とは？反力・Q図・M図・たわみの求め方を例題でわかりやすく解説</h3><p>ピンとローラーで支えた、いちばん基本の梁。反力→Q→M→たわみの4手順を、2つの例題で最後まで</p></div></a></li>
+        <li><a href="articles/haridashi-gerber.html"><div><h3>張り出し梁・ゲルバー梁とは？反力とM図の求め方</h3><p>支点の外まで延びた梁は、端が浮き上がる。下向きの反力、上側引張のM図、ヒンジで分けて解く手順を例題で</p></div></a></li>
+        <li><a href="articles/ryoutan-kotei-bari.html"><div><h3>両端固定梁とは？曲げモーメントが端で大きくなる理由</h3><p>端が wL²/12、中央が wL²/24。端の回転を止めると曲げが端へ移る理由と、継手・鉄筋の位置とのつながり</p></div></a></li>
+        <li><a href="articles/seitei-rahmen.html"><div><h3>静定ラーメンの解き方｜門形・3ヒンジラーメンのM図</h3><p>反力を求め、部材ごとに切り、角をつなぐ。門形と3ヒンジのM図・Q図・N図を、変形図と並べて図解</p></div></a></li>
+        <li><a href="articles/suihei-gousei.html"><div><h3>水平剛性とは？柱が負担する地震力の求め方</h3><p>12EI/h³ と 3EI/h³ の違い。水平力は剛性の比で分かれ、短い柱に力が集まることを例題で</p></div></a></li>
+        <li><a href="articles/kotei-moment-hou.html"><div><h3>固定モーメント法とは？分配率と到達モーメントで解く手順</h3><p>いったん全部固定し、1つずつゆるめる。分配率と到達モーメントを、連続梁と門形ラーメンの計算表で</p></div></a></li>
+        <li><a href="articles/eikyousen.html"><div><h3>影響線とは？移動荷重による反力と曲げモーメントの求め方</h3><p>M図は場所を動かし、影響線は荷重を動かす。車輪2つの車両で、曲げが最大になる位置を探す</p></div></a></li>
+      </ol>
+      <h3 class="subcat-title" id="k-ouryokudo">応力度・断面性能<span class="count">12</span></h3>
       <ol class="article-list">
         <li><a href="articles/oryokudo-hizumi.html"><div><h3>応力度とひずみ度とは？ヤング係数と応力ひずみ曲線</h3><p>σ=Eεのフックの法則と材料の硬さの話</p></div></a></li>
         <li><a href="articles/danmen-niji-moment.html"><div><h3>断面二次モーメントとは？意味と計算方法</h3><p>曲げにくさを決める I=bh³/12 のひみつ</p></div></a></li>
         <li><a href="articles/danmen-keisu.html"><div><h3>断面係数とは？曲げ応力度の計算方法</h3><p>壊れにくさの指標Z。σ=M/Zで断面検定</p></div></a></li>
         <li><a href="articles/zushin.html"><div><h3>図心とは？求め方と断面一次モーメントの関係</h3><p>図心は図形の中心ではない。S＝A·yから y0＝Σ(A·y)／ΣA を導き、T形断面の計算例と検算方法まで</p></div></a></li>
+        <li><a href="articles/hizumi.html"><div><h3>ひずみとは？単位と求め方、変位・たわみとの違い</h3><p>変形した量 ÷ もとの長さ。％とμの読みかえ、変位・たわみとの違い、柱の縮みから力を求める例題</p></div></a></li>
+        <li><a href="articles/young-keisu.html"><div><h3>ヤング係数とは？単位と材料別の一覧・求め方</h3><p>材料の変形しにくさを表す値。鋼・コンクリート・アルミ・木材の一覧と、単位の換算、引張試験からの求め方</p></div></a></li>
+        <li><a href="articles/mage-ouryokudo.html"><div><h3>曲げ応力度とは？公式 σ＝M/Z の意味と求め方</h3><p>縁で最大、中立軸で0。σ＝M/Z の意味と単位のそろえ方を、木の梁とH形鋼の例題で</p></div></a></li>
+        <li><a href="articles/sendan-ouryokudo.html"><div><h3>せん断応力度とは？なぜ断面の中央で最大になるのか</h3><p>平均は Q/A、長方形の最大はその1.5倍。端で0、真ん中で最大になる理由と、H形鋼の計算例</p></div></a></li>
+        <li><a href="articles/kumiawase-ouryokudo.html"><div><h3>軸力と曲げの組合せ応力度とは？断面の核もわかりやすく解説</h3><p>σ＝−N/A±M/Z。荷重のずれが h/6 を超えると引張が生じる理由と、断面の核の形</p></div></a></li>
+        <li><a href="articles/mohr-ouryokuen.html"><div><h3>モールの応力円とは？主応力の求め方と描き方</h3><p>切る向きを変えると、点は円に並ぶ。主応力と最大せん断応力度、その向きを円から読み取る5手順</p></div></a></li>
+        <li><a href="articles/danmen-niji-hankei.html"><div><h3>断面二次半径とは？公式・求め方と細長比との関係</h3><p>i＝√(I/A)。長方形なら h/√12。強軸と弱軸の違いから、柱がどちらに座屈しやすいかまで</p></div></a></li>
+        <li><a href="articles/ondo-ouryoku.html"><div><h3>温度応力とは？伸び縮みを止めると生じる力</h3><p>自由に伸びれば力は0、止めれば EαΔT。長い建物の端の柱が動かされる理由と、4つの対策</p></div></a></li>
       </ol>
-      <h3 class="subcat-title" id="k-henkei">変形・座屈・公式<span class="count">3</span></h3>
+      <h3 class="subcat-title" id="k-henkei">変形・座屈・公式<span class="count">5</span></h3>
       <ol class="article-list">
         <li><a href="articles/tawami.html"><div><h3>梁のたわみの計算方法｜公式一覧と覚え方のコツ</h3><p>6つの公式をひとつの形で整理して覚える</p></div></a></li>
         <li><a href="articles/hari-koushiki.html"><div><h3>はりの公式一覧｜反力・せん断力・曲げモーメント・たわみ</h3><p>17種類の梁を図から選ぶと公式が出る早見表</p></div></a></li>
         <li><a href="articles/zakutsu.html"><div><h3>座屈とは？オイラーの公式と座屈長さ</h3><p>細長い圧縮材はなぜ折れる前に曲がるのか</p></div></a></li>
+        <li><a href="articles/mohr-teiri.html"><div><h3>モールの定理とは？たわみ角とたわみの求め方</h3><p>M/EI を荷重とみなすと、Qがたわみ角、Mがたわみになる。PL³/48EI や wL⁴/8EI を自分で導く</p></div></a></li>
+        <li><a href="articles/kasou-shigoto.html"><div><h3>仮想仕事法とは？単位荷重法でたわみを求める手順</h3><p>知りたい点に「1の力」をかけ、M×m を足す。早見図を使い、梁・ラーメン・トラスの変位まで</p></div></a></li>
+      </ol>
+      <h3 class="subcat-title" id="k-sosei">塑性・崩壊<span class="count">2</span></h3>
+      <ol class="article-list">
+        <li><a href="articles/zensosei-moment.html"><div><h3>全塑性モーメントとは？塑性断面係数の求め方</h3><p>Mp＝Zp×σy。縁から広がる降伏の順番、長方形とH形鋼の計算、軸力があるときの低下まで</p></div></a></li>
+        <li><a href="articles/houkai-kajuu.html"><div><h3>崩壊荷重とは？塑性ヒンジと仮想仕事による求め方</h3><p>塑性ヒンジがそろうと、骨組は動き出す。仕事のつり合いで解き、3つの崩壊形から正しい答えを選ぶ</p></div></a></li>
       </ol>
       <h3 class="subcat-title" id="k-seishitsu">構造物の性質<span class="count">5</span></h3>
       <ol class="article-list">
@@ -380,7 +417,7 @@
         <a href="#w-kiso">木造の基礎・工法<span>7</span></a>
         <a href="#w-jiku">軸組・床組<span>8</span></a>
         <a href="#w-koya">小屋組・耐力要素<span>7</span></a>
-        <a href="#w-kabe">壁・木取り<span>2</span></a>
+        <a href="#w-kabe">壁・木取り<span>3</span></a>
         <a href="#w-zaishitsu">木材の性質・計算<span>7</span></a>
       </nav>
       <h3 class="subcat-title" id="w-kiso">木造の基礎・工法<span class="count">7</span></h3>
@@ -414,10 +451,11 @@
         <li><a href="articles/sujikai.html"><div><h3>筋交いとは？役割・効果・寸法</h3><p>ブレースとの違い</p></div></a></li>
         <li><a href="articles/sujikai-tekkin.html"><div><h3>筋交いの鉄筋（鉄筋ブレース）</h3><p>倍率・種類・引張のみ負担</p></div></a></li>
       </ol>
-      <h3 class="subcat-title" id="w-kabe">壁・木取り<span class="count">2</span></h3>
+      <h3 class="subcat-title" id="w-kabe">壁・木取り<span class="count">3</span></h3>
       <ol class="article-list">
         <li><a href="articles/okabe-shinkabe.html"><div><h3>大壁と真壁の違い</h3><p>木造住宅での使い分け</p></div></a></li>
         <li><a href="articles/kiomote-kiura.html"><div><h3>木表と木裏の違い・反り</h3><p>鴨居・敷居・框の使い分け</p></div></a></li>
+        <li><a href="articles/hekiryou-2025.html"><div><h3>2025年改正の壁量計算とは？必要壁量と柱の小径の見直し</h3><p>屋根の2区分をやめ、建物の実際の重さから計算。新しい式の意味、改正前との比較、柱の小径まで</p></div></a></li>
       </ol>
       <h3 class="subcat-title" id="w-zaishitsu">木材の性質・計算<span class="count">7</span></h3>
       <ol class="article-list">
@@ -456,7 +494,7 @@
       <p class="section-lead">実際の構造計算の流れ。荷重を拾い、地震力を求め、バランスを検証します。</p>
       <nav class="subcat-nav">
         <a href="#j-nagare">設計の流れ・業務<span>4</span></a>
-        <a href="#j-keisan">荷重・構造計算<span>23</span></a>
+        <a href="#j-keisan">荷重・構造計算<span>24</span></a>
         <a href="#j-houki">法令・規定<span>7</span></a>
         <a href="#j-seido">制度・手続き<span>5</span></a>
       </nav>
@@ -467,7 +505,7 @@
         <li><a href="articles/seigousei-tool.html"><div><h3>構造図と計算書の整合性確認を効率化する方法</h3><p>図面照合の自動化・業務効率化と整合性確認ツール</p></div></a></li>
         <li><a href="articles/keisan-shien-tool.html"><div><h3>構造設計者の残業を減らすExcel構造計算支援ツール活用法</h3><p>一貫計算で行えない諸検討の効率化と若手の戦力化</p></div></a></li>
       </ol>
-      <h3 class="subcat-title" id="j-keisan">荷重・構造計算<span class="count">23</span></h3>
+      <h3 class="subcat-title" id="j-keisan">荷重・構造計算<span class="count">24</span></h3>
       <ol class="article-list">
         <li><a href="articles/tesuri-umekomi.html"><div><h3>手すり支柱の埋込部の強度計算｜縁応力度とコーン状破壊を図解【無料Excel】</h3><p>縁応力度と前面コーン状破壊の2検定を計算例で解説。脱落事故の事例つき。計算Excel無料配布</p></div></a></li>
         <li><a href="articles/kajuu.html"><div><h3>固定荷重・積載荷重の拾い方</h3><p>床用・架構用・地震用の3段階と荷重の組み合わせ</p></div></a></li>
@@ -492,6 +530,7 @@
         <li><a href="articles/houkaikei.html"><div><h3>崩壊形と保有水平耐力｜全体崩壊形・部分崩壊形・層崩壊の違い</h3><p>Quは崩壊メカニズム時の層せん断力。増分解析とQ−δ曲線の対応、層崩壊で変形が集中する理由、崩壊形がDsを通じてQunに跳ね返る関係まで図解</p></div></a></li>
         <li><a href="articles/chuubari-tairyokuhi.html"><div><h3>柱梁耐力比とパネルゾーン｜強柱弱梁にするための条件</h3><p>ΣMc／ΣMbを崩壊形から説明。左右の梁のフランジ力が重なってパネルに大きなせん断が生じる理由、S造とRC造の違いまで図解</p></div></a></li>
         <li><a href="articles/katamochi-bari.html"><div><h3>片持ち梁と跳ね出しスラブ｜付け根の曲げとたわみ</h3><p>M＝wL²／2、δ＝wL⁴／(8EI)。スパン2倍で曲げ4倍・たわみ16倍。主筋が上端になる理由と背後への定着、荷重の拾い方まで図解</p></div></a></li>
+        <li><a href="articles/shoene-kouzou.html"><div><h3>省エネ化は構造にどう影響する？断熱と太陽光で建物が重くなる話</h3><p>断熱材・窓・太陽光で重くなると、地震力も増える。壁・梁・基礎への効き方と、後付けの注意点</p></div></a></li>
       </ol>
       <h3 class="subcat-title" id="j-houki">法令・規定<span class="count">7</span></h3>
       <ol class="article-list">

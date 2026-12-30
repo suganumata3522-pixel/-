@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>張り出し梁・ゲルバー梁とは？反力とM図の求め方｜構造設計ナビ</title>
+<meta name="description" content="張り出し梁は支点の外側まで延びた梁、ゲルバー梁は途中にヒンジを入れて静定にした梁です。支点が浮き上がる向きの反力、上側が引張になるM図、ヒンジで分けて解く手順、ヒンジの位置の決め方を、4つの例題と図でわかりやすく解説します。">
+<meta property="og:title" content="張り出し梁・ゲルバー梁とは？反力とM図の求め方">
+<meta property="og:description" content="支点の外まで延びた梁と、ヒンジで分けて解ける梁。下向きの反力と上側引張のM図を図解します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/haridashi-gerber.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-haridashi-gerber.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-haridashi-gerber.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/haridashi-gerber.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "張り出し梁・ゲルバー梁とは？反力とM図の求め方をわかりやすく解説",
+   "description": "支点の外まで延びた梁と、ヒンジで分けて解ける梁。下向きの反力と上側引張のM図を図解します。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/haridashi-gerber.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/haridashi-gerber.html",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-haridashi-gerber.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造力学の基礎",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "張り出し梁・ゲルバー梁とは？反力とM図の求め方をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/haridashi-gerber.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "張り出し梁と片持ち梁の違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "支え方が違います。片持ち梁は片方の端を固定し、その固定端で曲げを受け止めます。張り出し梁は2つの支点で支え、内側に続く梁と反対側の支点で曲げを受け止めます。"}},
+ {"@type": "Question", "name": "張り出し梁の反力は、必ず片方が下向きになりますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。支点の間にも荷重が載っていれば、上向きになることが多くなります。例題2では、床の重さを加えたことで A の反力が上向き 26 kN になりました。"}},
+ {"@type": "Question", "name": "ゲルバー梁はどこから解けばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "ほかの部材に載っている側、つまり吊り桁から解きます。ヒンジで切ったときに、自分の支点だけでは立っていられない側が吊り桁です。"}},
+ {"@type": "Question", "name": "ヒンジの左側だけに荷重が載ると、吊り桁にも力が伝わりますか？", "acceptedAnswer": {"@type": "Answer", "text": "例題3の梁で A と B の間だけに荷重が載る場合、吊り桁には力が伝わりません。張り出し梁が A と B だけで支えます。吊り桁は、D の動きに合わせて傾くだけです。"}},
+ {"@type": "Question", "name": "ゲルバー梁と連続梁は、どう使い分けますか？", "acceptedAnswer": {"@type": "Answer", "text": "支点の沈下が心配なときや、現場で分けてつなぎたいときはゲルバー梁が向きます。たわみを小さくしたいときや、力の余裕を持たせたいときは連続梁が有利です。"}},
+ {"@type": "Question", "name": "変曲点とヒンジは同じものですか？", "acceptedAnswer": {"@type": "Answer", "text": "どちらも M ＝ 0 ですが、同じではありません。変曲点は荷重の載り方で位置が動き、梁はなめらかにつながっています。ヒンジは位置が決まっていて、たわみの角度が折れます。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso">構造力学の基礎</a> › 張り出し梁・ゲルバー梁</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造力学の基礎</span>
+        <span>公開日：2026年12月30日</span>
+      </div>
+      <h1>張り出し梁・ゲルバー梁とは？反力とM図の求め方をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-haridashi-gerber.jpg" alt="張り出し梁・ゲルバー梁とは？反力とM図の求め方をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>張り出し梁（はりだしばり）</strong>とは、支点の外側まで伸びた部分をもつ梁です。先端に荷重が載ると、支点の上で梁が反り返ります。反対側の支点には、<strong>下向きの反力</strong>が生じることもあります。</p>
+      <p><strong>ゲルバー梁</strong>とは、長い梁の途中にヒンジ（自由に回るつなぎ目）を入れて、つり合いだけで解けるようにした梁です。解いてみると、中身は「張り出し梁」と「単純梁」の組み合わせです。この記事では、この2つの梁を3つの例題で順に解きます。</p>
+      <p class="study-route">学ぶ順番：<a href="tanjun-bari.html">単純梁</a> → <strong>張り出し梁とゲルバー梁</strong> → <a href="seitei-rahmen.html">静定ラーメン</a></p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>張り出し梁は、<strong>支点の外側に荷重が載る</strong>と、反対側の端が浮き上がろうとする。</li>
+          <li>反力の計算で答えが<strong>マイナス</strong>になったら、向きは<strong>仮定と逆</strong>。</li>
+          <li>張り出しに下向きの荷重が載ると、付け根の支点の上は<strong>上側引張</strong>。M図も上側に描く。</li>
+          <li>ゲルバー梁のヒンジでは <strong>M ＝ 0</strong>。ただし<strong>せん断力は伝わる</strong>。</li>
+          <li>ゲルバー梁は、<strong>載っている側（吊り桁）から</strong>先に解く。</li>
+          <li>ヒンジの位置を選ぶと、曲げモーメントを<strong>ならす</strong>ことができる。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#s1">張り出し梁とは</a></li>
+          <li><a href="#s2">例題1 先端に荷重が載る張り出し梁</a></li>
+          <li><a href="#s3">「上側が引っ張られる」とは</a></li>
+          <li><a href="#s4">例題2 支点の間にも荷重が載る場合</a></li>
+          <li><a href="#s5">張り出しに荷重が載ると、支点の間の曲げは減る</a></li>
+          <li><a href="#s6">ゲルバー梁とは</a></li>
+          <li><a href="#s7">例題3 ゲルバー梁を解く</a></li>
+          <li><a href="#s8">ヒンジはどこに入れるとよいか</a></li>
+          <li><a href="#s9">ゲルバー梁の長所と短所</a></li>
+          <li><a href="#s10">間違えやすいポイント</a></li>
+          <li><a href="#s11">練習問題</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="s1">張り出し梁とは</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/haridashi-gerber-toha.webp" alt="飛び込み板の後ろを金具で押さえた絵と、AとBで支えてCが外へ張り出した梁のモデル" width="1600" height="734" loading="lazy">
+        <figcaption>図1　張り出し梁は、支点の外側まで伸びた梁<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>プールの飛び込み板を思い浮かべてください。板は途中の支えの上に載り、先端は水の上へ伸びています。人が先端に立つと、板の後ろ側は浮き上がろうとします。そこで、後ろの端を金具で押さえています。</p>
+      <p>これを力学のモデルにしたのが右の図です。A は<strong>ピン支点</strong>（横にも縦にも動かないが、回転はできる支え）です。B は<strong>ローラー支点</strong>（縦に動かず、横への移動と回転はできる支え）です。B より外側の、支えのない部分を<strong>張り出し</strong>と呼びます。</p>
+      <p>建物では、室内の梁をそのまま外へ延ばして、バルコニーや庇（ひさし）を支える形がこれにあたります。片持ち梁は付け根を固定した梁です。張り出し梁は、内側に続く梁が曲げを受け止めるところが違います。</p>
+
+      <h2 id="s2">例題1　先端に荷重が載る張り出し梁</h2>
+      <p>A と B の間が 6 m、B から先端 C までが 2 m の梁です。先端 C に 12 kN の荷重が載っています。梁の自重は考えません。</p>
+      <h3 class="step-ttl"><span>STEP 1</span>反力を求める</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/haridashi-gerber-hanryoku.webp" alt="Aを留めない梁がBを軸に傾く図と、Aに下向き4kN、Bに上向き16kNの反力が働く図" width="1600" height="874" loading="lazy">
+        <figcaption>図2　A を留めないと、B を軸に回って浮き上がる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>まず変形を想像します。もし A を留めていなければ、梁は B を軸にしてシーソーのように回り、A の端は浮きます。浮かないようにするには、A で梁を<strong>下へ引き止める力</strong>が必要です。</p>
+      <p>これを式で確かめます。A の反力を R<sub>A</sub>、B の反力を R<sub>B</sub> とし、どちらも<strong>上向きと仮定</strong>します。A点を中心に考えると、荷重は梁を右回りに、R<sub>B</sub> は左回りに回そうとします。荷重までの距離は 6 ＋ 2 ＝ 8 m です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="12× 8=RB× 6　→　 RB=16 kN">12 × 8 = R<sub>B</sub> × 6&emsp;→&emsp; R<sub>B</sub> = 16 kN</span>
+        <span class="note">A点まわりでは R<sub>A</sub> の腕の長さが 0 なので、R<sub>A</sub> は式に出てきません</span>
+      </div>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="RA+16=12　→　 RA=−4 kN">R<sub>A</sub> + 16 = 12&emsp;→&emsp; R<sub>A</sub> = −4 kN</span>
+        <span class="note">上向きの力の合計 ＝ 下向きの力の合計</span>
+      </div>
+      <p>R<sub>A</sub> はマイナスになりました。これは、<strong>向きが仮定と逆</strong>だったという意味です。A の反力は<strong>下向きに 4 kN</strong> です。B の 16 kN が荷重の 12 kN より大きいのは、荷重だけでなく、この 4 kN も支えているからです。</p>
+      <div class="note-box">
+        <span class="label">設計では、A を「載せるだけ」にできない</span>
+        <p>下向きの反力が生じる支点は、梁が浮かないように留める必要があります。例題1の梁は、A で下向きに 4 kN 引き止められています。支点の側から見ると、作用・反作用で、梁から上向きに 4 kN 引き抜かれます。柱・接合部・基礎まで、この引き抜きの力を伝えられるか確かめます。</p>
+      </div>
+      <h3 class="step-ttl"><span>STEP 2</span>切って、中の力を求める</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/haridashi-gerber-kiru.webp" alt="Bのすぐ右で切った右側の図と、AB間で切った左側の図。切り口にせん断力と曲げモーメントの矢印がある" width="1600" height="823" loading="lazy">
+        <figcaption>図3　右側を取り出すと、計算が短くなる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>梁の中の力は、梁を切って片側だけのつり合いを考えると求められます。<strong>せん断力 Q</strong> は切り口をずらそうとする力（kN）、<strong>曲げモーメント M</strong> は切り口で梁を曲げようとするはたらきで、「力 × 距離」の大きさをもちます（kN・m）。</p>
+      <p>B のすぐ右で切って右側を見ると、外から働く力は先端の 12 kN だけです。切り口までの距離は 2 m なので、M ＝ 12 × 2 ＝ <strong>24 kN・m</strong> となります。張り出した部分は、このように<strong>先端側から</strong>考えるほうが簡単です。</p>
+      <p>次に、A と B の間で切って左側を見ます。A からの距離を x（m）とすると、外から働く力は A の下向き 4 kN だけなので、M ＝ 4x です。B では 4 × 6 ＝ 24 kN・m となり、右側から求めた値と一致します。</p>
+      <h3 class="step-ttl"><span>STEP 3</span>Q図とM図を描く</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/haridashi-gerber-qm1.webp" alt="先端に12kNが載る張り出し梁の荷重図、AB間が−4kNでBC間が12kNのQ図、Bで上側に24kN・mのM図" width="1600" height="1107" loading="lazy">
+        <figcaption>図4　例題1の Q図と M図<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>Q図は＋を上側に描きます。左から見ていくと、A で 4 kN 下がり、B で反力 16 kN のぶん上がって ＋12 kN になります。最後に先端の荷重 12 kN で 0 に戻ります。</p>
+      <p>M図は<strong>引張になる側</strong>に描くのが、日本の建築の慣習です。この梁はどこで切っても上側が引っ張られるので、M図は<strong>すべて梁の上側</strong>に出ます。最大値は B の真上の 24 kN・m です。</p>
+
+      <h2 id="s3">「上側が引っ張られる」とは</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/haridashi-gerber-uwagawa.webp" alt="支点の上で反り返るたわみの図、上端筋を強調した鉄筋コンクリート梁、上フランジが引張のH形鋼の断面" width="1600" height="802" loading="lazy">
+        <figcaption>図5　張り出しに荷重が載ると、B の上で上側が伸びる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>消しゴムの真ん中を鉛筆で下から支え、両端を下へ押し下げてみます。すると上側が伸び、下側が縮みます。真ん中の支えが、張り出し梁の支点 B にあたります。先端に荷重が載ると、B の上でも同じことが起きます。この状態を<strong>上側引張</strong>といいます。単純梁の中央は下側が伸びるので、上下が逆です。</p>
+      <p>コンクリートは引張に弱い材料です。そのため鉄筋コンクリートの梁では、支点の上側に入れる<strong>上端筋（うわばきん）</strong>が引張を受け持ちます。配筋図では、上端筋が支点をまたいで内側まで続いているかを見ます。</p>
+      <p>鉄骨のH形鋼の梁では、<strong>上フランジが引張、下フランジが圧縮</strong>になります。フランジとは、断面の上下にある横向きの板のことです。圧縮される下フランジは、床に留められていないことが多い部分です。横へはらみ出す「横座屈」に注意します。</p>
+
+      <h2 id="s4">例題2　支点の間にも荷重が載る場合</h2>
+      <p>例題1の梁に、A と B の間だけ 10 kN/m の等分布荷重（同じ強さで続く荷重）を加えます。床の重さが載った状態です。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/haridashi-gerber-rei2.webp" alt="AB間6mに10kN/mの等分布荷重、Bから2m先の先端Cに12kNが載り、AとBに反力R_AとR_Bが働く張り出し梁" width="1600" height="642" loading="lazy">
+        <figcaption>図6　例題2の荷重と寸法<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <h3 class="step-ttl"><span>STEP 1</span>反力を求める</h3>
+      <p>等分布荷重の合計は 10 × 6 ＝ 60 kN です。反力の計算では、この 60 kN を真ん中（A から 3 m）に集めて考えます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="60× 3+12× 8=RB× 6　→　 RB=276/6=46 kN">60 × 3 + 12 × 8 = R<sub>B</sub> × 6&emsp;→&emsp; R<sub>B</sub> = <span class="frac"><span>276</span><i>/</i><span>6</span></span> = 46 kN</span>
+        <span class="note">A点まわり。180 ＋ 96 ＝ 276</span>
+      </div>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="RA+46=60+12　→　 RA=26 kN">R<sub>A</sub> + 46 = 60 + 12&emsp;→&emsp; R<sub>A</sub> = 26 kN</span>
+        <span class="note">上下のつり合い</span>
+      </div>
+      <p>今度は R<sub>A</sub> がプラスになりました。床の重さで生じる上向き 30 kN から、先端の荷重による下向き 4 kN を引いた、30 − 4 ＝ 26 kN と考えても同じです。</p>
+      <h3 class="step-ttl"><span>STEP 2</span>Q図とM図を描く</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/haridashi-gerber-qm2.webp" alt="等分布荷重と先端荷重を受ける張り出し梁の荷重図、Q図、M図。変曲点がAから5.2mの位置にある" width="1600" height="1238" loading="lazy">
+        <figcaption>図7　例題2の Q図と M図。変曲点で上下が入れかわる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>A の反力 26 kN から、x（m）までに載る荷重 10x を引いたものが、その位置の Q です。つまり Q ＝ 26 − 10x です。Q は M図の<strong>傾き</strong>にあたるので、Q ＝ 0 の所で M図は平らになり、支点の間の M が最大になります。26 ÷ 10 ＝ 2.6 なので、<strong>A から 2.6 m</strong> です。</p>
+      <p>そこで切って左側を見ます。長さ 2.6 m に載る荷重は 10 × 2.6 ＝ 26 kN で、その重心は切り口から 1.3 m の位置にあります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M=26× 2.6−26× 1.3=67.6−33.8=33.8 kN·m">M = 26 × 2.6 − 26 × 1.3 = 67.6 − 33.8 = 33.8 kN·m</span>
+        <span class="note">下側引張</span>
+      </div>
+      <p>この値は、Q図の三角形の面積 26 × 2.6 ÷ 2 ＝ 33.8 とも一致します。端の A で M ＝ 0 なので、A からそこまでの Q図の面積が M の大きさになるからです。</p>
+      <p>B の真上の M は、右側から考えて 12 × 2 ＝ <strong>24 kN・m（上側引張）</strong>です。例題1と変わりません。B の M は、張り出し部分の荷重だけで決まるからです。</p>
+      <h3 class="step-ttl"><span>STEP 3</span>変曲点を求める</h3>
+      <p>M図は、途中で下側から上側へ移ります。その境目の M ＝ 0 の点が<strong>変曲点</strong>です。曲がる向きが入れかわる点で、反力の側から M を式にすると位置がわかります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M=26x−10x× x/2=26x−5x^2=0　→　 x=26/5=5.2 m">M = 26x − 10x × <span class="frac"><span>x</span><i>/</i><span>2</span></span> = 26x − 5x<sup>2</sup> = 0&emsp;→&emsp; x = <span class="frac"><span>26</span><i>/</i><span>5</span></span> = 5.2 m</span>
+        <span class="note">x ＝ 0 は端の A なので、残りの x ＝ 5.2 m が変曲点です</span>
+      </div>
+
+      <h2 id="s5">張り出しに荷重が載ると、支点の間の曲げは減る</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/haridashi-gerber-hikaku.webp" alt="張り出しに荷重がない場合の45kN・mと、先端に12kNが載った場合の33.8kN・mと24kN・mのM図の比較" width="1600" height="1015" loading="lazy">
+        <figcaption>図8　先端に荷重が載ると、支点の間の M は 45 から 33.8 に減る<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>スパン 6 m の単純梁なら、10 kN/m の荷重による M の最大値は 10 × 6<sup>2</sup> ÷ 8 ＝ 45 kN・m です。張り出しの先端に荷重が載ると、33.8 kN・m まで約25%減りました。先端が下がるぶん、梁が B を軸に反り返り、支点の間を持ち上げるからです。</p>
+      <p>ただし、荷重はいつも載っているとは限りません。載り方で不利になる場所が変わるので、表の3通りを見比べます。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>荷重の載り方</th><th>R<sub>A</sub></th><th>R<sub>B</sub></th><th>支点の間（下側引張）</th><th>B の上（上側引張）</th></tr></thead>
+        <tbody>
+          <tr><td><strong>先端だけ（例題1）</strong></td><td>下向き 4 kN</td><td>16 kN</td><td>0</td><td>24 kN・m</td></tr>
+          <tr><td><strong>支点の間だけ</strong></td><td>上向き 30 kN</td><td>30 kN</td><td>45 kN・m</td><td>0</td></tr>
+          <tr><td><strong>両方（例題2）</strong></td><td>上向き 26 kN</td><td>46 kN</td><td>33.8 kN・m</td><td>24 kN・m</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>A の浮き上がりは「先端だけ」、支点の間の曲げは「支点の間だけ」、B の反力は「両方」がいちばん厳しくなります。構造計算で<strong>荷重を載せる場所を変えて何通りも調べる</strong>のは、このためです。</p>
+
+      <h2 id="s6">ゲルバー梁とは</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/haridashi-gerber-hinge.webp" alt="3つの支点で支えた連続梁とゲルバー梁の比較。未知の反力4つに対して、使える式が3つか4つかを記号で示した図" width="1600" height="847" loading="lazy">
+        <figcaption>図9　ヒンジを1つ入れると、式が1つ増える<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>3つ以上の支点で支えた、途中に切れ目のない梁を<strong>連続梁</strong>といいます。支点が3つなら、求めたい反力は横が1つ、縦が3つの、合わせて<strong>4つ</strong>です。</p>
+      <p>いっぽう、つり合いの式は「横・縦・回転」の<strong>3つ</strong>しかありません。式が1つ足りないので、つり合いだけでは解けません。このような構造を<strong>不静定構造</strong>といいます。</p>
+      <p>そこで梁の途中に<strong>ヒンジ</strong>を入れます。ヒンジは、ちょうつがいのように自由に回るつなぎ目です。曲げようとしても回ってしまうため、曲げモーメントを伝えません。つまり「<strong>ヒンジの位置で M ＝ 0</strong>」という式が1つ増え、4つの反力が求められます。</p>
+      <p>これが<strong>ゲルバー梁</strong>です。ドイツの技術者ゲルバーの名前にちなみます。つり合いだけで解けるので、単純梁と同じ静定構造の仲間です。</p>
+      <div class="note-box">
+        <span class="label">ヒンジはいくつ必要か</span>
+        <p>ピン支点が1つ、残りがローラー支点の梁では、必要なヒンジの数は「支点の数 − 2」です。支点が3つなら1つ、4つなら2つです。</p>
+        <p>数が合っていても、置き方が悪いと梁が崩れてしまいます。たとえば支点が4つのとき、中央の区間に2つ置く形は安定しますが、端の区間に2つ置くと崩れます。</p>
+      </div>
+
+      <h2 id="s7">例題3　ゲルバー梁を解く</h2>
+      <p>A と B の間が 6 m、B からヒンジ D までが 1.5 m、D から C までが 4 m の梁です。D と C の間に 10 kN/m の荷重が載っています。</p>
+      <h3 class="step-ttl"><span>STEP 1</span>ヒンジで2つに分ける</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/haridashi-gerber-bunkai.webp" alt="ゲルバー梁の全体、分けて取り出した吊り桁DC、20kNを受ける張り出し梁ABDを3段に並べた図" width="1600" height="1250" loading="lazy">
+        <figcaption>図10　吊り桁を先に解き、D の力を張り出し梁へ渡す<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>ヒンジ D で切り分けます。右の D〜C は、B から先が張り出した部分の先端に載っています。このように、張り出し梁の先端に端を載せかけた梁を<strong>吊り桁（つりげた）</strong>と呼びます。両端とも張り出し梁に載る形もありますが、この例の右端は支点 C に載っています。左の A〜D は、例題1と同じ形の張り出し梁です。</p>
+      <p><strong>先に解くのは、載っている側の吊り桁です</strong>。吊り桁を取り外しても、張り出し梁は A と B だけで立っていられます。逆に、張り出し梁を外すと吊り桁は落ちます。支えられている側から順に力を下へ流す、と覚えると迷いません。</p>
+      <h3 class="step-ttl"><span>STEP 2</span>吊り桁 DC を解く</h3>
+      <p>吊り桁は、スパン 4 m の単純梁として解けます。荷重の合計は 10 × 4 ＝ 40 kN で、左右対称なので D と C が <strong>20 kN ずつ</strong>支えます。中央の M は、単純梁の公式から求められます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M=wL^2/8=(10× 4^2)/8=20 kN·m">M = <span class="frac"><span>wL<sup>2</sup></span><i>/</i><span>8</span></span> = <span class="frac"><span>10 × 4<sup>2</sup></span><i>/</i><span>8</span></span> = 20 kN·m</span>
+        <span class="note">w は等分布荷重の大きさ、L はスパン。下側引張です</span>
+      </div>
+      <h3 class="step-ttl"><span>STEP 3</span>D の力を逆向きにして、張り出し梁を解く</h3>
+      <p>D では、張り出し梁が吊り桁を 20 kN で押し上げています。すると吊り桁は、張り出し梁を同じ 20 kN で<strong>押し下げます</strong>（作用・反作用）。あとは、先端に 20 kN が載った張り出し梁です。例題1と同じ手順で進めます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="20× 7.5=RB× 6　→　 RB=25 kN">20 × 7.5 = R<sub>B</sub> × 6&emsp;→&emsp; R<sub>B</sub> = 25 kN</span>
+        <span class="note">A点まわり。A から D までは 6 ＋ 1.5 ＝ 7.5 m</span>
+      </div>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="RA+25=20　→　 RA=−5 kN">R<sub>A</sub> + 25 = 20&emsp;→&emsp; R<sub>A</sub> = −5 kN</span>
+        <span class="note">マイナスなので、下向きに 5 kN</span>
+      </div>
+      <p>B の真上の M は、D 側から考えて 20 × 1.5 ＝ <strong>30 kN・m（上側引張）</strong>です。</p>
+      <h3 class="step-ttl"><span>STEP 4</span>Q図とM図をつなげる</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/haridashi-gerber-gerberqm.webp" alt="ゲルバー梁の荷重図、ヒンジで20kNが続くQ図、Bで上側30kN・m・ヒンジで0・吊り桁中央で下側20kN・mのM図" width="1600" height="1154" loading="lazy">
+        <figcaption>図11　例題3の Q図と M図。ヒンジで M は 0、Q は 20 kN<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>2つに分けて求めた図を、D でつなぎます。M図は D でちょうど 0 になります。Q図は D の左右とも 20 kN で、途切れずにつながっています。<strong>ヒンジは曲げを伝えませんが、力は伝えます</strong>。</p>
+      <div class="note-box">
+        <span class="label">検算のしかた</span>
+        <p>上下のつり合い：−5 ＋ 25 ＋ 20 ＝ 40 kN。荷重の合計 10 × 4 ＝ 40 kN と一致します。</p>
+        <p>ヒンジの条件：D より左側だけを見て D まわりに計算すると、−5 × 7.5 ＋ 25 × 1.5 ＝ −37.5 ＋ 37.5 ＝ 0。M ＝ 0 になっています。</p>
+      </div>
+
+      <h2 id="s8">ヒンジはどこに入れるとよいか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/haridashi-gerber-ichi.webp" alt="8m＋8mの連続梁と、ヒンジをBから2m、1.4m、4mに置いたゲルバー梁のM図を同じ縮尺で比べた図" width="1600" height="918" loading="lazy">
+        <figcaption>図12　ヒンジの位置で、M図の形が変わる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>8 m のスパンが2つ続き、全体に 10 kN/m が載る場合を比べます。連続梁では、中央の支点 B の M が上側引張 80 kN・m、支点の間の最大値が下側引張 45 kN・m です。M ＝ 0 になる点は、B から 2 m の位置にあります。</p>
+      <p>ちょうどその点にヒンジを入れると、<strong>M図は連続梁とまったく同じ</strong>になります。もともと M ＝ 0 の点なので、回転できるようにしても力の流れが変わらないからです。そのため、いちばん大きい値も 80 kN・m のままです。</p>
+      <p>ヒンジをそこから少し B に寄せて 1.4 m にすると、B の上が 56 kN・m、支点の間が約 54 kN・m となり、上側と下側の大きさがほぼそろいます。いちばん大きい値は 80 から 56 kN・m に下がります。反対にスパンの中央まで離すと、B の上は 160 kN・m まで増えます。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>B からヒンジまで</th><th>B の上（上側引張）</th><th>支点の間（下側引張）</th><th>いちばん大きい値</th></tr></thead>
+        <tbody>
+          <tr><td><strong>0 m（単純梁が2本）</strong></td><td>0</td><td>80 kN・m</td><td>80 kN・m</td></tr>
+          <tr><td><strong>1.4 m</strong></td><td>56 kN・m</td><td>約 54 kN・m</td><td>56 kN・m</td></tr>
+          <tr><td><strong>2 m（連続梁と同じ）</strong></td><td>80 kN・m</td><td>45 kN・m</td><td>80 kN・m</td></tr>
+          <tr><td><strong>4 m（スパン中央）</strong></td><td>160 kN・m</td><td>20 kN・m</td><td>160 kN・m</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>同じ断面の梁を通して使うなら、いちばん大きい M で断面が決まります。そのため、大きさをそろえると材料のむだが減ります。ただし、この位置は全体に同じ荷重が載るときのものです。載り方が変われば、都合のよい位置も変わります。</p>
+
+      <h2 id="s9">ゲルバー梁の長所と短所</h2>
+      <h3>長所：支点が沈んでも曲げが生じない</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/haridashi-gerber-chinka.webp" alt="支点Cが沈んだとき、連続梁は曲がってMが生じ、ゲルバー梁はヒンジで折れてMが0のままの比較図" width="1600" height="722" loading="lazy">
+        <figcaption>図13　支点が沈んでも、ヒンジで折れるだけですむ<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>地盤が弱く、支点の1つが少し沈んだとします。連続梁は支点に引っ張られて無理に曲げられ、荷重とは別の曲げモーメントが加わります。ゲルバー梁は、ヒンジの両側がまっすぐなまま傾くだけなので、沈下による曲げは生じません。</p>
+      <p><strong>現場でつなぎやすい</strong>ことも長所です。長い梁を短い部材に分けて運び、ヒンジの位置でつなげます。曲げを伝えるつなぎ方より、接合部を簡単にできます。</p>
+      <p>木造の母屋（もや、屋根を支える横材）では、支えの真上を少し外した位置で材を継ぐ「持ち出し継ぎ」が使われます。継ぎ目が曲げを伝えないとみなすと、ゲルバー梁と同じ考え方で解けます。</p>
+      <h3>短所：ヒンジの部分が弱点になる</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/haridashi-gerber-jakuten.webp" alt="張り出し梁の段に吊り桁を載せたかけ違い部の図と、例題3のたわみがヒンジDで折れ曲がる図" width="1600" height="698" loading="lazy">
+        <figcaption>図14　ヒンジ部のしくみと、たわみの折れ<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>ヒンジの部分では、吊り桁が張り出し梁の端に載っているだけです。地震などで大きくずれて支えから外れると、吊り桁は落ちてしまいます。そのため、<strong>載せる長さを十分にとり、外れないようにつなぎ止める</strong>ことが大切です。</p>
+      <p>もう1つの弱点は、たわみです。ヒンジは自由に回るので、梁がたわむと角度がそこで<strong>折れ</strong>ます。床や屋根の仕上げに折れ目やひび割れが出ないよう、折れの大きさも確かめます。</p>
+      <p>また、連続梁なら1か所が傷んでも、ほかの部分へ力を回せる余裕があります。静定構造のゲルバー梁には、その余裕がありません。</p>
+
+      <h2 id="s10">間違えやすいポイント</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/haridashi-gerber-machigai.webp" alt="Aの反力の向き、ヒンジで伝わる力、M図を描く側について、誤りと正しい例を上下に並べた図" width="1600" height="821" loading="lazy">
+        <figcaption>図15　よくある間違いと、正しい考え方<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>A の反力を上向きのまま答える</strong>：計算結果のマイナスを書き落とす間違いです。先端だけに荷重があれば、反対側の端の反力は下向きになります。</li>
+        <li><strong>ヒンジで力まで 0 にする</strong>：0 になるのは M だけです。例題3では、せん断力 20 kN が D を通って張り出し梁へ伝わります。</li>
+        <li><strong>M図をいつも下側に描く</strong>：張り出した部分に下向きの荷重が載ると、支点の上は上側引張です。M図は引張側、つまり上側に描きます。</li>
+      </ul>
+
+      <h2 id="s11">練習問題</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/haridashi-gerber-mondai.webp" alt="AB間が4m、張り出しBCが2mの梁の全長6mに、6kN/mの等分布荷重が載る図" width="1600" height="629" loading="lazy">
+        <figcaption>図16　練習問題<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="note-box">
+        <span class="label">練習問題</span>
+        <p>A と B の間が 4 m、B から先端 C までが 2 m の張り出し梁です。全長 6 m に 6 kN/m の等分布荷重が載っています。次の3つを求めてください。</p>
+        <p>（1）反力 R<sub>A</sub> と R<sub>B</sub></p>
+        <p>（2）B の真上の曲げモーメント</p>
+        <p>（3）A と B の間で、下側引張の M が最大になる位置と、その値</p>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/haridashi-gerber-kaitou.webp" alt="練習問題の解答。反力9kNと27kN、Bで上側引張12kN・m、AB間の最大6.75kN・mのQ図とM図" width="1600" height="1180" loading="lazy">
+        <figcaption>図17　解答の Q図と M図<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="point-box">
+        <span class="label">解答</span>
+        <p>（1）荷重の合計は 6 × 6 ＝ 36 kN で、重心は A から 3 m です。36 × 3 ＝ R<sub>B</sub> × 4 より R<sub>B</sub> ＝ <strong>27 kN</strong>。R<sub>A</sub> ＝ 36 − 27 ＝ <strong>9 kN</strong>（上向き）。</p>
+        <p>（2）張り出し部分の荷重は 6 × 2 ＝ 12 kN で、重心は B から 1 m です。M ＝ 12 × 1 ＝ <strong>12 kN・m（上側引張）</strong>。</p>
+        <p>（3）Q ＝ 9 − 6x ＝ 0 より x ＝ <strong>1.5 m</strong>。ここまでの荷重は 6 × 1.5 ＝ 9 kN で、重心は切り口から 0.75 m です。</p>
+        <p>M ＝ 9 × 1.5 − 9 × 0.75 ＝ 13.5 − 6.75 ＝ <strong>6.75 kN・m（下側引張）</strong>。</p>
+        <p>検算：B の M を左側から求めると、9 × 4 − 24 × 2 ＝ −12。大きさが（2）と一致し、マイナスは上側引張を表します。</p>
+      </div>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 張り出し梁と片持ち梁の違いは何ですか？</h3>
+      <p>支え方が違います。片持ち梁は片方の端を固定し、その固定端で曲げを受け止めます。張り出し梁は2つの支点で支え、内側に続く梁と反対側の支点で曲げを受け止めます。</p>
+      <h3>Q2. 張り出し梁の反力は、必ず片方が下向きになりますか？</h3>
+      <p>いいえ。支点の間にも荷重が載っていれば、上向きになることが多くなります。例題2では、床の重さを加えたことで A の反力が上向き 26 kN になりました。</p>
+      <h3>Q3. ゲルバー梁はどこから解けばよいですか？</h3>
+      <p>ほかの部材に載っている側、つまり吊り桁から解きます。ヒンジで切ったときに、自分の支点だけでは立っていられない側が吊り桁です。</p>
+      <h3>Q4. ヒンジの左側だけに荷重が載ると、吊り桁にも力が伝わりますか？</h3>
+      <p>例題3の梁で A と B の間だけに荷重が載る場合、吊り桁には力が伝わりません。張り出し梁が A と B だけで支えます。吊り桁は、D の動きに合わせて傾くだけです。</p>
+      <h3>Q5. ゲルバー梁と連続梁は、どう使い分けますか？</h3>
+      <p>支点の沈下が心配なときや、現場で分けてつなぎたいときはゲルバー梁が向きます。たわみを小さくしたいときや、力の余裕を持たせたいときは連続梁が有利です。</p>
+      <h3>Q6. 変曲点とヒンジは同じものですか？</h3>
+      <p>どちらも M ＝ 0 ですが、同じではありません。変曲点は荷重の載り方で位置が動き、梁はなめらかにつながっています。ヒンジは位置が決まっていて、たわみの角度が折れます。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>張り出し梁の先端に荷重が載ると、反対側の支点は<strong>下向きの反力</strong>で梁を引き止める。</li>
+        <li>B の上の M は、<strong>先端側の荷重 × 距離</strong>で求めるのが早い。</li>
+        <li>張り出しに下向きの荷重が載ると、付け根の支点 B の上は<strong>上側引張</strong>。鉄筋コンクリートなら上端筋、鉄骨なら上フランジが引張を受ける。</li>
+        <li>張り出しに荷重が載ると、支点の間の M は減る。載っていない場合も必ず調べる。</li>
+        <li>ゲルバー梁は「<strong>ヒンジで M ＝ 0</strong>」を使い、<strong>吊り桁 → 張り出し梁</strong>の順に解く。</li>
+        <li>支点の沈下に強いいっぽうで、ヒンジ部の<strong>ずれ落ち</strong>と<strong>たわみの折れ</strong>に注意する。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <ul>
+          <li><a href="tanjun-bari.html"><strong>単純梁</strong></a>：前に読む記事。吊り桁の解き方の土台</li>
+          <li><a href="hanryoku.html"><strong>反力の求め方</strong></a>：例題1の STEP 1 をくわしく</li>
+          <li><a href="qm-zu.html"><strong>Q図とM図の描き方</strong></a>：符号と描く側のきまり</li>
+          <li><a href="katamochi-bari.html"><strong>片持ち梁</strong></a>：付け根を固定した梁との比較</li>
+          <li><a href="fuseitei.html"><strong>静定・不静定の判別</strong></a>：未知の反力と式の数え方</li>
+          <li><a href="yokozakutsu-yokohogou.html"><strong>横座屈と横補剛</strong></a>：下フランジが圧縮になるときの注意</li>
+          <li><a href="chinka.html"><strong>沈下</strong></a>：支点が沈む原因と対策</li>
+          <li><a href="seitei-rahmen.html"><strong>静定ラーメン</strong></a>：次に読む記事</li>
+        </ul>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「構造用教材」</li>
+        <li>構造力学の教科書（静定梁の章）</li>
+        <li>日本建築学会「鉄筋コンクリート構造計算規準・同解説」</li>
+        <li>日本建築学会「鋼構造許容応力度設計規準」</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>この記事は、構造力学の考え方を理解するための解説です。計算例は、梁の自重などを省いた簡単な条件で示しています。実際の設計では、荷重の組み合わせや接合部の検討を含め、採用する規準の原文に沿って確認してください。図は説明用の模式図です。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>構造力学の記事</h4>
+        <ul>
+          <li><a href="tanjun-bari.html">単純梁</a></li>
+          <li><a href="hanryoku.html">反力の求め方</a></li>
+          <li><a href="qm-zu.html">Q図とM図の描き方</a></li>
+          <li><a href="katamochi-bari.html">片持ち梁</a></li>
+          <li><a href="fuseitei.html">静定・不静定の判別</a></li>
+          <li><a href="yokozakutsu-yokohogou.html">横座屈と横補剛</a></li>
+          <li><a href="chinka.html">沈下</a></li>
+          <li><a href="seitei-rahmen.html">静定ラーメン</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

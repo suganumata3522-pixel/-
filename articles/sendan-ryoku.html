@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>せん断力とは？向きと符号、曲げモーメントとの関係｜構造設計ナビ</title>
+<meta name="description" content="せん断力とは、部材をはさみのように切り口に沿ってずらそうとする力です。正負の見分け方、梁を切って求める手順、せん断力図（Q図）の読み方、曲げモーメントとの関係 dM/dx＝Q、せん断応力度との違いを、図と例題でわかりやすく解説します。">
+<meta property="og:title" content="せん断力とは？向きと符号、曲げモーメントとの関係">
+<meta property="og:description" content="部材をはさみのようにずらす力。向きと符号、Q図の読み方、曲げとの関係を図解します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/sendan-ryoku.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-sendan-ryoku.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-sendan-ryoku.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/sendan-ryoku.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "せん断力とは？向きと符号、曲げモーメントとの関係をわかりやすく解説",
+   "description": "部材をはさみのようにずらす力。向きと符号、Q図の読み方、曲げとの関係を図解します。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/sendan-ryoku.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/sendan-ryoku.html",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-sendan-ryoku.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造力学の基礎",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "せん断力とは？向きと符号、曲げモーメントとの関係をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/sendan-ryoku.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "せん断力とは、簡単にいうとどんな力ですか？", "acceptedAnswer": {"@type": "Answer", "text": "部材をはさみのように切りずらそうとする力です。切り口の左右に、大きさが同じで向きが逆の力が1組で働きます。"}},
+ {"@type": "Question", "name": "せん断力の符号は、どうやって決めますか？", "acceptedAnswer": {"@type": "Answer", "text": "左の面が上向き、右の面が下向きの組を＋とします。小さな四角を時計回りに回そうとする組が＋、反時計回りが−です。図の上下のどちらに＋を描くかは本によって違うことがあるので、最初に確認してください。"}},
+ {"@type": "Question", "name": "せん断力の単位は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "kN または N です。1 kN は 1000 N です。N/mm2 と書いてあれば、せん断力を面積で割ったせん断応力度を指しています。"}},
+ {"@type": "Question", "name": "せん断力と曲げモーメントの違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "せん断力は切り口をずらそうとする力、曲げモーメントは切り口を曲げようとする働きです。単位も kN と kN・m で違います。M図の傾きがせん断力の値になる、という関係でつながっています。"}},
+ {"@type": "Question", "name": "せん断力が 0 の場所では、必ず曲げモーメントが最大ですか？", "acceptedAnswer": {"@type": "Answer", "text": "必ずではありません。下向きの等分布荷重を受ける単純梁では、Q ＝ 0 の中央で最大です。しかし同じ荷重を受ける片持ち梁では、Q ＝ 0 になる先端の M は 0 です。大きさが最大になるのは固定端で、wL2/2 です。"}},
+ {"@type": "Question", "name": "層せん断力とは違うものですか？", "acceptedAnswer": {"@type": "Answer", "text": "対象の大きさが違います。せん断力は1本の部材の切り口に働く力です。層せん断力は、地震や風のときに、ある階より上に働く水平力をすべて足し合わせた値です。その階の柱や壁、筋かいなどが分け合って下へ伝えます。下の階ほど大きくなります。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso">構造力学の基礎</a> › せん断力</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造力学の基礎</span>
+        <span>公開日：2026年12月30日</span>
+      </div>
+      <h1>せん断力とは？向きと符号、曲げモーメントとの関係をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-sendan-ryoku.jpg" alt="せん断力とは？向きと符号、曲げモーメントとの関係をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>せん断力（せんだんりょく）とは、部材の切り口（仮に切った面）をはさみのようにずらそうとする、一対の力です。</strong> 記号は Q、単位は kN（キロニュートン）を使います。</p>
+      <p>切り口の左側を上へ、右側を下へずらそうとする組を＋、その逆を−とします。値は、梁を仮に切って片側の縦の力を足し引きすれば求められます。この記事では、2つの梁を例に、向きと符号、せん断力図（Q図）の読み方、曲げモーメントとの関係までを順に説明します。</p>
+      <p class="study-route">学ぶ順番：曲げモーメントとは → <strong>せん断力</strong> → <a href="jikuryoku.html">軸力とは</a></p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>せん断力は、材軸（部材の長さ方向の中心線）と<strong>直角の向き</strong>に、切り口をずらそうとする一対の力。</li>
+          <li>符号は、小さな四角を<strong>時計回り</strong>に回そうとする組が＋、反時計回りの組が−。</li>
+          <li>求め方は「<strong>仮に切って、片側の縦の力を足し引きする</strong>」。</li>
+          <li><strong>Q図の面積</strong>は、その区間で増えた曲げモーメントと等しい。</li>
+          <li><strong>M図の傾き</strong>が、せん断力の値になる。</li>
+          <li>単純梁では、せん断力は<strong>支点の近く</strong>で大きくなりやすい。</li>
+        </ul>
+      </div>
+      <div class="table-scroll">
+      <table class="data">
+        <caption>早見表：せん断力の基本</caption>
+        <thead><tr><th>知りたいこと</th><th>答え</th></tr></thead>
+        <tbody>
+          <tr><td><strong>記号と単位</strong></td><td>Q、kN または N（1 kN ＝ 1000 N）</td></tr>
+          <tr><td><strong>力の向き</strong></td><td>材軸と直角。切り口の左右で、大きさが同じで向きが逆</td></tr>
+          <tr><td><strong>符号</strong></td><td>左の面が上向き・右の面が下向きなら＋、逆なら−</td></tr>
+          <tr><td><strong>求め方</strong></td><td>梁を仮に切り、左側にある縦の力を「上向き＋」で合計する</td></tr>
+          <tr><td><strong>図の名前</strong></td><td>せん断力図（Q図）。この記事では＋を上に描く</td></tr>
+          <tr><td><strong>せん断応力度との違い</strong></td><td>Q は切り口全体の力、τ（タウ）は 1 mm<sup>2</sup> あたりの力</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="table-scroll">
+      <table class="data">
+        <caption>早見表：せん断力の最大値</caption>
+        <thead><tr><th>梁と荷重</th><th>最大のせん断力</th><th>生じる場所</th></tr></thead>
+        <tbody>
+          <tr><td><strong>単純梁・中央に集中荷重 P</strong></td><td><span class="eq" role="math" aria-label="P/2"><span class="frac"><span>P</span><i>/</i><span>2</span></span></span></td><td>支点から荷重まで</td></tr>
+          <tr><td><strong>単純梁・等分布荷重 w</strong></td><td><span class="eq" role="math" aria-label="wL/2"><span class="frac"><span>wL</span><i>/</i><span>2</span></span></span></td><td>両方の支点</td></tr>
+          <tr><td><strong>片持ち梁・先端に集中荷重 P</strong></td><td><span class="eq" role="math" aria-label="P">P</span></td><td>梁の全長で同じ</td></tr>
+          <tr><td><strong>片持ち梁・等分布荷重 w</strong></td><td><span class="eq" role="math" aria-label="wL">wL</span></td><td>固定端</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>表の L は梁の長さ〔m〕、P は荷重〔kN〕、w は長さ 1 m あたりの荷重〔kN/m〕です。値は符号を外した大きさで示しています。</p>
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#s1">せん断力とは？はさみで切る力と同じ</a></li>
+          <li><a href="#s2">せん断力とせん断応力度の違いは？単位で見分ける</a></li>
+          <li><a href="#s3">せん断力の向きと符号の決め方</a></li>
+          <li><a href="#s4">せん断力の求め方 仮に切って縦の力を足し引きする</a></li>
+          <li><a href="#s5">せん断力図（Q図）の読み方</a></li>
+          <li><a href="#s6">せん断力と曲げモーメントの関係は？Q図の面積が M になる</a></li>
+          <li><a href="#s7">なぜ M図の傾きがせん断力になるのか</a></li>
+          <li><a href="#s8">曲げモーメントが最大になる位置は？せん断力の符号が変わる所</a></li>
+          <li><a href="#s9">せん断力が大きい場所はどこか</a></li>
+          <li><a href="#s10">建物では、せん断力をどこで受け止めるか</a></li>
+          <li><a href="#s11">せん断力で間違えやすいポイント</a></li>
+          <li><a href="#s12">せん断力の練習問題</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="s1">せん断力とは？はさみで切る力と同じ</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ryoku-toha.webp" alt="はさみが紙を切るようすと、梁の切り口の左側が上へ、右側が下へずれようとするせん断力の図" width="1600" height="750" loading="lazy">
+        <figcaption>図1　せん断力は、切り口の左右を逆向きにずらそうとする<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>はさみで紙を切るとき、2枚の刃は紙を上下から押します。押す位置がわずかにずれているので、紙は刃と刃の間で上下にずれて切れます。穴あけパンチで紙に穴をあけるのも、同じしくみです。</p>
+      <p>ここでいう<strong>切り口</strong>は、部材の中の力を調べるために、頭の中で仮に切った面のことです。実際の梁はつながったままで、この力に耐えています。</p>
+      <p>梁の中でも、はさみで紙を切るときと同じことが起きようとしています。荷重は梁を下へ押し、支点は上へ押し返します。その間にある切り口には、左右を逆向きにずらそうとする力が働きます。これが<strong>せん断力</strong>です。</p>
+      <p>せん断力は、切り口の左の部分と右の部分が、互いに及ぼし合う力です。そのため必ず<strong>2つで1組</strong>になり、大きさは同じで、向きは反対になります。向きは<strong>材軸</strong>（部材の長さ方向の中心線）と直角です。</p>
+
+      <h2 id="s2">せん断力とせん断応力度の違いは？単位で見分ける</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ryoku-chigai.webp" alt="幅100mm・高さ250mmの切り口にせん断力25kNが働く図と、1mm²あたりのせん断応力度1.0N/mm²の図" width="1600" height="812" loading="lazy">
+        <figcaption>図2　切り口全体の力が Q、1 mm<sup>2</sup> あたりの力が τ<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>せん断力 Q</strong> は、切り口に沿う向き（材軸と直角の向き）に働く力を、切り口全体で合計したものです。<strong>せん断応力度 τ（タウ）</strong>は、その力を面積で割った、1 mm<sup>2</sup> あたりの力です。同じ Q でも、切り口が大きいほど τ は小さくなります。</p>
+      <p>たとえば幅 100 mm、高さ 250 mm の切り口に、25 kN のせん断力が働くとします。面積は A ＝ 100 × 250 ＝ 25,000 mm<sup>2</sup> です。25 kN は 25,000 N なので、平均のせん断応力度は次のとおりです。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="τ=Q/A=25000/25000=1.0 N/mm^2">τ = <span class="frac"><span>Q</span><i>/</i><span>A</span></span> = <span class="frac"><span>25000</span><i>/</i><span>25000</span></span> = 1.0 N/mm<sup>2</sup></span>
+        <span class="note">τ：平均のせん断応力度〔N/mm<sup>2</sup>〕、Q：せん断力〔N〕、A：切り口の面積〔mm<sup>2</sup>〕</span>
+      </div>
+      <p>「せん断応力」という言葉は、本によって Q を指すことも τ を指すこともあります。迷ったら<strong>単位</strong>を見ます。kN や N なら力、N/mm<sup>2</sup> なら応力度です。</p>
+      <p>実際の τ は、切り口の中で一様ではありません。長方形の断面では、高さの真ん中で平均の1.5倍になります。くわしくは、<a href="sendan-ouryokudo.html">せん断応力度</a>の記事で説明します。</p>
+
+      <h2 id="s3">せん断力の向きと符号の決め方</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ryoku-fugou.webp" alt="せん断力の符号の図。左の面が上向きで右の面が下向きなら時計回りでプラス、逆ならマイナス" width="1600" height="859" loading="lazy">
+        <figcaption>図3　時計回りに回そうとする組が＋、反時計回りの組が−<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>符号は、梁から<strong>小さな四角</strong>を切り出して考えると覚えやすくなります。左の面に上向き、右の面に下向きの力が働くと、四角は時計回りに回ろうとします。この組を<strong>＋</strong>とします。逆に、反時計回りに回そうとする組は<strong>−</strong>です。</p>
+      <p>切り口の左右で見ると、左側の部分が上へ、右側の部分が下へずれようとする組が＋です。</p>
+      <p>＋と−は、ずれる向きを区別するための約束です。−だから弱い、という意味はありません。断面の強さを確かめるときは、ふつう符号を外した大きさを使います。</p>
+      <div class="note-box">
+        <span class="label">左側だけを取り出したときの向き</span>
+        <p>図3の「切り口の左右で見ると」の矢印は、左右の部分が<strong>ずれようとする向き</strong>です。左の部分は、反力に押されて上へずれようとします。右の部分がそれを引き止めるので、左の部分の切り口には、右から<strong>下向きの力</strong>が働きます。</p>
+        <p>梁を仮に切って左側だけを取り出すと、切り口は左側部分の「右の面」です。右の面は下向きが＋なので、<strong>切り口に下向きの Q</strong> を描きます。</p>
+        <p>右側だけを取り出すと、切り口は「左の面」です。このときは<strong>上向きの Q</strong> が＋です。どちらで計算しても、同じ値と符号になります。</p>
+      </div>
+
+      <h2 id="s4">せん断力の求め方　仮に切って縦の力を足し引きする</h2>
+      <p><strong>例題1</strong>　長さ L ＝ 8 m の単純梁（両端で支えた梁）に、左端Aから 3 m の位置で P ＝ 40 kN の荷重が載っています。せん断力を求めましょう。</p>
+      <h3 class="step-ttl"><span>STEP 1</span>反力を求める</h3>
+      <p>反力は、支点が梁を押し返す力です。A点を中心に、梁を回そうとする働き（力 × 距離）を考えます。荷重は右回り、B点の反力 R<sub>B</sub> は左回りで、この2つがつり合います。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="40× 3=RB× 8　→　 RB=120/8=15 kN">40 × 3 = R<sub>B</sub> × 8&emsp;→&emsp; R<sub>B</sub> = <span class="frac"><span>120</span><i>/</i><span>8</span></span> = 15 kN</span>
+        <span class="note">A点の反力 R<sub>A</sub> は、A点からの距離が 0 なので式に出てきません</span>
+      </div>
+      <p>縦の力のつり合いは、上向きの合計 ＝ 下向きの合計です。R<sub>A</sub> ＋ 15 ＝ 40 なので、R<sub>A</sub> ＝ 40 − 15 ＝ <strong>25 kN</strong> です。</p>
+      <h3 class="step-ttl"><span>STEP 2</span>知りたい位置で切り、左側の縦の力を合計する</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ryoku-kiru.webp" alt="長さ8mの単純梁を荷重の左と右で切り、左側の力のつり合いからせん断力を求める図" width="1600" height="986" loading="lazy">
+        <figcaption>図4　切る位置によって、左側に入る力が変わる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>図4では、左側だけを取り出し、切り口に働く力として、＋の向き（下向き）の Q を描いています。左側の縦の力がつり合うように、Q を決めます。</p>
+      <ul>
+        <li><strong>荷重より左で切る</strong>：上向きは反力 25 kN、下向きは Q だけです。25 ＝ Q なので、<strong>Q ＝ ＋25 kN</strong>。</li>
+        <li><strong>荷重より右で切る</strong>：下向きに荷重 40 kN が加わります。25 ＝ 40 ＋ Q なので、Q ＝ 25 − 40 ＝ <strong>−15 kN</strong>。</li>
+      </ul>
+      <p>つまり、せん断力は「<strong>切り口より左にある縦の力を、上向きを＋として合計した値</strong>」です。答えが−になったのは、Q の実際の向きが図の矢印と逆で、上向きだったという意味です。</p>
+      <h3 class="step-ttl"><span>STEP 3</span>右側からも確かめる</h3>
+      <p>荷重より右で切り、今度は右側を取り出します。右側の縦の力は、反力の 15 kN（上向き）だけです。＋の Q は切り口で上向きなので、Q ＋ 15 ＝ 0、つまり Q ＝ −15 kN です。左側から求めた値と同じです。</p>
+
+      <h2 id="s5">せん断力図（Q図）の読み方</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ryoku-yomikata.webp" alt="集中荷重を受ける梁と等分布荷重を受ける梁の、せん断力図（Q図）の形を比べた図" width="1600" height="906" loading="lazy">
+        <figcaption>図5　集中荷重では水平な線と段差、等分布荷重では斜めの直線になる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>切る位置を左から右へ動かし、そのときの Q を並べた図が<strong>せん断力図（Q図）</strong>です。形は、次の3つの決まりで読めます。</p>
+      <ul>
+        <li><strong>荷重のない区間は、水平な線</strong>。左側にある力が変わらないからです。</li>
+        <li><strong>集中荷重の位置では、荷重の大きさだけ段差</strong>ができます。例題1では ＋25 から −15 へ下がるので、段差は 25 ＋ 15 ＝ 40 kN で、荷重と同じです。</li>
+        <li><strong>等分布荷重の区間は、斜めの直線</strong>。左側に入る荷重が、一定の割合で増えるからです。</li>
+      </ul>
+      <p><strong>例題2</strong>　長さ L ＝ 6 m の単純梁の全体に、w ＝ 10 kN/m の等分布荷重（一様に広がった荷重）が載っています。荷重の合計は 10 × 6 ＝ 60 kN で、左右対称なので反力は半分の 30 kN ずつです。</p>
+      <p>A点から x〔m〕の位置で切ると、左側には 10 × x〔kN〕の荷重が入ります。そこで、次の式になります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="Q=30−10x">Q = 30 − 10x</span>
+        <span class="note">x ＝ 0 で ＋30、x ＝ 3 で 0、x ＝ 6 で −30 kN。1 m 進むごとに 10 kN ずつ減り、傾きの大きさは w と同じです</span>
+      </div>
+
+      <h2 id="s6">せん断力と曲げモーメントの関係は？Q図の面積が M になる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ryoku-menseki.webp" alt="例題1と例題2の梁について、Q図の面積プラス75と45が、M図の最大値と一致することを示す図" width="1600" height="1084" loading="lazy">
+        <figcaption>図6　Q図の面積と、M図の値を縦にそろえて見る<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>曲げモーメント M</strong> は、切り口を曲げようとする働きで、単位は kN・m です。M は、下側が引っ張られるときを＋、上側が引っ張られるときを−とします。</p>
+      <div class="note-box">
+        <span class="label">Q図の面積と M の関係</span>
+        <p><strong>ある区間の Q図の面積 ＝ その区間で増えた曲げモーメント</strong></p>
+        <p>＋の面積だけ M は増え、−の面積だけ減ります。途中に、梁を直接回す荷重がない場合の関係です。</p>
+      </div>
+      <p>例題1で確かめます。左端の M は 0 です。荷重までの面積は 25 kN × 3 m ＝ ＋75 kN・m なので、荷重の位置の M は <strong>75 kN・m</strong> です。残りの区間の面積は −15 kN × 5 m ＝ −75 kN・m で、右端の M は 75 − 75 ＝ 0 に戻ります。</p>
+      <p>例題2では、左半分の Q図は底辺 3 m、高さ 30 kN の三角形です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M=1/2× 3× 30=45 kN・m">M = <span class="frac"><span>1</span><i>/</i><span>2</span></span> × 3 × 30 = 45 kN・m</span>
+        <span class="note">公式 wL<sup>2</sup>/8 ＝ 10 × 6<sup>2</sup> ÷ 8 ＝ 45 kN・m とも一致します</span>
+      </div>
+      <p>右半分の面積は −45 kN・m なので、ここでも右端の M は 0 に戻ります。M図は、部材の引っ張られる側に描きます。例題1と2では梁の下側です。</p>
+
+      <h2 id="s7">なぜ M図の傾きがせん断力になるのか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ryoku-naze.webp" alt="長さΔxの短い区間に働くせん断力Qと曲げモーメントの回転のつり合いと、例題1で1mごとに25増えるM図" width="1600" height="900" loading="lazy">
+        <figcaption>図7　短い区間の回転のつり合いから、M の増え方が決まる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>面積の関係は、梁から<strong>短い区間</strong>を切り出すと理解できます。区間の長さを Δx（デルタ・エックス）とします。Δ は「少しの差」を表す記号です。</p>
+      <p>左の面に上向きの Q、右の面に下向きの Q が働くと、区間は時計回りに回ろうとします。向きが逆の2つの力が Δx だけ離れているので、回そうとする働きは Q × Δx です。</p>
+      <p>ところが、梁の中の区間は回り続けたりしません。右の面の曲げモーメントが、左の面より少しだけ大きくなって、この回転を打ち消しているからです。その増えた分を ΔM とします。図7の①で、時計回りと反時計回りの働きを等しいと置きます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M+Q× Δx=M+ΔM　→　 Q× Δx=ΔM　→　 ΔM/Δx=Q">M + Q × Δx = M + ΔM&emsp;→&emsp; Q × Δx = ΔM&emsp;→&emsp; <span class="frac"><span>ΔM</span><i>/</i><span>Δx</span></span> = Q</span>
+        <span class="note">両辺から M を引き、Δx で割ります。区間に載る荷重の影響は、Δx を十分短くすると無視できます</span>
+      </div>
+      <p>ΔM/Δx は「1 m 進んだときの M の増え方」、つまり <strong>M図の傾き</strong>です。例題1の荷重より左では、M は 0 → 25 → 50 → 75 と、1 m ごとに 25 kN・m ずつ増えます。この 25 が、Q ＝ 25 kN と同じ値です。</p>
+      <p>Q × Δx は、Q図の細い短冊の面積でもあります。短冊を順に足していけば Q図の面積になり、M の増えた分も合計されます。これが前の節の関係です。教科書では、この関係を dM/dx ＝ Q と書きます。</p>
+
+      <h2 id="s8">曲げモーメントが最大になる位置は？せん断力の符号が変わる所</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ryoku-saidai.webp" alt="単純梁の集中荷重と等分布荷重、片持ち梁の先端荷重について、Q図とM図の最大の位置を並べた図" width="1600" height="923" loading="lazy">
+        <figcaption>図8　最大の位置は、Q の符号が変わる所か、端<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>Q が＋の間は M が増え、−になると減ります。そのため、下向きの荷重を受ける単純梁では、<strong>Q の符号が＋から−に変わる位置</strong>で M が最大になります。</p>
+      <ul>
+        <li><strong>集中荷重が1つの単純梁</strong>：荷重の位置。Q が段差で＋から−へ変わります。</li>
+        <li><strong>等分布荷重の単純梁</strong>：Q ＝ 0 になる中央。</li>
+        <li><strong>先端に集中荷重を受ける片持ち梁</strong>：左端が固定なら、固定端の M は −PL です。Q が＋なので右へ進むほど増え、先端で 0 に戻ります。符号を外した大きさは、<strong>固定端</strong>で最大です。</li>
+      </ul>
+      <p>「せん断力が 0 の位置で曲げが最大」と丸暗記すると、片持ち梁で間違えます。たとえば等分布荷重を受ける片持ち梁では、Q が 0 になるのは先端です。しかし先端の M は 0 で、大きさが最大になるのは固定端（wL<sup>2</sup>/2）です。</p>
+      <p><strong>Q の符号が変わる位置と、梁の端や支点の位置の両方</strong>を調べて、符号を外した大きさが最も大きい所を選びます。</p>
+
+      <h2 id="s9">せん断力が大きい場所はどこか</h2>
+      <p>例題2の Q図では、せん断力は中央で 0、支点で最大の 30 kN でした。単純梁では、せん断力は<strong>支点の近く</strong>で大きくなりやすいのが特徴です。曲げモーメントが中央付近で大きくなるのとは反対です。</p>
+      <p>では、梁の強さは曲げとせん断のどちらで決まりやすいのでしょうか。目安になるのが、梁の長さ L と高さ h の比です。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ryoku-hosonaga.webp" alt="長さ6000mm・高さ240mmの細長い梁と、長さ3000mm・高さ600mmの短い梁で、曲げとせん断の応力度を比べた図" width="1600" height="777" loading="lazy">
+        <figcaption>図9　L ÷ h が小さい梁ほど、せん断の割合が大きくなる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>幅 b、高さ h の<strong>長方形断面の単純梁に等分布荷重 w</strong> が載る場合を計算します。最大の曲げ応力度 σ（シグマ）は、最大の曲げモーメント wL<sup>2</sup>/8 を、断面係数 Z ＝ bh<sup>2</sup>/6（曲げに対する断面の強さを表す値）で割ります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="σ=wL^2/8÷bh^2/6=3wL^2/4bh^2">σ = <span class="frac"><span>wL<sup>2</sup></span><i>/</i><span>8</span></span> ÷ <span class="frac"><span>bh<sup>2</sup></span><i>/</i><span>6</span></span> = <span class="frac"><span>3wL<sup>2</sup></span><i>/</i><span>4bh<sup>2</sup></span></span></span>
+        <span class="note">曲げ応力度：曲げによって 1 mm<sup>2</sup> あたりに生じる、引張または圧縮の力</span>
+      </div>
+      <p>最大のせん断応力度 τ は、最大のせん断力 wL/2 を面積 bh で割り、1.5倍します。長方形断面では、高さの真ん中で平均の1.5倍になるからです。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="τ=1.5×wL/2÷ bh=3wL/4bh　→　 σ/τ=L/h">τ = 1.5 × <span class="frac"><span>wL</span><i>/</i><span>2</span></span> ÷ bh = <span class="frac"><span>3wL</span><i>/</i><span>4bh</span></span>&emsp;→&emsp; <span class="frac"><span>σ</span><i>/</i><span>τ</span></span> = <span class="frac"><span>L</span><i>/</i><span>h</span></span></span>
+        <span class="note">σ を τ で割ると、3w と 4b が消えて L/h だけが残ります</span>
+      </div>
+      <p>L ＝ 6000 mm、h ＝ 240 mm なら、6000 ÷ 240 ＝ <strong>25倍</strong>です。L ＝ 3000 mm、h ＝ 600 mm なら <strong>5倍</strong>まで縮まります。短くて背の高い梁ほど、曲げに比べてせん断の影響が大きくなるとわかります。</p>
+      <p>この L/h の関係は、長方形断面・単純梁・等分布荷重の場合だけのものです。また、材料が耐えられる応力度は曲げとせん断で違うので、実際の設計では両方を別々に確かめます。</p>
+
+      <h2 id="s10">建物では、せん断力をどこで受け止めるか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ryoku-tatemono.webp" alt="鉄筋コンクリート梁のあばら筋、H形鋼のウェブ、木の梁の支点近くの割れ、接合部のボルトを並べた図" width="1600" height="1397" loading="lazy">
+        <figcaption>図10　材料と部位ごとの、せん断力を受け止める部分<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>鉄筋コンクリートの梁</strong>：せん断力が大きいと、斜めのひび割れが生じます。せん断力は<strong>コンクリートとあばら筋</strong>が分担します。あばら筋（梁の主筋を囲む鉄筋）は、このひび割れをまたいで、開くのを抑えます。</li>
+        <li><strong>H形鋼の梁</strong>：せん断力のほとんどを、縦の板である<strong>ウェブ</strong>が受け持ちます。上下の板（フランジ）は、主に曲げを受け持ちます。</li>
+        <li><strong>木の梁</strong>：木は繊維に沿ってずれやすい材料です。縦にずらそうとするせん断は、水平な面をずらす働きも生みます。そのため、支点の近くの<strong>水平な割れ</strong>に注意します。</li>
+        <li><strong>梁の端の接合部</strong>：梁の端まで伝わったせん断力は、<strong>ボルト</strong>などを通して大梁や柱へ渡ります。</li>
+      </ul>
+      <p>構造図では、鉄筋コンクリート梁の端部と中央で、あばら筋の間隔が違うことがあります。端のほうを細かくするのは、おもに端のせん断力が大きいためです。地震のときに、梁の端の粘りを確保する目的もあります。応力の計算結果と図面を見比べると、Q図の形が配筋に表れているのがわかります。</p>
+
+      <h2 id="s11">せん断力で間違えやすいポイント</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ryoku-machigai.webp" alt="せん断力の符号の向き、Q図の段差の大きさ、Qとτの単位について、誤りと正しい例を並べた図" width="1600" height="874" loading="lazy">
+        <figcaption>図11　よくある間違いと、正しい読み方<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>符号の向きを逆にする</strong>：左の面が上向き、右の面が下向きの組が＋です。時計回りと覚えます。</li>
+        <li><strong>段差の大きさを、上の部分だけで読む</strong>：段差は＋の値から−の値までです。例題1なら 25 ではなく、25 ＋ 15 ＝ 40 kN です。荷重と同じ値になるので、検算に使えます。</li>
+        <li><strong>Q と τ を取り違える</strong>：25 kN は 25 N/mm<sup>2</sup> ではありません。面積で割ると、平均のせん断応力度になります。強さと比べるときは、断面の形に応じた最大の値を使います。長方形なら平均の1.5倍で、この例では 1.5 N/mm<sup>2</sup> です。</li>
+      </ul>
+
+      <h2 id="s12">せん断力の練習問題</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ryoku-mondai.webp" alt="長さ6mの単純梁で、A点から2mの位置に24kNの集中荷重が載る練習問題の図" width="1600" height="625" loading="lazy">
+        <figcaption>図12　練習問題の梁<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="note-box">
+        <span class="label">練習問題</span>
+        <p>長さ 6 m の単純梁の、左端Aから 2 m の位置に 24 kN の荷重が載っています。次の3つを求めてください。</p>
+        <p>（1）反力 R<sub>A</sub> と R<sub>B</sub>　　（2）Q図　　（3）最大の曲げモーメント（Q図の面積を使う）</p>
+        <p>自分で解いてから、次の解答へ進んでください。</p>
+      </div>
+      <div class="point-box">
+        <span class="label">解答</span>
+        <p>（1）A点まわりのつり合いから、24 × 2 ＝ R<sub>B</sub> × 6。よって R<sub>B</sub> ＝ 48 ÷ 6 ＝ <strong>8 kN</strong>、R<sub>A</sub> ＝ 24 − 8 ＝ <strong>16 kN</strong>。</p>
+        <p>（2）荷重より左は <strong>＋16 kN</strong>、右は 16 − 24 ＝ <strong>−8 kN</strong>。段差は 16 ＋ 8 ＝ 24 kN で、荷重と一致します。</p>
+        <p>（3）Q の符号が変わる荷重の位置で最大です。左の面積から 16 × 2 ＝ <strong>32 kN・m</strong>。右の面積も −8 × 4 ＝ −32 で、右端の M は 0 に戻ります。</p>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/sendan-ryoku-kaitou.webp" alt="練習問題の解答。せん断力はプラス16kNとマイナス8kN、最大の曲げモーメントは32kN・m" width="1600" height="1126" loading="lazy">
+        <figcaption>図13　解答の Q図と M図<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. せん断力とは、簡単にいうとどんな力ですか？</h3>
+      <p>部材をはさみのように切りずらそうとする力です。切り口の左右に、大きさが同じで向きが逆の力が1組で働きます。</p>
+      <h3>Q2. せん断力の符号は、どうやって決めますか？</h3>
+      <p>左の面が上向き、右の面が下向きの組を＋とします。小さな四角を時計回りに回そうとする組が＋、反時計回りが−です。図の上下のどちらに＋を描くかは本によって違うことがあるので、最初に確認してください。</p>
+      <h3>Q3. せん断力の単位は何ですか？</h3>
+      <p>kN または N です。1 kN は 1000 N です。N/mm<sup>2</sup> と書いてあれば、せん断力を面積で割ったせん断応力度を指しています。</p>
+      <h3>Q4. せん断力と曲げモーメントの違いは何ですか？</h3>
+      <p>せん断力は切り口をずらそうとする力、曲げモーメントは切り口を曲げようとする働きです。単位も kN と kN・m で違います。M図の傾きがせん断力の値になる、という関係でつながっています。</p>
+      <h3>Q5. せん断力が 0 の場所では、必ず曲げモーメントが最大ですか？</h3>
+      <p>必ずではありません。下向きの等分布荷重を受ける単純梁では、Q ＝ 0 の中央で最大です。しかし同じ荷重を受ける片持ち梁では、Q ＝ 0 になる先端の M は 0 です。大きさが最大になるのは固定端で、wL<sup>2</sup>/2 です。</p>
+      <h3>Q6. 層せん断力とは違うものですか？</h3>
+      <p>対象の大きさが違います。せん断力は1本の部材の切り口に働く力です。層せん断力は、地震や風のときに、ある階より上に働く水平力をすべて足し合わせた値です。その階の柱や壁、筋かいなどが分け合って下へ伝えます。下の階ほど大きくなります。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>せん断力は、切り口を<strong>はさみのようにずらそうとする一対の力</strong>。記号は Q、単位は kN。</li>
+        <li>左の面が上、右の面が下を向く<strong>時計回りの組が＋</strong>。</li>
+        <li>梁を仮に切り、左側の縦の力を「上向き＋」で合計すれば求められる。</li>
+        <li>Q図は、荷重のない区間で水平、集中荷重で段差、等分布荷重で斜めの直線。</li>
+        <li>Q図の<strong>面積</strong>が M の増えた分、M図の<strong>傾き</strong>が Q の値。</li>
+        <li>単純梁では支点の近くで大きくなりやすい。短くて背の高い梁は、せん断の影響に注意する。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <ul>
+          <li><a href="jikuryoku.html"><strong>軸力とは</strong></a>：次に読む記事</li>
+          <li><a href="sendan-ouryokudo.html"><strong>せん断応力度とは</strong></a>：断面の中の τ の分布</li>
+          <li><a href="qm-zu.html"><strong>Q図とM図の描き方</strong></a>：図を描く手順</li>
+          <li><a href="hanryoku.html"><strong>反力の求め方</strong></a>：例題1の STEP 1 をくわしく</li>
+          <li><a href="ouryoku.html"><strong>応力とは</strong></a>：N・Q・M の全体像</li>
+          <li><a href="sendan-hokyoukin.html"><strong>せん断破壊とあばら筋</strong></a>：鉄筋コンクリートの梁と柱</li>
+          <li><a href="h-web.html"><strong>H形鋼のウェブ</strong></a>：鉄骨の梁でせん断を受け持つ板</li>
+          <li><a href="jishin-santei.html"><strong>地震力の算定</strong></a>：層せん断力の求め方</li>
+        </ul>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「構造用教材」</li>
+        <li>構造力学の教科書（静定梁の応力の章）</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>この記事は、構造力学の考え方を理解するための解説です。計算例は、梁の自重などを省いた簡単な条件で示しています。実際の設計では、採用する規準の原文に沿って確認してください。図は説明用の模式図です。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>構造力学の記事</h4>
+        <ul>
+          <li><a href="jikuryoku.html">軸力とは</a></li>
+          <li><a href="sendan-ouryokudo.html">せん断応力度とは</a></li>
+          <li><a href="qm-zu.html">Q図とM図の描き方</a></li>
+          <li><a href="hanryoku.html">反力の求め方</a></li>
+          <li><a href="ouryoku.html">応力とは</a></li>
+          <li><a href="sendan-hokyoukin.html">せん断破壊とあばら筋</a></li>
+          <li><a href="h-web.html">H形鋼のウェブ</a></li>
+          <li><a href="jishin-santei.html">地震力の算定</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

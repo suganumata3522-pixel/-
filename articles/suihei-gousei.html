@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>水平剛性とは？柱が負担する地震力の求め方｜構造設計ナビ</title>
+<meta name="description" content="水平剛性は、柱の上端を水平に1だけ動かすのに必要な力です。12EI/h³ と 3EI/h³ の違いと導き方、水平力を剛性の比で柱に分ける計算、短い柱に力が集まる理由、腰壁の影響、階が重なるときの変形までを、例題と図で解説します。">
+<meta property="og:title" content="水平剛性とは？柱が負担する地震力の求め方">
+<meta property="og:description" content="K＝12EI/h³ と 3EI/h³。水平力は剛性の比で分かれ、短い柱に集まる理由を図解します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/suihei-gousei.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-suihei-gousei.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-suihei-gousei.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/suihei-gousei.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "水平剛性とは？柱が負担する地震力の求め方をわかりやすく解説",
+   "description": "K＝12EI/h³ と 3EI/h³。水平力は剛性の比で分かれ、短い柱に集まる理由を図解します。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/suihei-gousei.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/suihei-gousei.html",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-suihei-gousei.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造力学の基礎",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "水平剛性とは？柱が負担する地震力の求め方をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/suihei-gousei.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "水平剛性とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "柱や骨組の上端を、水平に1だけ動かすのに必要な力です。値が大きいほど、横に押されても動きにくくなります。K ＝ Q/δ で求め、単位は kN/m や kN/mm を使います。"}},
+ {"@type": "Question", "name": "柱の水平剛性の公式は？", "acceptedAnswer": {"@type": "Answer", "text": "上下とも回転しない柱は 12EI/h3、片方がピンでもう片方が回転しない柱は 3EI/h3 です。実際は梁も変形して柱の端が回転するので、これより小さい値になります。"}},
+ {"@type": "Question", "name": "水平剛性が大きい柱に力が集まるのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "同じ階の柱は、梁と床でつながって同じだけ動くからです。同じ量を動かすには、かたい柱ほど大きな力が必要です。床が一体でねじれずに動く場合、力は K の比で分かれます。"}},
+ {"@type": "Question", "name": "水平剛性と強さは同じ意味ですか？", "acceptedAnswer": {"@type": "Answer", "text": "違います。剛性は「動きにくさ」、強さ（耐力）は「どれだけの力まで壊れないか」です。かたい柱には力が集まるので、それに見合う強さがないと先に壊れるおそれがあります。"}},
+ {"@type": "Question", "name": "水平剛性と剛比はどう違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "剛比は、部材の曲がりにくさを表す剛度（I ÷ 部材の長さ）を、基準にした剛度で割った比です。水平剛性は、横に動かすときの力と動きの関係を表します。梁と柱の剛比は、柱の水平剛性がどれだけ下がるかを左右します。"}},
+ {"@type": "Question", "name": "ブレースや耐力壁にも水平剛性はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "あります。同じように、水平力を水平の動きで割って求めます。一般にラーメン（柱と梁を剛接した骨組）の柱より水平剛性が大きいので、同じ階に組み合わせると、ブレースや壁に多くの力が集まります。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso">構造力学の基礎</a> › 水平剛性と力の分担</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造力学の基礎</span>
+        <span>公開日：2026年12月30日</span>
+      </div>
+      <h1>水平剛性とは？柱が負担する地震力の求め方をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-suihei-gousei.jpg" alt="水平剛性とは？柱が負担する地震力の求め方をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p>地震のとき、建物の柱はどれも同じ力を受けるわけではありません。<strong>力は、動きにくい柱に多く集まります。</strong>この「横方向の動きにくさ」を数字で表したものが<strong>水平剛性（すいへいごうせい）</strong>です。</p>
+      <p>この記事では、柱1本の水平剛性を求め、水平力90kNを3本の柱に分ける例題を解きます。後半では、短い柱が地震に弱いと言われる理由も、同じ計算で確かめます。</p>
+      <p class="study-route">学ぶ順番：<a href="ryoutan-kotei-bari.html">両端固定梁</a> → <strong>水平剛性と力の分担</strong> → <a href="sokan-henkei.html">層間変形角・剛性率・偏心率</a></p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>水平剛性 K は、<strong>上端を水平に1だけ動かすのに必要な力</strong>。式は K ＝ Q/δ。</li>
+          <li>柱1本の K は、上下とも回転しなければ <strong>12EI/h<sup>3</sup></strong>、片方がピンなら <strong>3EI/h<sup>3</sup></strong>。</li>
+          <li>梁が十分かたく、床が一体でねじれずに動くなら、同じ階の柱の動きは同じ。力は <strong>K の比</strong>で分かれる。</li>
+          <li>断面と端の条件が同じなら、柱の高さが半分になると K は<strong>8倍</strong>。短い柱に力が集まる。</li>
+          <li>K は断面積ではなく<strong>断面二次モーメント I</strong> に比例する。</li>
+          <li>実際は梁も変形するので、柱の K は 12EI/h<sup>3</sup> より小さくなる。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#s1">水平剛性とは</a></li>
+          <li><a href="#s2">柱1本の水平剛性は、端の支え方で変わる</a></li>
+          <li><a href="#s3">なぜ 3EI/h3 と 12EI/h3 になるのか</a></li>
+          <li><a href="#s4">力は、かたい柱に集まる</a></li>
+          <li><a href="#s5">例題1 水平力90kNを3本の柱に分ける</a></li>
+          <li><a href="#s6">柱の曲げモーメントを求める</a></li>
+          <li><a href="#s7">短い柱は、なぜ危ないのか</a></li>
+          <li><a href="#s8">断面の大きさは、I で効く</a></li>
+          <li><a href="#s9">実際は、梁も変形する</a></li>
+          <li><a href="#s10">階が重なると、ばねの直列つなぎになる</a></li>
+          <li><a href="#s11">間違えやすいポイント</a></li>
+          <li><a href="#s12">練習問題</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="s1">水平剛性とは</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/suihei-gousei-toha.webp" alt="ばねを力Qで引いてδ伸びた図と、柱の上端を力Qで水平に押してδ動いた図。どちらもQ＝K×δ" width="1600" height="811" loading="lazy">
+        <figcaption>図1　水平剛性は、柱を横向きのばねと見たときのかたさ<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>ばねを引っ張るところを思い浮かべてください。かたいばねは、同じだけ伸ばすのに大きな力が要ります。柱も、上端を横に押すと少し動き、力を除くと元に戻ります。つまり、<strong>柱は横向きのばね</strong>と見ることができます。</p>
+      <p>ばねのかたさは「1だけ伸ばすのに必要な力」で表します。柱も同じように、上端を水平に1だけ動かすのに必要な力を考えます。これが水平剛性 K です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="K=Q/δ　　 Q=K× δ">K = <span class="frac"><span>Q</span><i>/</i><span>δ</span></span>&emsp;&emsp; Q = K × δ</span>
+        <span class="note">Q：柱が受け持つ水平力（柱のせん断力）〔kN〕、δ（デルタ）：上端の水平の動き〔m〕、K：水平剛性〔kN/m〕</span>
+      </div>
+      <p>たとえば K ＝ 6000 kN/m の柱は、1mあたり6000kNの割合で力が必要、という意味です。実際に1mも動くわけではないので、1mmあたりに直して 6 kN/mm と読むと実感しやすくなります。1mm動かすのに6kNが必要な柱です。</p>
+      <p>図1の灰色の線は、動く前の位置です。以降の図の変形は、見やすいように大きく描いています。</p>
+
+      <h2 id="s2">柱1本の水平剛性は、端の支え方で変わる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/suihei-gousei-katachi.webp" alt="上下とも回転しない柱と柱脚がピンの柱に同じ力Qをかけた変形の比較。動きはδと4δ" width="1600" height="914" loading="lazy">
+        <figcaption>図2　柱脚がピンになると、同じ力で4倍動く<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>同じ断面で同じ高さの柱でも、端が回転できるかどうかで動きやすさが変わります。図2の左は、上端も下端も回転しない柱です。右は、柱脚（柱の下端）だけが自由に回転できるピンの柱です。</p>
+      <p>柱頭（柱の上端）に付いた太い板は、かたい梁を表しています。梁がかたいので、柱頭は<strong>横に動くだけで、回転しません</strong>。この条件で K は次のようになります。</p>
+      <p>ここでいう<strong>両端固定</strong>は、上下の端が回転しないという意味です。両端固定梁と違い、上端は下端に対して横に動きます。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>柱の端の条件</th><th>水平剛性 K</th><th>動きやすさ</th></tr></thead>
+        <tbody>
+          <tr><td><strong>上下とも回転しない（両端固定）</strong></td><td><span class="eq" role="math" aria-label="12EI/h^3"><span class="frac"><span>12EI</span><i>/</i><span>h<sup>3</sup></span></span></span></td><td>動きにくい（1とする）</td></tr>
+          <tr><td><strong>片方がピン、もう片方は回転しない</strong></td><td><span class="eq" role="math" aria-label="3EI/h^3"><span class="frac"><span>3EI</span><i>/</i><span>h<sup>3</sup></span></span></span></td><td>4倍動きやすい</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <ul>
+        <li><strong>E</strong>：ヤング係数（材料の変形しにくさ）</li>
+        <li><strong>I</strong>：断面二次モーメント（断面の形で決まる曲がりにくさ）</li>
+        <li><strong>h</strong>：柱の高さ〔m〕</li>
+        <li><strong>EI</strong>：E と I をかけた値で、柱の曲がりにくさ〔kN・m<sup>2</sup>〕</li>
+      </ul>
+      <p>EI を kN・m<sup>2</sup>、h を m でそろえると、K の単位は kN/m になります。では、12 と 3 という数字はどこから来るのでしょうか。片持ち梁のたわみから導いてみます。</p>
+
+      <h2 id="s3">なぜ 3EI/h<sup>3</sup> と 12EI/h<sup>3</sup> になるのか</h2>
+      <h3>柱脚がピンの柱は、片持ち梁の上下を逆にした形</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/suihei-gousei-katamochi.webp" alt="上端が自由な片持ち梁を立てた図と、柱頭が回転せず柱脚がピンの柱の図。どちらも同じδだけ動く" width="1600" height="910" loading="lazy">
+        <figcaption>図3　回転しない端が下か上かの違いだけで、曲がり方は同じ<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>片持ち梁は、片方の端だけを固定した梁です。長さ h の片持ち梁の先端を力 Q で押すと、先端は次の量だけ動きます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="δ=Qh^3/3EI">δ = <span class="frac"><span>Qh<sup>3</sup></span><i>/</i><span>3EI</span></span></span>
+        <span class="note">片持ち梁の公式 PL<sup>3</sup>/3EI で、P を Q、L を h に置きかえたもの</span>
+      </div>
+      <p>柱脚がピンの柱は、柱頭が回転せず、柱脚が自由に回転します。回転しない端が上に移っただけなので、曲がり方は片持ち梁を逆さにした形と同じです。</p>
+      <p>そのため、上端と下端の横のずれも同じ δ になります。K ＝ Q/δ に代入すると、Q が約分されて 3EI/h<sup>3</sup> が残ります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="K=Q/δ=Q× 3EI/Qh^3=3EI/h^3">K = <span class="frac"><span>Q</span><i>/</i><span>δ</span></span> = Q × <span class="frac"><span>3EI</span><i>/</i><span>Qh<sup>3</sup></span></span> = <span class="frac"><span>3EI</span><i>/</i><span>h<sup>3</sup></span></span></span>
+        <span class="note">δ で割るのは、δ の分母と分子を入れかえてかけるのと同じ</span>
+      </div>
+      <h3>両端固定の柱は、半分の長さの片持ち梁が2本</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/suihei-gousei-ryoutan.webp" alt="両端固定の柱がS字に曲がり、中央でM＝0になる図。中央で切り離した2本の片持ち梁と、K＝12EI/h3乗を導く式" width="1600" height="901" loading="lazy">
+        <figcaption>図4　中央で切ると、高さ h/2 の片持ち梁が2本になる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>両端固定の柱を横に押すと、S字形に曲がります。上半分と下半分は、曲がる向きが逆です。上下の端の条件が同じなので、向きが変わる位置は高さのちょうど中央です。曲がる向きが入れ替わる所なので、ここでは<strong>曲げモーメントが 0</strong> になります。</p>
+      <p>曲げモーメントが0の位置は、ピンでつないであるのと同じ状態です。そこで切り離すと、上下とも「先端を力 Q で押された、長さ h/2 の片持ち梁」になります。</p>
+      <p>1本ぶんの動きは、さきほどの公式の h を h/2 に替えて求めます。1/2 を3回かけると 1/8 なので、分母の 3 は 3 × 8 ＝ 24 になります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="Q(h/2)^3/3EI=Qh^3/(8× 3EI)=Qh^3/24EI"><span class="frac"><span>Q(h/2)<sup>3</sup></span><i>/</i><span>3EI</span></span> = <span class="frac"><span>Qh<sup>3</sup></span><i>/</i><span>8 × 3EI</span></span> = <span class="frac"><span>Qh<sup>3</sup></span><i>/</i><span>24EI</span></span></span>
+        <span class="note">半分の長さの片持ち梁1本ぶん</span>
+      </div>
+      <p>柱全体の動きは2本ぶんの合計です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="δ=2× Qh^3/24EI=Qh^3/12EI　→　 K=Q/δ=12EI/h^3">δ = 2 × <span class="frac"><span>Qh<sup>3</sup></span><i>/</i><span>24EI</span></span> = <span class="frac"><span>Qh<sup>3</sup></span><i>/</i><span>12EI</span></span>&emsp;→&emsp; K = <span class="frac"><span>Q</span><i>/</i><span>δ</span></span> = <span class="frac"><span>12EI</span><i>/</i><span>h<sup>3</sup></span></span></span>
+      </div>
+      <p>12 と 3 の比は4です。図2で、柱脚がピンの柱が4倍動いた理由がこれでわかりました。</p>
+
+      <h2 id="s4">力は、かたい柱に集まる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/suihei-gousei-bunpai.webp" alt="かたい梁でつながった3本の柱が同じδだけ動く図と、並んだ3本のばねを同じだけ伸ばす図" width="1600" height="834" loading="lazy">
+        <figcaption>図5　動きが同じなら、力は K に比例する<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>ここがこの記事の中心です。建物の柱は、梁と床で上端どうしがつながっています。梁が十分かたく、床が一体でねじれずに動くとき、<strong>同じ階の柱はみな同じだけ横に動きます</strong>。</p>
+      <p>同じだけ動かすのに必要な力は、Q ＝ K × δ で決まります。δ が共通なので、K が2倍の柱は力も2倍です。つまり、<strong>水平力は K の比で分かれます</strong>。式では次のようになります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="Q1=P× K1/(Σ K)　　 δ=P/(Σ K)">Q<sub>1</sub> = P × <span class="frac"><span>K<sub>1</sub></span><i>/</i><span>Σ K</span></span>&emsp;&emsp; δ = <span class="frac"><span>P</span><i>/</i><span>Σ K</span></span></span>
+        <span class="note">P：その階に働く水平力、Q<sub>1</sub> と K<sub>1</sub>：柱1の負担と水平剛性、ΣK（シグマK）：同じ階の柱の K の合計</span>
+      </div>
+      <p>左の式の K<sub>1</sub>/ΣK は「全体のうち、柱1のかたさが占める割合」です。右の式は、柱全部の力を足すと P ＝ ΣK × δ になることから出てきます。</p>
+      <p>床が一体で動くとみなすことを、<strong>剛床仮定</strong>といいます。大きな吹抜けがある場合など、この仮定が成り立たないときは、別に検討が必要です。また、かたい柱や壁が片側に寄っていると床がねじれ、柱ごとに動きが変わります。この寄り具合を表すのが偏心率です。</p>
+
+      <h2 id="s5">例題1　水平力90kNを3本の柱に分ける</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/suihei-gousei-reidai.webp" alt="水平力90kNを受ける高さ4mの3本柱の骨組。柱1と柱2は柱脚固定、柱3は柱脚ピン" width="1600" height="750" loading="lazy">
+        <figcaption>図6　柱1と柱2は両端固定、柱3は柱脚だけがピン<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>3本の柱は、断面と高さが同じです。EI ＝ 32000 kN・m<sup>2</sup>、h ＝ 4 m とします。柱頭は3本とも、十分かたい梁に剛接（柱と梁の角度が変わらないように一体で接合）されています。梁が曲がらないので、柱頭は回転しません。柱1・柱2は柱脚が固定、柱3は柱脚がピンです。</p>
+      <h3 class="step-ttl"><span>STEP 1</span>柱ごとの K を求める</h3>
+      <p>先に h<sup>3</sup> ＝ 4 × 4 × 4 ＝ 64 を計算しておきます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="K1=K2=(12× 32000)/64=384000/64=6000 kN/m">K<sub>1</sub> = K<sub>2</sub> = <span class="frac"><span>12 × 32000</span><i>/</i><span>64</span></span> = <span class="frac"><span>384000</span><i>/</i><span>64</span></span> = 6000 kN/m</span>
+        <span class="note">柱1・柱2は両端固定なので 12EI/h<sup>3</sup></span>
+      </div>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="K3=(3× 32000)/64=96000/64=1500 kN/m">K<sub>3</sub> = <span class="frac"><span>3 × 32000</span><i>/</i><span>64</span></span> = <span class="frac"><span>96000</span><i>/</i><span>64</span></span> = 1500 kN/m</span>
+        <span class="note">柱3は柱脚がピンなので 3EI/h<sup>3</sup></span>
+      </div>
+      <h3 class="step-ttl"><span>STEP 2</span>K の比で力を分ける</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/suihei-gousei-futan.webp" alt="K＝6000・6000・1500の棒グラフと、柱が40・40・10kNを受け持って90kNとつり合う図" width="1600" height="778" loading="lazy">
+        <figcaption>図7　柱1・柱2が40kNずつ、柱3は10kNを受け持つ<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>1500 で割ると、K の比は 6000：6000：1500 ＝ <strong>4：4：1</strong> です。合計は 9 なので、90kNを9等分して、4つぶん・4つぶん・1つぶんに分けます。</p>
+      <ul>
+        <li>柱1・柱2の負担：90 × 4 ÷ 9 ＝ <strong>40 kN</strong> ずつ</li>
+        <li>柱3の負担：90 × 1 ÷ 9 ＝ <strong>10 kN</strong></li>
+        <li>確認：40 ＋ 40 ＋ 10 ＝ 90 kN。もとの水平力と一致します。</li>
+      </ul>
+      <p>図7の右は、柱を途中で切って上側を見たものです。緑の矢印は、柱の下側が上側を押し返す力です。右向きの90kNと、左向きの合計90kNがつり合っています。</p>
+      <p>柱が3本だからといって、30kNずつにはなりません。断面が同じでも、端の支え方が違うだけで負担が4倍違いました。</p>
+      <h3 class="step-ttl"><span>STEP 3</span>動く量を求める</h3>
+      <p>K の合計は 6000 ＋ 6000 ＋ 1500 ＝ 13500 kN/m です。水平力をこの合計で割ると、動く量が出ます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="δ=90/13500=0.00667 m≒ 6.7 mm">δ = <span class="frac"><span>90</span><i>/</i><span>13500</span></span> = 0.00667 m ≒ 6.7 mm</span>
+        <span class="note">割り切れないので、0.00667 は四捨五入した値</span>
+      </div>
+      <p>柱1だけで計算しても 40 ÷ 6000 ＝ 0.00667 m となり、一致します。柱の高さ 4000 mm と比べると、ちょうど 1/600 です。この「階の高さに対する横の動きの割合」を層間変形角といい、地震時の建物の動きを確かめる値として使います。</p>
+
+      <h2 id="s6">柱の曲げモーメントを求める</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/suihei-gousei-mzu.webp" alt="例題1の3本の柱の曲げモーメント図。柱1と柱2は上下端で80、柱3は柱頭で40。中央で切った柱1の下半分の図" width="1600" height="826" loading="lazy">
+        <figcaption>図8　両端固定の柱は上下の端、柱3は柱頭の曲げが最大<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>負担する力がわかれば、柱の曲げモーメント M も求められます。両端固定の柱は中央で M ＝ 0 なので、そこから端までの距離 h/2 が腕の長さです。柱脚がピンの柱は柱脚で M ＝ 0 なので、柱頭までの距離 h が腕の長さになります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M=Q× h/2=40× 4/2=80 kN・ m">M = Q × <span class="frac"><span>h</span><i>/</i><span>2</span></span> = 40 × <span class="frac"><span>4</span><i>/</i><span>2</span></span> = 80 kN・ m</span>
+        <span class="note">柱1・柱2の上端と下端</span>
+      </div>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M=Q× h=10× 4=40 kN・ m">M = Q × h = 10 × 4 = 40 kN・ m</span>
+        <span class="note">柱3の柱頭。柱脚はピンなので 0</span>
+      </div>
+      <p>負担する力は4倍違うのに、曲げモーメントは2倍の違いです。柱3は腕の長さが2倍あるからです。</p>
+      <p>M図は引っ張られる側に描きます。力が左から来るとき、両端固定の柱は、柱脚では<strong>左側</strong>、柱頭では<strong>右側</strong>が引っ張られます。S字形に曲がるので、上と下で引張側が入れ替わります。地震の力は左右どちらからも来るので、設計では逆向きの場合も考えます。</p>
+
+      <h2 id="s7">短い柱は、なぜ危ないのか</h2>
+      <h3>高さが半分なら、K は8倍</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/suihei-gousei-mijikai.webp" alt="柱の高さと水平剛性の曲線。4mで6000、2mで48000kN/m。高さ4mと2mの柱が10kNと80kNを負担する図" width="1600" height="812" loading="lazy">
+        <figcaption>図9　短い柱は動きにくいので、力の大半を引き受ける<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>K の式には、h の3乗が分母に入っています。高さが半分になると、h<sup>3</sup> は 1/2 × 1/2 × 1/2 ＝ 1/8 になり、<strong>K は8倍</strong>になります。これは、断面と端の条件が同じ場合の比較です。</p>
+      <p>また、8倍は曲げによる変形だけを考えた値です。短い柱では、せん断による変形（断面どうしが横にずれる変形）も効くので、実際の倍率は8倍より小さくなります。それでも、短い柱に力が集まることは変わりません。</p>
+      <p><strong>例題2</strong>　断面が同じ（EI ＝ 32000 kN・m<sup>2</sup>）両端固定の柱が2本あります。高さは4mと2mです。地面に段差がある敷地などで、こうした組み合わせになります。水平力90kNは、どう分かれるでしょうか。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="K4m=(12× 32000)/4^3=6000　　 K2m=(12× 32000)/2^3=48000">K<sub>4m</sub> = <span class="frac"><span>12 × 32000</span><i>/</i><span>4<sup>3</sup></span></span> = 6000&emsp;&emsp; K<sub>2m</sub> = <span class="frac"><span>12 × 32000</span><i>/</i><span>2<sup>3</sup></span></span> = 48000</span>
+        <span class="note">単位は kN/m。4<sup>3</sup> ＝ 64、2<sup>3</sup> ＝ 8</span>
+      </div>
+      <p>比は 1：8 で、合計は 9 です。高さ4mの柱は 90 × 1 ÷ 9 ＝ <strong>10 kN</strong>、高さ2mの柱は 90 × 8 ÷ 9 ＝ <strong>80 kN</strong> を負担します。</p>
+      <p>端の曲げモーメントは、4mの柱が 10 × 4 ÷ 2 ＝ 20 kN・m、2mの柱が 80 × 2 ÷ 2 ＝ 80 kN・m です。2mの柱は、曲げモーメントが4倍なのに対し、せん断力は8倍です。<strong>短い柱は、曲げよりもせん断力の増え方が大きい</strong>ことがわかります。</p>
+      <h3>腰壁が付くと、長い柱も短い柱に変わる</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/suihei-gousei-koshikabe.webp" alt="腰壁のない柱が全長で曲がる図と、腰壁の付いた柱が上半分だけで曲がり、せん断のひび割れが生じる図" width="1600" height="862" loading="lazy">
+        <figcaption>図10　腰壁に押さえられた柱は、残った短い区間だけで曲がる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>腰壁（こしかべ）</strong>は、窓の下などにある、床から腰くらいの高さまでの壁です。鉄筋コンクリートの腰壁が柱と一体になっていると、壁の高さの部分で柱が曲がりにくくなります。横に動ける長さは、壁より上だけです。</p>
+      <p>壁の部分で柱がまったく曲がらないと考えると、動ける長さが半分なら、曲げ変形だけの計算で K は8倍です。せん断変形も考えると8倍より小さくなりますが、設計で見込んだ以上の力が集まり、しかも曲げに比べてせん断力の割合が大きくなります。そのため、斜めのひび割れが入って急に壊れる<strong>せん断破壊</strong>を起こしやすくなります。図10の×印のひび割れは、左右交互に力を受けた様子を表しています。</p>
+      <p>対策としては、腰壁と柱の間に隙間（構造スリット）を設けて壁と柱を切り離す方法や、帯筋を増やしてせん断に強くする方法があります。帯筋は、主筋（柱の軸方向に入れる鉄筋）を横に囲む鉄筋です。平面図や立面図で腰壁や垂れ壁（梁から下がる短い壁）を見つけたら、壁と柱がつながっているか、隙間があるかを確かめてください。</p>
+
+      <h2 id="s8">断面の大きさは、I で効く</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/suihei-gousei-danmen.webp" alt="一辺aと2aの正方形断面と、断面積が1対4、断面二次モーメントが1対16になる棒グラフ" width="1600" height="762" loading="lazy">
+        <figcaption>図11　一辺が2倍の正方形は、K が16倍になる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>K の式の分子には I（断面二次モーメント）が入っています。正方形の断面では、一辺を a とすると I ＝ a<sup>4</sup>/12 です。一辺を2倍にすると 2 を4回かけることになり、<strong>I も K も16倍</strong>です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="(2a)^4/12=16a^4/12=16× a^4/12"><span class="frac"><span>(2a)<sup>4</sup></span><i>/</i><span>12</span></span> = <span class="frac"><span>16a<sup>4</sup></span><i>/</i><span>12</span></span> = 16 × <span class="frac"><span>a<sup>4</sup></span><i>/</i><span>12</span></span></span>
+        <span class="note">断面積は (2a)<sup>2</sup> ＝ 4a<sup>2</sup> なので4倍</span>
+      </div>
+      <p>鉄の量やコンクリートの量は断面積に比例しますが、横方向のかたさは I に比例します。長方形やH形の断面では、<strong>力の方向によって I が変わる</strong>ことにも注意してください。同じ柱でも、X方向とY方向で K が違います。</p>
+
+      <h2 id="s9">実際は、梁も変形する</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/suihei-gousei-hari.webp" alt="かたい梁の門形骨組は7.5mm、梁も変形する骨組は約10.7mm動く変形図。Kは12000と8400kN/m" width="1600" height="826" loading="lazy">
+        <figcaption>図12　梁が曲がると柱頭が回転し、骨組は動きやすくなる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>ここまでは「梁は十分かたい」としてきました。実際の梁は曲がるので、梁につながる柱の端も少し回転します。回転できると柱は動きやすくなり、<strong>K は 12EI/h<sup>3</sup> より小さくなります</strong>。柱脚がピンの柱なら、同じように 3EI/h<sup>3</sup> より小さくなります。</p>
+      <p>図12は、柱2本の門形の骨組に90kNをかけた計算例です。柱の EI と高さは例題1と同じで、柱脚は固定、スパン（柱の間隔）は6mです。この例では柱脚は固定なので、回転するのは柱頭だけです。梁が十分かたければ K ＝ 6000 × 2 ＝ 12000 kN/m、動きは 7.5 mm です。</p>
+      <p>梁の I を柱の I の1.5倍（材料は同じ）にすると、動きは約 10.7 mm に増え、K は 8400 kN/m になりました。もとの <strong>7割</strong>です。この割合は、梁と柱のかたさの比や、柱脚の条件で変わります。</p>
+      <div class="note-box">
+        <span class="label">D値法と骨組解析</span>
+        <p>この低減を、梁と柱のかたさの比などから表を使って手計算で扱うのが<strong>D値法</strong>です。</p>
+        <p>いまの実務では、梁の変形も含めてコンピューターの骨組解析で直接求めるのが一般的です。</p>
+        <p>それでも「力はかたい所に集まる」という見方は、解析結果が妥当かどうかを確かめるときに役立ちます。</p>
+      </div>
+
+      <h2 id="s10">階が重なると、ばねの直列つなぎになる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/suihei-gousei-kasanari.webp" alt="屋根に60kN、2階の床に40kNを受ける2階建ての変形図と、2本のばねを直列につないだ図" width="1600" height="801" loading="lazy">
+        <figcaption>図13　1階は5mm、2階は6mm動き、屋根は合わせて11mm動く<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>同じ階の柱は横に並び、同じだけ動くので、K を<strong>足し算</strong>できました。これをばねの並列つなぎといいます。上下の階は縦に重なるので、ばねを縦につないだ<strong>直列つなぎ</strong>になります。</p>
+      <p>図13では、屋根に60kN、2階の床に40kNの水平力が働きます。2階の柱が受けるのは、その上にある60kNです。1階の柱は、上から来た60kNに2階の床の40kNを加えた<strong>100kN</strong>を受けます。<strong>上の階の力は、下の階にも加わる</strong>からです。</p>
+      <p>階の上と下の床が横にずれる量を<strong>層間変位</strong>といいます。その階のせん断力（柱が受け持つ力の合計）を、その階の K の合計で割って求めます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="δ1=100/20000=0.005 m=5 mm　　 δ2=60/10000=0.006 m=6 mm">δ<sub>1</sub> = <span class="frac"><span>100</span><i>/</i><span>20000</span></span> = 0.005 m = 5 mm&emsp;&emsp; δ<sub>2</sub> = <span class="frac"><span>60</span><i>/</i><span>10000</span></span> = 0.006 m = 6 mm</span>
+        <span class="note">δ<sub>1</sub>：1階の層間変位、δ<sub>2</sub>：2階の層間変位。K の合計は1階が 20000、2階が 10000 kN/m</span>
+      </div>
+      <p>屋根は、地面から見ると 5 ＋ 6 ＝ <strong>11 mm</strong> 動きます。2階は受ける力が小さいのに、K が小さいため、1階より大きくずれました。</p>
+      <p>このように、K が極端に小さい階があると、変形がその階に集まります。階ごとのかたさのばらつきを確かめる値が、<strong>剛性率</strong>です。なお、階ごとに分けて割り算できるのは、梁が十分かたいと考えた場合です。梁も変形するときは、上下の階が影響し合います。</p>
+
+      <h2 id="s11">間違えやすいポイント</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/suihei-gousei-machigai.webp" alt="短い柱、太い柱、柱脚ピンの柱について、誤った分け方と正しい分け方を並べた図" width="1600" height="885" loading="lazy">
+        <figcaption>図14　力を分けるときの、よくある3つの間違い<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>h<sup>3</sup> を h<sup>2</sup> にする</strong>：高さ4mと2mの柱なら、正しい比は 1：8 です。2乗にすると 1：4 になり、短い柱の負担を80kNでなく72kNと小さく見積もってしまいます。</li>
+        <li><strong>K の比を断面積の比で考える</strong>：高さと端の条件が同じで、一辺が2倍の正方形なら、I の比は 1：16 です。水平力85kNは5kNと80kNに分かれます。断面積の比 1：4 では、太い柱の負担が68kNになってしまいます。</li>
+        <li><strong>柱脚がピンの柱を 12EI/h<sup>3</sup> で計算する</strong>：片方がピンなら 3EI/h<sup>3</sup> です。12 を使うと、K を4倍も大きく見積もります。例題1なら3本とも30kNずつになり、柱1・柱2の40kNを30kNと小さく見てしまいます。動く量も6.7mmでなく5mmと小さく出ます。式を選ぶ前に、柱の上端と下端の両方を確かめます。</li>
+      </ul>
+      <p>3つとも、<strong>力の集まる柱の負担を小さく見る</strong>間違いです。実際より安全だと判断してしまうので、とくに注意してください。</p>
+
+      <h2 id="s12">練習問題</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/suihei-gousei-mondai.webp" alt="水平力60kNを受ける骨組。柱Aは高さ3m、柱Bは高さ6mで、どちらも両端固定" width="1600" height="657" loading="lazy">
+        <figcaption>図15　練習問題<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="note-box">
+        <span class="label">練習問題</span>
+        <p>水平力60kNを、2本の柱で支えます。柱Aは高さ3m、柱Bは高さ6mです。断面は同じで、どちらも両端固定、梁は十分かたいとします。</p>
+        <p>（1）K の比　　（2）柱A・柱Bが負担する水平力　　（3）それぞれの端の曲げモーメント</p>
+        <p>自分で解いてから、次の解答へ進んでください。</p>
+      </div>
+      <div class="point-box">
+        <span class="label">解答</span>
+        <p>（1）12EI は共通なので、K は 1/h<sup>3</sup> に比例します。3<sup>3</sup> ＝ 27、6<sup>3</sup> ＝ 216 で、216 ÷ 27 ＝ 8。よって、柱A：柱B ＝ <strong>8：1</strong>。</p>
+        <p>（2）合計は 9。柱Aは 60 × 8 ÷ 9 ＝ 480 ÷ 9 ＝ <strong>約53.3 kN</strong>、柱Bは 60 × 1 ÷ 9 ＝ <strong>約6.7 kN</strong>。</p>
+        <p>（3）M ＝ Q × h/2 から、柱Aは (480 ÷ 9) × 1.5 ＝ <strong>80 kN・m</strong>、柱Bは (60 ÷ 9) × 3 ＝ <strong>20 kN・m</strong>。丸める前の値で計算すると、ちょうどの値になります。</p>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/suihei-gousei-kaitou.webp" alt="練習問題の解答。柱Aが約53.3kN、柱Bが約6.7kNを負担し、端の曲げモーメントは80と20kN・m" width="1600" height="819" loading="lazy">
+        <figcaption>図16　解答の負担とM図<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 水平剛性とは何ですか？</h3>
+      <p>柱や骨組の上端を、水平に1だけ動かすのに必要な力です。値が大きいほど、横に押されても動きにくくなります。K ＝ Q/δ で求め、単位は kN/m や kN/mm を使います。</p>
+      <h3>Q2. 柱の水平剛性の公式は？</h3>
+      <p>上下とも回転しない柱は 12EI/h<sup>3</sup>、片方がピンでもう片方が回転しない柱は 3EI/h<sup>3</sup> です。実際は梁も変形して柱の端が回転するので、これより小さい値になります。</p>
+      <h3>Q3. 水平剛性が大きい柱に力が集まるのはなぜですか？</h3>
+      <p>同じ階の柱は、梁と床でつながって同じだけ動くからです。同じ量を動かすには、かたい柱ほど大きな力が必要です。床が一体でねじれずに動く場合、力は K の比で分かれます。</p>
+      <h3>Q4. 水平剛性と強さは同じ意味ですか？</h3>
+      <p>違います。剛性は「動きにくさ」、強さ（耐力）は「どれだけの力まで壊れないか」です。かたい柱には力が集まるので、それに見合う強さがないと先に壊れるおそれがあります。</p>
+      <h3>Q5. 水平剛性と剛比はどう違いますか？</h3>
+      <p>剛比は、部材の曲がりにくさを表す剛度（I ÷ 部材の長さ）を、基準にした剛度で割った比です。水平剛性は、横に動かすときの力と動きの関係を表します。梁と柱の剛比は、柱の水平剛性がどれだけ下がるかを左右します。</p>
+      <h3>Q6. ブレースや耐力壁にも水平剛性はありますか？</h3>
+      <p>あります。同じように、水平力を水平の動きで割って求めます。一般にラーメン（柱と梁を剛接した骨組）の柱より水平剛性が大きいので、同じ階に組み合わせると、ブレースや壁に多くの力が集まります。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>水平剛性 K は<strong>力 Q ÷ 動き δ</strong>。横向きのばねのかたさにあたる。</li>
+        <li>両端固定の柱は <strong>12EI/h<sup>3</sup></strong>、片方がピンの柱は <strong>3EI/h<sup>3</sup></strong>。どちらも片持ち梁のたわみから導ける。</li>
+        <li>同じ階の柱が同じだけ動くとき、水平力は <strong>K の比</strong>で分ける。例題1では 4：4：1 で、40・40・10 kN。</li>
+        <li>同じ断面なら、高さが半分の柱は K が8倍。腰壁の付いた柱は、<strong>力の集中とせん断破壊</strong>に注意する。</li>
+        <li>梁が変形すると、柱の端が回転して K は下がる。</li>
+        <li>階の変形は、<strong>その階のせん断力 ÷ その階の K の合計</strong>。上の階の力は、下の階にも加わる。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <ul>
+          <li><a href="ryoutan-kotei-bari.html"><strong>両端固定梁</strong></a>：端が回転しない部材の曲がり方</li>
+          <li><a href="katamochi-bari.html"><strong>片持ち梁</strong></a>：3EI/h<sup>3</sup> のもとになる形</li>
+          <li><a href="danmen-niji-moment.html"><strong>断面二次モーメントとは</strong></a>：K の式の I</li>
+          <li><a href="goushou.html"><strong>剛床</strong></a>：床が一体で動くという仮定</li>
+          <li><a href="sendan-hokyoukin.html"><strong>せん断破壊とあばら筋</strong></a>：短い柱が危ない理由の続き</li>
+          <li><a href="sokan-henkei.html"><strong>層間変形角・剛性率・偏心率</strong></a>：次に読む記事</li>
+          <li><a href="rahmen-brace.html"><strong>ラーメンとブレースの違い</strong></a>：かたさの違う骨組を比べる</li>
+        </ul>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「構造用教材」</li>
+        <li>日本建築学会「鉄筋コンクリート構造計算規準・同解説」</li>
+        <li>国土交通省ほか監修「建築物の構造関係技術基準解説書」</li>
+        <li>構造力学の教科書（不静定ラーメンの章）</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>この記事は、水平剛性の考え方を理解するための解説です。計算例は、柱の軸方向の伸び縮みやせん断による変形、床のねじれなどを省いた簡単な条件で示しています。実際の設計では、採用する規準の原文に沿って確認してください。図は説明用の模式図です。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>構造力学の記事</h4>
+        <ul>
+          <li><a href="ryoutan-kotei-bari.html">両端固定梁</a></li>
+          <li><a href="katamochi-bari.html">片持ち梁</a></li>
+          <li><a href="danmen-niji-moment.html">断面二次モーメントとは</a></li>
+          <li><a href="goushou.html">剛床</a></li>
+          <li><a href="sendan-hokyoukin.html">せん断破壊とあばら筋</a></li>
+          <li><a href="sokan-henkei.html">層間変形角・剛性率・偏心率</a></li>
+          <li><a href="rahmen-brace.html">ラーメンとブレースの違い</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>軸力とは？引張力と圧縮力の違い・応力度の求め方｜構造設計ナビ</title>
+<meta name="description" content="軸力とは、柱やブレースの長さ方向に働く、引っ張る力または押し縮める力です。引張力と圧縮力の違い、符号、軸力図、引張応力度・圧縮応力度の公式 σ＝N/A、伸び縮みの計算、座屈への注意までを、図と例題でわかりやすく解説します。">
+<meta property="og:title" content="軸力とは？引張力と圧縮力の違い・応力度の求め方">
+<meta property="og:description" content="引けば引張力、押せば圧縮力。矢印の見分け方から、応力度と伸びの計算まで図解します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/jikuryoku.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-jikuryoku.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-jikuryoku.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/jikuryoku.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "軸力とは？引張力と圧縮力の違い・応力度の求め方をわかりやすく解説",
+   "description": "引けば引張力、押せば圧縮力。矢印の見分け方から、応力度と伸びの計算まで図解します。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/jikuryoku.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/jikuryoku.html",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-jikuryoku.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造力学の基礎",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "軸力とは？引張力と圧縮力の違い・応力度の求め方をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/jikuryoku.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "軸力とは簡単に言うと何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "部材を長さ方向に引っ張る力、または押し縮める力です。綱引きの綱に働くのが引張力、椅子の脚に働くのが圧縮力です。記号は N で、軸方向力と同じ意味です。"}},
+ {"@type": "Question", "name": "引張力と圧縮力の違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "部材を引き伸ばすか、押し縮めるかの違いです。部材側の切り口で見て、離れる向きの矢印なら引張力、切り口を押す矢印なら圧縮力です。"}},
+ {"@type": "Question", "name": "軸力のプラスとマイナスは、どちらが圧縮ですか？", "acceptedAnswer": {"@type": "Answer", "text": "一般には、マイナスが圧縮、プラスが引張です。ただし、鉄筋コンクリートの柱や地盤の計算では、圧縮をプラスにすることも多くあります。計算書の符号の約束を先に確かめてください。"}},
+ {"@type": "Question", "name": "引張応力度と圧縮応力度の公式は同じですか？", "acceptedAnswer": {"@type": "Answer", "text": "同じです。どちらも σ ＝ N/A で、軸力を断面積で割ります。ただし、引張材では孔を引いた断面積を使い、圧縮材では座屈も別に確かめます。"}},
+ {"@type": "Question", "name": "軸力と応力度の違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "軸力は断面全体に生じる力の合計で、応力度は 1 mm2 あたりの力です。軸力の単位は kN や N、応力度の単位は N/mm2 を使います。"}},
+ {"@type": "Question", "name": "垂直応力度と鉛直応力度は同じですか？", "acceptedAnswer": {"@type": "Answer", "text": "同じではありません。垂直応力度の「垂直」は、断面に対して直角という意味です。鉛直は、重りを吊るした糸の向きを指します。軸力による応力度は、部材が斜めでも垂直応力度といいます。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso">構造力学の基礎</a> › 軸力</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造力学の基礎</span>
+        <span>公開日：2026年12月30日</span>
+      </div>
+      <h1>軸力とは？引張力と圧縮力の違い・応力度の求め方をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-jikuryoku.jpg" alt="軸力とは？引張力と圧縮力の違い・応力度の求め方をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>軸力（じくりょく）とは、部材の長さ方向に働く力です。</strong>引き伸ばす向きを<strong>引張力</strong>、押し縮める向きを<strong>圧縮力</strong>と呼び、応力度は「軸力 ÷ 断面積」で求めます。</p>
+      <p>建物では、柱やブレース（筋かい）、トラスの部材が軸力を主に受けます。この記事では、引張と圧縮の見分け方、軸力図、応力度と伸びの計算を、図と例題で順番に解説します。</p>
+      <p class="study-route">学ぶ順番：<a href="sendan-ryoku.html">せん断力とは</a> → <strong>軸力</strong> → <a href="mage-ouryokudo.html">曲げ応力度とは</a></p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>軸力は、<strong>部材の長さ方向</strong>に働く力。軸方向力も同じ意味で、記号は <strong>N</strong>。</li>
+          <li>切り口から<strong>離れる</strong>矢印なら<strong>引張力</strong>、切り口を<strong>押す</strong>矢印なら<strong>圧縮力</strong>。</li>
+          <li>符号は、<strong>引張を＋、圧縮を−</strong>とするのが一般的。分野によっては逆にする。</li>
+          <li>応力度の公式は <strong>σ ＝ N/A</strong>（軸力 ÷ 断面積）。単位は N/mm<sup>2</sup>。</li>
+          <li>引張材は<strong>ボルト孔</strong>、圧縮材は<strong>座屈</strong>（横に曲がって壊れる現象）にも注意する。</li>
+          <li>伸び・縮みの量は <strong>δ ＝ NL/(EA)</strong> で求める。</li>
+        </ul>
+      </div>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>くらべる点</th><th>引張力</th><th>圧縮力</th></tr></thead>
+        <tbody>
+          <tr><td><strong>働く向き</strong></td><td>部材を引き伸ばす</td><td>部材を押し縮める</td></tr>
+          <tr><td><strong>切り口の矢印</strong></td><td>切り口から離れる</td><td>切り口を押す</td></tr>
+          <tr><td><strong>一般的な符号</strong></td><td>＋（プラス）</td><td>−（マイナス）</td></tr>
+          <tr><td><strong>部材の変形</strong></td><td>伸びる</td><td>縮む</td></tr>
+          <tr><td><strong>応力度の公式</strong></td><td><span class="eq" role="math" aria-label="σ=N/A">σ = <span class="frac"><span>N</span><i>/</i><span>A</span></span></span></td><td><span class="eq" role="math" aria-label="σ=N/A">σ = <span class="frac"><span>N</span><i>/</i><span>A</span></span></span></td></tr>
+          <tr><td><strong>応力度の名前</strong></td><td>引張応力度</td><td>圧縮応力度</td></tr>
+          <tr><td><strong>とくに注意すること</strong></td><td>ボルト孔による断面の減り</td><td>座屈</td></tr>
+          <tr><td><strong>身近な例</strong></td><td>綱引きの綱</td><td>椅子の脚</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#s1">軸力とは何か</a></li>
+          <li><a href="#s2">引張力と圧縮力の違い・見分け方</a></li>
+          <li><a href="#s3">軸力図（N図）の描き方</a></li>
+          <li><a href="#s4">垂直応力度とは｜軸力との違い</a></li>
+          <li><a href="#s5">引張応力度・圧縮応力度の求め方</a></li>
+          <li><a href="#s6">引張材の注意｜ボルト孔の分を引く</a></li>
+          <li><a href="#s7">圧縮材の注意｜細長いと座屈する</a></li>
+          <li><a href="#s8">軸力による伸び・縮みの計算</a></li>
+          <li><a href="#s9">軸力が主役になる部材</a></li>
+          <li><a href="#s10">軸力と反力の違い</a></li>
+          <li><a href="#s11">軸力で間違えやすいポイント</a></li>
+          <li><a href="#s12">練習問題で確かめる</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="s1">軸力とは何か</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/jikuryoku-toha.webp" alt="軸力の身近な例。綱引きの綱には引張力、荷物を載せた椅子の脚には圧縮力が、長さ方向に働いている" width="1600" height="862" loading="lazy">
+        <figcaption>図1　綱を引く力は引張力、脚を押す力は圧縮力<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>綱引きの綱を思い浮かべてください。両側から引かれて、綱はぴんと張ります。反対に、荷物を載せた椅子の脚は、上の荷物と下の床に挟まれて押し縮められます。</p>
+      <p>どちらも、力は部材の長さ方向に働いています。部材の中心を通る長さ方向の線を<strong>材軸（ざいじく）</strong>といい、材軸に沿って部材の中に生じる力が<strong>軸力</strong>です。引き伸ばす軸力を<strong>引張力</strong>、押し縮める軸力を<strong>圧縮力</strong>といいます。</p>
+      <p><strong>軸方向力</strong>、<strong>軸力</strong>、記号の <strong>N</strong> は、同じものを指します。教科書や計算書によって書き方が違うだけです。単位は kN（キロニュートン）や N（ニュートン）を使います。</p>
+      <p>部材の中に生じる力をまとめて<strong>応力</strong>といいます。応力には、軸力 N のほかに、断面をずらすせん断力 Q、部材を曲げる曲げモーメント M があります。</p>
+
+      <h2 id="s2">引張力と圧縮力の違い・見分け方</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/jikuryoku-kirikuchi.webp" alt="棒を途中で切った図。引張力の矢印は切り口から離れ、圧縮力の矢印は切り口を押す。節点側で描くと矢印の向きは逆に見える" width="1600" height="1056" loading="lazy">
+        <figcaption>図2　引張力は切り口から離れ、圧縮力は切り口を押す<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>軸力は部材の中の力なので、外からは見えません。そこで、部材を途中で切ったと考えます。すると、切る前にとなりの部分から受けていた力が、切り口に現れます。</p>
+      <p>図2の引張力の区画にある、左側の部材を見てください。左端が力 P で左へ引かれています。この部材が動かずに止まっているなら、切り口には、同じ大きさで右向きの力 N が必要です。つまり <strong>N ＝ P</strong> です。</p>
+      <p>この N は切り口から離れる向きなので、<strong>引張力</strong>です。図2の圧縮力の区画のように、外の力 P が部材を押していれば、N は切り口を押す向きになり、<strong>圧縮力</strong>です。</p>
+      <h3>符号は引張が＋、圧縮が−</h3>
+      <p>計算では、<strong>引張を＋、圧縮を−</strong>とするのが一般的です。N ＝ −400 kN なら、400 kN の圧縮力という意味です。</p>
+      <p>ただし、鉄筋コンクリートの柱や地盤の計算では、圧縮を受けることがほとんどなので、<strong>圧縮を＋</strong>にすることも多くあります。図や計算書を読むときは、最初に符号の約束を確かめてください。</p>
+      <h3>節点側の矢印は、逆に見える</h3>
+      <p>トラスの解説では、部材と部材が集まる点（節点）に働く力を、矢印で描くことがあります。図2の下の段が、節点側に矢印を描いた図です。引張材は節点を自分のほうへ引くので、矢印は<strong>節点から部材の中央へ</strong>向かいます。圧縮材は節点を押すので、矢印は<strong>節点へ</strong>向かいます。</p>
+      <p>引張材では両端の矢印が向かい合うため、押し縮めているように見えます。矢印が<strong>部材の切り口側</strong>に描かれているのか、<strong>節点側</strong>に描かれているのかを、先に見分けましょう。</p>
+
+      <h2 id="s3">軸力図（N図）の描き方</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/jikuryoku-nzu.webp" alt="3階建ての柱に各階から200kNずつ載り、軸力図（N図）が200、400、600kNの圧縮と階段状に大きくなる図" width="1600" height="930" loading="lazy">
+        <figcaption>図3　上の階の荷重が足されて、下の階ほど軸力が大きくなる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>軸力図（N図）</strong>は、部材の位置ごとの軸力の大きさを、図の幅で表したものです。3階建ての柱を例に描いてみます。屋根、3階の床、2階の床から、それぞれ 200 kN が柱に載るとします。柱の自重は省きます。</p>
+      <p>切る位置を上から順に下げ、切り口より上にある荷重を足します。</p>
+      <ul>
+        <li><strong>3階の柱</strong>：屋根の分だけなので、<strong>200 kN</strong> の圧縮</li>
+        <li><strong>2階の柱</strong>：3階の床の分が加わり、200 ＋ 200 ＝ <strong>400 kN</strong> の圧縮</li>
+        <li><strong>1階の柱</strong>：2階の床の分が加わり、400 ＋ 200 ＝ <strong>600 kN</strong> の圧縮</li>
+      </ul>
+      <p>荷重が加わる階の位置で、軸力は 200 kN ずつ増えます。階と階の間では新しい荷重が加わらないので、軸力は一定です。そのため、N図は<strong>階段の形</strong>になります。</p>
+      <p>上下方向の荷重だけなら、柱の軸力は下の階ほど大きくなります。中高層の建物で、下の階の柱が太くなる理由の1つです。1階の柱の軸力は、基礎の大きさを決めるときにも使います。</p>
+
+      <h2 id="s4">垂直応力度とは｜軸力との違い</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/jikuryoku-suichoku.webp" alt="軸力Nを切り口全体の1本の矢印、垂直応力度σを小さな矢印の集まりで表し、斜めの部材でも断面に直角に働くことを示した図" width="1600" height="763" loading="lazy">
+        <figcaption>図4　軸力は切り口全体の合計、垂直応力度は 1 mm<sup>2</sup> あたりの力<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>同じ 40 kN で引いても、細い棒は切れやすく、太い棒は余裕があります。そこで、力を断面積で割り、<strong>1 mm<sup>2</sup> あたりの力</strong>に直して比べます。この値を<strong>応力度</strong>といいます。</p>
+      <p>軸力による応力度は、断面に対して垂直に働くので<strong>垂直応力度</strong>と呼びます。記号は <strong>σ（シグマ）</strong>です。引張力によるものを<strong>引張応力度</strong>、圧縮力によるものを<strong>圧縮応力度</strong>といいます。この記事では、軸力による垂直応力度を扱います。曲げによる応力度（曲げ応力度）も断面に垂直に働くので、垂直応力度の仲間です。</p>
+      <p>ここでの「垂直」は、断面に対する向きです。重りを吊るした糸の向きを指す「鉛直」とは関係がありません。横向きの部材でも斜めの部材でも、軸力による応力度は垂直応力度です。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>言葉</th><th>意味</th><th>単位の例</th></tr></thead>
+        <tbody>
+          <tr><td><strong>軸力 N（応力の1つ）</strong></td><td>切り口全体に生じる力の合計</td><td>kN、N</td></tr>
+          <tr><td><strong>垂直応力度 σ</strong></td><td>1 mm<sup>2</sup> あたりに直した、断面に垂直な力</td><td>N/mm<sup>2</sup></td></tr>
+          <tr><td><strong>引張応力度・圧縮応力度</strong></td><td>軸力による σ を、引張と圧縮に分けた呼び名</td><td>N/mm<sup>2</sup></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p><strong>応力と応力度は別のもの</strong>です。「度」が付くと、面積で割った値になります。建築構造では、軸力やせん断力（応力）は kN、応力度は N/mm<sup>2</sup> で表します。機械や材料の分野では、N/mm<sup>2</sup> の量を「応力」と呼ぶことがあるので、単位で確かめてください。</p>
+
+      <h2 id="s5">引張応力度・圧縮応力度の求め方</h2>
+      <p>公式は、引張でも圧縮でも同じです。軸力を断面積で割ります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="σ=N/A">σ = <span class="frac"><span>N</span><i>/</i><span>A</span></span></span>
+        <span class="note">σ：軸力による垂直応力度〔N/mm<sup>2</sup>〕　N：軸力〔N〕　A：断面積〔mm<sup>2</sup>〕</span>
+      </div>
+      <p>この記事の応力度の計算では、<strong>N に力の大きさ</strong>を入れ、引張か圧縮かは言葉で添えます。符号を付けて計算すれば、あとの例2は −6.0 N/mm<sup>2</sup>（−は圧縮）になります。どちらの書き方でも、意味は同じです。</p>
+      <p>この式で求まるのは、断面の全体が均等に力を受けると考えた<strong>平均の値</strong>です。力が断面の中心（図心）に働くときに使います。力が中心からずれると、曲げによる応力度も加わります。また、孔のふちのように断面の形が急に変わる所では、実際の応力度が平均より大きくなります。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/jikuryoku-reidai.webp" alt="直径20mmの丸鋼を40kNで引く場合と、600mm角の柱を2160kNで押す場合の、断面と応力度の計算" width="1600" height="994" loading="lazy">
+        <figcaption>図5　引張応力度と圧縮応力度の計算例<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <h3>例1　丸鋼を引く</h3>
+      <p>直径 20 mm の丸鋼（丸い棒の鋼材）を、40 kN で引きます。円の面積は「円周率 × 直径 × 直径 ÷ 4」です。</p>
+      <ul>
+        <li>断面積：A ＝ 3.14 × 20 × 20 ÷ 4 ＝ <strong>314 mm<sup>2</sup></strong></li>
+        <li>軸力の単位をそろえる：40 kN ＝ 40 × 1000 ＝ <strong>40000 N</strong></li>
+        <li>引張応力度：σ ＝ 40000 ÷ 314 ＝ <strong>約127 N/mm<sup>2</sup></strong></li>
+      </ul>
+      <h3>例2　柱を押す</h3>
+      <p>600 mm × 600 mm の鉄筋コンクリートの柱に、2160 kN の圧縮力が働きます。</p>
+      <ul>
+        <li>断面積：A ＝ 600 × 600 ＝ <strong>360000 mm<sup>2</sup></strong></li>
+        <li>軸力の単位をそろえる：2160 kN ＝ <strong>2160000 N</strong></li>
+        <li>圧縮応力度：σ ＝ 2160000 ÷ 360000 ＝ <strong>6.0 N/mm<sup>2</sup></strong></li>
+      </ul>
+      <p>例2の 6.0 N/mm<sup>2</sup> は、鉄筋の負担を無視した平均の値です。実際には鉄筋も圧縮力の一部を受けます。求めた応力度は、材料ごとに決まる<strong>許容応力度</strong>（その値まで使ってよいという上限）と比べます。許容応力度は、採用する規準で確認してください。</p>
+
+      <h2 id="s6">引張材の注意｜ボルト孔の分を引く</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/jikuryoku-ana.webp" alt="幅100mm・厚さ9mmの平鋼を90kNで引く図。直径22mmの孔の位置では断面積が702mm2に減り、応力度が約128N/mm2に上がる" width="1600" height="931" loading="lazy">
+        <figcaption>図6　孔の位置では、残った断面だけで力を受ける<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>引張材</strong>とは、主に引張力を受ける部材です。ボルトで留める引張材には孔があり、孔の位置では断面が減ります。力は途中で消えないので、残った部分が同じ力を受けます。</p>
+      <p>幅 100 mm、厚さ 9 mm の平鋼（平たい鋼材）に、直径 22 mm の孔が1つあるとします。軸力は 90 kN の引張です。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>切る位置</th><th>断面積 A</th><th>引張応力度 σ（平均）</th></tr></thead>
+        <tbody>
+          <tr><td><strong>孔のない位置</strong></td><td>100 × 9 ＝ 900 mm<sup>2</sup></td><td>90000 ÷ 900 ＝ 100 N/mm<sup>2</sup></td></tr>
+          <tr><td><strong>孔の位置</strong></td><td>(100 − 22) × 9 ＝ 702 mm<sup>2</sup></td><td>90000 ÷ 702 ＝ 約128 N/mm<sup>2</sup></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>128 N/mm<sup>2</sup> は、残った断面の平均の値です。実際には、孔のふちで応力度がこれより大きくなります。ただし、ねばりのある鋼材の普通の設計では、孔を引いた断面積による平均の値で確かめます。</p>
+      <p>孔の位置では、平均の応力度が約1.28倍になりました。引張材は、<strong>いちばん断面が小さい位置</strong>で確かめます。孔を引いたあとの断面積を<strong>有効断面積</strong>と呼びます。純断面積と書く本もあります。</p>
+      <p>孔はボルトの径より少し大きくあけます。径 27 mm 未満の高力ボルトでは、孔の径をボルトの径より <strong>2 mm</strong> を超えて大きくできません（建築基準法施行令第68条第2項）。径 20 mm のボルトなら、孔は 22 mm 以下です。</p>
+
+      <h2 id="s7">圧縮材の注意｜細長いと座屈する</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/jikuryoku-zakutsu.webp" alt="同じ断面の短い柱と細長い柱の比較。細長い圧縮材は、圧縮力で横に曲がって座屈する" width="1600" height="914" loading="lazy">
+        <figcaption>図7　同じ断面でも、細長い圧縮材は座屈しやすい<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>圧縮材</strong>とは、主に圧縮力を受ける部材です。プラスチックの定規を立てて上から押すと、割れる前に横へぐにゃりと曲がります。これが<strong>座屈（ざくつ）</strong>です。</p>
+      <p>図7の右の柱は、上の端は横へ動かないようにローラーで、下の端は回転できるピン支点で支えています。左の柱は、床に載せた短い柱です。2本は断面が同じなので、同じ N なら σ ＝ N/A も同じです。それでも、短い柱は材料の強さまで耐えやすく、細長い柱は、材料の強さに達する前に横へ曲がって壊れることがあります。</p>
+      <p>つまり、圧縮材は <strong>σ が小さいだけでは安全といえません</strong>。長さと断面の形から決まる細長さも確かめます。反対に、引張材は引かれるとまっすぐになろうとするので、軸力による座屈は起こりません。</p>
+      <div class="note-box">
+        <span class="label">引張材と圧縮材の確かめ方</span>
+        <p>引張材：孔を引いた断面積で、応力度を確かめる。</p>
+        <p>圧縮材：応力度に加えて、座屈しないかを確かめる。細長いほど、使える応力度は小さくなる。</p>
+      </div>
+
+      <h2 id="s8">軸力による伸び・縮みの計算</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/jikuryoku-nobi.webp" alt="長さ4mの丸鋼を40kNで引くと約2.5mm伸びることを、引く前と引いたあとの図と計算式で示した図" width="1600" height="826" loading="lazy">
+        <figcaption>図8　引張力を受けた棒は、長さ方向に伸びる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>軸力を受けた部材は、わずかに伸び縮みします。その量 δ（デルタ）は、次の式で求めます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="δ=NL/EA">δ = <span class="frac"><span>NL</span><i>/</i><span>EA</span></span></span>
+        <span class="note">N：軸力〔N〕　L：部材の長さ〔mm〕　E：ヤング係数（材料の変形しにくさ）〔N/mm<sup>2</sup>〕　A：断面積〔mm<sup>2</sup>〕</span>
+      </div>
+      <p>この式は、3つの関係をつないだものです。</p>
+      <p><strong>（1）</strong>応力度は σ ＝ N/A。</p>
+      <p><strong>（2）</strong>1 mm あたりの伸び（ひずみ度 ε：イプシロン）は、応力度をヤング係数で割って ε ＝ σ/E。</p>
+      <p><strong>（3）</strong>長さ L の全体では、δ ＝ ε × L。ε ＝ N/(EA) を入れると、δ ＝ NL/(EA)。</p>
+      <p>例1の丸鋼の長さが 4 m のとき、伸びを計算します。鋼のヤング係数は E ＝ 205000 N/mm<sup>2</sup>、長さは 4 m ＝ 4000 mm です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="δ=(40000× 4000)/(205000× 314)≒ 2.5 mm">δ = <span class="frac"><span>40000 × 4000</span><i>/</i><span>205000 × 314</span></span> ≒ 2.5 mm</span>
+        <span class="note">力は N、長さは mm、面積は mm<sup>2</sup> にそろえる</span>
+      </div>
+      <p>長さ 4 m に対して、伸びは約 2.5 mm です。式からわかるとおり、長い部材ほど大きく伸び、断面積やヤング係数が大きい部材ほど伸びません。圧縮力のときは、同じ式で縮む量が求められます。</p>
+      <p>この式は、力を抜くと元の長さに戻る範囲（弾性範囲）で使います。ヤング係数のくわしい意味は、<a href="young-keisu.html">ヤング係数</a>の記事で解説します。</p>
+
+      <h2 id="s9">軸力が主役になる部材</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/jikuryoku-buzai.webp" alt="柱とブレース、トラス、アーチ、ケーブルの軸力を、圧縮は紫、引張は緑で色分けした図" width="1600" height="1430" loading="lazy">
+        <figcaption>図9　柱・ブレース・トラス・アーチ・ケーブルに働く軸力<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>部材</th><th>主に受ける軸力</th><th>見るところ</th></tr></thead>
+        <tbody>
+          <tr><td><strong>柱</strong></td><td>圧縮力</td><td>地震のときは曲げも受ける。端の柱では引張になることもある</td></tr>
+          <tr><td><strong>ブレース（筋かい）</strong></td><td>引張力または圧縮力</td><td>水平力の向きが変わると、引張と圧縮が入れ替わる。丸鋼などの細いブレースは圧縮ですぐ座屈するので、普通は引張だけに効くと考える</td></tr>
+          <tr><td><strong>トラスの部材</strong></td><td>引張力または圧縮力</td><td>図の荷重なら上弦材（上側）が圧縮、下弦材（下側）が引張。斜めの部材は位置によって変わる</td></tr>
+          <tr><td><strong>アーチ</strong></td><td>圧縮力</td><td>形が荷重に合っていないと、曲げも生じる</td></tr>
+          <tr><td><strong>ケーブル</strong></td><td>引張力</td><td>曲げと圧縮には、ほとんど抵抗できない</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>軸力だけを受ける部材は、断面の全体が均等に働くので、材料をむだなく使えます。細い部材で大きな屋根を支えるトラスやケーブルは、この性質を利用しています。</p>
+      <p>一方、柱と梁を剛接合したラーメンの梁は、<strong>曲げモーメントが主役</strong>です。軸力も生じますが、床の荷重を受ける普通の梁では、曲げで断面が決まることがほとんどです。図9の紺の梁も、床の荷重による曲げが主役なので、圧縮や引張の色を付けていません。</p>
+
+      <h2 id="s10">軸力と反力の違い</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/jikuryoku-hanryoku.webp" alt="左は柱を途中で切って軸力600kNを示した図、右は支点に働く反力600kNを示した図" width="1600" height="926" loading="lazy">
+        <figcaption>図10　軸力は部材の中、反力は支点に働く<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>反力</strong>は、支点が建物を支える力です。建物の外から働くので<strong>外力</strong>に分類します。<strong>軸力</strong>は、部材の中に生じる力なので<strong>内力</strong>です。</p>
+      <p>図3の1階の柱を、もう一度見てみましょう。柱を途中で切ると、大きさ 600 kN の圧縮の軸力が現れます。符号を付ければ、図3のN図と同じ −600 kN です。支点で見ると、地盤や基礎が 600 kN の反力で上向きに支えています。</p>
+      <p>大きさが同じになるので混同しやすいのですが、いつも等しいわけではありません。たとえば柱脚にブレースも取り付いていれば、支点の鉛直反力には、<strong>ブレースの軸力の上下方向の分</strong>も加わります。斜めのブレースは、支点を上下にも押したり引いたりするからです。</p>
+
+      <h2 id="s11">軸力で間違えやすいポイント</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/jikuryoku-machigai.webp" alt="軸力の間違いやすい例。節点側の矢印の読み違い、ボルト孔の引き忘れ、座屈の見落としを、正しい考え方と並べた図" width="1600" height="882" loading="lazy">
+        <figcaption>図11　矢印・ボルト孔・座屈のよくある間違い<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>向かい合う矢印を圧縮と読む</strong>：節点を引く矢印なら、引張材です。部材の切り口側で見直し、離れる向きなら引張と判断します。</li>
+        <li><strong>ボルト孔を引き忘れる</strong>：900 mm<sup>2</sup> のまま計算すると、応力度は 100 N/mm<sup>2</sup> と小さく出ます。孔を引くと約128 N/mm<sup>2</sup> です。</li>
+        <li><strong>圧縮材を強度だけで決める</strong>：σ ＝ N/A には長さが入っていません。細長い圧縮材では、座屈を別に確かめます。</li>
+        <li><strong>kN のまま割る</strong>：答えが1000分の1になります。N/mm<sup>2</sup> で求めるときは、先に kN を N に直します。</li>
+      </ul>
+
+      <h2 id="s12">練習問題で確かめる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/jikuryoku-mondai.webp" alt="練習問題の図。50mm角の角棒を150kNで押す問題と、断面積1000mm2・長さ3mの鋼材を82kNで引く問題" width="1600" height="625" loading="lazy">
+        <figcaption>図12　練習問題（圧縮応力度、引張応力度と伸び）<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="note-box">
+        <span class="label">練習問題</span>
+        <p><strong>問1</strong>　50 mm × 50 mm の角棒に、150 kN の圧縮力が働きます。圧縮応力度を求めてください。角棒は短く、座屈は考えません。</p>
+        <p><strong>問2</strong>　断面積 1000 mm<sup>2</sup>、長さ 3 m の鋼の引張材に、82 kN の引張力が働きます。引張応力度と伸びを求めてください。E ＝ 205000 N/mm<sup>2</sup> とします。</p>
+        <p>自分で解いてから、次の解答へ進んでください。</p>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/jikuryoku-kaitou.webp" alt="練習問題の解答。圧縮応力度60N/mm2、引張応力度82N/mm2、伸び1.2mm" width="1600" height="859" loading="lazy">
+        <figcaption>図13　練習問題の解答<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="point-box">
+        <span class="label">解答</span>
+        <p><strong>問1</strong>　A ＝ 50 × 50 ＝ 2500 mm<sup>2</sup>、N ＝ 150 kN ＝ 150000 N。σ ＝ 150000 ÷ 2500 ＝ <strong>60 N/mm<sup>2</sup></strong>（圧縮）。</p>
+        <p><strong>問2</strong>　N ＝ 82 kN ＝ 82000 N。σ ＝ 82000 ÷ 1000 ＝ <strong>82 N/mm<sup>2</sup></strong>（引張）。</p>
+        <p>伸びは、L ＝ 3 m ＝ 3000 mm を入れて、δ ＝ (82000 × 3000) ÷ (205000 × 1000) ＝ <strong>1.2 mm</strong>。</p>
+        <p>確かめ：ε ＝ 82 ÷ 205000 ＝ 0.0004。0.0004 × 3000 ＝ 1.2 mm で一致します。</p>
+      </div>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 軸力とは簡単に言うと何ですか？</h3>
+      <p>部材を長さ方向に引っ張る力、または押し縮める力です。綱引きの綱に働くのが引張力、椅子の脚に働くのが圧縮力です。記号は N で、軸方向力と同じ意味です。</p>
+      <h3>Q2. 引張力と圧縮力の違いは何ですか？</h3>
+      <p>部材を引き伸ばすか、押し縮めるかの違いです。部材側の切り口で見て、離れる向きの矢印なら引張力、切り口を押す矢印なら圧縮力です。</p>
+      <h3>Q3. 軸力のプラスとマイナスは、どちらが圧縮ですか？</h3>
+      <p>一般には、マイナスが圧縮、プラスが引張です。ただし、鉄筋コンクリートの柱や地盤の計算では、圧縮をプラスにすることも多くあります。計算書の符号の約束を先に確かめてください。</p>
+      <h3>Q4. 引張応力度と圧縮応力度の公式は同じですか？</h3>
+      <p>同じです。どちらも σ ＝ N/A で、軸力を断面積で割ります。ただし、引張材では孔を引いた断面積を使い、圧縮材では座屈も別に確かめます。</p>
+      <h3>Q5. 軸力と応力度の違いは何ですか？</h3>
+      <p>軸力は断面全体に生じる力の合計で、応力度は 1 mm<sup>2</sup> あたりの力です。軸力の単位は kN や N、応力度の単位は N/mm<sup>2</sup> を使います。</p>
+      <h3>Q6. 垂直応力度と鉛直応力度は同じですか？</h3>
+      <p>同じではありません。垂直応力度の「垂直」は、断面に対して直角という意味です。鉛直は、重りを吊るした糸の向きを指します。軸力による応力度は、部材が斜めでも垂直応力度といいます。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>軸力は、部材の長さ方向に働く力。<strong>引き伸ばせば引張力、押し縮めれば圧縮力</strong>。</li>
+        <li>見分けるときは、<strong>部材側の切り口</strong>の矢印を見る。離れれば引張、押せば圧縮。</li>
+        <li>上下の荷重を受ける柱の軸力は、上の階の荷重を足して求める。N図は階段の形になる。</li>
+        <li>軸力による垂直応力度は <strong>σ ＝ N/A</strong>。kN を N に直してから、mm<sup>2</sup> の断面積で割る。</li>
+        <li>引張材は孔を引いた断面積で、圧縮材は座屈も合わせて確かめる。</li>
+        <li>伸び・縮みは <strong>δ ＝ NL/(EA)</strong>。長いほど大きく、断面積と E が大きいほど小さい。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <ul>
+          <li><a href="ouryoku.html"><strong>応力とは</strong></a>：軸力・せん断力・曲げモーメントの全体像</li>
+          <li><a href="oryokudo-hizumi.html"><strong>応力度とひずみ度</strong></a>：σ と ε の関係をくわしく</li>
+          <li><a href="truss.html"><strong>トラスとは</strong></a>：部材ごとの軸力の求め方</li>
+          <li><a href="zakutsu.html"><strong>座屈とは</strong></a>：圧縮材が横に曲がる理由と計算</li>
+          <li><a href="young-keisu.html"><strong>ヤング係数とは</strong></a>：伸びの式に出てくる E の意味</li>
+          <li><a href="sendan-ryoku.html"><strong>せん断力とは</strong></a>：前に読む記事</li>
+          <li><a href="mage-ouryokudo.html"><strong>曲げ応力度とは</strong></a>：次に読む記事</li>
+          <li><a href="kumiawase-ouryokudo.html"><strong>組合せ応力度と断面の核</strong></a>：軸力と曲げが同時に働くとき</li>
+        </ul>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「構造用教材」</li>
+        <li>日本建築学会「鋼構造許容応力度設計規準」</li>
+        <li>建築基準法施行令 第68条（高力ボルト、ボルト及びリベット）</li>
+        <li>構造力学の教科書（応力・応力度の章）</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>この記事は、構造力学の考え方を理解するための解説です。計算例は、自重や接合部の細かな条件を省いて示しています。実際の設計では、採用する規準と最新の法令の原文に沿って確認してください。図は説明用の模式図です。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>構造力学の記事</h4>
+        <ul>
+          <li><a href="ouryoku.html">応力とは</a></li>
+          <li><a href="oryokudo-hizumi.html">応力度とひずみ度</a></li>
+          <li><a href="truss.html">トラスとは</a></li>
+          <li><a href="zakutsu.html">座屈とは</a></li>
+          <li><a href="young-keisu.html">ヤング係数とは</a></li>
+          <li><a href="sendan-ryoku.html">せん断力とは</a></li>
+          <li><a href="mage-ouryokudo.html">曲げ応力度とは</a></li>
+          <li><a href="kumiawase-ouryokudo.html">組合せ応力度と断面の核</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

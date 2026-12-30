@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>影響線とは？移動荷重による反力と曲げの求め方｜構造設計ナビ</title>
+<meta name="description" content="影響線は、荷重1を動かしたとき、決めた1か所の反力や曲げがどう変わるかを描いた図です。M図との違い、反力・曲げモーメント・せん断力の影響線の描き方、車輪が2つある車両や等分布荷重の計算、最大になる位置の探し方を図解します。">
+<meta property="og:title" content="影響線とは？移動荷重による反力と曲げの求め方">
+<meta property="og:description" content="M図は場所を動かし、影響線は荷重を動かす。車輪2つの車両で、最大の曲げを探します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/eikyousen.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-eikyousen.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-eikyousen.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/eikyousen.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "影響線とは？移動荷重による反力と曲げモーメントの求め方をわかりやすく解説",
+   "description": "M図は場所を動かし、影響線は荷重を動かす。車輪2つの車両で、最大の曲げを探します。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/eikyousen.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/eikyousen.html",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-eikyousen.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造力学の基礎",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "影響線とは？移動荷重による反力と曲げモーメントの求め方をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/eikyousen.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "影響線とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "大きさ1の荷重を端から端まで動かしたとき、ある1か所の反力や応力がどう変わるかを描いた図です。横軸は荷重の位置、縦軸は注目した1か所の値です。"}},
+ {"@type": "Question", "name": "影響線とM図は何が違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "横軸の意味が違います。M図は荷重を止めて、見る場所を動かした図です。影響線は見る場所を止めて、荷重を動かした図です。"}},
+ {"@type": "Question", "name": "曲げモーメントの影響線の単位は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "長さの単位で、ふつうは m です。荷重の kN を掛けると、曲げモーメントの kN・m になります。反力とせん断力の影響線には単位が付きません。"}},
+ {"@type": "Question", "name": "移動荷重による最大の曲げモーメントはどう求めますか？", "acceptedAnswer": {"@type": "Answer", "text": "単純梁に集中荷重が1つなら、中央に載ったときの PL/4 が最大です。車輪が複数あるときは、見る場所の影響線を描き、車輪のどれかを頂点に置いた場合を比べます。梁全体の最大は、見る場所も変えて探します。"}},
+ {"@type": "Question", "name": "等分布荷重のとき、影響線はどう使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "荷重が載っている範囲の影響線の面積に、1mあたりの荷重 w を掛けます。＋と−の両方がある影響線では、−の範囲の面積を差し引きます。人や車のように載る範囲が変わる荷重で最大を探すときは、＋か−の片方の範囲だけに載せます。梁や床の自重は、いつも全体に載せます。"}},
+ {"@type": "Question", "name": "両端固定梁でも、影響線は直線になりますか？", "acceptedAnswer": {"@type": "Answer", "text": "一般に曲線になります。単純梁のような静定の梁は、つり合いだけで反力が決まるので直線です。両端固定梁のような不静定の梁は、変形の条件も使って解くため、直線になりません。使い方は同じで、高さを読んで荷重を掛けます。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso">構造力学の基礎</a> › 影響線</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造力学の基礎</span>
+        <span>公開日：2026年12月30日</span>
+      </div>
+      <h1>影響線とは？移動荷重による反力と曲げモーメントの求め方をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-eikyousen.jpg" alt="影響線とは？移動荷重による反力と曲げモーメントの求め方をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>影響線（えいきょうせん）</strong>とは、大きさ1の荷重を端から端まで動かしたとき、<strong>ある1か所の反力や応力がどう変わるか</strong>を描いた図です。横軸は荷重の位置、縦軸は注目した1か所の値です。応力とは、ここではせん断力や曲げモーメントのように、部材の中に生じる力を指します。</p>
+      <p>クレーンや車のように荷重が動くと、「どこに載ったときがいちばん厳しいか」を探すことになります。影響線があれば、荷重を置き直すたびに梁を解き直す必要がありません。この記事では、スパン8mの単純梁を使って、<strong>描き方から使い方まで</strong>を順に見ていきます。</p>
+      <p class="study-route">学ぶ順番：<a href="tanjun-bari.html">単純梁</a> → <strong>影響線</strong> → <a href="ryoutan-kotei-bari.html">両端固定梁</a></p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>影響線は、<strong>見る場所を1か所に決めて、荷重1を動かした</strong>ときの記録。</li>
+          <li>M図の横軸は「見る場所」、影響線の横軸は<strong>「荷重の位置」</strong>。</li>
+          <li>単純梁の反力の影響線は、1から0へ変わる<strong>直線</strong>になる。</li>
+          <li>梁の途中の1点（C点）の曲げモーメントの影響線は三角形。荷重が C の真上に載ったとき最大で、高さは <strong>ab/L</strong>（a、b は C点から両端までの距離、L はスパン。単位は m）。</li>
+          <li>集中荷重は<strong>荷重 × 高さ</strong>を足し合わせ、等分布荷重は<strong>w × 面積</strong>で求める。</li>
+          <li>動く荷重が1つなら、単純梁の全体での最大は、中央に載ったときの <strong>PL/4</strong>。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#s1">影響線とは</a></li>
+          <li><a href="#s2">移動荷重と、建築での出番</a></li>
+          <li><a href="#s3">M図との違い</a></li>
+          <li><a href="#s4">影響線は、荷重を動かした結果の記録</a></li>
+          <li><a href="#s5">反力の影響線を求める</a></li>
+          <li><a href="#s6">曲げモーメントの影響線を求める</a></li>
+          <li><a href="#s7">せん断力の影響線を求める</a></li>
+          <li><a href="#s8">例題 車輪が2つある車両</a></li>
+          <li><a href="#s9">等分布荷重は、影響線の面積で求める</a></li>
+          <li><a href="#s10">梁全体での最大を求める</a></li>
+          <li><a href="#s11">間違えやすいポイント</a></li>
+          <li><a href="#s12">実務で使うときの注意</a></li>
+          <li><a href="#s13">練習問題</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="s1">影響線とは</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/eikyousen-toha.webp" alt="板の橋を人が左端、中央、右端へ歩く図と、左端の体重計の目盛りが1、0.5、0と下がる影響線" width="1600" height="790" loading="lazy">
+        <figcaption>図1　板の橋の左端に体重計を置き、人の位置ごとに目盛りを記録する<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>板の橋の左端に、体重計をはさんだと考えてください。人が左端に立つと、体重の全部が体重計にかかります。真ん中まで歩くと目盛りは半分になり、右端に着くと0になります。板の重さは除いて考えます。</p>
+      <p>この目盛りを、<strong>人の位置の真下に点で打って結んだ線</strong>が影響線です。体重計がある左端の反力を調べたので、「左端の反力の影響線」と呼びます。</p>
+      <p>人の体重を1とすれば、目盛りは「体重の何倍か」を表します。体重が600Nの人なら、真ん中に立ったときの反力は 600 × 0.5 ＝ 300 N です。<strong>大きさ1の荷重で描いておけば、あとから実際の荷重を掛けるだけ</strong>で済みます。</p>
+
+      <h2 id="s2">移動荷重と、建築での出番</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/eikyousen-idou.webp" alt="天井クレーンの走行梁、車路や駐車場の床の梁、点検用モノレールの梁の模式図" width="1600" height="793" loading="lazy">
+        <figcaption>図2　建物の中で荷重が動く部材の例<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>位置を変えながら働く荷重を、<strong>移動荷重</strong>といいます。橋の設計では、車や列車の荷重を扱うため、影響線を日常的に使います。建築では出番が限られますが、次のような部材で役に立ちます。</p>
+      <ul>
+        <li><strong>天井クレーンの走行梁（クレーンガーダー）</strong>：工場の天井近くを走るクレーンを支える梁です。クレーンは向かい合う2本の走行梁に架け渡され、その端の車輪が梁の上を走ります。</li>
+        <li><strong>車路や駐車場の床の梁</strong>：車輪がどこに来るかで、梁に生じる力が変わります。</li>
+        <li><strong>点検用モノレール</strong>：機器を吊って運ぶための梁です。つり荷が梁に沿って動きます。</li>
+      </ul>
+      <p>柱と柱の間ごとに切れた走行梁なら、両端で支えられた単純梁としてモデル化できます。以下の計算は、この場合を考えます。</p>
+
+      <h2 id="s3">M図との違い</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/eikyousen-chigai.webp" alt="中央に荷重1が載る梁のM図と、C点の曲げモーメントの影響線を並べ、同じ値1.0の点を示した図" width="1600" height="1092" loading="lazy">
+        <figcaption>図3　同じ梁の M図と影響線。横軸の意味が違う<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>影響線でいちばんつまずきやすいのが、M図との区別です。どちらも梁の下に三角形を描くので、よく似て見えます。違いは、<strong>何を止めて、何を動かすか</strong>です。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th></th><th>M図</th><th>影響線</th></tr></thead>
+        <tbody>
+          <tr><td><strong>止めるもの</strong></td><td>荷重</td><td>見る場所</td></tr>
+          <tr><td><strong>動かすもの</strong></td><td>見る場所</td><td>荷重（大きさ1）</td></tr>
+          <tr><td><strong>横軸</strong></td><td>見る場所の位置</td><td>荷重の位置</td></tr>
+          <tr><td><strong>縦軸</strong></td><td>その場所の曲げモーメント</td><td>決めた1か所の反力や応力</td></tr>
+          <tr><td><strong>わかること</strong></td><td>この載り方で、梁のどこが厳しいか</td><td>この場所にとって、どの載り方が厳しいか</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>図3の目の印は「見る場所」です。A点から2mの位置を、C点と呼ぶことにします。左のM図の緑の丸は、荷重1が4mの位置にあるときの、C点の曲げモーメント1.0です。右の影響線でも、荷重の位置4mの高さは1.0です。<strong>同じ状態を、2つの図が別の横軸で表している</strong>ことがわかります。</p>
+      <p>M図は、下向きの荷重を受ける単純梁なら引張側の下に描きます。この記事の影響線は、見分けやすいように<strong>＋を上</strong>に描きます。曲げモーメントの影響線を下に描く本もありますが、読み方は変わりません。</p>
+
+      <h2 id="s4">影響線は、荷重を動かした結果の記録</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/eikyousen-tsukuru.webp" alt="荷重1が1m、2m、4m、6mにあるときの4つのM図と、C点の値0.75、1.5、1.0、0.5を並べた影響線" width="1600" height="1074" loading="lazy">
+        <figcaption>図4　4つの M図から C点の値だけを拾い、影響線を組み立てる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>影響線がどうやってできるかを、手を動かすつもりで追ってみます。荷重1を1m、2m、4m、6mの位置に置き、そのつど M図を描きます。M図の形は毎回変わりますが、<strong>見るのは C点の値だけ</strong>です。</p>
+      <p>拾った値は 0.75、1.5、1.0、0.5 です。これを、C点の下ではなく<strong>荷重の位置の下</strong>に並べます。点を細かく増やして結ぶと、図4の下の三角形になります。</p>
+      <p>荷重が動くたびに M図を描き直した結果が、1枚にまとまっています。次の章からは、この図を式で直接求めます。</p>
+
+      <h2 id="s5">反力の影響線を求める</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/eikyousen-hanryoku.webp" alt="荷重1がA点からxの位置にある単純梁のつり合い式と、R_AとR_Bの影響線" width="1600" height="926" loading="lazy">
+        <figcaption>図5　R<sub>A</sub> の影響線は1から0へ、R<sub>B</sub> の影響線は0から1へ変わる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>スパン8mの単純梁で、A点から x〔m〕の位置に荷重1を置きます。左端の反力を R<sub>A</sub>、右端の反力を R<sub>B</sub> とします。</p>
+      <p>B点まわりの回転のつり合いを考えます。回転の中心から力までの距離を、<strong>腕の長さ</strong>といいます。R<sub>A</sub> の腕の長さは8m、荷重の腕の長さは 8 − x〔m〕です。R<sub>B</sub> は B点を通るので、式に出てきません。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="RA× 8=1× (8−x)　→　 RA=1−x/8">R<sub>A</sub> × 8 = 1 × (8 − x)&emsp;→&emsp; R<sub>A</sub> = 1 − <span class="frac"><span>x</span><i>/</i><span>8</span></span></span>
+        <span class="note">スパンを L とすれば R<sub>A</sub> ＝ 1 − x/L。反力〔kN〕を荷重〔kN〕で割った倍率なので、単位は付きません</span>
+      </div>
+      <p>x が 0 なら 1、x が 8 なら 0 です。x の1次式なので<strong>直線</strong>になります。R<sub>B</sub> は A点まわりで同じように考えます。腕の長さは、荷重が x〔m〕、R<sub>B</sub> が8mです。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="RB× 8=1× x　→　 RB=x/8">R<sub>B</sub> × 8 = 1 × x&emsp;→&emsp; R<sub>B</sub> = <span class="frac"><span>x</span><i>/</i><span>8</span></span></span>
+        <span class="note">R<sub>A</sub> と R<sub>B</sub> を足すと、どの位置でも 1 になります</span>
+      </div>
+      <p>使ってみましょう。20kNが A点から2mに載ると、R<sub>A</sub> の影響線の高さは 1 − 2/8 ＝ 0.75 です。反力は 20 × 0.75 ＝ <strong>15 kN</strong> と、掛け算だけで求まります。</p>
+
+      <h2 id="s6">曲げモーメントの影響線を求める</h2>
+      <h3>C点で切って、荷重のない側を見る</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/eikyousen-kiru.webp" alt="荷重がC点より右なら左側を、左なら右側を取り出し、C点の曲げモーメントを反力だけで表す図" width="1600" height="958" loading="lazy">
+        <figcaption>図6　荷重が載っていない側を取り出すと、式が簡単になる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>C点の曲げモーメントを M<sub>C</sub> と書きます。梁の下側を引っ張る向きを＋とします。C点で梁を切り、切り口まわりの回転のつり合いを考えます。</p>
+      <p>荷重が C点より右にあるときは、左側を取り出します。左側にある外からの力は、反力 R<sub>A</sub> だけです。切り口までの腕の長さは2mなので、M<sub>C</sub> ＝ R<sub>A</sub> × 2 です。</p>
+      <p>荷重が C点より左にあるときは、右側を取り出します。こちらは反力 R<sub>B</sub> だけで、腕の長さは6mです。よって M<sub>C</sub> ＝ R<sub>B</sub> × 6 です。</p>
+      <p>つまり、C点より左では <strong>R<sub>B</sub> の影響線を6倍した線</strong>、右では <strong>R<sub>A</sub> の影響線を2倍した線</strong>を使います。2本を C点でつなぐと、曲げモーメントの影響線になります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="MC=RB× 6=6x/8=0.75x">M<sub>C</sub> = R<sub>B</sub> × 6 = <span class="frac"><span>6x</span><i>/</i><span>8</span></span> = 0.75x</span>
+        <span class="note">荷重が C点より左（x が 0 〜 2 m）のとき</span>
+      </div>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="MC=RA× 2=(1−x/8)× 2=2−0.25x">M<sub>C</sub> = R<sub>A</sub> × 2 = (1 − <span class="frac"><span>x</span><i>/</i><span>8</span></span>) × 2 = 2 − 0.25x</span>
+        <span class="note">荷重が C点より右（x が 2 〜 8 m）のとき</span>
+      </div>
+      <h3>C点の真上で最大になる三角形</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/eikyousen-mc.webp" alt="A点から2mのC点の曲げモーメントの影響線。頂点1.5m、4mの位置で1.0m、6mの位置で0.5mの三角形" width="1600" height="900" loading="lazy">
+        <figcaption>図7　C点の曲げモーメントの影響線。頂点は荷重が C に載ったとき<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>図7の緑の破線は、2本の線のうち使わない側の延長です。2本の線は、荷重が C点に載る x ＝ 2 で交わります。左の式では 0.75 × 2 ＝ 1.5、右の式でも 2 − 0.25 × 2 ＝ 1.5 です。A点から C点までの距離を a、C点から B点までの距離を b とすると、頂点の高さは次の式になります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="ab/L=(2× 6)/8=1.5 m"><span class="frac"><span>ab</span><i>/</i><span>L</span></span> = <span class="frac"><span>2 × 6</span><i>/</i><span>8</span></span> = 1.5 m</span>
+        <span class="note">荷重1が C点に載ったときの公式 Pab/L に、P ＝ 1 を入れた形です</span>
+      </div>
+      <p>荷重が4mの位置なら 2 − 0.25 × 4 ＝ 1.0、6mの位置なら 2 − 0.25 × 6 ＝ 0.5 です。荷重が C点から離れるほど、C点への影響は小さくなります。</p>
+      <h3>縦軸の単位はメートル</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/eikyousen-tani.webp" alt="20kNが4mの位置に載るとき、影響線の高さ1.0mを掛けた20kN・mが、M図のC点の値と一致する図" width="1600" height="910" loading="lazy">
+        <figcaption>図8　荷重〔kN〕× 高さ〔m〕で、曲げモーメント〔kN・m〕になる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>曲げモーメントの影響線の高さは、<strong>m（長さ）</strong>で読みます。曲げモーメント〔kN・m〕を荷重〔kN〕で割った値なので、m が残ります。荷重の kN を掛けると、kN・m に戻ります。</p>
+      <p>たとえば、20kNが4mの位置に載ると、M<sub>C</sub> ＝ 20 kN × 1.0 m ＝ <strong>20 kN・m</strong> です。直接解いても、R<sub>A</sub> ＝ 20 × 4 ÷ 8 ＝ 10 kN、M<sub>C</sub> ＝ 10 × 2 ＝ 20 kN・m となり、一致します。</p>
+
+      <h2 id="s7">せん断力の影響線を求める</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/eikyousen-q.webp" alt="C点のせん断力の影響線。C点の左で−0.25、右で＋0.75となり、段差が1の図" width="1600" height="887" loading="lazy">
+        <figcaption>図9　せん断力の影響線は、C点で荷重の大きさ1だけ跳ぶ<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>C点のせん断力 Q<sub>C</sub> も、C点で切って考えます。左側を取り出したとき、切り口で下向きに働く Q を＋とします（図6の左の青い矢印）。</p>
+      <p>荷重が C点より右にあるとき、左側の外からの力は R<sub>A</sub> だけです。上下のつり合いから <strong>Q<sub>C</sub> ＝ R<sub>A</sub></strong> となり、値は＋です。荷重が C点より左にあるときは、左側に荷重1も入ります。そのため <strong>Q<sub>C</sub> ＝ R<sub>A</sub> − 1</strong> となり、値は−になります。これは −R<sub>B</sub> と同じ値です。図6の右の Q は、実際には下向きに働きます。</p>
+      <p>荷重が C点に限りなく近いとき、R<sub>A</sub> は 0.75 です。荷重が C点のすぐ右なら Q<sub>C</sub> ＝ ＋0.75、すぐ左なら 0.75 − 1 ＝ −0.25 です。<strong>C点を通り過ぎた瞬間に、荷重の大きさ1だけ値が跳びます</strong>。せん断力の影響線の高さには、反力と同じく単位が付きません。</p>
+      <p>表にまとめます。x は A点から荷重まで、a は A点から C点までの距離、b ＝ L − a です。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>影響線</th><th>形</th><th>式</th><th>単位</th></tr></thead>
+        <tbody>
+          <tr><td><strong>反力 R<sub>A</sub></strong></td><td>A で 1、B で 0 の直線</td><td>1 − x/L</td><td>なし</td></tr>
+          <tr><td><strong>反力 R<sub>B</sub></strong></td><td>A で 0、B で 1 の直線</td><td>x/L</td><td>なし</td></tr>
+          <tr><td><strong>曲げ M<sub>C</sub></strong></td><td>C が頂点（ab/L）の三角形</td><td>C の左：bx/L　C の右：a(1 − x/L)</td><td>m</td></tr>
+          <tr><td><strong>せん断力 Q<sub>C</sub></strong></td><td>C で 1 だけ跳ぶ2本の平行な線</td><td>C の左：−x/L　C の右：1 − x/L</td><td>なし</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2 id="s8">例題　車輪が2つある車両</h2>
+      <p>車輪が2つあり、一方に20kN、もう一方に10kNがかかる車両を考えます。車輪の間隔は2mです。この車両がスパン8mの単純梁を通るとき、C点（A点から2m）の曲げモーメントの最大値を求めます。</p>
+      <h3 class="step-ttl"><span>STEP 1</span>真下の高さを掛けて、足し合わせる</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/eikyousen-sharyou.webp" alt="車輪2つの車両が載る単純梁と影響線。20×1.5＋10×1.0＝40kN・mの計算" width="1600" height="984" loading="lazy">
+        <figcaption>図10　20 kN を C に、10 kN を右 2 m に置いた場合<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>まず、重い20kNの車輪を影響線の頂点、つまり C点に置いてみます。10kNの車輪は右へ2m、A点から4mの位置に来ます。真下の高さは、それぞれ 1.5 m と 1.0 m です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="MC=20× 1.5+10× 1.0=30+10=40 kN・m">M<sub>C</sub> = 20 × 1.5 + 10 × 1.0 = 30 + 10 = 40 kN・m</span>
+        <span class="note">荷重が2つあっても、別々に求めた値を足せます</span>
+      </div>
+      <h3 class="step-ttl"><span>STEP 2</span>ほかの置き方と比べる</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/eikyousen-hikaku.webp" alt="4つの置き方の曲げモーメントが40、35、30、15kN・mになることを棒の長さで比べた図" width="1600" height="1541" loading="lazy">
+        <figcaption>図11　どちらかの車輪が C点に載る、4つの置き方の比較<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>車両を少しずつ動かすと、M<sub>C</sub> は折れ線のように変わります。山の頂点ができるのは、<strong>どちらかの車輪が C点を通るとき</strong>です。影響線がそこで折れ曲がっているからです。</p>
+      <p>そこで、車輪のどちらかを C点に置いた場合を比べます。車両が逆向きに走ることも考えると、置き方は4通りです。結果は 40、35、30、15 kN・m となり、<strong>最大は 40 kN・m</strong> です。</p>
+      <p>②の置き方にも注目してください。10kNの車輪が左、20kNの車輪が右の向きだけを比べると、②と③です。この向きでは、20kNを C点に置いた③の30より、10kNを C点に置いた②の35のほうが大きくなります。<strong>重い車輪を頂点に載せれば必ず最大、とは限りません</strong>。候補をすべて計算して比べるのが確実です。</p>
+      <h3 class="step-ttl"><span>STEP 3</span>本当に最大かを確かめる</h3>
+      <p>①の状態から車両を1m動かして、増えるか減るかを調べます。影響線は、C点の左では1mにつき 1.5 ÷ 2 ＝ 0.75、右では1mにつき 1.5 ÷ 6 ＝ 0.25 の傾きです。</p>
+      <ul>
+        <li><strong>左へ1m</strong>：20kNの高さは0.75下がり、10kNの高さは0.25上がる。変化は −20 × 0.75 ＋ 10 × 0.25 ＝ −12.5 で、M<sub>C</sub> は 27.5 kN・m。</li>
+        <li><strong>右へ1m</strong>：どちらの高さも0.25下がる。変化は −20 × 0.25 − 10 × 0.25 ＝ −7.5 で、M<sub>C</sub> は 32.5 kN・m。</li>
+      </ul>
+      <p>どちらへ動かしても減るので、①は山の頂点です。つり合いから直接求めても、R<sub>A</sub> ＝（20 × 6 ＋ 10 × 4）÷ 8 ＝ 20 kN、M<sub>C</sub> ＝ 20 × 2 ＝ <strong>40 kN・m</strong> で一致します。</p>
+
+      <h2 id="s9">等分布荷重は、影響線の面積で求める</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/eikyousen-menseki.webp" alt="等分布荷重を細い区間に分けて影響線の高さを掛ける考え方と、面積6平方メートルに5kN/mを掛ける計算" width="1600" height="989" loading="lazy">
+        <figcaption>図12　細い区間ごとの「荷重 × 高さ」を足すと、w × 面積になる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>荷重が広い範囲に続いて載る場合もあります。1mあたりの荷重を w〔kN/m〕とし、これを細い区間に分けて考えます。区間の幅が短ければ、1つの区間は小さな集中荷重とみなせます。</p>
+      <p>1つの区間の荷重は「w × 区間の幅」です。これに真下の高さを掛けると、「w × 区間の幅 × 高さ」です。<strong>区間の幅 × 高さは、影響線の細い帯の面積</strong>なので、全部を足すと w × 影響線の面積になります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="MC=5× (8× 1.5)/2=5× 6=30 kN・m">M<sub>C</sub> = 5 × <span class="frac"><span>8 × 1.5</span><i>/</i><span>2</span></span> = 5 × 6 = 30 kN・m</span>
+        <span class="note">5 kN/m が梁全体に載った場合。kN/m × m<sup>2</sup> ＝ kN・m です</span>
+      </div>
+      <p>直接解いて確かめます。荷重の合計は 5 × 8 ＝ 40 kN なので、R<sub>A</sub> は半分の20kNです。C点より左には 5 × 2 ＝ 10 kN が載り、その重心は C点から1mの位置です。M<sub>C</sub> ＝ 20 × 2 − 10 × 1 ＝ <strong>30 kN・m</strong> となり、一致します。</p>
+      <p>荷重が一部の範囲だけに載るときは、その範囲の真下の面積だけを使います。</p>
+
+      <h2 id="s10">梁全体での最大を求める</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/eikyousen-pl4.webp" alt="20kNが1m、2m、4m、6mの位置に載るときのM図を重ね、最大値が中央の40kN・mになることを示した図" width="1600" height="933" loading="lazy">
+        <figcaption>図13　20 kN を動かしたときの M図。中央に載ったときが最も深い<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>ここまでは、見る場所を C点に決めていました。設計では「梁のどこかに生じる最大の曲げモーメント」も必要です。そこで、荷重の位置ごとの M図を重ねてみます。</p>
+      <p>集中荷重が1つなら、M図の頂点はいつも荷重の真下です。A点から荷重までを x とすると、その値は Px(L − x)/L です。たとえば20kNが x ＝ 2 m にあれば、20 × 2 × 6 ÷ 8 ＝ 30 kN・m です。x と L − x は足すと L で一定なので、<strong>掛けた値が最大になるのは2つが等しいとき</strong>、つまり荷重が中央にあるときです。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="Mmax=PL/4=(20× 8)/4=40 kN・m">M<sub>max</sub> = <span class="frac"><span>PL</span><i>/</i><span>4</span></span> = <span class="frac"><span>20 × 8</span><i>/</i><span>4</span></span> = 40 kN・m</span>
+        <span class="note">P：動く荷重〔kN〕、L：スパン〔m〕</span>
+      </div>
+      <p>C点だけを見ると、20kNによる最大は 20 × 1.5 ＝ 30 kN・m でした。梁全体では、中央で40kN・mになります。<strong>1か所の最大と、梁全体の最大は別のもの</strong>として扱います。</p>
+      <p>車輪が2つ以上ある場合、梁全体の最大は中央から少しずれた位置に出ることがあります。先ほどの車両で、中央の点の影響線を使ってみます。頂点は 4 × 4 ÷ 8 ＝ 2 m、2m離れた位置の高さは 1 m です。20kNを中央に置くと、中央の点は 20 × 2 ＋ 10 × 1 ＝ 50 kN・m になります。</p>
+      <p>ところが、車両を少し左へずらすと、もう少し大きくなります。20kNが左、10kNが右の向きのまま、20kNが A点から x〔m〕の位置にあるとします。B点からの距離は、20kNが 8 − x、10kNが 6 − x です。R<sub>A</sub> と、20kNの真下の曲げモーメント M は、次の式になります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="RA=(20(8−x)+10(6−x))/8=(220−30x)/8">R<sub>A</sub> = <span class="frac"><span>20(8 − x) + 10(6 − x)</span><i>/</i><span>8</span></span> = <span class="frac"><span>220 − 30x</span><i>/</i><span>8</span></span></span>
+        <span class="note">B点まわりの回転のつり合いから求めます</span>
+      </div>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M=RA× x=(x(220−30x))/8">M = R<sub>A</sub> × x = <span class="frac"><span>x(220 − 30x)</span><i>/</i><span>8</span></span></span>
+        <span class="note">20kNより左にある力は R<sub>A</sub> だけなので、腕の長さ x を掛けます</span>
+      </div>
+      <p>この式は、10kNの車輪も梁の上にある x ＝ 0〜6 m の範囲で使えます。式の上では x ＝ 0 と x ＝ 22/3 で0になる、上に凸の放物線です。最大になるのはその真ん中、<strong>x ＝ 11/3 m（約3.67m）</strong>で、0〜6 m の範囲に入っています。</p>
+      <p>このとき R<sub>A</sub> ＝（220 − 110）÷ 8 ＝ 13.75 kN なので、M ＝ 13.75 × 11/3 ≒ <strong>50.4 kN・m</strong> です。10kNの真下の値は、車両をどこに置いてもこれより小さくなります。この例では中央に置いた場合との差がわずかですが、設計では車両を細かく動かして計算し、最大値を確かめます。</p>
+
+      <h2 id="s11">間違えやすいポイント</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/eikyousen-machigai.webp" alt="影響線をM図と読み違える例、単位を忘れる例、せん断力の−の範囲に荷重を載せる例と、それぞれの正しい考え方" width="1600" height="937" loading="lazy">
+        <figcaption>図14　横軸の意味・縦軸の単位・−の範囲を確かめる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>影響線を M図と読み違える</strong>：影響線の4mの高さは、「荷重が4mにあるときの C点の値」です。4mの位置の曲げモーメントではありません。荷重1が C点に載ったときの M図は、影響線と上下が逆の同じ三角形になります。形で見分けようとせず、横軸の意味を書き添えておくと安全です。</li>
+        <li><strong>縦軸の単位を忘れる</strong>：M<sub>C</sub> の影響線の頂点1.5は、単位が m です。20kNを掛けて、はじめて 30 kN・m になります。</li>
+        <li><strong>−の範囲にも荷重を載せて、最大を見落とす</strong>：せん断力の影響線には、＋と−の範囲があります。載る範囲が変わる荷重で最大を探すなら、片方の符号の範囲だけに載せます。</li>
+      </ul>
+      <p>3つ目を数値で確かめます。影響線の面積は、＋の範囲が 6 × 0.75 ÷ 2 ＝ 2.25 m、−の範囲が 2 × 0.25 ÷ 2 ＝ 0.25 m です。5 kN/m を全体に載せると、Q<sub>C</sub> ＝ 5 ×（2.25 − 0.25）＝ 10 kN です。</p>
+      <p>＋の範囲だけに載せると、Q<sub>C</sub> ＝ 5 × 2.25 ＝ <strong>11.25 kN</strong> に増えます。荷重を減らしたのに、せん断力は大きくなりました。−の範囲の荷重は、＋の値を打ち消していたのです。</p>
+      <p>ただし、梁や床の自重のような<strong>固定荷重は、いつも全体に載ります</strong>。−の範囲も含めて計算してください。−の範囲を外して考えるのは、載ったり載らなかったりする荷重だけです。</p>
+      <p>人や物の重さである積載荷重は、載る場所と載らない場所ができます。部分的に載せる検討が必要かどうかは、採用する規準と建物の使い方から判断します。</p>
+
+      <h2 id="s12">実務で使うときの注意</h2>
+      <p>クレーンの走行梁では、メーカーの資料などから車輪の荷重と間隔を確かめ、影響線で厳しい位置を探します。車輪の荷重は、つり荷やクレーンの自重だけで決まるわけではありません。走行に伴う割り増しや横向きの力も関わるので、<strong>採用する規準とクレーンの仕様で確認</strong>します。</p>
+      <p>構造計算のプログラムでは、荷重を少しずつ動かして最大値を拾う方法もあります。やっていることは図4と同じです。結果の表に出てくる最大値が、<strong>どの位置に荷重があるときの値か</strong>を影響線で見当づけておくと、入力の間違いに気づきやすくなります。</p>
+
+      <h2 id="s13">練習問題</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/eikyousen-mondai.webp" alt="スパン6mの単純梁の中央にC点があり、C点から右に1mの位置に12kNが載る図" width="1600" height="582" loading="lazy">
+        <figcaption>図15　練習問題<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="note-box">
+        <span class="label">練習問題</span>
+        <p>スパン6mの単純梁があります。中央（A点から3m）の C点の曲げモーメント M<sub>C</sub> について、次の3つを求めてください。</p>
+        <p>（1）M<sub>C</sub> の影響線の、頂点の高さ</p>
+        <p>（2）12kNが C点から右へ1m離れた位置にあるときの M<sub>C</sub></p>
+        <p>（3）12kNを自由に動かしたときの、M<sub>C</sub> の最大値</p>
+        <p>自分で解いてから、次の解答へ進んでください。</p>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/eikyousen-kaitou.webp" alt="スパン6mの単純梁の中央の曲げモーメントの影響線。頂点1.5m、右に1m離れた位置の高さ1.0m" width="1600" height="891" loading="lazy">
+        <figcaption>図16　解答の影響線<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="point-box">
+        <span class="label">解答</span>
+        <p>（1）a ＝ b ＝ 3 m なので、ab/L ＝ 3 × 3 ÷ 6 ＝ <strong>1.5 m</strong>。</p>
+        <p>（2）12kNは B点から2mの位置です。影響線は B点で0、C点で1.5mの直線なので、高さは 1.5 × 2 ÷ 3 ＝ 1.0 m。M<sub>C</sub> ＝ 12 × 1.0 ＝ <strong>12 kN・m</strong>。</p>
+        <p>（3）最大は荷重が C点に載ったときで、12 × 1.5 ＝ <strong>18 kN・m</strong>。公式 PL/4 でも 12 × 6 ÷ 4 ＝ 18 で一致します。</p>
+      </div>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 影響線とは何ですか？</h3>
+      <p>大きさ1の荷重を端から端まで動かしたとき、ある1か所の反力や応力がどう変わるかを描いた図です。横軸は荷重の位置、縦軸は注目した1か所の値です。</p>
+      <h3>Q2. 影響線とM図は何が違いますか？</h3>
+      <p>横軸の意味が違います。M図は荷重を止めて、見る場所を動かした図です。影響線は見る場所を止めて、荷重を動かした図です。</p>
+      <h3>Q3. 曲げモーメントの影響線の単位は何ですか？</h3>
+      <p>長さの単位で、ふつうは m です。荷重の kN を掛けると、曲げモーメントの kN・m になります。反力とせん断力の影響線には単位が付きません。</p>
+      <h3>Q4. 移動荷重による最大の曲げモーメントはどう求めますか？</h3>
+      <p>単純梁に集中荷重が1つなら、中央に載ったときの PL/4 が最大です。車輪が複数あるときは、見る場所の影響線を描き、車輪のどれかを頂点に置いた場合を比べます。梁全体の最大は、見る場所も変えて探します。</p>
+      <h3>Q5. 等分布荷重のとき、影響線はどう使いますか？</h3>
+      <p>荷重が載っている範囲の影響線の面積に、1mあたりの荷重 w を掛けます。＋と−の両方がある影響線では、−の範囲の面積を差し引きます。人や車のように載る範囲が変わる荷重で最大を探すときは、＋か−の片方の範囲だけに載せます。梁や床の自重は、いつも全体に載せます。</p>
+      <h3>Q6. 両端固定梁でも、影響線は直線になりますか？</h3>
+      <p>一般に曲線になります。単純梁のような静定の梁は、つり合いだけで反力が決まるので直線です。両端固定梁のような不静定の梁は、変形の条件も使って解くため、直線になりません。使い方は同じで、高さを読んで荷重を掛けます。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>影響線は、<strong>荷重1の位置</strong>を横軸に、<strong>決めた1か所の値</strong>を縦軸にとった図。</li>
+        <li>M図は荷重を止めた図、影響線は見る場所を止めた図。形が似ていても、横軸が違う。</li>
+        <li>単純梁では、R<sub>A</sub> は 1 − x/L、M<sub>C</sub> は頂点が ab/L の三角形、Q<sub>C</sub> は C点で 1 だけ跳ぶ。</li>
+        <li>集中荷重は<strong>荷重 × 真下の高さ</strong>の合計、等分布荷重は<strong>w × 面積</strong>。</li>
+        <li>車輪が複数あるときは、各車輪を頂点に置いた場合をすべて比べる。</li>
+        <li>せん断力の最大を探すとき、載る範囲が変わる荷重は<strong>＋か−の片方の範囲だけ</strong>に載せる。自重などの固定荷重は、いつも全体に載せる。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <ul>
+          <li><a href="tanjun-bari.html"><strong>単純梁</strong></a>：この記事の土台になる梁の解き方</li>
+          <li><a href="hanryoku.html"><strong>反力の求め方</strong></a>：反力の影響線で使うつり合い式</li>
+          <li><a href="qm-zu.html"><strong>Q図とM図の描き方</strong></a>：荷重が止まっているときの図</li>
+          <li><a href="hari-koushiki.html"><strong>はりの公式一覧</strong></a>：PL/4 や Pab/L の公式</li>
+          <li><a href="kajuu.html"><strong>固定・積載荷重</strong></a>：動く荷重・動かない荷重の区別</li>
+          <li><a href="ryoutan-kotei-bari.html"><strong>両端固定梁</strong></a>：次に読む記事</li>
+        </ul>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「構造用教材」</li>
+        <li>日本建築学会「建築物荷重指針・同解説」</li>
+        <li>構造力学の教科書（影響線の章）</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>この記事は、構造力学の考え方を理解するための解説です。計算例は、梁の自重や走行時の割り増しなどを省いた簡単な条件で示しています。車輪の荷重や間隔は、説明のために決めた値です。実際の設計では、採用する規準の原文と機器の仕様に沿って確認してください。図は説明用の模式図です。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>構造力学の記事</h4>
+        <ul>
+          <li><a href="tanjun-bari.html">単純梁</a></li>
+          <li><a href="hanryoku.html">反力の求め方</a></li>
+          <li><a href="qm-zu.html">Q図とM図の描き方</a></li>
+          <li><a href="hari-koushiki.html">はりの公式一覧</a></li>
+          <li><a href="kajuu.html">固定・積載荷重</a></li>
+          <li><a href="ryoutan-kotei-bari.html">両端固定梁</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

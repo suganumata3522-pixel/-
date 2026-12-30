@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>温度応力とは？伸び縮みを止めると生じる力｜構造設計ナビ</title>
+<meta name="description" content="温度応力は、温度による伸び縮みが止められたときに部材の中に生じる力です。伸びる量 αΔTL と、止めたときの応力度 EαΔT の違い、長さに関係しない理由、上がると圧縮・下がると引張になること、長い建物の端の柱への影響と対策を図解します。">
+<meta property="og:title" content="温度応力とは？伸び縮みを止めると生じる力">
+<meta property="og:description" content="自由に伸びれば力は0、止めれば EαΔT。長い建物の端の柱が動かされる理由まで図解します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/ondo-ouryoku.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-ondo-ouryoku.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-ondo-ouryoku.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/ondo-ouryoku.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "温度応力とは？伸び縮みを止めると生じる力をわかりやすく解説",
+   "description": "自由に伸びれば力は0、止めれば EαΔT。長い建物の端の柱が動かされる理由まで図解します。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/ondo-ouryoku.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/ondo-ouryoku.html",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-ondo-ouryoku.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造力学の基礎",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "温度応力とは？伸び縮みを止めると生じる力をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/ondo-ouryoku.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "温度応力とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "温度による伸び縮みを止めたときに、部材の中に生じる力です。大きさは、ふつう断面1 mm2 あたりの力（応力度）で表します。自由に伸び縮みできれば、部材全体の温度が一様に変わっても力は生じません。"}},
+ {"@type": "Question", "name": "温度応力の公式は？", "acceptedAnswer": {"@type": "Answer", "text": "両端を完全に止めたときの応力度は σ ＝ E × α × ΔT です。E はヤング係数、α は線膨張係数、ΔT は止めたときからの温度の変化です。力にするときは、断面積 A を掛けます。"}},
+ {"@type": "Question", "name": "なぜ長さが関係しないのですか？", "acceptedAnswer": {"@type": "Answer", "text": "長い部材ほど伸びる量は大きいのですが、もとの長さに対する割合は同じだからです。ただし実際の建物では、長いほど端の柱が大きく動かされるので、長さの影響が出ます。"}},
+ {"@type": "Question", "name": "温度が上がると、圧縮と引張のどちらになりますか？", "acceptedAnswer": {"@type": "Answer", "text": "伸びを止められていれば圧縮です。伸びようとする部材を、まわりが押し返すからです。温度が下がるときは、縮みを引き止められるので引張になります。"}},
+ {"@type": "Question", "name": "鉄とコンクリートの線膨張係数は同じですか？", "acceptedAnswer": {"@type": "Answer", "text": "ほぼ同じです。鋼は約 1.2×10−5/℃、コンクリートは約 1.0×10−5/℃を目安に使います。この近さが、鉄筋コンクリートが成り立つ理由の1つです。"}},
+ {"@type": "Question", "name": "建物が何 m を超えたら、温度の検討が必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "長さだけでは決められません。構造の種類、断熱の有無、壁の配置、地域の気温で変わるからです。採用する規準や設計条件に沿って判断してください。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso">構造力学の基礎</a> › 温度応力</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造力学の基礎</span>
+        <span>公開日：2026年12月30日</span>
+      </div>
+      <h1>温度応力とは？伸び縮みを止めると生じる力をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-ondo-ouryoku.jpg" alt="温度応力とは？伸び縮みを止めると生じる力をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>温度応力（おんどおうりょく）</strong>とは、温度による伸び縮みを止めたときに、部材の中に生じる力です。「熱応力」と呼ぶこともあります。</p>
+      <p>物は、暖まると伸び、冷えると縮みます。伸び縮みそのものは悪いことではなく、自由に動ければ力は生じません。力が生じるのは、<strong>動きを止められたとき</strong>です。この記事では、伸びる量の計算から始めて、止めたときの力、建物の柱への影響、対策までを順に見ていきます。</p>
+      <p class="study-route">学ぶ順番：<a href="oryokudo-hizumi.html">応力度とひずみ度</a> → <strong>温度応力</strong> → <a href="expansion-joint.html">エキスパンションジョイント</a></p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>温度が変わっても、<strong>自由に伸び縮みできれば力は生じない</strong>。止めると力が生じる。</li>
+          <li>伸び縮みする量は <strong>ΔL ＝ α × ΔT × L</strong>（線膨張係数 × 温度の変化 × 長さ）。</li>
+          <li>完全に止めたときの応力度は <strong>σ ＝ E × α × ΔT</strong>。部材の長さは関係しない。</li>
+          <li>止められたとき、温度が<strong>上がると圧縮</strong>、<strong>下がると引張</strong>になる。</li>
+          <li>左右対称な建物では、<strong>端の柱ほど大きく動かされ</strong>、<strong>梁の軸力は中央ほど大きい</strong>。</li>
+          <li>対策は、伸び縮みを<strong>逃がす</strong>ことと、構造体の<strong>温度の変化を小さくする</strong>こと。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#s1">温度応力とは</a></li>
+          <li><a href="#s2">伸びる量は ΔL ＝ α × ΔT × L</a></li>
+          <li><a href="#s3">止めたときの応力度は σ ＝ E × α × ΔT</a></li>
+          <li><a href="#s4">なぜ長さに関係しないのか</a></li>
+          <li><a href="#s5">温度が上がると圧縮、下がると引張</a></li>
+          <li><a href="#s6">実際の建物では、端の柱が動かされる</a></li>
+          <li><a href="#s7">静定なら応力は生じない。不静定では生じることがある</a></li>
+          <li><a href="#s8">上面と下面の温度差でも曲がる</a></li>
+          <li><a href="#s9">温度応力を小さくする対策</a></li>
+          <li><a href="#s10">間違えやすいポイント</a></li>
+          <li><a href="#s11">練習問題</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="s1">温度応力とは</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ondo-ouryoku-toha.webp" alt="片側だけ固定された部材が暖まって自由に伸びる図と、両側を壁で止められた部材が壁から押し返されて圧縮力を生じる図" width="1600" height="675" loading="lazy">
+        <figcaption>図1　自由に伸びられれば力は生じない。止めると力が生じる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>図1の左は、片側だけを壁に留めた部材です。温度が上がると、右へ伸びて終わりです。部材を押す相手がいないので、部材の中に力は生じません。</p>
+      <p>右は、両側を動かない壁ではさんだ部材です。伸びようとしても伸びられず、壁を押します。すると壁も同じ大きさの力で押し返すので、部材の中に<strong>圧縮の力</strong>が生じます。</p>
+      <p>部材の断面1 mm<sup>2</sup> あたりの力を<strong>応力度</strong>といいます。温度応力の大きさも、ふつうは応力度（単位は N/mm<sup>2</sup>）で表します。</p>
+      <h3>線路のすき間で考える</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ondo-ouryoku-rail.webp" alt="涼しい日はすき間があるレール、暑い日にすき間がせまくなったレール、すき間が足りず横に曲がったレールを並べた図" width="1600" height="625" loading="lazy">
+        <figcaption>図2　すき間は、レールが伸びるための逃げ場<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>つなぎ目のある線路では、レールとレールの間に小さなすき間が設けてあります。暑い日にレールが伸びても、すき間がせまくなって逃がしてくれます。レールは枕木に留められているので、力は完全には0になりませんが、小さく済みます。</p>
+      <p>すき間が足りないと、レールは両側から押され、横に曲がるおそれがあります。細長いものを両端から押すと急に横へ曲がる、<strong>座屈（ざくつ）</strong>という現象です。温度応力の問題は、この「逃げ場があるかどうか」に行き着きます。</p>
+
+      <h2 id="s2">伸びる量は ΔL ＝ α × ΔT × L</h2>
+      <p>伸びる量は3つのもので決まります。材料の伸びやすさ、温度の変化、もとの長さです。この3つを掛け合わせます。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ondo-ouryoku-nobi.webp" alt="部材が温度上昇で伸びる図と、長さ60mの鉄骨が30℃上がると21.6mm伸びる計算" width="1600" height="719" loading="lazy">
+        <figcaption>図3　伸びる量の式と、例題1の計算<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="Δ L=α×Δ T× L">Δ L = α × Δ T × L</span>
+        <span class="note">Δ（デルタ）は「変化した量」を表す記号です</span>
+      </div>
+      <ul>
+        <li><strong>ΔL</strong>：伸び縮みする量〔mm〕、<strong>L</strong>：もとの長さ〔mm〕</li>
+        <li><strong>ΔT</strong>：温度の変化〔℃〕</li>
+        <li><strong>α（アルファ）</strong>：線膨張係数〔1/℃〕。温度が1℃変わったとき、もとの長さの何倍だけ伸び縮みするかを表します。</li>
+      </ul>
+      <p>鋼の α は約 1.2×10<sup>−5</sup>〔1/℃〕です。0.000012 と同じ数なので、長さ1 m（1000 mm）の鋼は、1℃で 0.012 mm 伸びる計算になります。ごくわずかですが、長さと温度の変化が掛かると無視できなくなります。</p>
+      <h3>例題1　長さ60 mの鉄骨が30℃上がると</h3>
+      <h4 class="step-ttl"><span>STEP 1</span>単位をそろえる</h4>
+      <p>答えを mm で出したいので、長さを mm に直します。60 m ＝ 60 × 1000 ＝ 60000 mm です。</p>
+      <h4 class="step-ttl"><span>STEP 2</span>式に入れる</h4>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="Δ L=1.2× 10^−5× 30× 60000">Δ L = 1.2 × 10<sup>−5</sup> × 30 × 60000</span>
+        <span class="note">α ＝ 1.2×10<sup>−5</sup>/℃、ΔT ＝ 30℃、L ＝ 60000 mm</span>
+      </div>
+      <p>先に α × ΔT を計算すると、0.000012 × 30 ＝ 0.00036 です。これに 60000 を掛けて、ΔL ＝ <strong>21.6 mm</strong> となります。</p>
+      <p>2 cm を超える伸びです。長い建物で温度の影響が問題になるのは、この量が長さに比例するからです。</p>
+      <h3>鉄筋コンクリートが成り立つ理由の1つ</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ondo-ouryoku-rc.webp" alt="鉄筋とコンクリートがほぼそろって伸びる図と、鉄筋だけが大きく伸びて抜け出そうとする図" width="1600" height="746" loading="lazy">
+        <figcaption>図4　鉄筋とコンクリートは、伸び方がほぼ同じ<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>コンクリートの線膨張係数は約 1.0×10<sup>−5</sup>/℃で、鋼とほぼ同じです。1 mの長さが30℃上がったとき、鉄筋は 0.36 mm、コンクリートは 0.30 mm 伸びます。</p>
+      <p>もし鉄筋だけが大きく伸びる材料だったら、温度が変わるたびに、コンクリートとの境目がずれようとします。伸び方がほぼそろっていることは、2つの材料を一体で使える理由の1つです。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>材料</th><th>線膨張係数 α の目安</th><th>1 m・30℃での伸び</th></tr></thead>
+        <tbody>
+          <tr><td><strong>鋼（鉄骨・鉄筋）</strong></td><td>約 1.2×10<sup>−5</sup> /℃</td><td>0.36 mm</td></tr>
+          <tr><td><strong>コンクリート</strong></td><td>約 1.0×10<sup>−5</sup> /℃</td><td>0.30 mm</td></tr>
+          <tr><td><strong>ステンレス鋼</strong></td><td>約 1.7×10<sup>−5</sup> /℃</td><td>0.51 mm</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>ステンレス鋼は、鋼より伸びやすい材料です。長い手すりやルーバーを鉄骨に留めるときは、伸び方の差にも気を配ります。値は種類によって変わるので、設計では採用する資料で確認してください。</p>
+
+      <h2 id="s3">止めたときの応力度は σ ＝ E × α × ΔT</h2>
+      <p>次は、伸びを完全に止めた場合です。長さが変わらないので、どこから力を計算すればよいのか迷います。そこで、<strong>いったん自由に伸ばしてから、もとの長さまで押し戻す</strong>と考えます。結果は、はじめから止めておいた場合と同じです。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ondo-ouryoku-oshimodosu.webp" alt="自由にΔL伸びた部材を、力Nで元の長さまで押し戻し、応力度の式を導く3段階の図" width="1600" height="818" loading="lazy">
+        <figcaption>図5　「伸ばしてから押し戻す」と考えて式を導く<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <h3 class="step-ttl"><span>STEP 1</span>自由に伸ばす</h3>
+      <p>自由に伸びる量は、前の節の式で ΔL ＝ α × ΔT × L です。</p>
+      <h3 class="step-ttl"><span>STEP 2</span>力 N で押し戻す</h3>
+      <p>棒を力 N で押すと、棒は縮みます。縮む量は、力 N と長さ L に比例し、材料のかたさ E と断面積 A に反比例します。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="Δ L=(N× L)/(E× A)">Δ L = <span class="frac"><span>N × L</span><i>/</i><span>E × A</span></span></span>
+        <span class="note">N：軸力〔N〕　E：ヤング係数〔N/mm<sup>2</sup>〕　A：断面積〔mm<sup>2</sup>〕</span>
+      </div>
+      <p><strong>ヤング係数 E</strong> は、材料の変形しにくさを表す値です。鋼では 205000 N/mm<sup>2</sup> を使います。</p>
+      <p>この式は、応力度 σ ＝ N/A、ひずみ度 ε（イプシロン）＝ ΔL/L、そして σ ＝ E × ε の3つを組み合わせたものです。ひずみ度は、もとの長さに対する伸び縮みの割合です。3つを順に入れると、次のようになります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="Δ L=ε× L=σ/E× L=(N× L)/(E× A)">Δ L = ε × L = <span class="frac"><span>σ</span><i>/</i><span>E</span></span> × L = <span class="frac"><span>N × L</span><i>/</i><span>E × A</span></span></span>
+        <span class="note">ε ＝ σ/E、σ ＝ N/A を順に入れます</span>
+      </div>
+      <h3 class="step-ttl"><span>STEP 3</span>2つの ΔL を等しいとおく</h3>
+      <p>伸びた分だけ押し戻すので、2つの ΔL は同じ大きさです。厳密には押し戻す前の棒は ΔL だけ長いのですが、ごくわずかなので L のまま計算します。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="(N× L)/(E× A)=α×Δ T× L"><span class="frac"><span>N × L</span><i>/</i><span>E × A</span></span> = α × Δ T × L</span>
+      </div>
+      <p>両辺を L で割ると、長さが消えます。さらに両辺に E を掛けると、左辺に N/A が残ります。これが応力度 σ です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="σ=N/A=E×α×Δ T">σ = <span class="frac"><span>N</span><i>/</i><span>A</span></span> = E × α × Δ T</span>
+        <span class="note">完全に止めたとき。力を抜くと元に戻る範囲（弾性の範囲）で使える式です</span>
+      </div>
+      <h3>例題2　H形鋼を止めると、何 kN になるか</h3>
+      <p>H-300×150×6.5×9（せい300 mm、幅150 mm の H形鋼）の両端を完全に止めて、温度を30℃上げます。断面積は 46.8 cm<sup>2</sup> です。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ondo-ouryoku-h300.webp" alt="両端を壁で止めたH形鋼が30℃上がり、応力度73.8N/mm2、圧縮力約345kNになる計算" width="1600" height="777" loading="lazy">
+        <figcaption>図6　H形鋼の両端を完全に止めたときの圧縮力<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <h4 class="step-ttl"><span>STEP 1</span>応力度を求める</h4>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="σ=205000× 1.2× 10^−5× 30=73.8 N/mm^2">σ = 205000 × 1.2 × 10<sup>−5</sup> × 30 = 73.8 N/mm<sup>2</sup></span>
+        <span class="note">205000 × 1.2×10<sup>−5</sup> ＝ 2.46、2.46 × 30 ＝ 73.8</span>
+      </div>
+      <h4 class="step-ttl"><span>STEP 2</span>断面積を掛けて、力にする</h4>
+      <p>1 cm<sup>2</sup> は 100 mm<sup>2</sup> なので、46.8 cm<sup>2</sup> ＝ 4680 mm<sup>2</sup> です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="N=σ× A=73.8× 4680=345384 N≒ 345 kN">N = σ × A = 73.8 × 4680 = 345384 N ≒ 345 kN</span>
+        <span class="note">1 kN ＝ 1000 N</span>
+      </div>
+      <p>345 kN は、およそ35トンの重さにあたる力です。荷重を何も載せていなくても、温度が変わるだけでこれだけの力が生じます。</p>
+      <p>ただし、これは両端が少しも動かないとしたときの<strong>上限にあたる値</strong>です。実際の接合部や柱は少し動くので、力はこれより小さくなります。また細長い部材では、この力に達する前に座屈することもあります。</p>
+
+      <h2 id="s4">なぜ長さに関係しないのか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ondo-ouryoku-nagasa.webp" alt="長さ10mと60mの鉄骨の、伸びる量、伸びの割合、止めたときの応力度を並べて比べた図" width="1600" height="766" loading="lazy">
+        <figcaption>図7　長さが6倍なら伸びも6倍。割合と応力度は同じ<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>長い部材ほどたくさん伸びるのに、応力度は同じです。少し不思議に感じるかもしれません。</p>
+      <p>10 m の鉄骨は 3.6 mm、60 m の鉄骨は 21.6 mm 伸びます。ところが、もとの長さで割った<strong>割合</strong>は、どちらも 0.00036 です。応力度は、縮めた量ではなく縮めた割合で決まります。そのため、完全に止めたときの応力度はどちらも 73.8 N/mm<sup>2</sup> になります。</p>
+      <p>では、短い建物も長い建物も同じように厳しいのでしょうか。実際の建物ではそうなりません。柱は完全な壁とは違い、押されると少し動くからです。このことは「実際の建物では、端の柱が動かされる」の節で確かめます。</p>
+
+      <h2 id="s5">温度が上がると圧縮、下がると引張</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ondo-ouryoku-kijun.webp" alt="施工時20℃から夏35℃は＋15℃で圧縮、冬0℃はマイナス20℃で引張になることを温度計と部材で示した図" width="1600" height="798" loading="lazy">
+        <figcaption>図8　温度の変化は、施工時の温度から測る<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>暖まった部材は伸びようとします。それを壁が押し返すので、生じるのは<strong>圧縮</strong>です。冷えた部材は縮もうとします。それを壁が引き止めるので、生じるのは<strong>引張</strong>です。</p>
+      <p>温度の変化 ΔT は、伸び縮みを止めた時点の温度から測ります。建物では、施工して部材どうしをつないだときの温度が目安です。その日の温度を、そのまま式に入れるわけではありません。</p>
+      <p>図8は、20℃のときに両端を止めた鉄骨の例です。温度は計算のための仮の値です。</p>
+      <ul>
+        <li>夏に35℃になると、ΔT ＝ 35 − 20 ＝ ＋15℃。σ ＝ 205000 × 1.2×10<sup>−5</sup> × 15 ＝ <strong>36.9 N/mm<sup>2</sup> の圧縮</strong></li>
+        <li>冬に0℃になると、ΔT ＝ 0 − 20 ＝ −20℃。大きさは 205000 × 1.2×10<sup>−5</sup> × 20 ＝ <strong>49.2 N/mm<sup>2</sup> の引張</strong></li>
+      </ul>
+      <p>図8の35℃や0℃は、気温ではなく<strong>部材の温度</strong>です。日光が当たる屋根の部材は、気温より高くなることがあります。気温で計算すると、ΔT を小さく見積もるおそれがあります。</p>
+
+      <h2 id="s6">実際の建物では、端の柱が動かされる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ondo-ouryoku-tatemono.webp" alt="長さ60mの建物の梁が30℃上がり、柱の頭が中央0、両端10.8mmまで外側へ動く変形図" width="1600" height="843" loading="lazy">
+        <figcaption>図9　建物の中央はほとんど動かず、端ほど大きく動く<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>長さ60 mの建物で、梁の温度が30℃上がったとします。骨組が左右対称なら、梁は中央から左右へ均等に伸びます。中央の柱はほとんど動きません。</p>
+      <p>柱の頭が動く量は、中央からの距離で決まります。端の柱は中央から 30 m の位置にあるので、1.2×10<sup>−5</sup> × 30 × 30000 ＝ <strong>10.8 mm</strong> 動きます。建物全体の伸び 21.6 mm の半分です。柱は10 mおきなので、中央から10 mの柱は 3.6 mm、20 mの柱は 7.2 mm 動きます。</p>
+      <p>基礎は地面につながっていて、梁ほど温度が変わりません。そのため柱は、足元が止まったまま、頭だけを外側へ押し出されます。<strong>長い建物ほど端の柱が大きく動かされる</strong>のは、このためです。</p>
+      <h3>端の柱には、どれだけの力が生じるか</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ondo-ouryoku-hashira.webp" alt="右端の柱の頭が10.8mm右へ動かされた変形図と、柱頭と柱脚で168kN・mになるM図、柱を動かす力83.9kNの計算" width="1600" height="862" loading="lazy">
+        <figcaption>図10　柱の頭が10.8 mm 動かされたときの力と曲げモーメント<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>柱の頭を横に δ（デルタ）だけ動かすのに必要な力 Q は、次の式で表せます。柱の上下の端が、どちらも<strong>回転しない</strong>場合の式です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="Q=(12× E× I×δ)/h^3">Q = <span class="frac"><span>12 × E × I × δ</span><i>/</i><span>h<sup>3</sup></span></span></span>
+        <span class="note">Q：柱を横に動かす力〔N〕　I：断面二次モーメント〔mm<sup>4</sup>〕　δ：柱の頭の動き〔mm〕　h：柱の高さ〔mm〕</span>
+      </div>
+      <p><strong>断面二次モーメント I</strong> は、断面の形で決まる曲がりにくさです。柱を H-300×300×10×15、高さを4 mとします。強軸（曲がりにくい向き）で抵抗させると、I ＝ 20200 cm<sup>4</sup> です。</p>
+      <p>単位を N と mm にそろえます。1 cm<sup>4</sup> は 10<sup>4</sup> mm<sup>4</sup> なので、I ＝ 20200×10<sup>4</sup> mm<sup>4</sup> です。h は 4000 mm です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="Q=(12× 205000× 20200× 10^4× 10.8)/4000^3≒ 83900 N=83.9 kN">Q = <span class="frac"><span>12 × 205000 × 20200 × 10<sup>4</sup> × 10.8</span><i>/</i><span>4000<sup>3</sup></span></span> ≒ 83900 N = 83.9 kN</span>
+        <span class="note">ヤング係数は鋼の 205000 N/mm<sup>2</sup></span>
+      </div>
+      <p>上下の端が同じように抵抗するので、曲げモーメントは柱の高さの中央で0、上下の端で最大になります。中央から端までの距離は h/2 です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M=Q×h/2=83.9×4/2≒ 168 kN・m">M = Q × <span class="frac"><span>h</span><i>/</i><span>2</span></span> = 83.9 × <span class="frac"><span>4</span><i>/</i><span>2</span></span> ≒ 168 kN・m</span>
+        <span class="note">kN と m で計算しています。M図は引張側に描きます</span>
+      </div>
+      <p>この値は<strong>大きめの見積もり</strong>です。柱が押し返すぶん梁の伸びは減りますし、実際の柱の頭は少し回転します。どちらも力を小さくする方向に働きます。</p>
+      <p>どのくらい違うのか、骨組解析でも確かめました。図9と同じく柱を10 mおきに7本並べ、梁を例題2のH形鋼とします。端の動きは約 9.4 mm、Q は約 27 kN まで下がりました。</p>
+      <p>動きは1割ほどしか減っていません。Q が約1/3になったのは、おもに柱の頭が梁と一緒に<strong>回転する</strong>ためです。上の式は、回転しない場合の式でした。手計算の 83.9 kN は、上限の目安と考えてください。</p>
+      <p>柱と梁が同じなら、Q は柱の頭の動き δ が大きいほど大きくなります。建物が長いほど、端の柱の負担が増えるのはこのためです。式の成り立ちは、<a href="suihei-gousei.html">水平剛性</a>の記事で説明します。</p>
+      <h3>中央の梁には、大きな軸力が生じる</h3>
+      <p>中央は動かないだけで、力がないわけではありません。各柱が押し返す力は、梁に足し合わされます。そのため、梁の圧縮力は<strong>中央ほど大きく</strong>なります。</p>
+      <p>同じ骨組解析で、柱1本が押し返す力は、端から順に約 27 kN、約 23 kN、約 11 kN でした。梁の圧縮力は次のように増えていきます。四捨五入しているので、足した値とは 1 kN ほどずれます。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>梁の位置</th><th>押し返す柱</th><th>梁の圧縮力</th></tr></thead>
+        <tbody>
+          <tr><td><strong>いちばん端のスパン</strong></td><td>端の1本</td><td>約 27 kN</td></tr>
+          <tr><td><strong>端から2つめのスパン</strong></td><td>端から2本</td><td>約 49 kN</td></tr>
+          <tr><td><strong>中央寄りのスパン</strong></td><td>端から3本</td><td>約 60 kN</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>温度が下がるときは、向きが逆になり、梁には<strong>引張</strong>が生じます。床も梁と一緒に縮もうとするので、長い建物では、中央付近の床のひび割れにも注意します。柱が大きく動かされる場所と、梁の軸力が大きい場所は別です。</p>
+
+      <h2 id="s7">静定なら応力は生じない。不静定では生じることがある</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ondo-ouryoku-seitei.webp" alt="ローラーが動く単純梁と先端が動く片持ち梁、両端ピンの梁と柱が曲げられるラーメンを並べた図" width="1600" height="847" loading="lazy">
+        <figcaption>図11　伸び縮みの逃げ場がある構造と、ない構造<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>静定構造</strong>は、つり合い式だけで反力が求まる構造です。支えの数に余分がないので、部材が伸びると支点や先端が動いて逃がします。単純梁の片方を<strong>ローラー支点</strong>（横に動ける支点）にするのも、このためです。</p>
+      <p><strong>不静定構造</strong>は、余分な支えをもつ構造です。壊れにくい反面、余分な支えが伸び縮みを妨げます。図11の右下のラーメンでは、梁が伸びると柱が押し広げられ、柱にも梁にも曲げモーメントが生じます。</p>
+      <p>静定構造で応力が生じないのは、温度が一様に変わる場合や、断面の上から下へまっすぐ変わる場合です。変わり方が不ぞろいだと、断面の中だけで押し引きする力が残ることがあります。コンクリートの内部と表面の温度差によるひび割れが、その例です。</p>
+
+      <h2 id="s8">上面と下面の温度差でも曲がる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ondo-ouryoku-ondosa.webp" alt="上面が＋10℃、下面がマイナス10℃のスラブが上に反る図、両端を止めたときの一様なM図、断面の応力度分布" width="1600" height="762" loading="lazy">
+        <figcaption>図12　上下の温度差による反りと、反りを止めたときの曲げモーメント<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>屋上のスラブ（床板）は、日光で上面だけが暖まります。この場合の影響は2つに分けて考えます。1つは、<strong>平均の温度が上がる</strong>ことによる伸びです。これは、ここまで見てきた内容と同じです。</p>
+      <p>もう1つは、<strong>上面と下面の温度差</strong>による反りです。上面は伸び、下面はそれほど伸びないので、板は上に向かって弓なりに反ります。図12は、この2つめだけを取り出したものです。平均の温度を変えず、上面を ＋10℃、下面を −10℃としています。</p>
+      <p>厚さ200 mm、長さ6 mのコンクリートのスラブを、幅1 m の帯で考えます。計算用の値として α ＝ 1.0×10<sup>−5</sup>/℃、E ＝ 23000 N/mm<sup>2</sup> を使います。上下の温度差は 10 ＋ 10 ＝ 20℃です。温度は、上面から下面へまっすぐ変わるとします。</p>
+      <p><strong>自由なとき</strong>　両端を単純に支えただけなら、中央が上がって反ります。反りの強さ（曲率）κ（カッパ）は、上下の伸びの<strong>割合（ひずみ度）</strong>の差 α × ΔT を、厚さ h で割った値です。α × ΔT ＝ 1.0×10<sup>−5</sup> × 20 ＝ 0.0002 を、200 mm で割ります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="κ=(α×Δ T)/h=(1.0× 10^−5× 20)/200=1.0× 10^−6 1/mm">κ = <span class="frac"><span>α × Δ T</span><i>/</i><span>h</span></span> = <span class="frac"><span>1.0 × 10<sup>−5</sup> × 20</span><i>/</i><span>200</span></span> = 1.0 × 10<sup>−6</sup> 1/mm</span>
+        <span class="note">ここでの ΔT は上面と下面の温度差、h はスラブの厚さです</span>
+      </div>
+      <p>温度差がどこでも同じなので、反りの強さもどこでも同じです。このとき板はゆるい円弧になり、中央が上がる量は κL<sup>2</sup>/8 で求まります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="(κ L^2)/8=(1.0× 10^−6× 6000^2)/8=4.5 mm"><span class="frac"><span>κ L<sup>2</sup></span><i>/</i><span>8</span></span> = <span class="frac"><span>1.0 × 10<sup>−6</sup> × 6000<sup>2</sup></span><i>/</i><span>8</span></span> = 4.5 mm</span>
+      </div>
+      <p><strong>両端を止めたとき</strong>　端が回転できないので、反りは押さえ込まれ、板は平らなままです。上面は伸びたいのに伸びられないので圧縮、下面は縮みたいのに縮めないので引張になります。上下の面の応力度は、±10℃をそれぞれ完全に止めたときと同じです。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="σ=E×α× 10=23000× 1.0× 10^−5× 10=2.3 N/mm^2">σ = E × α × 10 = 23000 × 1.0 × 10<sup>−5</sup> × 10 = 2.3 N/mm<sup>2</sup></span>
+      </div>
+      <p>曲げモーメントは、応力度に断面係数 Z（曲げに対する断面の強さ）を掛けて求めます。幅1000 mm、厚さ200 mm の長方形なので、Z ＝ 1000 × 200<sup>2</sup> ÷ 6 ≒ 6.67×10<sup>6</sup> mm<sup>3</sup> です。</p>
+      <p>M ＝ 2.3 × 6.67×10<sup>6</sup> ≒ 15.3×10<sup>6</sup> N・mm ＝ <strong>15.3 kN・m</strong> となります。温度差がどこでも同じなので、M もスラブの長さ方向のどこでも同じ値です。下面が引張になるので、M図は下側に描きます。</p>
+      <div class="note-box">
+        <span class="label">夏のスラブでは、伸びと反りの両方が重なる</span>
+        <p>実際に上面だけが暖まるときは、平均の温度も上がります。両端を止めると、反りによる応力度に、伸びを止めた圧縮が加わります。上面の圧縮は大きく、下面の引張は小さくなる向きです。</p>
+      </div>
+
+      <h2 id="s9">温度応力を小さくする対策</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ondo-ouryoku-taisaku.webp" alt="継ぎ目で切る、断熱する、長孔ですべらせる、固い壁を中央に置くという4つの対策の図" width="1600" height="1354" loading="lazy">
+        <figcaption>図13　対策は、逃がすか、温度の変化を小さくするか<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>建物の対策は、大きく2つに分かれます。伸び縮みを逃がす方法と、温度の変化そのものを小さくする方法です。</p>
+      <ul>
+        <li><strong>① 継ぎ目で切る</strong>：建物をすき間で分け、別々に伸び縮みさせます。この継ぎ目を<strong>エキスパンションジョイント</strong>といいます。</li>
+        <li><strong>② 断熱する</strong>：構造体の外側を断熱材でおおうと、日射や外気による温度の変化が小さくなります。</li>
+        <li><strong>③ すべらせる</strong>：ボルトの穴を細長くした<strong>長孔（ながあな）</strong>や、部材を載せてすべらせる<strong>すべり支承</strong>を使います。</li>
+        <li><strong>④ 固い壁を中央に置く</strong>：耐力壁やブレースのような固いものを両端に置くと、間の梁が伸びられません。中央に寄せると、両端が動きやすくなります。</li>
+      </ul>
+      <p>①の効果を、先ほどの建物で確かめましょう。60 mを30 mずつの2棟に分けると、1棟の中央から端までは15 mです。端の柱の動きは 1.2×10<sup>−5</sup> × 30 × 15000 ＝ <strong>5.4 mm</strong> で、半分になります。柱を動かす力も、同じ手計算の見積もりで半分の約 42 kN です。</p>
+      <p>すき間の幅は、温度だけでは決まりません。地震で2棟がぶつからないことも必要です。④の壁の配置も、地震のときに建物がねじれないかを合わせて確かめます。</p>
+
+      <h2 id="s10">間違えやすいポイント</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ondo-ouryoku-machigai.webp" alt="応力度の式に長さを掛ける誤り、暖まると引張と考える誤り、夏の部材の温度をそのままΔTに使う誤りを、正しい考え方と並べた図" width="1600" height="823" loading="lazy">
+        <figcaption>図14　よくある間違いと、正しい考え方<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>応力度の式に長さを掛ける</strong>：長さが入るのは、伸びる量 ΔL の式です。σ ＝ E × α × ΔT の答えが N/mm<sup>2</sup> になるか、単位で確かめると防げます。α × ΔT は単位のない割合なので、E の単位がそのまま残ります。</li>
+        <li><strong>伸びているから引張だと思う</strong>：止められた部材は、実際には伸びていません。伸びようとして押し返されるので、圧縮です。</li>
+        <li><strong>夏の温度をそのまま ΔT に入れる</strong>：ΔT は、伸び縮みを止めたときの温度との差です。気温ではなく部材の温度で、施工時との差をとります。施工が夏なら、冬に向けての下がり幅が大きくなります。</li>
+        <li><strong>完全に止めた値を、そのまま実際の力だと思う</strong>：σ ＝ E × α × ΔT は、少しも動けないときの値です。どれだけ動けるかで、実際の力は変わります。</li>
+      </ul>
+
+      <h2 id="s11">練習問題</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ondo-ouryoku-mondai.webp" alt="長さ40mのコンクリートが20℃下がる図。片側が自由な場合と両端を止めた場合" width="1600" height="602" loading="lazy">
+        <figcaption>図15　練習問題<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="note-box">
+        <span class="label">練習問題</span>
+        <p>長さ40 mのコンクリートの部材が、施工時より20℃冷えました。α ＝ 1.0×10<sup>−5</sup>/℃、E ＝ 23000 N/mm<sup>2</sup> とします。</p>
+        <p>（1）片方の端が自由に動くとき、何 mm 縮みますか。</p>
+        <p>（2）両端を完全に止めたとき、生じるのは圧縮と引張のどちらですか。応力度はいくらですか。</p>
+        <p>自分で解いてから、次の解答へ進んでください。</p>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/ondo-ouryoku-kaitou.webp" alt="練習問題の解答。自由なら8mm縮み、両端を止めると4.6N/mm2の引張でひび割れやすい" width="1600" height="709" loading="lazy">
+        <figcaption>図16　解答：自由なら8 mm 縮み、止めると引張が生じる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="point-box">
+        <span class="label">解答</span>
+        <p>（1）40 m ＝ 40000 mm。ΔL ＝ 1.0×10<sup>−5</sup> × 20 × 40000 ＝ 0.0002 × 40000 ＝ <strong>8 mm</strong> 縮みます。</p>
+        <p>（2）縮もうとするのを引き止めるので<strong>引張</strong>。σ ＝ 23000 × 1.0×10<sup>−5</sup> × 20 ＝ 0.23 × 20 ＝ <strong>4.6 N/mm<sup>2</sup></strong>。</p>
+      </div>
+      <p>コンクリートの引張強さは、圧縮強さの約1/10です。たとえば圧縮強さが 24 N/mm<sup>2</sup> なら、引張強さは約 2.4 N/mm<sup>2</sup> です。4.6 N/mm<sup>2</sup> はこれを超えるので、計算のうえでは<strong>ひび割れます</strong>。</p>
+      <p>実際の応力度は、これより小さくなります。両端は少し動きますし、コンクリートには、力を受け続けるとゆっくり変形が進む<strong>クリープ</strong>という性質があるからです。それでも、長い壁や床でひび割れに注意する理由は、この計算からわかります。</p>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 温度応力とは何ですか？</h3>
+      <p>温度による伸び縮みを止めたときに、部材の中に生じる力です。大きさは、ふつう断面1 mm<sup>2</sup> あたりの力（応力度）で表します。自由に伸び縮みできれば、部材全体の温度が一様に変わっても力は生じません。</p>
+      <h3>Q2. 温度応力の公式は？</h3>
+      <p>両端を完全に止めたときの応力度は σ ＝ E × α × ΔT です。E はヤング係数、α は線膨張係数、ΔT は止めたときからの温度の変化です。力にするときは、断面積 A を掛けます。</p>
+      <h3>Q3. なぜ長さが関係しないのですか？</h3>
+      <p>長い部材ほど伸びる量は大きいのですが、もとの長さに対する割合は同じだからです。ただし実際の建物では、長いほど端の柱が大きく動かされるので、長さの影響が出ます。</p>
+      <h3>Q4. 温度が上がると、圧縮と引張のどちらになりますか？</h3>
+      <p>伸びを止められていれば圧縮です。伸びようとする部材を、まわりが押し返すからです。温度が下がるときは、縮みを引き止められるので引張になります。</p>
+      <h3>Q5. 鉄とコンクリートの線膨張係数は同じですか？</h3>
+      <p>ほぼ同じです。鋼は約 1.2×10<sup>−5</sup>/℃、コンクリートは約 1.0×10<sup>−5</sup>/℃を目安に使います。この近さが、鉄筋コンクリートが成り立つ理由の1つです。</p>
+      <h3>Q6. 建物が何 m を超えたら、温度の検討が必要ですか？</h3>
+      <p>長さだけでは決められません。構造の種類、断熱の有無、壁の配置、地域の気温で変わるからです。採用する規準や設計条件に沿って判断してください。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>温度の変化で力が生じるのは、<strong>伸び縮みを止められたとき</strong>。</li>
+        <li>動く量は <strong>ΔL ＝ α × ΔT × L</strong>。長さ60 mの鉄骨が30℃上がると 21.6 mm。</li>
+        <li>完全に止めた応力度は <strong>σ ＝ E × α × ΔT</strong>。同じ鉄骨で 73.8 N/mm<sup>2</sup>。</li>
+        <li>式は「自由に伸ばしてから、もとの長さに押し戻す」と考えると導ける。</li>
+        <li>止められた部材は、温度が上がれば圧縮、下がれば引張。基準は施工したときの温度。</li>
+        <li>建物では、端の柱が大きく曲げられ、梁や床の軸力は中央ほど大きくなる。</li>
+        <li>継ぎ目・断熱・すべり・壁の配置で対策する。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <ul>
+          <li><a href="oryokudo-hizumi.html"><strong>応力度とひずみ度とは</strong></a>：先に読む記事。σ ＝ E × ε の意味</li>
+          <li><a href="expansion-joint.html"><strong>エキスパンションジョイントとは</strong></a>：次に読む記事。継ぎ目のすき間の考え方</li>
+          <li><a href="stainless.html"><strong>ステンレス鋼とは</strong></a>：線膨張係数が大きい材料の扱い</li>
+          <li><a href="rc-tetsu-kankei.html"><strong>コンクリートと鉄筋の関係</strong></a>：伸び方がほぼ同じことの意味</li>
+          <li><a href="concrete-jakuten.html"><strong>コンクリートの弱点とは</strong></a>：引張に弱く、ひび割れる理由</li>
+          <li><a href="fuseitei.html"><strong>不静定構造とは</strong></a>：静定と不静定の見分け方</li>
+          <li><a href="kansou-shushuku.html"><strong>乾燥収縮</strong></a>：温度以外の原因で縮む現象</li>
+          <li><a href="suihei-gousei.html"><strong>水平剛性</strong></a>：Q ＝ 12EIδ/h<sup>3</sup> の成り立ち</li>
+          <li><a href="tanjun-bari.html"><strong>単純梁</strong></a>：片方をローラーにする理由</li>
+        </ul>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「構造用教材」</li>
+        <li>日本建築学会「建築物荷重指針・同解説」</li>
+        <li>日本建築学会「鉄筋コンクリート構造計算規準・同解説」</li>
+        <li>構造力学の教科書（応力度とひずみ度、不静定構造の章）</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>この記事は、構造力学の考え方を理解するための解説です。計算例の温度や断面は仮の値で、両端を完全に止めるなど簡単な条件で示しています。実際の設計では、採用する規準の原文に沿って確認してください。図は説明用の模式図です。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>構造力学の記事</h4>
+        <ul>
+          <li><a href="oryokudo-hizumi.html">応力度とひずみ度とは</a></li>
+          <li><a href="expansion-joint.html">エキスパンションジョイントとは</a></li>
+          <li><a href="stainless.html">ステンレス鋼とは</a></li>
+          <li><a href="rc-tetsu-kankei.html">コンクリートと鉄筋の関係</a></li>
+          <li><a href="concrete-jakuten.html">コンクリートの弱点とは</a></li>
+          <li><a href="fuseitei.html">不静定構造とは</a></li>
+          <li><a href="kansou-shushuku.html">乾燥収縮</a></li>
+          <li><a href="suihei-gousei.html">水平剛性</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

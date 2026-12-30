@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>モールの定理とは？たわみ角とたわみの求め方｜構造設計ナビ</title>
+<meta name="description" content="モールの定理は、M/EI を荷重とみなして仮の梁に載せ、そのせん断力をたわみ角、曲げモーメントをたわみとして読む方法です。固定端と自由端を入れ替える理由、弾性荷重の向き、PL³/48EI や PL³/3EI、wL⁴/8EI の導き方を例題と図で解説します。">
+<meta property="og:title" content="モールの定理とは？たわみ角とたわみの求め方">
+<meta property="og:description" content="M/EI を荷重とみなすと、Q がたわみ角、M がたわみになる。公式を自分で導けるようになります。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/mohr-teiri.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-mohr-teiri.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-mohr-teiri.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/mohr-teiri.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "モールの定理とは？たわみ角とたわみの求め方をわかりやすく解説",
+   "description": "M/EI を荷重とみなすと、Q がたわみ角、M がたわみになる。公式を自分で導けるようになります。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/mohr-teiri.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/mohr-teiri.html",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-mohr-teiri.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造力学の基礎",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "モールの定理とは？たわみ角とたわみの求め方をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/mohr-teiri.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "モールの定理とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "支点を読み替えた「仮の梁」に M/EI を荷重として載せると、せん断力がたわみ角、曲げモーメントがたわみになるという定理です。単純梁の支点は、そのままで使えます。"}},
+ {"@type": "Question", "name": "弾性荷重とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "M を EI で割った値を、荷重に見立てたものです。実際に梁へ載る力ではありません。M図と同じ側へ向けて載せます。"}},
+ {"@type": "Question", "name": "なぜ固定端と自由端を入れ替えるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "固定端はたわみ角もたわみも0なので、仮の梁では Q と M が0になる必要があります。それに合うのが自由端です。反対に、傾きも下がりもする自由端は、Q と M の両方が生じる固定端に変わります。"}},
+ {"@type": "Question", "name": "モールの定理とモールの応力円は同じものですか？", "acceptedAnswer": {"@type": "Answer", "text": "別のものです。モールの応力円は、部材の中の応力度が、切る向きによってどう変わるかを円で表す方法です。たわみを求めるモールの定理とは、使う目的が違います。"}},
+ {"@type": "Question", "name": "たわみの公式は、暗記しなくてもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "よく使う単純梁と片持ち梁の公式は、覚えておくと便利です。忘れたときや、係数に自信がないときに、モールの定理で導いて確かめられます。"}},
+ {"@type": "Question", "name": "荷重が中央からずれた単純梁でも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "使えます。ただし左右対称ではないので、反力はモーメントのつり合いから求めます。たわみが最大になるのは中央とは限らず、仮の梁の Q が0になる位置です。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso">構造力学の基礎</a> › モールの定理</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造力学の基礎</span>
+        <span>公開日：2026年12月30日</span>
+      </div>
+      <h1>モールの定理とは？たわみ角とたわみの求め方をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-mohr-teiri.jpg" alt="モールの定理とは？たわみ角とたわみの求め方をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>モールの定理</strong>とは、曲げモーメント M を EI で割った <strong>M/EI を「荷重」とみなして梁に載せる</strong>と、たわみが求められるという定理です。その梁のせん断力がたわみ角 θ に、曲げモーメントがたわみ δ になります。</p>
+      <p>EI は梁の曲がりにくさで、ヤング係数 E と断面二次モーメント I をかけたものです。この方法を使えば、たわみの計算が、見慣れた反力・Q・M の計算に変わります。ただし、固定端のある梁では、先に支点を入れ替えます。</p>
+      <p>この記事では、なぜそうなるのかを図で確かめます。そのうえで、単純梁と片持ち梁の<strong>たわみの公式を自分で導きます</strong>。</p>
+      <p class="study-route">学ぶ順番：<a href="tawami.html">梁のたわみ</a> → <strong>モールの定理</strong> → <a href="kasou-shigoto.html">仮想仕事法</a></p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li><strong>M/EI を荷重として載せる</strong>。すると、せん断力が<strong>たわみ角 θ</strong>、曲げモーメントが<strong>たわみ δ</strong> になる。</li>
+          <li>成り立つ理由は、荷重 → Q → M と、M/EI → θ → δ が、<strong>同じ足し算のくり返し</strong>だから。</li>
+          <li>載せる前に支点を読み替える。<strong>固定端と自由端、中間支点と中間ヒンジは入れ替わる</strong>。</li>
+          <li>弾性荷重は、<strong>M図を描いた側（引張側）へ向けて</strong>載せる。</li>
+          <li>単純梁の中央に P が載るとき、端の θ は <strong>PL<sup>2</sup>/16EI</strong>、中央の δ は <strong>PL<sup>3</sup>/48EI</strong>。</li>
+          <li>片持ち梁の先端に P が載るとき、先端の θ は <strong>PL<sup>2</sup>/2EI</strong>、δ は <strong>PL<sup>3</sup>/3EI</strong>。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#s1">モールの定理とは</a></li>
+          <li><a href="#s2">たわみ角とたわみの違い</a></li>
+          <li><a href="#s3">なぜ M/EI を載せるとたわみが出るのか</a></li>
+          <li><a href="#s4">支点の読み替え：固定端と自由端は入れ替わる</a></li>
+          <li><a href="#s5">弾性荷重を載せる向き</a></li>
+          <li><a href="#s6">例題1 単純梁の中央に集中荷重</a></li>
+          <li><a href="#s7">例題2 片持ち梁の先端に集中荷重</a></li>
+          <li><a href="#s8">例題3 片持ち梁に等分布荷重</a></li>
+          <li><a href="#s9">公式どうしはつながっている</a></li>
+          <li><a href="#s10">間違えやすいポイント</a></li>
+          <li><a href="#s11">練習問題</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="s1">モールの定理とは</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mohr-teiri-toha.webp" alt="単純梁のM図、M/EIを三角形の荷重として載せた仮の梁、その梁のQ図とM図を左から順に並べた図" width="1600" height="812" loading="lazy">
+        <figcaption>図1　M/EI を荷重とみなすと、Q がたわみ角、M がたわみになる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>定規の両端を支えて真ん中を押すと、真ん中あたりがいちばん強く曲がります。梁も同じで、曲げモーメント M が大きい所ほど強く曲がり、EI が大きい梁ほど曲がりにくくなります。この<strong>曲がりの強さ</strong>を表すのが M/EI です。</p>
+      <p>図1のように、手順は3つです。まず、実際の梁の M図を描きます。次に、M を EI で割ったものを、荷重として梁に載せます。最後に、その梁の Q と M を求めます。図1は単純梁なので、支点はそのままです。固定端のある梁では、載せる前に支点を入れ替えます。</p>
+      <ul>
+        <li><strong>弾性荷重</strong>：荷重とみなした M/EI のことです。本当に力が載るわけではなく、計算のための仮の荷重です。</li>
+        <li><strong>仮の梁</strong>：支点を読み替えて、弾性荷重を載せる梁です（単純梁はそのまま）。<strong>共役梁（きょうやくばり）</strong>とも呼びます。</li>
+        <li><strong>弾性荷重法・共役梁法</strong>：モールの定理を使ってたわみを求める方法の呼び名です。</li>
+      </ul>
+      <p>以下、文中の PL<sup>2</sup>/16EI は「PL<sup>2</sup> を 16EI で割る」という意味です。<strong>P</strong> は集中荷重、<strong>L</strong> は梁の長さ（スパン）を表します。</p>
+
+      <h2 id="s2">たわみ角とたわみの違い</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mohr-teiri-kakudo.webp" alt="単純梁の端の傾きθと中央の下がりδ、片持ち梁の先端の傾きθと下がりδを描いた図" width="1600" height="737" loading="lazy">
+        <figcaption>図2　たわみ角 θ は傾き、たわみ δ は下がった量<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>たわみ δ（デルタ）</strong>は、梁がもとの位置から下がった量です。単位は mm を使います。たわんだ梁の形を表す線を、<strong>弾性曲線</strong>（たわみ曲線）といいます。</p>
+      <p><strong>たわみ角 θ（シータ）</strong>は、たわんだ梁の傾きです。単位は<strong>ラジアン（rad）</strong>で、1 rad は約57.3度です。梁のたわみのように傾きが小さいときは、「1mm進むと何mm下がるか」と考えてかまいません。</p>
+      <p>この2つは、同じ場所で大きくなるとは限りません。単純梁の中央に荷重が載ると、中央は δ が最大なのに、θ は0です。反対に、両端の支点では δ が0でも、θ があります。</p>
+
+      <h2 id="s3">なぜ M/EI を載せるとたわみが出るのか</h2>
+      <h3>曲がりを足すと傾き、傾きを足すと下がった量</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mohr-teiri-tashikomi.webp" alt="短い区間が扇形に曲がる図と、6つの区間を少しずつ向きを変えてつなぎ、たわみの形にした図" width="1600" height="879" loading="lazy">
+        <figcaption>図3　小さな曲がりを足し、さらに傾きを足すと、たわみの形になる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>梁を短い区間に切って考えます。区間の長さを Δx（デルタエックス）とします。M を受けた区間は、図3の左のように扇形に曲がります。橙の破線は<strong>中立軸（ちゅうりつじく）</strong>です。伸びも縮みもしない線なので、長さは Δx のままです。</p>
+      <p>長さ1あたりの傾きの変化を<strong>曲率（きょくりつ）</strong>といいます。曲率は、M が2倍なら2倍に、EI が2倍なら半分になります。力を抜けば元に戻る<strong>弾性</strong>の範囲では、曲率はちょうど <strong>M/EI</strong> に等しくなります。</p>
+      <p>その理由は、断面の中を見るとわかります。まっすぐな切り口は、曲がったあとも平らなままだと考えます。そのため、扇形の外側ほど長く伸び、中立軸から y 離れた所の伸び縮みの割合は「y × 曲率」になります。これに E をかけたものが応力度です。応力度に面積と距離 y をかけて断面全体で合計すると、<strong>M ＝ EI × 曲率</strong>になります。I は「面積 × y<sup>2</sup>」の合計で、くわしくは「<a href="danmen-niji-moment.html">断面二次モーメントとは</a>」の記事で扱っています。</p>
+      <p>したがって、区間の両端の傾きの差は次の式になります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="傾きの差=M/EI× Δx">傾きの差 = <span class="frac"><span>M</span><i>/</i><span>EI</span></span> × Δx</span>
+        <span class="note">M/EI に区間の長さをかけます</span>
+      </div>
+      <p>この区間を順につないだものが、図3の右です。右の図の橙の破線は、向きを変えずに進んだ場合の線です。実際には、継ぎ目を通るたびに M/EI × Δx だけ向きが変わるので、破線からそれていきます。継ぎ目は計算のための区切りで、実際の梁はなめらかに曲がっています。</p>
+      <p>傾きがわかれば、1区間で下がる量もわかります。<strong>傾き × Δx</strong> です。これを端から足していくと、その位置までに下がった量、つまりたわみになります。</p>
+      <h3>荷重から Q、M を求める計算と同じ形</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mohr-teiri-taiou.webp" alt="荷重wからQ、Mへ進む計算と、弾性荷重M/EIからたわみ角、たわみへ進む計算を2段に並べた対応図" width="1600" height="922" loading="lazy">
+        <figcaption>図4　上の段は力の計算、下の段は変形の計算。やっていることは同じ<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>ここで、Q と M の計算を思い出してください。下向きの荷重 w が載る区間を通ると、Q は <strong>w × Δx</strong> だけ減ります。また、M は <strong>Q × Δx</strong> ずつ増えていきます。</p>
+      <p>下側が引っ張られる区間では、傾き θ が <strong>M/EI × Δx</strong> だけ減り、たわみ δ は <strong>θ × Δx</strong> ずつ増えます。並べると、記号が違うだけです。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th></th><th>力の計算</th><th>変形の計算</th></tr></thead>
+        <tbody>
+          <tr><td><strong>載せるもの</strong></td><td>荷重 w</td><td>弾性荷重 M/EI</td></tr>
+          <tr><td><strong>1回目の足し算</strong></td><td>w × Δx を足す → Q が変わる</td><td>M/EI × Δx を足す → θ が変わる</td></tr>
+          <tr><td><strong>2回目の足し算</strong></td><td>Q × Δx を足す → M が変わる</td><td>θ × Δx を足す → δ が変わる</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>計算の手順が同じなら、M/EI を荷重だと思って Q と M を求めれば、その答えが θ と δ になります。これがモールの定理の中身です。</p>
+      <p>ただし、足し算の<strong>出発点の値</strong>もそろえる必要があります。たとえば固定端では、θ も δ も0から始まります。</p>
+      <p>単純梁では、A点の δ は0ですが、傾き θ<sub>A</sub> は最初はわかりません。B点まで足したときに δ がちょうど0に戻るように、<strong>θ<sub>A</sub> が決まります</strong>。これは、B点で M ＝ 0 になるように反力 R<sub>A</sub> が決まるのと同じです。だから、仮の梁の反力がそのまま端の傾きになります。</p>
+      <p>ほかの端でも出発点の条件が合うように、次に説明する支点の読み替えを行います。</p>
+      <p>この記事の計算には、前提が2つあります。梁が弾性の範囲にあることと、たわみが小さいことです。また、曲げによるたわみだけを扱い、せん断力による変形は含めません。</p>
+
+      <h2 id="s4">支点の読み替え：固定端と自由端は入れ替わる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mohr-teiri-yomikae.webp" alt="単純支持の端はそのまま、固定端は自由端、自由端は固定端、中間支点は中間ヒンジ、中間ヒンジは中間支点に読み替える対応図" width="1600" height="904" loading="lazy">
+        <figcaption>図5　実際の梁と仮の梁の、支点の対応<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>仮の梁では、θ が Q に、δ が M に変わります。そこで、実際の梁の端で θ と δ がどうなっているかを調べ、<strong>Q と M が同じ条件になる支点</strong>を選びます。</p>
+      <ul>
+        <li><strong>単純支持の端</strong>（ピン支点やローラー支点）：傾きますが、下がりません。仮の梁では「Q はあるが M は0」となり、これも単純支持の端です。</li>
+        <li><strong>固定端 → 自由端</strong>：固定端は θ も δ も0です。仮の梁で <strong>Q も M も0</strong> になるのは、支えも力もない自由端です。</li>
+        <li><strong>自由端 → 固定端</strong>：自由端は傾きも下がりもします。仮の梁で Q と M の両方が生じる端は、固定端です。</li>
+        <li><strong>中間支点 → 中間ヒンジ</strong>：支点の上では下がらないので δ ＝ 0、つまり仮の梁では M ＝ 0 です。左右の傾きは同じなので、Q も左右で同じです。</li>
+        <li><strong>中間ヒンジ → 中間支点</strong>：ヒンジで折れ曲がるので、左右の傾きが違います。仮の梁では、反力によって Q に段差ができる支点になります。</li>
+      </ul>
+      <p><strong>中間ヒンジ</strong>は、梁の途中にある、回転が自由な継ぎ目です。たとえば、支点から先へ伸びた張り出し梁なら、途中の支点をヒンジに、自由端を固定端に変えます。</p>
+      <p>はじめは、<strong>固定端と自由端の入れ替え</strong>だけ覚えれば十分です。この記事の例題は、それで解けます。</p>
+
+      <h2 id="s5">弾性荷重を載せる向き</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mohr-teiri-muki.webp" alt="単純梁は下向き、片持ち梁は上向きに弾性荷重を載せ、どちらも仮の梁のM図が下側に出ることを示した図" width="1600" height="983" loading="lazy">
+        <figcaption>図6　弾性荷重は、M図を描いた側へ向けて載せる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>日本の建築では、M図を<strong>引張になる側</strong>に描きます。弾性荷重も、同じ側へ向けて載せます。</p>
+      <ul>
+        <li><strong>単純梁</strong>：下向きの荷重で下側が引っ張られます。弾性荷重は<strong>下向き</strong>です。</li>
+        <li><strong>片持ち梁</strong>：下向きの荷重で上側が引っ張られます。弾性荷重は<strong>上向き</strong>です。</li>
+      </ul>
+      <p>この決め方なら、答えの向きも読めます。仮の梁の M図が下側に出れば、たわみは下向きです。図6では、仮の梁の M図が、そのままたわんだ形になっています。</p>
+      <p>片持ち梁で弾性荷重が上向きになるのに、たわみは下向きです。図6の右の列で確かめてみましょう。仮の梁は右端で固定され、左から上向きに押されます。すると<strong>下側が引っ張られる</strong>ので、M図は下側に出ます。</p>
+
+      <h2 id="s6">例題1　単純梁の中央に集中荷重</h2>
+      <p>長さ L の単純梁の中央に、集中荷重 P が載っています。EI は全長で同じとして、端のたわみ角と中央のたわみを求めます。</p>
+      <h3 class="step-ttl"><span>STEP 1</span>実際の梁の M図を描く</h3>
+      <p>左右対称なので、反力は P/2 ずつです。中央の M は、A点の反力 P/2 に、中央までの距離 L/2 をかけて求めます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M=P/2× L/2=PL/4">M = <span class="frac"><span>P</span><i>/</i><span>2</span></span> × <span class="frac"><span>L</span><i>/</i><span>2</span></span> = <span class="frac"><span>PL</span><i>/</i><span>4</span></span></span>
+        <span class="note">M図は、中央の高さが PL/4 の三角形</span>
+      </div>
+      <h3 class="step-ttl"><span>STEP 2</span>M/EI を載せて、反力を求める</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mohr-teiri-rei1.webp" alt="高さPL/4の三角形のM図と、高さPL/4EIの弾性荷重を載せた単純梁。両端の反力はPL2乗/16EI" width="1600" height="941" loading="lazy">
+        <figcaption>図7　三角形の弾性荷重を載せた仮の梁と、その反力<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>単純梁の両端は、仮の梁でもそのままです。下側が引っ張られているので、M/EI を下向きに載せます。中央の高さは PL/4EI です。</p>
+      <p>荷重の合計は、荷重の図形の<strong>面積</strong>です。左右対称なので、左右の支点が半分ずつ受け持ちます。半分の三角形は、底辺が L/2、高さが PL/4EI です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="RA=1/2× L/2× PL/4EI=PL^2/16EI">R<sub>A</sub> = <span class="frac"><span>1</span><i>/</i><span>2</span></span> × <span class="frac"><span>L</span><i>/</i><span>2</span></span> × <span class="frac"><span>PL</span><i>/</i><span>4EI</span></span> = <span class="frac"><span>PL<sup>2</sup></span><i>/</i><span>16EI</span></span></span>
+        <span class="note">三角形の面積 ＝ 1/2 × 底辺 × 高さ</span>
+      </div>
+      <p>A点のすぐ右のせん断力は、反力 R<sub>A</sub> と同じです。仮の梁の Q は θ なので、A点のたわみ角は次のとおりです。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="θA=PL^2/16EI">θ<sub>A</sub> = <span class="frac"><span>PL<sup>2</sup></span><i>/</i><span>16EI</span></span></span>
+        <span class="note">B点の傾きは、大きさが同じで向きが逆です</span>
+      </div>
+      <h3 class="step-ttl"><span>STEP 3</span>中央の曲げモーメントを求める</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mohr-teiri-chuuou.webp" alt="仮の梁の左半分。反力PL2乗/16EIが切り口からL/2、弾性荷重の合力がL/6の位置にある図と計算式" width="1600" height="908" loading="lazy">
+        <figcaption>図8　仮の梁を中央で切り、切り口まわりのモーメントを求める<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>仮の梁を中央で切って、左半分だけを取り出します。左半分の弾性荷重は、1本の合力にまとめます。合力の大きさは、いま求めた面積と同じ PL<sup>2</sup>/16EI です。</p>
+      <p>合力は、三角形の<strong>重心</strong>を通ります。図形の重心は、<strong>図心（ずしん）</strong>とも呼びます。三角形の重心は、高い側から底辺の1/3の位置です。底辺は L/2 なので、中央の切り口からの距離は L/2 × 1/3 ＝ <strong>L/6</strong> です。</p>
+      <p>反力は中央を下側引張に曲げ、弾性荷重の合力はその逆に曲げます。腕の長さは、反力が L/2、合力が L/6 です。差し引きすると、中央の曲げモーメント、つまりたわみになります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="δ=PL^2/16EI× L/2−PL^2/16EI× L/6">δ = <span class="frac"><span>PL<sup>2</sup></span><i>/</i><span>16EI</span></span> × <span class="frac"><span>L</span><i>/</i><span>2</span></span> − <span class="frac"><span>PL<sup>2</sup></span><i>/</i><span>16EI</span></span> × <span class="frac"><span>L</span><i>/</i><span>6</span></span></span>
+        <span class="note">反力 × 腕 − 弾性荷重の合力 × 腕</span>
+      </div>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="δ=PL^3/32EI−PL^3/96EI=(3PL^3−PL^3)/96EI=2PL^3/96EI=PL^3/48EI">δ = <span class="frac"><span>PL<sup>3</sup></span><i>/</i><span>32EI</span></span> − <span class="frac"><span>PL<sup>3</sup></span><i>/</i><span>96EI</span></span> = <span class="frac"><span>3PL<sup>3</sup> − PL<sup>3</sup></span><i>/</i><span>96EI</span></span> = <span class="frac"><span>2PL<sup>3</sup></span><i>/</i><span>96EI</span></span> = <span class="frac"><span>PL<sup>3</sup></span><i>/</i><span>48EI</span></span></span>
+        <span class="note">32 と 96 を、分母 96 にそろえて引きます</span>
+      </div>
+      <p>公式表でよく見る <strong>PL<sup>3</sup>/48EI</strong> が出ました。中央は Q ＝ 0、つまり傾きが0の位置なので、たわみはここで最大です。</p>
+      <h3 class="step-ttl"><span>STEP 4</span>実際の数値を入れる</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mohr-teiri-suuchi.webp" alt="P＝30kN、L＝6m、H-300×150×6.5×9の単純梁と、中央のたわみ9.13mm、端の傾き0.00457radを示した図" width="1600" height="766" loading="lazy">
+        <figcaption>図9　スパン6mの鉄骨の梁を計算した結果<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>P ＝ 30 kN、L ＝ 6 m、断面を H-300×150×6.5×9 の鉄骨とします。断面二次モーメントは I ＝ 7210 cm<sup>4</sup>、鋼材のヤング係数は E ＝ 205000 N/mm<sup>2</sup> です。</p>
+      <p>最初に、<strong>単位を N と mm にそろえます</strong>。30 kN ＝ 30000 N、6 m ＝ 6000 mm、7210 cm<sup>4</sup> ＝ 7210 × 10<sup>4</sup> mm<sup>4</sup> です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="EI=205000× 7210× 10^4≒ 1.478× 10^13">EI = 205000 × 7210 × 10<sup>4</sup> ≒ 1.478 × 10<sup>13</sup></span>
+        <span class="note">単位は N・mm<sup>2</sup></span>
+      </div>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="θA=(30000× 6000^2)/(16× 1.478× 10^13)≒ 0.00457 rad">θ<sub>A</sub> = <span class="frac"><span>30000 × 6000<sup>2</sup></span><i>/</i><span>16 × 1.478 × 10<sup>13</sup></span></span> ≒ 0.00457 rad</span>
+        <span class="note">1 ÷ 0.00457 ≒ 219 なので、約 1/219 の傾き。角度に直すと約0.26度</span>
+      </div>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="δ=(30000× 6000^3)/(48× 1.478× 10^13)≒ 9.13 mm">δ = <span class="frac"><span>30000 × 6000<sup>3</sup></span><i>/</i><span>48 × 1.478 × 10<sup>13</sup></span></span> ≒ 9.13 mm</span>
+        <span class="note">6000 ÷ 9.13 ≒ 657 なので、スパンの約 1/657</span>
+      </div>
+      <p>M/EI の単位は「1/mm」です。長さを1回かけた θ には単位がなくなり、これがラジアンです。もう1回かけた δ は mm になります。単位を追うと、足し算を2回したことが確かめられます。</p>
+
+      <h2 id="s7">例題2　片持ち梁の先端に集中荷重</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mohr-teiri-rei2.webp" alt="片持ち梁の先端にPが載る図とM図、固定端を右に入れ替えた仮の梁、先端のたわみ角PL2乗/2EIとたわみPL3乗/3EI" width="1600" height="829" loading="lazy">
+        <figcaption>図10　固定端と自由端を入れ替え、三角形の弾性荷重を載せる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>今度は、A点が固定端、B点が自由端の片持ち梁です。B点に下向きの荷重 P が載っています。求めたいのは、先端Bの θ と δ です。</p>
+      <h3 class="step-ttl"><span>STEP 1</span>実際の梁の M図を描く</h3>
+      <p>荷重から離れるほど M は大きくなります。固定端Aでは、力 P に距離 L をかけた <strong>PL</strong> です。上側が引っ張られるので、M図は梁の上側に描きます。</p>
+      <h3 class="step-ttl"><span>STEP 2</span>支点を入れ替えて、M/EI を載せる</h3>
+      <p>固定端だった A を自由端に、自由端だった B を固定端に変えます。M図が上側なので、弾性荷重は上向きです。三角形の高さは、A の位置で PL/EI になります。</p>
+      <h3 class="step-ttl"><span>STEP 3</span>B点の Q と M を求める</h3>
+      <p>仮の梁で B点より左にある力は、弾性荷重だけです。B点のせん断力の大きさは、三角形の面積に等しくなります。底辺は L です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="θB=1/2× L× PL/EI=PL^2/2EI">θ<sub>B</sub> = <span class="frac"><span>1</span><i>/</i><span>2</span></span> × L × <span class="frac"><span>PL</span><i>/</i><span>EI</span></span> = <span class="frac"><span>PL<sup>2</sup></span><i>/</i><span>2EI</span></span></span>
+        <span class="note">Q ＝ 三角形の面積</span>
+      </div>
+      <p>次に、B点の曲げモーメントです。三角形の重心は、高い側の A から L/3 の位置です。<strong>B からの距離</strong>は L − L/3 ＝ 2L/3 になります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="δB=PL^2/2EI× 2L/3=2PL^3/6EI=PL^3/3EI">δ<sub>B</sub> = <span class="frac"><span>PL<sup>2</sup></span><i>/</i><span>2EI</span></span> × <span class="frac"><span>2L</span><i>/</i><span>3</span></span> = <span class="frac"><span>2PL<sup>3</sup></span><i>/</i><span>6EI</span></span> = <span class="frac"><span>PL<sup>3</sup></span><i>/</i><span>3EI</span></span></span>
+        <span class="note">M ＝ 面積 × 腕の長さ</span>
+      </div>
+      <p>仮の梁では、上向きの荷重で下側が引っ張られます。したがって、たわみは下向きです。先端に下向きの荷重を載せたので、向きも合っています。</p>
+
+      <h2 id="s8">例題3　片持ち梁に等分布荷重</h2>
+      <p>例題2と同じ片持ち梁の全体に、等分布荷重 w が載っています。w は、長さ1あたりの荷重です。手順は例題2と同じですが、M図が<strong>放物線</strong>になるので、面積と重心を先に準備します。</p>
+      <h3 class="step-ttl"><span>STEP 1</span>M図の式をつくる</h3>
+      <p>先端Bから x の位置で切ります。切り口より先にある荷重の合計は wx です。その合力は、切り口から x/2 の位置を通ります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M=wx× x/2=wx^2/2">M = wx × <span class="frac"><span>x</span><i>/</i><span>2</span></span> = <span class="frac"><span>wx<sup>2</sup></span><i>/</i><span>2</span></span></span>
+        <span class="note">固定端Aでは x ＝ L なので、大きさは wL<sup>2</sup>/2。上側引張です</span>
+      </div>
+      <h3 class="step-ttl"><span>STEP 2</span>放物線の面積と重心を求める</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mohr-teiri-houbutsu.webp" alt="放物線のM図を囲む長方形と重心の位置、切り口の面積がxの2乗に比例する四角すいを並べた図" width="1600" height="835" loading="lazy">
+        <figcaption>図11　x の2乗で増える形は、面積が長方形の1/3、重心が先端から3/4<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>M は、先端からの距離 x の2乗に比例して増えます。これは<strong>四角すい</strong>と同じ増え方です。四角すいを頂点から x の位置で切ると、切り口は縦も横も x に比例します。そのため、切り口の面積は x<sup>2</sup> に比例します。図11では、左の先端Bと右の頂点が対応しています。</p>
+      <p>薄い切り口の面積を足し合わせると、四角すいの体積になります。同じように、M の値を足し合わせると M図の面積になります。増え方が同じなので、<strong>割合も同じ</strong>です。</p>
+      <ul>
+        <li>四角すいの体積は「底面積 × 高さ」の<strong>1/3</strong>です。そのため M図の面積も、囲む長方形の1/3になります。</li>
+        <li>四角すいの重心は、頂点から高さの<strong>3/4</strong>の位置です。そのため M図の重心も、先端から 3L/4 になります。</li>
+      </ul>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="面積=1/3× L× wL^2/2=wL^3/6">面積 = <span class="frac"><span>1</span><i>/</i><span>3</span></span> × L × <span class="frac"><span>wL<sup>2</sup></span><i>/</i><span>2</span></span> = <span class="frac"><span>wL<sup>3</sup></span><i>/</i><span>6</span></span></span>
+        <span class="note">長方形は、幅が L、高さが wL<sup>2</sup>/2</span>
+      </div>
+      <p>積分を習った人は、同じ値を次の式でも確かめられます。x を0から L まで動かして足し合わせると、x<sup>2</sup> は L<sup>3</sup>/3 に、x<sup>3</sup> は L<sup>4</sup>/4 になります。</p>
+      <ul>
+        <li>面積：w/2 × L<sup>3</sup>/3 ＝ <strong>wL<sup>3</sup>/6</strong></li>
+        <li>先端まわりのモーメント（M × x の合計）：w/2 × L<sup>4</sup>/4 ＝ <strong>wL<sup>4</sup>/8</strong></li>
+        <li>重心までの距離：wL<sup>4</sup>/8 ÷ wL<sup>3</sup>/6 ＝ 6L/8 ＝ <strong>3L/4</strong></li>
+      </ul>
+      <h3 class="step-ttl"><span>STEP 3</span>仮の梁に載せて、B点の Q と M を求める</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mohr-teiri-rei3.webp" alt="等分布荷重を受ける片持ち梁とM図、放物線の弾性荷重を載せた仮の梁、先端のたわみ角wL3乗/6EIとたわみwL4乗/8EI" width="1600" height="802" loading="lazy">
+        <figcaption>図12　放物線の弾性荷重を載せる。計算の流れは例題2と同じ<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>A を自由端、B を固定端に入れ替え、弾性荷重を上向きに載せます。弾性荷重は M を EI で割ったものなので、面積も EI で割ります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="θB=wL^3/6× 1/EI=wL^3/6EI">θ<sub>B</sub> = <span class="frac"><span>wL<sup>3</sup></span><i>/</i><span>6</span></span> × <span class="frac"><span>1</span><i>/</i><span>EI</span></span> = <span class="frac"><span>wL<sup>3</sup></span><i>/</i><span>6EI</span></span></span>
+        <span class="note">Q ＝ 放物線の面積</span>
+      </div>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="δB=wL^3/6EI× 3L/4=3wL^4/24EI=wL^4/8EI">δ<sub>B</sub> = <span class="frac"><span>wL<sup>3</sup></span><i>/</i><span>6EI</span></span> × <span class="frac"><span>3L</span><i>/</i><span>4</span></span> = <span class="frac"><span>3wL<sup>4</sup></span><i>/</i><span>24EI</span></span> = <span class="frac"><span>wL<sup>4</sup></span><i>/</i><span>8EI</span></span></span>
+        <span class="note">M ＝ 面積 × B から重心までの距離</span>
+      </div>
+
+      <h2 id="s9">公式どうしはつながっている</h2>
+      <h3>単純梁の半分は、片持ち梁と同じ</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mohr-teiri-hanbun.webp" alt="中央に荷重Pが載る単純梁と、その右半分を長さL/2の片持ち梁とみなし先端をP/2で押し上げた図" width="1600" height="820" loading="lazy">
+        <figcaption>図13　単純梁の右半分は、P/2 で押し上げた片持ち梁と同じ<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>例題1の単純梁は左右対称なので、中央の傾きは0です。傾きが0のままなら、中央を<strong>固定端とみなせます</strong>。すると右半分は、長さ L/2 の片持ち梁です。先端を反力 P/2 が押し上げます。</p>
+      <p>例題2の公式 PL<sup>3</sup>/3EI の P を P/2 に、L を L/2 に置き換えます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="δ=((P/2)× (L/2)^3)/3EI=PL^3/16/3EI=PL^3/48EI">δ = <span class="frac"><span>(P/2) × (L/2)<sup>3</sup></span><i>/</i><span>3EI</span></span> = <span class="frac"><span>PL<sup>3</sup>/16</span><i>/</i><span>3EI</span></span> = <span class="frac"><span>PL<sup>3</sup></span><i>/</i><span>48EI</span></span></span>
+        <span class="note">(L/2)<sup>3</sup> ＝ L<sup>3</sup>/8 なので、P/2 × L<sup>3</sup>/8 ＝ PL<sup>3</sup>/16</span>
+      </div>
+      <p>中央から見て支点が δ だけ上にあることと、支点から見て中央が δ だけ下がることは同じです。例題1の答えと一致しました。公式を忘れたときの確かめにも使えます。</p>
+      <h3>両端固定梁の端の曲げモーメントも出せる</h3>
+      <p>例題1の梁の両端を、傾かないように固定した場合を考えます。固定した端には、曲げモーメント M<sub>0</sub> が生じます。これを、2つの状態の足し算と考えます。</p>
+      <ul>
+        <li>中央の P だけが載る単純梁：端の傾きは <strong>PL<sup>2</sup>/16EI</strong>（例題1）</li>
+        <li>両端に M<sub>0</sub> だけがかかる単純梁：端の傾きは <strong>M<sub>0</sub>L/2EI</strong>。向きは P のときと逆です</li>
+      </ul>
+      <p>2つ目の傾きは、次のように求めます。両端の M<sub>0</sub> は大きさが同じで回す向きが逆なので、支点の反力は0です。そのため M はどこでも M<sub>0</sub> のままで、M図は<strong>上側引張の長方形</strong>になります。</p>
+      <p>これを仮の梁に載せると、反力は半分の面積を EI で割ったものです。幅が L/2、高さが M<sub>0</sub> なので、M<sub>0</sub>L/2EI になります。上側引張の弾性荷重は上向きなので、傾きは P のときと逆向きです。</p>
+      <p>固定端では傾きが0なので、2つは打ち消し合います。大きさを等しいとおきます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M0L/2EI=PL^2/16EI　→　 M0=PL^2/16EI× 2EI/L=PL/8"><span class="frac"><span>M<sub>0</sub>L</span><i>/</i><span>2EI</span></span> = <span class="frac"><span>PL<sup>2</sup></span><i>/</i><span>16EI</span></span>&emsp;→&emsp; M<sub>0</sub> = <span class="frac"><span>PL<sup>2</sup></span><i>/</i><span>16EI</span></span> × <span class="frac"><span>2EI</span><i>/</i><span>L</span></span> = <span class="frac"><span>PL</span><i>/</i><span>8</span></span></span>
+      </div>
+      <p>これが、両端固定梁の中央に P が載るときの端の曲げモーメントです。端では上側が引っ張られます。</p>
+      <p>つり合い式だけでは反力が決まらない梁を、<strong>不静定</strong>の梁といいます。傾きが計算できると、不静定の梁を解く入口に立てます。</p>
+      <h3>実務では、どこで役に立つか</h3>
+      <p>床伏図（ゆかぶせず。床を支える梁の配置を描いた図面）を見ると、小梁のスパンがわかります。小梁や大梁を決めるときは、強さとあわせて<strong>たわみ</strong>を確かめます。普段の設計では公式や計算ソフトを使うので、毎回モールの定理で解くわけではありません。</p>
+      <p>それでも、公式表にない荷重の載り方や、途中で断面が変わる梁では考え方が役立ちます。ソフトの答えの大きさを、手計算で確かめるときにも使えます。</p>
+      <p>単純梁や片持ち梁のように、つり合い式だけで反力が決まる梁を<strong>静定</strong>の梁といいます。静定の梁なら、断面が途中で変わっても M図は同じです。変わるのは <strong>M/EI の高さ</strong>だけなので、同じ手順で計算できます。</p>
+      <p>両端固定梁のような不静定の梁では、断面が変わると M図そのものが変わります。その場合は、先に M を求め直します。</p>
+
+      <h2 id="s10">間違えやすいポイント</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mohr-teiri-machigai.webp" alt="固定端を入れ替えない誤り、Aからの距離を使う誤り、kNのまま代入する誤りを、正しい例と並べた図" width="1600" height="874" loading="lazy">
+        <figcaption>図14　支点の入れ替え、腕の長さ、単位の間違いと正しい例<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>固定端を入れ替え忘れる</strong>：片持ち梁の A を固定端のままにすると、仮の梁の B は自由端で M ＝ 0 です。先端が下がらないという答えになり、実際と合いません。</li>
+        <li><strong>重心までの腕の長さを取り違える</strong>：三角形の重心は高い側に寄ります。例題2で使うのは、求めたい B からの距離 2L/3 です。A からの距離 L/3 を使うと、δ は半分になってしまいます。</li>
+        <li><strong>単位をそろえない</strong>：30 kN を 30 のまま代入すると、たわみが1000分の1の 0.00913 mm になります。答えが小さすぎるときは、まず単位を見直します。</li>
+        <li><strong>EI で割り忘れる</strong>：載せるのは M ではなく M/EI です。EI が一定なら、面積とモーメントを先に求めて、最後に EI で割ってもかまいません。</li>
+      </ul>
+
+      <h2 id="s11">練習問題</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mohr-teiri-mondai.webp" alt="長さLの単純梁ABの全体に等分布荷重wが載る図" width="1600" height="506" loading="lazy">
+        <figcaption>図15　練習問題<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="note-box">
+        <span class="label">練習問題</span>
+        <p>長さ L の単純梁の全体に、等分布荷重 w が載っています。EI は一定です。モールの定理を使って、次の2つを求めてください。</p>
+        <p>（1）A点のたわみ角 θ<sub>A</sub>　　（2）中央のたわみ δ</p>
+        <p>ヒント：M図は、中央の高さが wL<sup>2</sup>/8 の放物線です。半分の面積は、囲む長方形から、例題3と同じ形の「残り」を引くと求められます。</p>
+        <p>自分で解いてから、次の解答へ進んでください。</p>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/mohr-teiri-kaitou.webp" alt="放物線の弾性荷重を載せた仮の梁の左半分。反力wL3乗/24EI、合力は中央から3L/16の位置、たわみ5wL4乗/384EI" width="1600" height="918" loading="lazy">
+        <figcaption>図16　解答：仮の梁の左半分と、中央のモーメント<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="point-box">
+        <span class="label">解答</span>
+        <p><strong>準備：半分の面積</strong>　半分の M図を囲む長方形は、幅が L/2、高さが wL<sup>2</sup>/8 です。放物線は中央でいちばん高く、そこから離れると、下がる量が距離の2乗で増えます。</p>
+        <p>つまり、長方形のうち M図に入らない「残り」は、例題3と同じ形です。残りの面積は長方形の1/3なので、M図の面積は<strong>2/3</strong>です。</p>
+        <p><span class="eq" role="math" aria-label="面積=2/3× L/2× wL^2/8=wL^3/24">面積 = <span class="frac"><span>2</span><i>/</i><span>3</span></span> × <span class="frac"><span>L</span><i>/</i><span>2</span></span> × <span class="frac"><span>wL<sup>2</sup></span><i>/</i><span>8</span></span> = <span class="frac"><span>wL<sup>3</sup></span><i>/</i><span>24</span></span></span></p>
+        <p><strong>準備：重心の位置</strong>　長方形の幅を b（＝ L/2）、面積を1とします。中央からの重心の距離は、長方形が b/2、面積1/3の「残り」が 3b/4 です。</p>
+        <p>長方形全体のモーメントから残りのモーメントを引き、M図の面積 2/3 で割ります。</p>
+        <p><span class="eq" role="math" aria-label="(1× b/2−1/3× 3b/4)÷ 2/3=b/4× 3/2=3b/8">(1 × <span class="frac"><span>b</span><i>/</i><span>2</span></span> − <span class="frac"><span>1</span><i>/</i><span>3</span></span> × <span class="frac"><span>3b</span><i>/</i><span>4</span></span>) ÷ <span class="frac"><span>2</span><i>/</i><span>3</span></span> = <span class="frac"><span>b</span><i>/</i><span>4</span></span> × <span class="frac"><span>3</span><i>/</i><span>2</span></span> = <span class="frac"><span>3b</span><i>/</i><span>8</span></span></span></p>
+        <p>b ＝ L/2 なので、中央から重心までは 3/8 × L/2 ＝ <strong>3L/16</strong> です。</p>
+        <p><strong>（1）</strong>　仮の梁の A点の反力は、半分の面積を EI で割ったものです。θ<sub>A</sub> ＝ <strong>wL<sup>3</sup>/24EI</strong> です。</p>
+        <p><strong>（2）</strong>　中央で切って、反力と弾性荷重のモーメントを差し引きます。腕の長さの差は、L/2 − 3L/16 ＝ 8L/16 − 3L/16 ＝ 5L/16 です。</p>
+        <p><span class="eq" role="math" aria-label="δ=wL^3/24EI× (L/2−3L/16)=wL^3/24EI× 5L/16=5wL^4/384EI">δ = <span class="frac"><span>wL<sup>3</sup></span><i>/</i><span>24EI</span></span> × (<span class="frac"><span>L</span><i>/</i><span>2</span></span> − <span class="frac"><span>3L</span><i>/</i><span>16</span></span>) = <span class="frac"><span>wL<sup>3</sup></span><i>/</i><span>24EI</span></span> × <span class="frac"><span>5L</span><i>/</i><span>16</span></span> = <span class="frac"><span>5wL<sup>4</sup></span><i>/</i><span>384EI</span></span></span></p>
+      </div>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. モールの定理とは何ですか？</h3>
+      <p>支点を読み替えた「仮の梁」に M/EI を荷重として載せると、せん断力がたわみ角、曲げモーメントがたわみになるという定理です。単純梁の支点は、そのままで使えます。</p>
+      <h3>Q2. 弾性荷重とは何ですか？</h3>
+      <p>M を EI で割った値を、荷重に見立てたものです。実際に梁へ載る力ではありません。M図と同じ側へ向けて載せます。</p>
+      <h3>Q3. なぜ固定端と自由端を入れ替えるのですか？</h3>
+      <p>固定端はたわみ角もたわみも0なので、仮の梁では Q と M が0になる必要があります。それに合うのが自由端です。反対に、傾きも下がりもする自由端は、Q と M の両方が生じる固定端に変わります。</p>
+      <h3>Q4. モールの定理とモールの応力円は同じものですか？</h3>
+      <p>別のものです。モールの応力円は、部材の中の応力度が、切る向きによってどう変わるかを円で表す方法です。たわみを求めるモールの定理とは、使う目的が違います。</p>
+      <h3>Q5. たわみの公式は、暗記しなくてもよいですか？</h3>
+      <p>よく使う単純梁と片持ち梁の公式は、覚えておくと便利です。忘れたときや、係数に自信がないときに、モールの定理で導いて確かめられます。</p>
+      <h3>Q6. 荷重が中央からずれた単純梁でも使えますか？</h3>
+      <p>使えます。ただし左右対称ではないので、反力はモーメントのつり合いから求めます。たわみが最大になるのは中央とは限らず、仮の梁の Q が0になる位置です。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>モールの定理では、<strong>M/EI を荷重に見立て</strong>、仮の梁の Q を θ、M を δ と読む。</li>
+        <li>理由は、曲がりを足して傾き、傾きを足してたわみになる流れが、<strong>荷重から Q、M を求める流れと同じ</strong>だから。</li>
+        <li><strong>固定端 ↔ 自由端、中間支点 ↔ 中間ヒンジ</strong>。単純支持の端はそのまま。</li>
+        <li>使う道具は、<strong>図形の面積と重心の位置</strong>。三角形の重心は高い側から1/3にある。</li>
+        <li>単純梁の中央のたわみは、中央集中荷重で <strong>PL<sup>3</sup>/48EI</strong>、等分布荷重で <strong>5wL<sup>4</sup>/384EI</strong>。</li>
+        <li>片持ち梁の先端のたわみは、先端集中荷重で <strong>PL<sup>3</sup>/3EI</strong>、等分布荷重で <strong>wL<sup>4</sup>/8EI</strong>。</li>
+        <li>最後に、<strong>支点の入れ替え・腕の長さ・単位</strong>を見直す。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <ul>
+          <li><a href="tawami.html"><strong>梁のたわみの計算方法</strong></a>：公式の使い方と、たわみの制限</li>
+          <li><a href="hanryoku.html"><strong>反力の求め方</strong></a>：例題1の仮の梁の反力をくわしく</li>
+          <li><a href="qm-zu.html"><strong>Q図とM図の描き方</strong></a>：M図を引張側に描く理由と手順</li>
+          <li><a href="hari-koushiki.html"><strong>はりの公式一覧</strong></a>：ほかの荷重・支点の公式</li>
+          <li><a href="zushin.html"><strong>図心・断面一次モーメント</strong></a>：重心（図心）の位置の求め方</li>
+          <li><a href="danmen-niji-moment.html"><strong>断面二次モーメントとは</strong></a>：EI の I（面積 × y<sup>2</sup> の合計）をくわしく</li>
+          <li><a href="mohr-ouryokuen.html"><strong>モールの応力円</strong></a>：名前が似ている別の方法</li>
+          <li><a href="ryoutan-kotei-bari.html"><strong>両端固定梁</strong></a>：端の曲げモーメント PL/8 の続き</li>
+          <li><a href="kasou-shigoto.html"><strong>仮想仕事法</strong></a>：次に読む記事。たわみを求める別の方法</li>
+        </ul>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「構造用教材」</li>
+        <li>構造力学の教科書（梁の変形の章）</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>この記事は、構造力学の考え方を理解するための解説です。計算例は、梁の自重やせん断変形などを省いた簡単な条件で示しています。実際の設計では、採用する規準の原文に沿って確認してください。図は説明用の模式図です。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>構造力学の記事</h4>
+        <ul>
+          <li><a href="tawami.html">梁のたわみの計算方法</a></li>
+          <li><a href="hanryoku.html">反力の求め方</a></li>
+          <li><a href="qm-zu.html">Q図とM図の描き方</a></li>
+          <li><a href="hari-koushiki.html">はりの公式一覧</a></li>
+          <li><a href="zushin.html">図心・断面一次モーメント</a></li>
+          <li><a href="danmen-niji-moment.html">断面二次モーメントとは</a></li>
+          <li><a href="mohr-ouryokuen.html">モールの応力円</a></li>
+          <li><a href="ryoutan-kotei-bari.html">両端固定梁</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>支点と節点とは？ピン・ローラー・固定の違い｜構造設計ナビ</title>
+<meta name="description" content="支点は建物と地面がつながる点、節点は部材どうしがつながる点です。ローラー支点・ピン支点・固定支点で止まる動きと反力の数、剛節点とピン節点の違い、支え方で曲げモーメントが変わる理由、実際の柱脚や接合部との対応を図解します。">
+<meta property="og:title" content="支点と節点とは？ピン・ローラー・固定の違い">
+<meta property="og:description" content="止めた動きの数が、そのまま反力の数。支点3種類と節点2種類を、実物の納まりと並べて図解します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/shiten-setten.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-shiten-setten.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-shiten-setten.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/shiten-setten.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "支点と節点とは？ピン・ローラー・固定の違いをわかりやすく解説",
+   "description": "止めた動きの数が、そのまま反力の数。支点3種類と節点2種類を、実物の納まりと並べて図解します。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/shiten-setten.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/shiten-setten.html",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-shiten-setten.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造力学の基礎",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "支点と節点とは？ピン・ローラー・固定の違いをわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/shiten-setten.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "支点と節点の違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "支点は、骨組と地面（または骨組を支える部材）をつなぐ点です。節点は、骨組の中で部材どうしをつなぐ点です。反力が生じるのは支点です。"}},
+ {"@type": "Question", "name": "ピン支点とローラー支点の違いは？", "acceptedAnswer": {"@type": "Answer", "text": "横に動けるかどうかが違います。ピン支点は横にも縦にも動かないので、反力は2つです。ローラー支点は横に動けるので、反力は縦の1つだけです。どちらも回転は自由です。"}},
+ {"@type": "Question", "name": "固定端とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "横・縦の移動と回転をすべて止めた端です。反力は水平・鉛直・モーメントの3つになります。片持ち梁は、固定端が1つあれば支えられます。"}},
+ {"@type": "Question", "name": "剛節点と剛接合は同じ意味ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ほぼ同じ場面で使われます。剛節点は計算モデルの中の点を、剛接合は実際のつなぎ方を指すことが多い言葉です。どちらも、部材どうしの角度が変わらないと考えます。"}},
+ {"@type": "Question", "name": "ピン節点なら、必ず曲げモーメントは0ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ピンでつないだ部材の端では、外からモーメントを加えないかぎり0です。節点を通り抜けて連続している部材では、0とはかぎりません。また、端が0でも、部材の途中まで0になるわけではありません。図5の右の梁は、中央が45kN・mです。"}},
+ {"@type": "Question", "name": "鉄骨の柱脚はピンと固定のどちらで計算しますか？", "acceptedAnswer": {"@type": "Answer", "text": "柱脚の形と設計方針で決まります。露出柱脚はピンや回転ばね、埋込み柱脚は固定に近いものとして扱うのが代表的です。回転のしにくさの評価は、採用する規準で確認してください。なお、ピンとして骨組を計算しても、実際の柱脚には曲げが生じます。アンカーボルトやベースプレート（柱の下の鋼板）は、その曲げを考えて別に確かめます。くわしくは「露出柱脚」の記事で説明しています。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso">構造力学の基礎</a> › 支点と節点</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造力学の基礎</span>
+        <span>公開日：2026年12月30日</span>
+      </div>
+      <h1>支点と節点とは？ピン・ローラー・固定の違いをわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-shiten-setten.jpg" alt="支点と節点とは？ピン・ローラー・固定の違いをわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>支点（してん）</strong>は、骨組と地面をつなぐ点です。<strong>節点（せつてん）</strong>は、柱と梁のような部材どうしをつなぐ点です。どちらも「どの動きを止めるか」で種類が分かれます。</p>
+      <p>支え方を変えるだけで、同じ梁でも曲げモーメント（部材を曲げようとする働き）の最大値は大きく変わります。この記事の例では、30 kN・m から 180 kN・m まで6倍の差が出ます。記号の意味、実物との対応、計算結果の違いを、図で順に見ていきましょう。</p>
+      <p class="study-route">学ぶ順番：<a href="moment-tsuriai.html">力のつり合い</a> → <strong>支点と節点</strong> → <a href="model-ka.html">構造物のモデル化</a></p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>支点は骨組を<strong>外から支える点</strong>、節点は部材どうしを<strong>つなぐ点</strong>。</li>
+          <li>支点は3種類。反力の数は<strong>ローラー1・ピン2・固定3</strong>で、止めた動きの数と同じ。</li>
+          <li>節点は2種類。<strong>剛節点</strong>は角度を保って曲げを伝え、<strong>ピン節点</strong>は角度が変わり曲げを伝えない。</li>
+          <li>スパン6m・10 kN/m の梁でも、最大の曲げモーメントは支え方しだいで <strong>30〜180 kN・m</strong> と変わる。</li>
+          <li>平面の1本の梁なら、反力が3つあり、並び方もよければ<strong>つり合い式だけで解ける</strong>。</li>
+          <li>実際の支点や接合部は、完全なピンと完全な固定の<strong>間</strong>にある。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#s1">支点と節点の違い</a></li>
+          <li><a href="#s2">支点は3種類</a></li>
+          <li><a href="#s3">支点を実物で見る</a></li>
+          <li><a href="#s4">節点は2種類</a></li>
+          <li><a href="#s5">同じ梁でも、支点を変えると曲げが変わる</a></li>
+          <li><a href="#s6">例題 固定支点の反力を求める</a></li>
+          <li><a href="#s7">なぜ固定端に曲げが生じるのか</a></li>
+          <li><a href="#s8">実際の支点は、ピンと固定の「間」にある</a></li>
+          <li><a href="#s9">反力の数で、解けるかどうかがわかる</a></li>
+          <li><a href="#s10">間違えやすいポイント</a></li>
+          <li><a href="#s11">練習問題</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="s1">支点と節点の違い</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shiten-setten-toha.webp" alt="柱・梁・基礎でできた建物の骨組と、支点を緑の丸、節点をオレンジの丸で示した力学のモデル" width="1600" height="728" loading="lazy">
+        <figcaption>図1　支点は骨組と地面の接点、節点は部材どうしの接点<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>机を思い浮かべてください。脚が床に触れている所が支点、脚と天板がつながっている所が節点にあたります。支点は机を床に支え、節点は天板に載った重さを脚へ渡します。</p>
+      <p>建物でも同じです。柱の下端が基礎とつながる所を支点、柱と梁がつながる所を節点と考えます。支点の相手は、地面とはかぎりません。小梁を1本だけ取り出して考えるときは、小梁を支える大梁との接点を支点とします。</p>
+      <p>支点が骨組を押し返す力を<strong>反力</strong>といいます。支点を考える目的は、この反力がいくつ、どの向きに生じるかを知ることです。</p>
+
+      <h2 id="s2">支点は3種類</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shiten-setten-shurui.webp" alt="ローラー支点は縦だけ、ピン支点は横と縦、固定支点は横・縦・回転を止め、それぞれ反力が1つ、2つ、3つになることを矢印で並べた図" width="1600" height="983" loading="lazy">
+        <figcaption>図2　動きを1つ止めるごとに、反力が1つ生じる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>平面の図で考えると、物の動きは<strong>横・縦・回転</strong>の3つです。支点の種類は、このうちどれを止めるかで決まります。図2の×は止まる動き、○は自由な動きです。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>支点</th><th>止める動き</th><th>自由な動き</th><th>反力</th></tr></thead>
+        <tbody>
+          <tr><td><strong>ローラー支点</strong></td><td>縦</td><td>横・回転</td><td>V の1つ</td></tr>
+          <tr><td><strong>ピン支点</strong></td><td>横・縦</td><td>回転</td><td>H・V の2つ</td></tr>
+          <tr><td><strong>固定支点（固定端）</strong></td><td>横・縦・回転</td><td>なし</td><td>H・V・M の3つ</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p><strong>H</strong> は水平反力、<strong>V</strong> は鉛直反力で、単位は kN です。<strong>M</strong> は回転を止めるモーメント反力で、単位は kN・m です。</p>
+      <p>よく似た言葉の「固定端モーメント」は、両端を固定したと仮定した部材に、途中の荷重がかかったときの端の曲げを指します。不静定の計算で使う用語です。固定支点の M と同じ値になるとはかぎらないので、この記事では<strong>モーメント反力</strong>と呼び分けます。</p>
+      <h3>なぜ「止めた数＝反力の数」なのか</h3>
+      <p>扉が風で開かないように手で押さえると、手は扉から力を受けます。動きを止めるには、止める側が押し返さなければなりません。反対に、自由に動ける向きには押し返す相手がいないので、反力は生じません。</p>
+      <p>ローラー支点は、横に押されるとそのまま動きます。だから水平反力はありません。ピン支点は回転を止めないので、モーメント反力がありません。<strong>どの動きが止まっているか</strong>を数えれば、反力の種類を丸暗記しなくて済みます。</p>
+      <p>なお、ローラー支点は台車のような絵で描きますが、計算では上向きにも下向きにも動かないと約束します。浮き上がる向きの荷重なら、反力は下向きになります。ローラーを壁に向けて描いた場合は、横だけを止める支点です。</p>
+
+      <h2 id="s3">支点を実物で見る</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shiten-setten-jitsubutsu.webp" alt="橋桁をローラーで受ける支承、アンカーボルトで基礎に留めた露出柱脚、基礎に埋めた埋込み柱脚と、それぞれの支点の記号" width="1600" height="853" loading="lazy">
+        <figcaption>図3　橋の支承・露出柱脚・埋込み柱脚と、対応する支点の記号<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>橋の支承（ししょう）</strong>は、橋桁と橋脚の間に入る支えです。橋桁は温度で伸び縮みします。片側を横に動けるようにしておけば、伸び縮みを逃がせます。これがローラー支点の代表例です。</p>
+      <p><strong>鉄骨の露出柱脚</strong>は、柱の下の鋼板をアンカーボルトで基礎に留める形です。ピン支点とみなすことも、少しだけ回る支点として<strong>回転ばね</strong>で扱うこともあります。回転ばねとは、回ろうとすると押し戻すばねのことで、図3の渦巻きがその記号です。ピンとみなした場合も、柱脚に生じる曲げは別に確かめます。</p>
+      <p><strong>埋込み柱脚</strong>は、柱を基礎の中に埋めて回りにくくした形です。埋込みの深さが十分で、基礎そのものも回りにくければ、固定支点に近いものとして扱います。鉄筋コンクリートの片持ち梁の付け根も、鉄筋が十分に定着され、支える側が回りにくければ固定端とみなします。</p>
+      <p>設計では、柱脚の形を選ぶことが支点の種類を選ぶことにつながります。構造計算書では、柱脚を「ピン」「固定」「回転ばね」のどれで計算したかを確かめると、骨組の考え方がつかめます。</p>
+
+      <h2 id="s4">節点は2種類</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shiten-setten-setten.webp" alt="同じ荷重を受ける門形の骨組の変形図。剛節点では柱と梁の角度が90度のまま、ピン節点では90度ではなくなる" width="1600" height="950" loading="lazy">
+        <figcaption>図4　剛節点は90°を保ち、ピン節点は角度が変わる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>図4は、柱2本と梁1本の骨組に、上から荷重をかけたときの変形です。左右で違うのは、柱と梁のつなぎ方だけです。</p>
+      <p><strong>剛節点（ごうせつてん）</strong>は、部材どうしの角度が変わらないつなぎ方です。梁の端が傾くと、柱の上端も同じだけ傾きます。直角に組んで溶接した鉄の棒を曲げると、角の直角がそのまま傾くのと同じです。</p>
+      <p><strong>ピン節点</strong>は、部材どうしが自由に回れるつなぎ方です。梁の端だけが傾き、柱はまっすぐのままなので、角度が変わります。はさみの留め具が、この動きをします。<strong>ヒンジ</strong>や<strong>滑節点（かっせつてん）</strong>とも呼ばれます。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shiten-setten-setten-m.webp" alt="剛節点の骨組は柱頭と梁端が22.5kN・m、ピン節点の骨組は梁中央が45kN・mで柱は0となるM図" width="1600" height="963" loading="lazy">
+        <figcaption>図5　剛節点では柱にも曲げが生じ、ピン節点では柱の曲げは0<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>図5は、同じ骨組の<strong>M図</strong>です。M図は、曲げモーメントの大きさを、部材の引っ張られる側に描いた図です。スパン6m・高さ4m、柱と梁の曲げにくさが同じ場合を、骨組解析プログラムで計算しました。</p>
+      <p>剛節点では、梁の端の 22.5 kN・m がそのまま柱の上端に伝わります。この角に集まるのは柱1本と梁1本だけです。外からモーメントも加わらないので、<strong>梁の端と柱の上端の大きさは等しくなります</strong>。</p>
+      <p>梁の中央は 45 − 22.5 ＝ 22.5 kN・m です。45 は、両端がピンのときの中央の値です。端と中央が同じ値になったのは、この寸法と曲げにくさでの偶然です。</p>
+      <p>ピン節点では、つなぎ目が曲げに抵抗しないので、梁の端の曲げモーメントは0です。この荷重では柱は曲がらず、梁の中央が 45 kN・m になります。柱に頼れないぶん、梁が大きな曲げを受けるわけです。</p>
+      <h3>接合部を見て見分ける</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shiten-setten-setten-jitsu.webp" alt="上下のフランジを溶接しウェブをボルトで留めた剛接合と、フランジにすき間がありウェブだけをボルトで留めたピン接合の比較" width="1600" height="890" loading="lazy">
+        <figcaption>図6　フランジまで溶接した接合部と、ウェブだけを留めた接合部<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>H形鋼の梁では、上下の板を<strong>フランジ</strong>、縦の板を<strong>ウェブ</strong>といいます。曲げは主にフランジが受け持ちます。床の重さを受ける梁の端では、上のフランジが引っ張られ、下のフランジが押されます。</p>
+      <p>上下のフランジを溶接した接合部は、この引張と圧縮の組を柱へ渡せるので、剛節点とみなします。ウェブだけをボルトで留めた接合部は、曲げをほとんど渡せないので、ピン節点とみなします。</p>
+      <p>鉄筋コンクリートの柱と梁は、鉄筋を通して一体に造るので、剛節点とみなすのが一般的です。<strong>トラス</strong>（三角形に組んだ骨組）は、節点をピンと考えて計算するのが基本です。</p>
+
+      <h2 id="s5">同じ梁でも、支点を変えると曲げが変わる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shiten-setten-yottsu.webp" alt="同じ縮尺で並べた4つのM図。単純梁の中央45、片持ち梁の付け根180、両端固定の端30と中央15、一端固定他端ローラーの固定端45と正の最大25.3" width="1600" height="964" loading="lazy">
+        <figcaption>図7　スパン6m・10 kN/m の梁を、4通りの支え方で比べた M図<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>スパン6mの梁の全体に、10 kN/m の荷重（等分布荷重）を載せます。梁も荷重も変えずに、支え方だけを変えたのが図7です。4つのM図は同じ縮尺なので、面積や高さをそのまま見比べられます。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>支え方</th><th>曲げモーメント</th><th>公式</th><th>生じる位置</th></tr></thead>
+        <tbody>
+          <tr><td><strong>単純梁（ピン＋ローラー）</strong></td><td><strong>最大 45 kN・m</strong></td><td><span class="eq" role="math" aria-label="wL^2/8"><span class="frac"><span>wL<sup>2</sup></span><i>/</i><span>8</span></span></span></td><td>中央（下側が引張）</td></tr>
+          <tr><td><strong>片持ち梁（固定＋支えなし）</strong></td><td><strong>最大 180 kN・m</strong></td><td><span class="eq" role="math" aria-label="wL^2/2"><span class="frac"><span>wL<sup>2</sup></span><i>/</i><span>2</span></span></span></td><td>付け根（上側が引張）</td></tr>
+          <tr><td><strong>両端固定梁</strong></td><td><strong>最大 30 kN・m</strong></td><td><span class="eq" role="math" aria-label="wL^2/12"><span class="frac"><span>wL<sup>2</sup></span><i>/</i><span>12</span></span></span></td><td>両端（上側が引張）</td></tr>
+          <tr><td><strong>両端固定梁の中央</strong></td><td>15 kN・m</td><td><span class="eq" role="math" aria-label="wL^2/24"><span class="frac"><span>wL<sup>2</sup></span><i>/</i><span>24</span></span></span></td><td>中央（下側が引張）</td></tr>
+          <tr><td><strong>一端固定・他端ローラー</strong></td><td><strong>最大 45 kN・m</strong></td><td><span class="eq" role="math" aria-label="wL^2/8"><span class="frac"><span>wL<sup>2</sup></span><i>/</i><span>8</span></span></span></td><td>固定端（上側が引張）</td></tr>
+          <tr><td><strong>一端固定・他端ローラーの途中</strong></td><td>25.3 kN・m</td><td><span class="eq" role="math" aria-label="9wL^2/128"><span class="frac"><span>9wL<sup>2</sup></span><i>/</i><span>128</span></span></span></td><td>ローラーから2.25m（下側が引張）</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>w は長さ1mあたりの荷重〔kN/m〕、L はスパン〔m〕です。両端固定梁と一端固定・他端ローラーの梁は、端で上側が、途中で下側が引っ張られるので、2行に分けました。片持ち梁の 180 は、単純梁の 45 の4倍、両端固定梁の 30 の6倍にあたります。</p>
+      <p><strong>支点のモデルを選び間違えると、部材の大きさも配筋も変わります。</strong>たとえば、実際は回ってしまう端を固定端として計算すると、中央の曲げを小さく見積もります。両端固定なら中央は 15 ですが、両端が自由に回れば 45 になるからです。</p>
+
+      <h2 id="s6">例題　固定支点の反力を求める</h2>
+      <p>図7のうち、固定支点を使う2つの梁を、手計算で確かめてみましょう。式では、右向き・上向き・左回りを＋とします。</p>
+      <h3>例題1　片持ち梁（固定支点だけで支える）</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shiten-setten-katamochi.webp" alt="片持ち梁の等分布荷重を付け根から3mの位置の合力60kNにまとめ、H＝0、V＝60kN、M＝180kN・mを求める式" width="1600" height="870" loading="lazy">
+        <figcaption>図8　合力60kNに置き換え、3つの式から H・V・M を求める<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <h4 class="step-ttl"><span>STEP 1</span>荷重を1本の力にまとめる</h4>
+      <p>荷重の合計は 10 × 6 ＝ <strong>60 kN</strong> です。同じ大きさの荷重が一様に並んでいるので、合力は梁の真ん中、A点から 6 ÷ 2 ＝ <strong>3 m</strong> の位置に働きます。</p>
+      <h4 class="step-ttl"><span>STEP 2</span>つり合い式を3つ立てる</h4>
+      <p>固定支点の反力は H・V・M の3つです。横の力、縦の力、A点まわりの回転の順に、合計が0になる式を立てます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="H=0　　 V−60=0　→　 V=60 kN">H = 0&emsp;&emsp; V − 60 = 0&emsp;→&emsp; V = 60 kN</span>
+        <span class="note">横向きの荷重はないので H ＝ 0</span>
+      </div>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M−60× 3=0　→　 M=180 kN・m">M − 60 × 3 = 0&emsp;→&emsp; M = 180 kN・m</span>
+        <span class="note">荷重は A点まわりに右回り、反力 M は左回り。H と V は A点を通るので式に出てきません</span>
+      </div>
+      <p>付け根の曲げモーメントは、この反力 M と同じ大きさの 180 kN・m です。公式でも 10 × 6<sup>2</sup> ÷ 2 ＝ 180 となり、一致します。</p>
+      <h3>例題2　一端固定・他端ローラー</h3>
+      <p>例題1の片持ち梁の先端B点に、ローラー支点を加えます。反力は H・V・M に、ローラーの R<sub>B</sub> を加えた4つです。つり合い式は3つなので、1つ足りません。そこで、<strong>B点は下がらない</strong>という条件を使います。</p>
+      <h4 class="step-ttl"><span>STEP 1</span>ローラーの反力 R<sub>B</sub> を求める</h4>
+      <p>ローラーがなければ、先端は wL<sup>4</sup>/(8EI) だけ下がります。先端を上向きの力 R<sub>B</sub> で押すと、R<sub>B</sub>L<sup>3</sup>/(3EI) だけ戻ります。EI は梁の曲がりにくさです。下がる量と戻る量が同じなら、B点は動きません。</p>
+      <p>たわみの公式は、ここでは結果だけを使います。くわしくは「<a href="hari-koushiki.html">はりの公式一覧</a>」「<a href="tawami.html">梁のたわみ</a>」の記事で説明しています。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="(RB L^3)/3EI=wL^4/8EI　→　 RB=3wL/8"><span class="frac"><span>R<sub>B</sub> L<sup>3</sup></span><i>/</i><span>3EI</span></span> = <span class="frac"><span>wL<sup>4</sup></span><i>/</i><span>8EI</span></span>&emsp;→&emsp; R<sub>B</sub> = <span class="frac"><span>3wL</span><i>/</i><span>8</span></span></span>
+        <span class="note">両辺に 3EI/L<sup>3</sup> をかけると EI が消えます</span>
+      </div>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="RB=(3× 10× 6)/8=22.5 kN">R<sub>B</sub> = <span class="frac"><span>3 × 10 × 6</span><i>/</i><span>8</span></span> = 22.5 kN</span>
+        <span class="note">たわみの2つの式は、片持ち梁の公式です</span>
+      </div>
+      <h4 class="step-ttl"><span>STEP 2</span>固定端の反力 V と M を求める</h4>
+      <p>R<sub>B</sub> がわかれば、残りはつり合い式で求まります。横向きの荷重はないので、H ＝ 0 です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="V+22.5−60=0　→　 V=37.5 kN">V + 22.5 − 60 = 0&emsp;→&emsp; V = 37.5 kN</span>
+        <span class="note">上向きの力の合計 ＝ 下向きの荷重 60 kN</span>
+      </div>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M+22.5× 6−60× 3=0　→　 M=180−135=45 kN・m">M + 22.5 × 6 − 60 × 3 = 0&emsp;→&emsp; M = 180 − 135 = 45 kN・m</span>
+        <span class="note">R<sub>B</sub> は A点まわりに左回り。片持ち梁の 180 から、135 が減りました</span>
+      </div>
+      <h4 class="step-ttl"><span>STEP 3</span>下側が引っ張られる範囲の最大値を求める</h4>
+      <p>部材を断面にそってずらそうとする力を<strong>せん断力</strong>といいます。梁の途中で下側引張の曲げが最大になるのは、せん断力が0になる位置です。固定端の 45 kN・m は梁の端の値なので、これとは別に調べます。</p>
+      <p>B点から左へ進むと、上向きの反力 22.5 kN を、1mあたり10kNの荷重が打ち消していきます。0になるのは、22.5 ÷ 10 ＝ <strong>2.25 m</strong> 進んだ位置です。</p>
+      <p>この位置で梁を切り、B点側だけを考えます。載っている荷重は 10 × 2.25 ＝ 22.5 kN、切り口から合力までの距離は 2.25 ÷ 2 ＝ 1.125 m です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M=22.5× 2.25−22.5× 1.125=50.625−25.3125≒ 25.3 kN・m">M = 22.5 × 2.25 − 22.5 × 1.125 = 50.625 − 25.3125 ≒ 25.3 kN・m</span>
+        <span class="note">左の 22.5 は反力 R<sub>B</sub>〔kN〕、右の 22.5 は 2.25 m ぶんの荷重〔kN〕</span>
+      </div>
+      <p>絶対値で比べると、この梁の最大は<strong>固定端の 45 kN・m</strong> です。端の値と、せん断力が0になる位置の値の、両方を見て決めます。</p>
+
+      <h2 id="s7">なぜ固定端に曲げが生じるのか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shiten-setten-naze.webp" alt="単純梁の変形とM図に、両端を逆に回す30kN・mのモーメントを足すと、端が傾かない両端固定梁になることを示す3段階の図" width="1600" height="831" loading="lazy">
+        <figcaption>図9　端の傾きを打ち消すモーメントが、固定端の曲げになる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>両端固定梁を、2つの段階に分けて考えます。まず図9の①のように、端が自由に回る梁に荷重を載せます。梁がたわむと、両端は傾きます。次に②のように、両端をモーメント M<sub>0</sub> でつかんで、傾きがなくなるまで逆に回し戻します。</p>
+      <p>①と②を足したものが、端の傾かない③、つまり両端固定梁です。<strong>端を傾かせないために支点が加え続けているモーメント</strong>が、固定端の曲げモーメントの正体です。</p>
+      <p>大きさも、この考え方から求まります。①の端の傾きは wL<sup>3</sup>/(24EI)、②で戻る傾きは M<sub>0</sub>L/(2EI) という公式があります（「<a href="hari-koushiki.html">はりの公式一覧</a>」の記事）。この2つが等しくなるように M<sub>0</sub> を決めます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="(M0 L)/2EI=wL^3/24EI　→　 M0=wL^2/12=(10× 6^2)/12=30 kN・m"><span class="frac"><span>M<sub>0</sub> L</span><i>/</i><span>2EI</span></span> = <span class="frac"><span>wL<sup>3</sup></span><i>/</i><span>24EI</span></span>&emsp;→&emsp; M<sub>0</sub> = <span class="frac"><span>wL<sup>2</sup></span><i>/</i><span>12</span></span> = <span class="frac"><span>10 × 6<sup>2</sup></span><i>/</i><span>12</span></span> = 30 kN・m</span>
+        <span class="note">両辺に 2EI/L をかけます</span>
+      </div>
+      <p>②では、梁のどこでも上側が引っ張られる 30 kN・m です。①の中央は下側が引っ張られる 45 kN・m なので、足し合わせると中央は 45 − 30 ＝ <strong>15 kN・m</strong> になります。</p>
+
+      <h2 id="s8">実際の支点は、ピンと固定の「間」にある</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shiten-setten-hankotei.webp" alt="ピン、回転ばね、固定の3つの端部条件で、端の曲げが0、15、30、中央の曲げが45、30、15と変わるM図" width="1600" height="848" loading="lazy">
+        <figcaption>図10　端の回りにくさで、端と中央の曲げの分け方が変わる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>完全に自由に回るピンも、まったく回らない固定も、計算のための理想の姿です。実際の接合部は少しだけ回り、少しだけ曲げを伝えます。この状態を<strong>半固定</strong>といい、計算では回転ばねで表します。</p>
+      <p>図10の中央は、端の曲げが 15 kN・m になる硬さのばねを入れた例です。ばねを軟らかくすると左のピンに、硬くすると右の固定に近づきます。左右の端が同じ条件の等分布荷重なら、<strong>端が受け持つぶんが減ると、そのぶん中央が増えます</strong>。</p>
+      <p>そこで設計では、危険側の見落としがないかを考えてモデルを決めます。中央の曲げはピンに近いほど大きく、端の曲げは固定に近いほど大きくなります。迷うときは両方の場合を計算し、それぞれ大きいほうで確かめる方法があります。</p>
+
+      <h2 id="s9">反力の数で、解けるかどうかがわかる</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shiten-setten-kazu.webp" alt="ローラー2つの梁、ピンとローラーの梁、ピン2つの梁について、反力に番号を付けて数えた図" width="1600" height="782" loading="lazy">
+        <figcaption>図11　反力の数と判定（1本の梁で、反力の並び方がよい場合）<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>平面のつり合い式は、横・縦・回転の3つです。途中にヒンジのない1本の梁なら、反力の数をこの3と比べます。</p>
+      <ul>
+        <li><strong>反力が2つ以下</strong>：止められない動きが残るので<strong>不安定</strong>です。ローラー2つだけの梁は、横に押すと動きます。</li>
+        <li><strong>反力が3つ</strong>：並び方がよければ、つり合い式だけで解けます。これを<strong>静定</strong>といいます。</li>
+        <li><strong>反力が4つ以上</strong>：並び方がよければ動きません。ただし式が足りないので、例題2のように変形の条件も使います。これを<strong>不静定</strong>といいます。</li>
+      </ul>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shiten-setten-narabi.webp" alt="ローラー3つで反力がすべて平行な梁が横に滑る図と、反力がすべてA点を通る梁がA点を中心に回る図" width="1600" height="798" loading="lazy">
+        <figcaption>図12　反力が3つでも、平行または1点で交わると不安定<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>数が足りていても、安心はできません。反力を延長した線を<strong>作用線</strong>といいます。図12の左は、3つの作用線がすべて平行です。縦の力しか受けられないので、横に押すと滑ります。</p>
+      <p>図12の右は、右端の支点が横だけを止めています。3つの作用線がすべてA点を通るため、A点から見た腕の長さはどれも0です。<strong>A点まわりの回転を止める反力がない</strong>ので、荷重がかかると回り始めます。オレンジの線は、動き出す向きを大きく描いたものです。</p>
+      <p>片持ち梁の H と V も、A点で交わります。それでも安定なのは、固定支点には回転を止めるモーメント反力 M があるからです。</p>
+      <p>この数え方は、1本の梁や、途中にヒンジも閉じた輪もない骨組に使えます。ヒンジのある骨組、トラス、何層も重なる骨組では、部材や節点の数も含めた判別式を使います。くわしくは「<a href="fuseitei.html">静定・不静定の判別</a>」の記事で説明しています。</p>
+      <p>判別式で節点の数を数えるときは、<strong>支点や部材の自由端も節点に含めます</strong>。図1の骨組なら、柱と梁の接点2つと支点2つで、4つです。</p>
+
+      <h2 id="s10">間違えやすいポイント</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shiten-setten-machigai.webp" alt="ローラーの水平反力、ピンのモーメント反力、固定端のモーメント反力について、誤りと正しい例を上下に並べた図" width="1600" height="854" loading="lazy">
+        <figcaption>図13　よくある反力の描き間違いと、正しい描き方<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>ローラーに水平反力を描く</strong>：ローラーは横に押されると動くので、水平反力は0です。図13の荷重 P は、ピン側だけが受けます。</li>
+        <li><strong>ピン支点にモーメント反力を描く</strong>：ピンは自由に回るので、反力は H と V だけです。ただし、0なのは支点が加えるモーメントです。図12の左の中間支点のように、梁が支点の上を通り抜けて続く場合、その位置の<strong>梁の曲げモーメントは0とはかぎりません</strong>。</li>
+        <li><strong>固定端のモーメント反力を忘れる</strong>：H と V だけでは梁が付け根で回ってしまいます。式を立てる前に M を描いておきます。</li>
+        <li><strong>支点と節点を取り違える</strong>：名前が「ピン」でも、ピン支点は外からの支え、ピン節点は部材どうしのつなぎ目です。<strong>反力を描くのは支点だけ</strong>です。なお、判別式で数える「節点の数」には支点も入ります。</li>
+      </ul>
+
+      <h2 id="s11">練習問題</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shiten-setten-mondai.webp" alt="スパン6mの梁の中央に鉛直20kN、右端のローラー支点B点に右向き10kNが加わる図。A点はピン支点" width="1600" height="546" loading="lazy">
+        <figcaption>図14　練習問題<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="note-box">
+        <span class="label">練習問題</span>
+        <p>スパン6mの梁を、A点のピン支点とB点のローラー支点で支えています。中央に下向き20kN、B点に右向き10kNの荷重が加わります。</p>
+        <p>（1）A点の水平反力 H<sub>A</sub>　　（2）鉛直反力 V<sub>A</sub> と V<sub>B</sub>　　（3）曲げモーメントの最大値</p>
+        <p>自分で解いてから、次の解答へ進んでください。</p>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/shiten-setten-kaitou.webp" alt="A点の反力は左向き10kNと上向き10kN、B点の反力は上向き10kN。N図は引張10kN、M図は中央30kN・m" width="1600" height="1027" loading="lazy">
+        <figcaption>図15　解答の反力と、N図・M図<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="point-box">
+        <span class="label">解答</span>
+        <p>（1）ローラーは横に動けるので、B点の水平反力は0。左向きを H<sub>A</sub> と置くと、横のつり合いは 10 − H<sub>A</sub> ＝ 0。よって H<sub>A</sub> ＝ <strong>10 kN</strong>（正なので、仮定どおり左向き）。</p>
+        <p>（2）A点まわりのつり合いから、20 × 3 ＝ V<sub>B</sub> × 6。よって V<sub>B</sub> ＝ 60 ÷ 6 ＝ <strong>10 kN</strong>（上向き）。</p>
+        <p>縦のつり合いから、V<sub>A</sub> ＝ 20 − 10 ＝ <strong>10 kN</strong>（上向き）。水平の荷重はA点を通る線の上にあるので、この式に出てきません。</p>
+        <p>（3）荷重のある中央で最大になります。A点側で考えると、V<sub>A</sub> × 3 m ＝ 10 × 3 ＝ <strong>30 kN・m</strong>（下側が引張）。</p>
+      </div>
+      <p>図15の<strong>N図</strong>は、部材を長さ方向に引っ張る、または押す力（軸力）を描いた図です。A点の反力が左へ、B点の荷重が右へ引くので、梁の全長に 10 kN の引張力が生じます。</p>
+      <p>ピンとローラーを入れ替えると、どうなるでしょうか。荷重の加わるB点がピンになり、10kNをその場で受け止めます。鉛直反力は変わりませんが、梁の軸力は0になります。<strong>ピンをどちらに置くかで、梁の中の力が変わる</strong>例です。</p>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 支点と節点の違いは何ですか？</h3>
+      <p>支点は、骨組と地面（または骨組を支える部材）をつなぐ点です。節点は、骨組の中で部材どうしをつなぐ点です。反力が生じるのは支点です。</p>
+      <h3>Q2. ピン支点とローラー支点の違いは？</h3>
+      <p>横に動けるかどうかが違います。ピン支点は横にも縦にも動かないので、反力は2つです。ローラー支点は横に動けるので、反力は縦の1つだけです。どちらも回転は自由です。</p>
+      <h3>Q3. 固定端とは何ですか？</h3>
+      <p>横・縦の移動と回転をすべて止めた端です。反力は水平・鉛直・モーメントの3つになります。片持ち梁は、固定端が1つあれば支えられます。</p>
+      <h3>Q4. 剛節点と剛接合は同じ意味ですか？</h3>
+      <p>ほぼ同じ場面で使われます。剛節点は計算モデルの中の点を、剛接合は実際のつなぎ方を指すことが多い言葉です。どちらも、部材どうしの角度が変わらないと考えます。</p>
+      <h3>Q5. ピン節点なら、必ず曲げモーメントは0ですか？</h3>
+      <p>ピンでつないだ部材の端では、外からモーメントを加えないかぎり0です。節点を通り抜けて連続している部材では、0とはかぎりません。また、端が0でも、部材の途中まで0になるわけではありません。図5の右の梁は、中央が45kN・mです。</p>
+      <h3>Q6. 鉄骨の柱脚はピンと固定のどちらで計算しますか？</h3>
+      <p>柱脚の形と設計方針で決まります。露出柱脚はピンや回転ばね、埋込み柱脚は固定に近いものとして扱うのが代表的です。回転のしにくさの評価は、採用する規準で確認してください。なお、ピンとして骨組を計算しても、実際の柱脚には曲げが生じます。アンカーボルトやベースプレート（柱の下の鋼板）は、その曲げを考えて別に確かめます。くわしくは「<a href="rosyutsu-chuukyaku.html">露出柱脚</a>」の記事で説明しています。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li><strong>支点</strong>は骨組を支える点、<strong>節点</strong>は部材をつなぐ点。</li>
+        <li>反力の数は、ローラーが1、ピンが2、固定が3。<strong>止めた動きを数える</strong>と忘れにくい。</li>
+        <li>剛節点は曲げを伝え、ピン節点は伝えない。目印は、変形したときに<strong>角度が保たれるか</strong>。</li>
+        <li>スパン6m・10 kN/m の例では、最大の曲げは単純梁45、片持ち梁180、両端固定30 kN・m だった。</li>
+        <li>端が回りにくいほど端の曲げが増え、中央の曲げは減る。実物はその途中にある。</li>
+        <li>1本の梁では、反力の<strong>数と並び方</strong>の両方を見て、動かないかを確かめる。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <ul>
+          <li><a href="hanryoku.html"><strong>反力の求め方</strong></a>：反力の計算手順をくわしく</li>
+          <li><a href="fuseitei.html"><strong>静定・不静定の判別</strong></a>：骨組全体で数える判別式</li>
+          <li><a href="moment-tsuriai.html"><strong>モーメントのつり合い</strong></a>：例題のつり合い式の基礎</li>
+          <li><a href="katamochi-bari.html"><strong>片持ち梁</strong></a>：例題1の梁をくわしく</li>
+          <li><a href="hari-koushiki.html"><strong>はりの公式一覧</strong></a>：例題2と図9で使った公式</li>
+          <li><a href="tawami.html"><strong>梁のたわみ</strong></a>：たわみの公式の使い方</li>
+          <li><a href="rosyutsu-chuukyaku.html"><strong>露出柱脚</strong></a>：図3の柱脚の実際</li>
+          <li><a href="rahmen-brace.html"><strong>ラーメンとブレース</strong></a>：剛節点とピン節点を使い分ける骨組</li>
+          <li><a href="model-ka.html"><strong>構造物のモデル化</strong></a>：次に読む記事</li>
+          <li><a href="tanjun-bari.html"><strong>単純梁</strong></a>：ピンとローラーで支えた梁</li>
+          <li><a href="ryoutan-kotei-bari.html"><strong>両端固定梁</strong></a>：図9の考え方の続き</li>
+        </ul>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「構造用教材」</li>
+        <li>日本建築学会「鋼構造許容応力度設計規準」</li>
+        <li>国土交通省ほか監修「建築物の構造関係技術基準解説書」</li>
+        <li>構造力学の教科書（支点と反力、静定・不静定の章）</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>この記事は、構造力学の考え方を理解するための解説です。計算例は、梁の自重などを省いた簡単な条件で示しています。柱脚や接合部の図は説明用の模式図です。実際の設計では、採用する規準の原文に沿って確認してください。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>構造力学の記事</h4>
+        <ul>
+          <li><a href="hanryoku.html">反力の求め方</a></li>
+          <li><a href="fuseitei.html">静定・不静定の判別</a></li>
+          <li><a href="moment-tsuriai.html">モーメントのつり合い</a></li>
+          <li><a href="katamochi-bari.html">片持ち梁</a></li>
+          <li><a href="hari-koushiki.html">はりの公式一覧</a></li>
+          <li><a href="tawami.html">梁のたわみ</a></li>
+          <li><a href="rosyutsu-chuukyaku.html">露出柱脚</a></li>
+          <li><a href="rahmen-brace.html">ラーメンとブレース</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

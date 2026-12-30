@@ -36,7 +36,7 @@
    "url": "https://www.kouzou-navi.com/articles/truss.html",
    "mainEntityOfPage": "https://www.kouzou-navi.com/articles/truss.html",
    "datePublished": "2026-12-27",
-   "dateModified": "2026-12-27",
+   "dateModified": "2026-12-30",
    "image": "https://www.kouzou-navi.com/assets/eyecatch-truss.jpg",
    "author": {"@type": "Person", "name": "ホッタ ナオト", "jobTitle": "構造設計一級建築士", "url": "https://www.kouzou-navi.com/about.html#author"},
    "publisher": {"@type": "Organization", "name": "構造設計ナビ", "url": "https://www.kouzou-navi.com/", "logo": {"@type": "ImageObject", "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"}}
@@ -93,6 +93,7 @@
       <div class="meta">
         <span class="tag">構造力学の基礎</span>
         <span>公開日：2026年12月27日</span>
+        <span>更新日：2026年12月30日</span>
       </div>
       <h1>トラスとは？節点法・切断法による解き方をわかりやすく解説</h1>
       <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
@@ -136,8 +137,8 @@
 
       <h2 id="toha">トラスとは、三角形に組んだ骨組</h2>
       <figure class="article-fig fig-scroll">
-        <img src="../assets/tr-toha.webp" alt="ラーメンは節点が剛で曲げ・せん断・軸力が生じるが、トラスは節点がピンで軸力だけが生じる" width="1880" height="780" loading="lazy">
-        <figcaption>曲げが生じないので、部材を細くできる。それがトラスの強み。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+        <img src="../assets/tr-toha.webp" alt="ラーメンは剛接合で曲げ・せん断・軸力を伝え、トラスはピン接合の三角形で軸力だけを伝えることを比べた図" width="1600" height="793" loading="lazy">
+        <figcaption>図1　曲げが生じないので、部材を細くできる。それがトラスの強み。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
       </figure>
       <table class="data">
         <tr><th></th><th><a href="rahmen-brace.html">ラーメン</a></th><th>トラス</th></tr>
@@ -149,8 +150,8 @@
 
       <h2 id="naze">なぜ軸力しか生じないのか</h2>
       <figure class="article-fig fig-scroll">
-        <img src="../assets/tr-naze.webp" alt="節点はピン・荷重は節点だけ・部材は直線という3つの仮定" width="1880" height="780" loading="lazy">
-        <figcaption>3つの仮定が成り立つとき、部材は押されるか引かれるかしかできない。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+        <img src="../assets/tr-naze.webp" alt="節点がピン・荷重は節点に作用・部材は直線という、部材が軸力だけを受ける3つの条件の図" width="1600" height="836" loading="lazy">
+        <figcaption>図2　3つの仮定が成り立つとき、部材は押されるか引かれるかしかできない。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
       </figure>
       <ol>
         <li><strong>節点はピン</strong>：回転を止めないので、曲げを伝えられない。</li>
@@ -166,8 +167,8 @@
 
       <h2 id="zero">まず、力が流れていない部材を見つける</h2>
       <figure class="article-fig fig-scroll">
-        <img src="../assets/tr-zero.webp" alt="ゼロメンバーを見つける3つの判定条件" width="1880" height="780" loading="lazy">
-        <figcaption>ゼロメンバー（無応力部材）が分かると、解く手間が一気に減る。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+        <img src="../assets/tr-zero.webp" alt="2部材で外力なし、3部材で外力なし、外力と1部材が同一直線上の3つで、軸力がゼロになる部材を赤で示した図" width="1600" height="836" loading="lazy">
+        <figcaption>図3　ゼロメンバー（無応力部材）が分かると、解く手間が一気に減る。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
       </figure>
       <ul>
         <li><strong>① 2部材が交わる節点に外力がない</strong> → 両方ともゼロ。</li>
@@ -181,8 +182,8 @@
 
       <h2 id="setten">節点法｜ひとつの節点ずつ解く</h2>
       <figure class="article-fig fig-scroll">
-        <img src="../assets/tr-setten.webp" alt="節点法。未知が2つ以下の節点から始め、ΣX＝0とΣY＝0で解く" width="1880" height="800" loading="lazy">
-        <figcaption>解けた節点から隣へ進む。全部材を順に求めたいときはこの方法。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+        <img src="../assets/tr-setten.webp" alt="節点法。支点Aの節点を取り出し、反力Rと2本の部材の軸力をΣX＝0とΣY＝0で求める図" width="1600" height="793" loading="lazy">
+        <figcaption>図4　解けた節点から隣へ進む。全部材を順に求めたいときはこの方法。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
       </figure>
       <div class="formula">
         Σ X ＝ 0　　　Σ Y ＝ 0
@@ -192,8 +193,8 @@
 
       <h2 id="setsudan">切断法｜知りたい部材だけを解く</h2>
       <figure class="article-fig fig-scroll">
-        <img src="../assets/tr-setsudan.webp" alt="切断法。トラスを2つに切り、片側だけでつり合いを考える" width="1880" height="808" loading="lazy">
-        <figcaption>他の2本が通る点まわりでモーメントを取れば、知りたい1本だけが式に残る。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+        <img src="../assets/tr-setsudan.webp" alt="切断法。3本の部材を通る面で切り、左側に上弦材・斜材・下弦材の軸力を引張の向きに置いた図" width="1600" height="836" loading="lazy">
+        <figcaption>図5　他の2本が通る点まわりでモーメントを取れば、知りたい1本だけが式に残る。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
       </figure>
       <p>トラスを2つに切り、<strong>片側だけ</strong>でつり合いを考えます。</p>
       <ul>
@@ -210,8 +211,8 @@
 
       <h2 id="fugou">引張材と圧縮材の見分け方</h2>
       <figure class="article-fig fig-scroll">
-        <img src="../assets/tr-fugou.webp" alt="引張は節点から外向きに引き、圧縮は節点を内向きに押す。上弦材が圧縮、下弦材が引張" width="1880" height="780" loading="lazy">
-        <figcaption>まず計算で符号を出し、たわむ向きから見た予想と合うかを確かめる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+        <img src="../assets/tr-fugou.webp" alt="単純支持トラスの上弦材は圧縮、下弦材は引張。引張と圧縮で部材の両端に働く力の向きを並べた図" width="1600" height="836" loading="lazy">
+        <figcaption>図6　まず計算で符号を出し、たわむ向きから見た予想と合うかを確かめる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
       </figure>
       <ul>
         <li><strong>引張（＋）</strong>：部材が節点を外向きに引く。</li>
@@ -225,8 +226,8 @@
 
       <h2 id="doko">トラスが使われる場所</h2>
       <figure class="article-fig fig-scroll">
-        <img src="../assets/tr-doko.webp" alt="屋根トラス・トラス梁・鉄塔や橋" width="1880" height="740" loading="lazy">
-        <figcaption>曲げが生じないので、長いスパンを軽い部材で飛ばせる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+        <img src="../assets/tr-doko.webp" alt="屋根トラス・トラス梁・鉄塔のトラスの形を並べた図" width="1600" height="836" loading="lazy">
+        <figcaption>図7　曲げが生じないので、長いスパンを軽い部材で飛ばせる。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
       </figure>
       <ul>
         <li><strong>屋根トラス</strong>：体育館・工場など。木造の<a href="wagoya.html">和小屋・洋小屋</a>も考え方は同じ。</li>
@@ -236,8 +237,8 @@
 
       <h2 id="tejun">トラスを解く手順</h2>
       <figure class="article-fig fig-scroll">
-        <img src="../assets/tr-tejun.webp" alt="反力を求める・ゼロメンバーを探す・解き方を選ぶ・符号を確かめる・検算する" width="1880" height="720" loading="lazy">
-        <figcaption>この順でやれば、たいていのトラスは解ける。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+        <img src="../assets/tr-tejun.webp" alt="トラスを解く5つの手順。反力、ゼロメンバー、解き方の選択、符号の確認、別の節点での検算の一覧" width="1600" height="705" loading="lazy">
+        <figcaption>図8　この順でやれば、たいていのトラスは解ける。<span class="sp-hint">（横にスクロールできます）</span></figcaption>
       </figure>
       <ol>
         <li><strong>反力を求める</strong>：全体のつり合い ΣX＝0・ΣY＝0・ΣM＝0 から（「<a href="hanryoku.html">反力の求め方</a>」参照）。</li>
@@ -275,7 +276,7 @@
 
       <div class="note-box">
         <span class="label">あわせて読みたい</span>
-        <p>対になる記事は「<a href="rahmen-brace.html">ラーメン構造とブレース構造の違いとは？</a>」、手順①は「<a href="hanryoku.html">反力の求め方｜つり合い式の立て方</a>」、軸力の定義は「<a href="ouryoku.html">応力とは？軸力・せん断力・曲げモーメントの違い</a>」、圧縮材の設計は「<a href="zakutsu.html">座屈とは？オイラーの公式と座屈長さ</a>」、静定・不静定の判別は「<a href="fuseitei.html">不静定構造とは？</a>」をどうぞ。　曲げを避けるもうひとつの形は「<a href="arch-cable.html">アーチとケーブル構造とは？スラストとサグ</a>」、不静定の骨組の解き方は「<a href="fuseitei-tokikata.html">不静定構造はどう解くのか？たわみ角法と固定モーメント法</a>」で解説しています。</p>
+        <p>対になる記事は「<a href="rahmen-brace.html">ラーメン構造とブレース構造の違いとは？</a>」、手順①は「<a href="hanryoku.html">反力の求め方｜つり合い式の立て方</a>」、軸力の定義は「<a href="ouryoku.html">応力とは？軸力・せん断力・曲げモーメントの違い</a>」、圧縮材の設計は「<a href="zakutsu.html">座屈とは？オイラーの公式と座屈長さ</a>」、静定・不静定の判別は「<a href="fuseitei.html">不静定構造とは？</a>」をどうぞ。　曲げを避けるもうひとつの形は「<a href="arch-cable.html">アーチとケーブル構造とは？スラストとサグ</a>」、不静定の骨組の解き方は「<a href="fuseitei-tokikata.html">不静定構造はどう解くのか？たわみ角法と固定モーメント法</a>」で解説しています。　関連する基礎の解説は「<a href="jikuryoku.html">軸力とは？引張力と圧縮力の違い・応力度の求め方</a>」「<a href="seitei-rahmen.html">静定ラーメンの解き方｜門形・3ヒンジラーメンのM図</a>」「<a href="kasou-shigoto.html">仮想仕事法とは？単位荷重法でたわみを求める手順</a>」「<a href="danmen-niji-hankei.html">断面二次半径とは？公式・求め方と細長比との関係</a>」をご覧ください。</p>
       </div>
 
       <h2>参考文献</h2>

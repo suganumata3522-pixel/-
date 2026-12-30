@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>静定ラーメンの解き方｜門形・3ヒンジラーメンのM図｜構造設計ナビ</title>
+<meta name="description" content="静定ラーメンは、つり合い式だけで解ける骨組です。門形ラーメンに水平力や等分布荷重がかかる例題と、3ヒンジラーメンの例題で、反力の求め方、柱と梁のM図・Q図・N図、角でのつながり、引張側の見分け方を順番に図解します。">
+<meta property="og:title" content="静定ラーメンの解き方｜門形・3ヒンジラーメンのM図">
+<meta property="og:description" content="反力を求め、部材ごとに切り、角をつなぐ。門形と3ヒンジのM図を、変形図と並べて図解します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/seitei-rahmen.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-seitei-rahmen.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-seitei-rahmen.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/seitei-rahmen.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "静定ラーメンの解き方｜門形・3ヒンジラーメンのM図をわかりやすく解説",
+   "description": "反力を求め、部材ごとに切り、角をつなぐ。門形と3ヒンジのM図を、変形図と並べて図解します。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/seitei-rahmen.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/seitei-rahmen.html",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-seitei-rahmen.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造力学の基礎",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "静定ラーメンの解き方｜門形・3ヒンジラーメンのM図をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/seitei-rahmen.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "静定ラーメンとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "柱と梁を剛接合した骨組のうち、つり合い式だけで反力と部材の力が求まるものです。片方の脚をローラーにした門形ラーメンや、3ヒンジラーメン、柱脚を固定したL形ラーメンがあります。"}},
+ {"@type": "Question", "name": "3ヒンジラーメンの水平反力は、どう求めますか？", "acceptedAnswer": {"@type": "Answer", "text": "まず骨組全体のつり合いから縦の反力を求めます。次にヒンジで切って片側だけを取り出し、ヒンジまわりのモーメントの合計を0とおきます。左右のうち、荷重の少ない側を選ぶと計算が短くなります。"}},
+ {"@type": "Question", "name": "ラーメンの M図は、内側と外側のどちらに描きますか？", "acceptedAnswer": {"@type": "Answer", "text": "引張になる側に描きます。どちらになるかは荷重と支え方で変わるので、内側・外側のどちらかに決まってはいません。変形図を描き、部材がふくらむ側を選びます。"}},
+ {"@type": "Question", "name": "柱に曲げモーメントが生じないこともありますか？", "acceptedAnswer": {"@type": "Answer", "text": "あります。例題1の右の柱や例題2の両方の柱のように、柱に横向きの力がかからず、柱の端にも曲げが伝わっていない場合は、軸力だけになります。"}},
+ {"@type": "Question", "name": "柱の M図が長方形になるのは、どんなときですか？", "acceptedAnswer": {"@type": "Answer", "text": "柱にせん断力がかからないときです。問1のL形ラーメンのように、柱頭で受け取った曲げが、そのまま脚まで同じ大きさで伝わります。"}},
+ {"@type": "Question", "name": "実際の建物も、この方法で解けますか？", "acceptedAnswer": {"@type": "Answer", "text": "多くの建物は不静定なので、つり合い式だけでは解けません。ただし、角のつり合いや引張側の考え方は同じように使えます。解き方は「不静定構造の解き方」の記事で説明します。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso">構造力学の基礎</a> › 静定ラーメン</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造力学の基礎</span>
+        <span>公開日：2026年12月30日</span>
+      </div>
+      <h1>静定ラーメンの解き方｜門形・3ヒンジラーメンのM図をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-seitei-rahmen.jpg" alt="静定ラーメンの解き方｜門形・3ヒンジラーメンのM図をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>ラーメン</strong>とは、柱と梁を角でしっかり固定した骨組です。そのうち、つり合い式だけで解けるものを<strong>静定ラーメン</strong>といいます。</p>
+      <p>梁の問題は解けるのに、柱が付いたとたんに M図の向きがわからなくなる。そんな人は少なくありません。この記事では、同じ大きさの門形の骨組を、支え方2通りと荷重2通り、合わせて4つのケースで解きながら、<strong>反力の求め方と、M図を内側・外側のどちらに描くか</strong>を順に確かめます。</p>
+      <p class="study-route">学ぶ順番：<a href="haridashi-gerber.html">張り出し梁とゲルバー梁</a> → <strong>静定ラーメン</strong> → <a href="fuseitei-tokikata.html">不静定構造の解き方</a></p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>ラーメンは、柱と梁を<strong>剛接合</strong>した骨組。角を通って、曲げが梁から柱へ伝わる。</li>
+          <li>門形ラーメンを静定にする代表的な方法は2つ。<strong>片方の脚をローラーにする</strong>か、<strong>梁の途中にヒンジを入れる（3ヒンジ）</strong>。</li>
+          <li>解く順番は<strong>反力 → 部材ごとに切る → 角のつり合い → 引張側に M図</strong>。</li>
+          <li>2本の部材が出会う角では、<strong>M の大きさが等しく、引張になる側も同じ</strong>（内側どうし、または外側どうし）。</li>
+          <li>3ヒンジラーメンは、鉛直荷重だけでも脚に<strong>内向きの水平反力</strong>が生じる。</li>
+          <li>引張側に迷ったら変形図を描く。<strong>部材がふくらむ側が引張</strong>。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#s1">ラーメンとは</a></li>
+          <li><a href="#s2">門形ラーメンを静定にする代表的な方法は2つ</a></li>
+          <li><a href="#s3">解く手順は4つ</a></li>
+          <li><a href="#s4">例題1 水平力を受ける門形ラーメン</a></li>
+          <li><a href="#s5">例題2 等分布荷重を受ける門形ラーメン</a></li>
+          <li><a href="#s6">例題3 3ヒンジラーメン</a></li>
+          <li><a href="#s7">水平力を受けると、3ヒンジはどう変わるか</a></li>
+          <li><a href="#s8">M図を描く側は、変形図で決める</a></li>
+          <li><a href="#s9">実際の建物とのつながり</a></li>
+          <li><a href="#s10">間違えやすいポイント</a></li>
+          <li><a href="#s11">練習問題</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="s1">ラーメンとは</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/seitei-rahmen-toha.webp" alt="柱と梁の角がピン接合の骨組では梁だけがたわみ、剛接合のラーメンでは柱もいっしょに曲がることを示す変形図" width="1600" height="755" loading="lazy">
+        <figcaption>図1　角を剛接合にすると、梁の曲がりが柱へ伝わる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>L字型の金具を思い浮かべてください。片方の腕を押し下げると、もう片方の腕にも曲げる力が伝わります。角が固くつながっていて、回らないからです。</p>
+      <p>ラーメンの角も同じです。柱と梁の間の角度が変わらないようにつなぐことを<strong>剛接合</strong>といいます。図の右側では、梁がたわむと角が少し回り、柱もつられて曲がっています。</p>
+      <p>一方、ピン接合の角は自由に回ります。曲げが伝わらないので、柱はまっすぐのままです。<strong>角を曲がって、曲げモーメントが伝わる</strong>。ここが、梁1本の問題との大きな違いです。</p>
+      <p>この記事では、部材の中に生じる力を次の記号で表します。<strong>M</strong> は曲げモーメント（部材を曲げる力、単位は kN・m）です。<strong>Q</strong> はせん断力（切り口をずらす力）、<strong>N</strong> は軸力（部材を引っ張る力・押す力）で、どちらも単位は kN です。</p>
+
+      <h2 id="s2">門形ラーメンを静定にする代表的な方法は2つ</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/seitei-rahmen-seitei.webp" alt="両脚ピン、片方がローラー、梁の途中にヒンジがある門形ラーメンの反力の数とつり合い式の数を比べた図" width="1600" height="813" loading="lazy">
+        <figcaption>図2　反力の数と、使える式の数を比べる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>支点が骨組を支える力を<strong>反力</strong>といいます。平面の骨組で使えるつり合い式は、横・縦・回転の<strong>3つ</strong>です。わからない反力が3つなら、この式だけで解けます。</p>
+      <p>両脚をピン支点にした門形ラーメンは、反力が横に2つ、縦に2つの計4つです。式が1つ足りません。このように、つり合い式だけでは解けない骨組を<strong>不静定</strong>といいます。</p>
+      <p>そこで、静定にするには、おもに次の2つの方法を使います。</p>
+      <ul>
+        <li><strong>片方の脚をローラー支点にする</strong>：ローラーは横へ動けるので、横の反力がなくなります。反力は3つになり、支え方は単純梁と同じです。</li>
+        <li><strong>梁の途中にヒンジを入れる</strong>：ヒンジは自由に回るつなぎ目で、曲げモーメントが必ず0になります。「ヒンジの位置で M ＝ 0」という式が1つ増えるので、反力4つと式4つがそろいます。両脚のピンと合わせてヒンジが3つあるため、<strong>3ヒンジラーメン</strong>と呼びます。</li>
+      </ul>
+      <p>ほかに、片方の柱脚だけを固定したL形（片持ち）ラーメンも静定です。練習問題で解きます。</p>
+
+      <h2 id="s3">解く手順は4つ</h2>
+      <p><strong>（1）反力を求める</strong>：骨組全体を1つのかたまりと見て、横・縦・回転のつり合い式を使います。3ヒンジでは、ヒンジで切った片側のつり合い（ヒンジで M ＝ 0）も使います。</p>
+      <p><strong>（2）部材ごとに切る</strong>：柱と梁を別々に切り、切り口の M・Q・N を求めます。考え方は梁と同じです。</p>
+      <p><strong>（3）角のつり合いを確かめる</strong>：柱頭の M と梁の端の M が等しいかを見ます。</p>
+      <p><strong>（4）引張側に M図を描く</strong>：柱も梁も、引っ張られる側に描きます。</p>
+      <p>手順1・2・4の考え方は梁と同じです。「ヒンジで M ＝ 0」の式も、ゲルバー梁で使うものと同じです。ラーメンで新しく増えるのは、手順3の「角」だけです。</p>
+      <h3>角では、M の大きさも引張側もそろう</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/seitei-rahmen-kado.webp" alt="柱と梁の角を切り出して両側のMを示し、内側どうしが引張の場合と外側どうしが引張の場合のM図を並べた図" width="1600" height="754" loading="lazy">
+        <figcaption>図3　角を切り出すと、2つの切り口の M がつり合っている<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>柱と梁の角だけを、小さく切り出してみましょう。この小さな角も静止しているので、回転のつり合いが成り立ちます。梁側の切り口が角を左に回そうとするなら、柱側の切り口は同じ大きさで右に回そうとします。</p>
+      <p>角が<strong>開こうとする</strong>ときは、柱も梁も内側が引っ張られます。角が<strong>閉じようとする</strong>ときは、柱も梁も外側が引っ張られます。片方だけが内側、もう片方が外側ということはありません。</p>
+      <div class="note-box">
+        <span class="label">この決まりが使える条件</span>
+        <p>2本の部材だけが出会い、角にモーメント荷重（回す力）がかかっていない場合に成り立ちます。3本以上の部材が集まる節点では、集まった M の合計がつり合うように考えます。</p>
+      </div>
+
+      <h2 id="s4">例題1　水平力を受ける門形ラーメン</h2>
+      <p>高さ4m・スパン6mの門形ラーメンです。左の脚Aはピン支点、右の脚Bはローラー支点とします。左の柱頭Cに、右向きの水平力12kNがかかっています。地震や風で横から押される場面を、単純にしたものです。</p>
+      <h3 class="step-ttl"><span>STEP 1</span>反力を求める</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/seitei-rahmen-hanryoku.webp" alt="左の柱頭に右向き12kNを受ける高さ4m・スパン6mの門形ラーメンと、反力H_A・V_A・V_Bを求める式" width="1600" height="890" loading="lazy">
+        <figcaption>図4　骨組全体のつり合いから、3つの反力を求める<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>H は横の反力、V は縦の反力です。ローラー支点Bは横に動けるので、横の反力はありません。12kNを受け止めるのはA点だけです。よって H<sub>A</sub> ＝ <strong>12 kN（左向き）</strong>です。</p>
+      <p>次に、A点を中心に回転のつり合いを考えます。12kNの力は高さ4mのところで、骨組を右回りに倒そうとします。それを止めるのが、6m離れたB点の上向きの反力 V<sub>B</sub> です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="12× 4=VB× 6　→　 VB=8 kN">12 × 4 = V<sub>B</sub> × 6&emsp;→&emsp; V<sub>B</sub> = 8 kN</span>
+        <span class="note">H<sub>A</sub> と V<sub>A</sub> は A点を通るので、腕の長さが 0 になり、式に出てきません</span>
+      </div>
+      <p>縦方向には荷重がないので、V<sub>A</sub> と V<sub>B</sub> は打ち消し合います。V<sub>A</sub> は <strong>8 kN（下向き）</strong>です。左の脚が浮き上がろうとするのを、支点が下へ引き止めています。</p>
+      <h3 class="step-ttl"><span>STEP 2</span>柱と梁を切って、M・Q・N を求める</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/seitei-rahmen-kiru.webp" alt="左の柱を脚からyの高さで切った図と、梁をxの位置で切って右側を取り出した図に、切り口のM・Q・Nを示した図" width="1600" height="803" loading="lazy">
+        <figcaption>図5　左の柱は脚の側、梁は右側を取り出すと計算が短い<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>左の柱</strong>は、脚から y の高さで切って下側を見ます。曲げに効くのは、横向きの反力12kNだけです。縦の反力8kNは切り口を通る線の上にあり、腕の長さが0なので、曲げには効きません。M ＝ 12 × y なので、柱頭（y ＝ 4m）では 12 × 4 ＝ <strong>48 kN・m</strong> になります。</p>
+      <p><strong>梁</strong>は、左端から x の位置で切って右側を見ます。かかる力はB点の反力8kNだけで、切り口までの距離は（6 − x）です。よって M ＝ 8 ×（6 − x）で、左端（x ＝ 0）は 8 × 6 ＝ <strong>48 kN・m</strong>、右端（x ＝ 6）は0になります。</p>
+      <p><strong>右の柱</strong>には、縦の反力8kNだけが、柱と重なる向きにかかるので、<strong>M ＝ 0</strong> です。</p>
+      <p><strong>Q と N</strong> も同じ切り口で求めます。Q は両端の力が時計回りの組、N は引張を＋とします。</p>
+      <ul>
+        <li><strong>左の柱</strong>：横のつり合いから Q は12。時計回りの組なので <strong>＋12 kN</strong> です。縦のつり合いから N は8で、脚を下へ引かれているので引張、<strong>＋8 kN</strong> です。</li>
+        <li><strong>梁</strong>：右側にかかる縦の力は V<sub>B</sub> の8kNだけなので、Q は8。左回りの組なので <strong>−8 kN</strong> です。横の力はないので <strong>N ＝ 0</strong> です。</li>
+        <li><strong>右の柱</strong>：横の力がないので <strong>Q ＝ 0</strong>。下から8kNで押されるので、N は圧縮の <strong>−8 kN</strong> です。</li>
+      </ul>
+      <p>水平力がかかっているのに梁の N が0なのは、12kNがC点から左の柱へ流れるからです。右の脚はローラーで横の力を受けられないので、梁には伝わりません。</p>
+      <h3 class="step-ttl"><span>STEP 3</span>角を確かめて、M図・Q図・N図を描く</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/seitei-rahmen-mqn.webp" alt="例題1の門形ラーメンのM図、Q図、N図。左の柱頭と梁の左端が48kN・mで内側引張、右の柱は軸力だけ" width="1600" height="708" loading="lazy">
+        <figcaption>図6　例題1の M図・Q図・N図<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>左の角では、柱頭が48、梁の左端も48で一致しました。どちらも内側が引張です。左の柱は H<sub>A</sub> から、梁は V<sub>B</sub> から計算したので、<strong>H<sub>A</sub> と V<sub>B</sub> の計算が合っている</strong>と確かめられます。V<sub>A</sub> はこの計算に出てきません。縦のつり合い（下向き8 ＝ 上向き8）で、別に確かめます。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>部材</th><th>M（kN・m）</th><th>Q（kN）</th><th>N（kN）</th></tr></thead>
+        <tbody>
+          <tr><td><strong>左の柱</strong></td><td>脚 0 → 柱頭 48（内側引張）</td><td>＋12</td><td>＋8（引張）</td></tr>
+          <tr><td><strong>梁</strong></td><td>左端 48（内側引張） → 右端 0</td><td>−8</td><td>0</td></tr>
+          <tr><td><strong>右の柱</strong></td><td>0</td><td>0</td><td>−8（圧縮）</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2 id="s5">例題2　等分布荷重を受ける門形ラーメン</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/seitei-rahmen-rei2.webp" alt="梁に10kN/mの等分布荷重を受ける門形ラーメンの反力30kN、梁中央45kN・mのM図、柱の軸力−30kNのN図" width="1600" height="866" loading="lazy">
+        <figcaption>図7　ローラーのある門形ラーメンに鉛直荷重をかけた場合<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>同じ骨組で、水平力の代わりに、梁へ 10 kN/m の荷重をかけます。床や屋根の重さを受ける場面です。</p>
+      <p>荷重の合計は 10 × 6 ＝ 60 kN です。左右対称なので、縦の反力は <strong>30 kN ずつ</strong>になります。横向きの荷重はないので、横の反力 H<sub>A</sub> は <strong>0</strong> です。</p>
+      <p>柱には横向きの力がかかりません。そのため<strong>柱の M は 0</strong> で、30kNの圧縮力だけが生じます。角の M も0ですから、梁は両端の M が0の単純梁と同じです。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="Mmax=wL^2/8=(10× 6^2)/8=45 kN・m">M<sub>max</sub> = <span class="frac"><span>wL<sup>2</sup></span><i>/</i><span>8</span></span> = <span class="frac"><span>10 × 6<sup>2</sup></span><i>/</i><span>8</span></span> = 45 kN・m</span>
+        <span class="note">w は 1m あたりの荷重（kN/m）、L はスパン（m）。中央で下側（内側）が引張になる</span>
+      </div>
+
+      <h2 id="s6">例題3　3ヒンジラーメン</h2>
+      <h3>鉛直荷重だけなのに、横の反力が生じる理由</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/seitei-rahmen-naze.webp" alt="ローラー支点の門形ラーメンは脚が外へ開き、両脚ピンの3ヒンジラーメンでは支点が内向きの水平反力で止める図" width="1600" height="854" loading="lazy">
+        <figcaption>図8　脚が開こうとするので、支点が内向きに押し返す<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>例題2の変形を見ると、梁がたわむにつれて、ローラー側の脚が外へ動いています。開いた本を、背を上にして机に伏せた形に似ています。上から押すと、両端は外へ滑ろうとします。</p>
+      <p>両脚をピン支点にすると、脚は外へ動けません。支点は、開こうとする脚を<strong>内向き</strong>に押し返します。これが水平反力です。</p>
+      <p>反対に、骨組の脚が支点を押す力は<strong>外向き</strong>です。こちらは<strong>スラスト</strong>と呼びます。大きさは水平反力と同じで、向きが逆です。基礎を設計するときは、基礎がこの外向きの力を受けることを忘れないようにします。</p>
+      <h3>左半分を取り出して、水平反力 H を求める</h3>
+      <p>例題2と同じ大きさの骨組で、両脚をピン支点にし、梁の中央にヒンジを入れます。荷重は同じ 10 kN/m です。</p>
+      <h4 class="step-ttl"><span>STEP 1</span>縦の反力を求める</h4>
+      <p>骨組全体の、A点まわりの回転を考えます。荷重の合計60kNは、A点から3mの中央にあるとみなせます。B点の横の反力は、A点と同じ高さにあるので式に入りません。</p>
+      <p><span class="eq" role="math" aria-label="60× 3=VB× 6　→　 VB=30 kN">60 × 3 = V<sub>B</sub> × 6&emsp;→&emsp; V<sub>B</sub> = 30 kN</span></p>
+      <p>縦のつり合いから、V<sub>A</sub> ＝ 60 − 30 ＝ <strong>30 kN</strong> です。ここまでは例題2と同じです。</p>
+      <h4 class="step-ttl"><span>STEP 2</span>ヒンジで切って、左半分の回転を考える</h4>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/seitei-rahmen-hanbun.webp" alt="3ヒンジラーメンをヒンジで切って左半分を取り出し、30×3＝30×1.5＋H×4からH＝11.25kNを求める図" width="1600" height="982" loading="lazy">
+        <figcaption>図9　ヒンジまわりのつり合いから、H ＝ 11.25 kN が求まる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>全体のつり合いでは、横の反力の大きさはわかりません。左右の H が打ち消し合って、式から消えてしまうからです。そこで、<strong>ヒンジで切って左半分だけ</strong>を取り出します。</p>
+      <p>ヒンジの M は0です。したがって、左半分にかかる力をヒンジまわりで合計しても0になります。右半分から受ける力はヒンジを通るので、腕の長さが0になり、式に入りません。</p>
+      <p>左半分にかかる荷重は 10 × 3 ＝ 30 kN です。この力は3mの真ん中に集まるとみなすので、ヒンジからの距離は1.5mです。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="30× 3−10× 3× 1.5−H× 4=0">30 × 3 − 10 × 3 × 1.5 − H × 4 = 0</span>
+        <span class="note">右回りを＋とした。30×3 は V<sub>A</sub>、10×3×1.5 は荷重、H×4 は水平反力による回転</span>
+      </div>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="H=(90−45)/4=11.25 kN">H = <span class="frac"><span>90 − 45</span><i>/</i><span>4</span></span> = 11.25 kN</span>
+        <span class="note">答えが＋になったので、仮定した内向きで正しい</span>
+      </div>
+      <p>右半分で同じ計算をしても、対称なので 11.25 kN です。A点では右向き、B点では左向きで、<strong>どちらも骨組の内側を向きます</strong>。</p>
+      <h4 class="step-ttl"><span>STEP 3</span>M図・Q図・N図を描く</h4>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/seitei-rahmen-rei3.webp" alt="3ヒンジラーメンのM図、Q図、N図。隅角部45kN・mで外側引張、ヒンジの曲げモーメントは0" width="1600" height="769" loading="lazy">
+        <figcaption>図10　例題3の M図・Q図・N図<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>柱の M は、脚から上へいくほど大きくなります。柱頭では 11.25 × 4 ＝ <strong>45 kN・m</strong> です。脚を内向きに押されているので、柱は外側へふくらみ、<strong>外側が引張</strong>になります。</p>
+      <p>角のつり合いから、梁の端も45 kN・m で外側（上側）が引張です。そこからヒンジに向かって小さくなり、ヒンジで0になります。</p>
+      <p>軸力は、柱が30kNの圧縮、梁が11.25kNの圧縮です。左右の脚が内向きに押し合うので、梁にも圧縮力が入ります。</p>
+      <p>柱の Q は、水平反力と同じ11.25です。左右で力の組の回る向きが逆なので、左が−11.25、右が＋11.25 kN になります。梁の Q は、左端で V<sub>A</sub> と同じ ＋30、ヒンジで0、右端で −30 kN です。</p>
+      <div class="note-box">
+        <span class="label">例題2と例題3は、45 だけずれている</span>
+        <p>例題2の梁は、端が0、中央が45（下側引張）でした。例題3の梁は、端が45（上側引張）、ヒンジのある中央が0です。</p>
+        <p>水平反力が角に45の曲げを生むので、梁の M図全体が45だけ上へずれました。荷重が同じなら、M図の曲線の形そのものは変わりません。</p>
+      </div>
+
+      <h2 id="s7">水平力を受けると、3ヒンジはどう変わるか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/seitei-rahmen-suihei.webp" alt="水平力12kNを受けるピン＋ローラーの門形ラーメンと3ヒンジラーメンの反力とM図を、同じ縮尺で比べた図" width="1600" height="878" loading="lazy">
+        <figcaption>図11　両脚で半分ずつ受けると、角の M は 48 から 24 に半減する<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>例題1と同じ水平力12kNを、梁の中央にヒンジがある3ヒンジラーメンにかけてみます。縦の反力は、A点まわりの式が例題1と同じなので、V<sub>B</sub> ＝ 8 kN（上向き）、V<sub>A</sub> ＝ 8 kN（下向き）です。</p>
+      <p>横の反力は、ヒンジで切って<strong>右半分</strong>を取り出すと求まります。右半分には荷重がないので、式が短くなるからです。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="8× 3=HB× 4　→　 HB=6 kN">8 × 3 = H<sub>B</sub> × 4&emsp;→&emsp; H<sub>B</sub> = 6 kN</span>
+        <span class="note">ヒンジまわり。V<sub>B</sub> の腕の長さは 3 m、H<sub>B</sub> の腕の長さは 4 m</span>
+      </div>
+      <p>H<sub>B</sub> は左向きです。残りは H<sub>A</sub> ＝ 12 − 6 ＝ <strong>6 kN（左向き）</strong>で、両脚が半分ずつ受け持ちます。柱頭の M は 6 × 4 ＝ <strong>24 kN・m</strong> です。例題1の48から、ちょうど半分になりました。</p>
+      <p>半分ずつになるのは、両脚が同じ高さで、ヒンジが梁の<strong>中央</strong>にあるからです。ヒンジの位置が中央からずれると、分け方も変わります。</p>
+      <p>左の角は内側が引張、右の角は外側が引張です。横から押されると、左の角は開き、右の角は閉じようとします。それぞれの角の中では、柱と梁の引張側がそろっています。</p>
+      <h3>4つのケースをまとめると</h3>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>骨組</th><th>荷重</th><th>縦の反力（kN）</th><th>横の反力（kN）</th><th>角の M（kN・m）</th></tr></thead>
+        <tbody>
+          <tr><td><strong>ピン＋ローラー</strong></td><td>水平力 12 kN</td><td>A 下向き 8、B 上向き 8</td><td>A 左向き 12、B 0</td><td>左 48（内側）、右 0</td></tr>
+          <tr><td><strong>ピン＋ローラー</strong></td><td>等分布 10 kN/m</td><td>A・B 上向き 30</td><td>0</td><td>左右とも 0</td></tr>
+          <tr><td><strong>3ヒンジ</strong></td><td>等分布 10 kN/m</td><td>A・B 上向き 30</td><td>A・B 内向き 11.25</td><td>左右とも 45（外側）</td></tr>
+          <tr><td><strong>3ヒンジ</strong></td><td>水平力 12 kN</td><td>A 下向き 8、B 上向き 8</td><td>A・B 左向き 6</td><td>左 24（内側）、右 24（外側）</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2 id="s8">M図を描く側は、変形図で決める</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/seitei-rahmen-henkei.webp" alt="例題1、例題3、水平力を受ける3ヒンジラーメンの全体の変形、ふくらみだけの拡大、M図を上から並べ、部材がふくらむ側とM図の側が一致することを示した図" width="1600" height="1495" loading="lazy">
+        <figcaption>図12　変形図と M図を並べると、描く側がわかる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>プラスチックの定規を曲げると、ふくらんだ側の表面が伸びます。伸びる側が引張です。柱も同じで、<strong>どちらへふくらむかがわかれば、M図を描く側が決まります</strong>。</p>
+      <p>図の上段は、傾きも含めた全体の変形です。例題1の左の柱は右へ傾くので、ふくらみがよく見えません。そこで中段では、部材の両端をまっすぐ結んだ線（点線）をもとの骨組の形に戻し、ふくらみだけを拡大しました。</p>
+      <p>部材が点線から内側へふくらんでいれば M図は内側、外側へふくらんでいれば外側に描きます。柱が傾いた向きではなく、<strong>ふくらんだ向き</strong>を見るのがコツです。</p>
+      <p>変形図は、だいたいの形でかまいません。次の3つを守って描きます。</p>
+      <ul>
+        <li>支点の条件を守る。ピンの脚は動かず、ローラーの脚は横に動ける。</li>
+        <li>角の直角を保つ。梁の端が回ったら、柱の端も同じだけ回す。</li>
+        <li>ヒンジの位置だけは、折れ曲がってよい。</li>
+      </ul>
+
+      <h2 id="s9">実際の建物とのつながり</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/seitei-rahmen-jissai.webp" alt="山形の3ヒンジラーメン、両脚ピンの門形ラーメン、両脚固定の門形ラーメンについて鉛直荷重時のM図を並べた図" width="1600" height="884" loading="lazy">
+        <figcaption>図13　静定の3ヒンジと、実際に多い不静定ラーメン<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>実際の建物のラーメンは、両脚が固定やピンの<strong>不静定ラーメン</strong>が普通です。つり合い式だけでは解けないので、部材の変形も条件に加えて解きます。静定ラーメンは、そのための考え方を身につける骨組といえます。</p>
+      <p>静定ラーメンの中でも、3ヒンジは実際に使われます。体育館や倉庫の<strong>山形架構</strong>（屋根の形に合わせて梁を山形にした骨組）が代表例です。ヒンジがあると、基礎が少し沈んでも骨組に無理な力が生じにくいという利点もあります。</p>
+      <p>構造計算書の応力図でも、柱と梁の角に注目してみてください。最上階の外端のように、柱1本と梁1本だけが出会う角では、柱と梁の M の大きさと引張側がそろっています。その下の階の外端では、上下2本の柱の M の合計が梁の M とつり合います。</p>
+
+      <h2 id="s10">間違えやすいポイント</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/seitei-rahmen-machigai.webp" alt="柱のM図の側、ローラー支点の反力、角のつながりについて、誤りと正しい例を並べた図" width="1600" height="1003" loading="lazy">
+        <figcaption>図14　よくある間違いと、正しい図<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>柱の M図を、内側と外側で取り違える</strong>：梁の端が外側引張なら、同じ角の柱頭も外側引張です。迷ったら変形図でふくらむ側を見ます。</li>
+        <li><strong>ローラー支点に横の反力を描く</strong>：ローラーは横に動けるので、横の反力はありません。描いてよいのは縦の反力だけです。</li>
+        <li><strong>角で M の大きさが変わってしまう</strong>：2本だけの角では、柱頭と梁の端の M は等しくなります。違う値になったら、反力の計算から見直します。</li>
+        <li><strong>水平反力とスラストを混同する</strong>：鉛直荷重を受ける3ヒンジでは、水平反力は内向き、スラストは外向きです。M図の計算には水平反力を使います。</li>
+      </ul>
+
+      <h2 id="s11">練習問題</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/seitei-rahmen-mondai.webp" alt="柱脚が固定された高さ3mの柱から2m張り出した先端に10kNを受けるL形ラーメンと、高さ3m・スパン6mで10kN/mを受ける3ヒンジラーメン" width="1600" height="730" loading="lazy">
+        <figcaption>図15　練習問題<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="note-box">
+        <span class="label">練習問題</span>
+        <p><strong>問1</strong>　柱脚Aが固定された、高さ3mのL形ラーメンです。柱頭Bから水平に2m張り出した先端Cに、10kNの荷重が下向きにかかっています。梁と柱の M と、柱の N を求めてください。</p>
+        <p><strong>問2</strong>　例題3の3ヒンジラーメンで、高さだけを4mから3mに変えました。水平反力 H と、角の M を求めてください。</p>
+        <p>自分で解いてから、次の解答へ進んでください。</p>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/seitei-rahmen-kaitou.webp" alt="問1のL形ラーメンのM図とN図、問2の3ヒンジラーメンのM図。問1は柱も梁も20kN・mで外側引張、問2は隅角部45kN・m" width="1600" height="813" loading="lazy">
+        <figcaption>図16　解答の図<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="point-box">
+        <span class="label">解答</span>
+        <p><strong>問1</strong>　先端から切っていきます。梁の付け根の M は 10 × 2 ＝ <strong>20 kN・m</strong> で、上側（外側）が引張です。角のつり合いから、柱頭も20 kN・m で外側（左側）が引張になります。</p>
+        <p>柱には横向きの力がかからないので、M は途中で変わりません。<strong>上から下まで 20 kN・m で一定</strong>です。荷重はそのまま柱を下へ押すので、N ＝ <strong>−10 kN（圧縮）</strong>です。</p>
+        <p><strong>問2</strong>　縦の反力は 30 kN で変わりません。左半分のヒンジまわりのつり合いは 30 × 3 − 30 × 1.5 − H × 3 ＝ 0 です。よって H ＝ 45 ÷ 3 ＝ <strong>15 kN（内向き）</strong>です。</p>
+        <p>角の M は 15 × 3 ＝ <strong>45 kN・m</strong>（外側引張）で、例題3と同じです。背の低い骨組ほど、水平反力は大きくなります。</p>
+      </div>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 静定ラーメンとは何ですか？</h3>
+      <p>柱と梁を剛接合した骨組のうち、つり合い式だけで反力と部材の力が求まるものです。片方の脚をローラーにした門形ラーメンや、3ヒンジラーメン、柱脚を固定したL形ラーメンがあります。</p>
+      <h3>Q2. 3ヒンジラーメンの水平反力は、どう求めますか？</h3>
+      <p>まず骨組全体のつり合いから縦の反力を求めます。次にヒンジで切って片側だけを取り出し、ヒンジまわりのモーメントの合計を0とおきます。左右のうち、荷重の少ない側を選ぶと計算が短くなります。</p>
+      <h3>Q3. ラーメンの M図は、内側と外側のどちらに描きますか？</h3>
+      <p>引張になる側に描きます。どちらになるかは荷重と支え方で変わるので、内側・外側のどちらかに決まってはいません。変形図を描き、部材がふくらむ側を選びます。</p>
+      <h3>Q4. 柱に曲げモーメントが生じないこともありますか？</h3>
+      <p>あります。例題1の右の柱や例題2の両方の柱のように、柱に横向きの力がかからず、柱の端にも曲げが伝わっていない場合は、軸力だけになります。</p>
+      <h3>Q5. 柱の M図が長方形になるのは、どんなときですか？</h3>
+      <p>柱にせん断力がかからないときです。問1のL形ラーメンのように、柱頭で受け取った曲げが、そのまま脚まで同じ大きさで伝わります。</p>
+      <h3>Q6. 実際の建物も、この方法で解けますか？</h3>
+      <p>多くの建物は不静定なので、つり合い式だけでは解けません。ただし、角のつり合いや引張側の考え方は同じように使えます。解き方は「<a href="fuseitei-tokikata.html">不静定構造の解き方</a>」の記事で説明します。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>ラーメンは、柱と梁を<strong>剛接合</strong>した骨組。曲げが角を通って伝わる。</li>
+        <li><strong>片脚をローラーにする</strong>か、<strong>ヒンジを1つ入れて3ヒンジにする</strong>と、門形ラーメンはつり合い式だけで解ける。</li>
+        <li>手順は、反力、部材ごとの切断、角の確認、M図の順。</li>
+        <li>2本の部材の角では、<strong>M の大きさと引張側がそろう</strong>。図を描いたら必ず見直す。</li>
+        <li>3ヒンジの水平反力は、<strong>ヒンジで切った片側のつり合い</strong>から求める。例題3では 11.25 kN で内向き。</li>
+        <li>中央にヒンジがある例では、水平力を両脚が半分ずつ受け、角の M は 48 から 24 kN・m に半減した。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <ul>
+          <li><a href="hanryoku.html"><strong>反力の求め方</strong></a>：手順1の基本</li>
+          <li><a href="qm-zu.html"><strong>Q図とM図の描き方</strong></a>：梁での描き方をくわしく</li>
+          <li><a href="fuseitei.html"><strong>静定・不静定の判別</strong></a>：反力と式の数の数え方</li>
+          <li><a href="rahmen-brace.html"><strong>ラーメンとブレース</strong></a>：構造形式としての特徴</li>
+          <li><a href="jishin-ryoku.html"><strong>地震力</strong></a>：例題1の水平力の背景</li>
+          <li><a href="haridashi-gerber.html"><strong>張り出し梁とゲルバー梁</strong></a>：前に読む記事。中間ヒンジの考え方</li>
+          <li><a href="fuseitei-tokikata.html"><strong>不静定構造の解き方</strong></a>：次に読む記事</li>
+          <li><a href="arch-cable.html"><strong>アーチとケーブル</strong></a>：スラストをくわしく</li>
+        </ul>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「構造用教材」</li>
+        <li>構造力学の教科書（静定ラーメンの章）</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>この記事は、構造力学の考え方を理解するための解説です。計算例は、骨組の自重などを省いた簡単な条件で示しています。実際の設計では、採用する規準の原文に沿って確認してください。図は説明用の模式図で、変形は大きく誇張しています。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>構造力学の記事</h4>
+        <ul>
+          <li><a href="hanryoku.html">反力の求め方</a></li>
+          <li><a href="qm-zu.html">Q図とM図の描き方</a></li>
+          <li><a href="fuseitei.html">静定・不静定の判別</a></li>
+          <li><a href="rahmen-brace.html">ラーメンとブレース</a></li>
+          <li><a href="jishin-ryoku.html">地震力</a></li>
+          <li><a href="haridashi-gerber.html">張り出し梁とゲルバー梁</a></li>
+          <li><a href="fuseitei-tokikata.html">不静定構造の解き方</a></li>
+          <li><a href="arch-cable.html">アーチとケーブル</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

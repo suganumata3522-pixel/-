@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>ヤング係数とは？単位と材料別の一覧・求め方｜構造設計ナビ</title>
+<meta name="description" content="ヤング係数とは、材料の変形しにくさを表す値で、ヤング率・縦弾性係数と同じ意味です。公式 E＝σ/ε、単位（N/mm²・GPa）、鋼材・コンクリート・アルミ・木材の一覧、引張試験からの求め方、たわみとの関係を図と例題で解説します。">
+<meta property="og:title" content="ヤング係数とは？単位と材料別の一覧・求め方">
+<meta property="og:description" content="鋼材は205,000 N/mm²。材料ごとの値の一覧と、単位、引張試験からの求め方を図解します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/young-keisu.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-young-keisu.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-young-keisu.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/young-keisu.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "ヤング係数とは？単位と材料別の一覧・求め方をわかりやすく解説",
+   "description": "鋼材は205,000 N/mm²。材料ごとの値の一覧と、単位、引張試験からの求め方を図解します。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/young-keisu.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/young-keisu.html",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-young-keisu.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造力学の基礎",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "ヤング係数とは？単位と材料別の一覧・求め方をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/young-keisu.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "ヤング係数とは、簡単にいうと何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "材料の伸び縮みのしにくさを表す値です。応力度 ÷ ひずみ度で求め、値が大きい材料ほど、断面と長さが同じなら伸び縮みが小さくなります。"}},
+ {"@type": "Question", "name": "ヤング係数とヤング率の違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "違いはなく、同じ値を指します。縦弾性係数も同じです。どれも記号 E で表します。"}},
+ {"@type": "Question", "name": "鋼材のヤング係数はいくつですか？", "acceptedAnswer": {"@type": "Answer", "text": "205,000 N/mm2（205 GPa）です。2.05×105 N/mm2 と書かれることもあります。鋼材の強度が違っても、ほぼ同じ値です。"}},
+ {"@type": "Question", "name": "ヤング係数の単位は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "N/mm2 です。GPa や kN/mm2 で書かれることもあり、1 GPa ＝ 1 kN/mm2 ＝ 1,000 N/mm2 と換算します。"}},
+ {"@type": "Question", "name": "コンクリートのヤング係数はいくつですか？", "acceptedAnswer": {"@type": "Answer", "text": "Fc24 で約22,700 N/mm2 です。気乾単位体積重量を 23 kN/m3 とした計算値で、強度が高いほど、また重いコンクリートほど大きくなります。"}},
+ {"@type": "Question", "name": "ヤング係数が大きいと、強い材料といえますか？", "acceptedAnswer": {"@type": "Answer", "text": "いえません。ヤング係数は変形しにくさ、強度は耐えられる限界を表す別の性質です。たとえば鋼材は、強度が違っても E はほぼ同じです。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso">構造力学の基礎</a> › ヤング係数</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造力学の基礎</span>
+        <span>公開日：2026年12月30日</span>
+      </div>
+      <h1>ヤング係数とは？単位と材料別の一覧・求め方をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-young-keisu.jpg" alt="ヤング係数とは？単位と材料別の一覧・求め方をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>ヤング係数とは、材料の伸び縮みのしにくさを表す値</strong>で、応力度 ÷ ひずみ度で求めます。鋼材は 205,000 N/mm<sup>2</sup>（205 GPa）です。</p>
+      <p>値が大きい材料ほど、同じ太さ・同じ長さの棒を同じ力で引いたときの伸びが小さくなります。梁のたわみや柱の座屈の計算にも、この値を使います。この記事では、まず材料別の一覧を示し、そのあとで意味・単位の換算・求め方を順番に説明します。</p>
+      <p class="study-route">学ぶ順番：<a href="hizumi.html">ひずみとは</a> → <strong>ヤング係数</strong> → 剛性とは</p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>ヤング係数 E ＝ <strong>応力度 σ ÷ ひずみ度 ε</strong>。グラフでは、最初の直線の傾き。</li>
+          <li><strong>ヤング率・縦弾性係数・ヤング係数は同じもの</strong>。</li>
+          <li>1 GPa ＝ <strong>1,000 N/mm<sup>2</sup></strong> ＝ 1 kN/mm<sup>2</sup>。</li>
+          <li>鋼材を1とすると、アルミは約1/3、Fc24のコンクリートは約1/9。</li>
+          <li><strong>鋼材は、強度が違っても E はほぼ同じ</strong>。断面が同じなら、強い鋼に替えても弾性範囲のたわみは減らない。断面を小さくすれば、たわみは増える。</li>
+          <li>梁のたわみは <strong>E × I</strong> に反比例する。E が小さい材料は、断面で補える。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#s1">ヤング係数の一覧（材料別の早見表）</a></li>
+          <li><a href="#s2">ヤング係数とは何か</a></li>
+          <li><a href="#s3">ヤング率・縦弾性係数・弾性係数との違いは？</a></li>
+          <li><a href="#s4">ヤング係数の単位と GPa の換算</a></li>
+          <li><a href="#s5">ヤング係数の求め方（引張試験）</a></li>
+          <li><a href="#s6">鋼材のヤング係数は、強度で変わるか</a></li>
+          <li><a href="#s7">例題 材料が変わると、伸びはどれだけ違うか</a></li>
+          <li><a href="#s8">梁のたわみに、ヤング係数はどう効くか</a></li>
+          <li><a href="#s9">コンクリートのヤング係数の求め方</a></li>
+          <li><a href="#s10">ヤング係数比とは</a></li>
+          <li><a href="#s11">間違えやすいポイント</a></li>
+          <li><a href="#s12">練習問題</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="s1">ヤング係数の一覧（材料別の早見表）</h2>
+      <p>建築でよく出てくる材料の値です。N/mm<sup>2</sup> と GPa の2通りで示します。「約」の付いた値は、計算の感覚をつかむための目安です。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>材料</th><th>N/mm<sup>2</sup></th><th>GPa</th><th>鋼材を1とすると</th></tr></thead>
+        <tbody>
+          <tr><td><strong>鋼材（鉄骨・鉄筋）</strong></td><td>205,000</td><td>205</td><td>1</td></tr>
+          <tr><td><strong>ステンレス</strong></td><td>約193,000</td><td>約193</td><td>約0.94</td></tr>
+          <tr><td><strong>アルミ</strong></td><td>約70,000</td><td>約70</td><td>約0.34</td></tr>
+          <tr><td><strong>コンクリート Fc21</strong></td><td>約21,700</td><td>約21.7</td><td>約0.11</td></tr>
+          <tr><td><strong>コンクリート Fc24</strong></td><td>約22,700</td><td>約22.7</td><td>約0.11</td></tr>
+          <tr><td><strong>コンクリート Fc30</strong></td><td>約24,400</td><td>約24.4</td><td>約0.12</td></tr>
+          <tr><td><strong>コンクリート Fc36</strong></td><td>約25,900</td><td>約25.9</td><td>約0.13</td></tr>
+          <tr><td><strong>ベイマツ（繊維の方向）</strong></td><td>約10,000</td><td>約10</td><td>約0.05</td></tr>
+          <tr><td><strong>スギ（繊維の方向）</strong></td><td>約7,000</td><td>約7</td><td>約0.03</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Fc は<strong>設計基準強度</strong>で、設計で基準にするコンクリートの圧縮強度です。Fc24 は 24 N/mm<sup>2</sup> を表します。コンクリートの値は、気乾単位体積重量（自然に乾いた状態での1m<sup>3</sup>あたりの重さ）を 23 kN/m<sup>3</sup> として、あとで紹介する式で計算しました。</p>
+      <p>木材の値は<strong>樹種と等級で幅があります</strong>。また、繊維の方向（木の長さの方向）の値なので、繊維と直角の方向には使えません。設計では、使う材料の規準や規格の値を確認してください。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/young-keisu-ichiran.webp" alt="鋼材・ステンレス・アルミ・コンクリート・ベイマツ・スギのヤング係数をGPaで比べた横棒グラフ" width="1600" height="898" loading="lazy">
+        <figcaption>図1　材料別のヤング係数の比較<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>棒の長さで比べると、差がよくわかります。鋼材は、Fc24のコンクリートの約9倍、スギの約29倍です。</p>
+
+      <h2 id="s2">ヤング係数とは何か</h2>
+      <p>硬いばねと柔らかいばねを、同じ力で引く場面を思い浮かべてください。硬いばねは少ししか伸びず、柔らかいばねは大きく伸びます。材料にも同じような違いがあり、それを数字にしたものがヤング係数です。記号は <strong>E</strong> を使います。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/young-keisu-toha.webp" alt="ヤング係数が大きい棒と小さい棒を同じ力で引いて伸びを比べた図と、応力度とひずみ度のグラフの傾きの違い" width="1600" height="881" loading="lazy">
+        <figcaption>図2　E が大きいほど伸びにくく、グラフの傾きが急になる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>ただし、棒の伸びは材料だけで決まりません。太い棒ほど伸びにくく、長い棒ほど大きく伸びます。そこで、太さと長さの影響を除いた2つの値を使います。</p>
+      <ul>
+        <li><strong>応力度 σ（シグマ）</strong>：断面1mm<sup>2</sup>あたりの力。力 ÷ 断面積で求めます。単位は N/mm<sup>2</sup>。</li>
+        <li><strong>ひずみ度 ε（イプシロン）</strong>：元の長さに対する、伸びた長さの割合。「ひずみ」ともいいます。伸び ÷ 元の長さで求め、単位はありません。</li>
+      </ul>
+      <p>力が小さいうちは、多くの材料で応力度とひずみ度が比例します。ひずみ度が2倍なら、応力度も2倍です。これを<strong>フックの法則</strong>といい、比例の係数が E です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="σ=E× ε 　→　 E=σ/ε">σ = E × ε &emsp;→&emsp; E = <span class="frac"><span>σ</span><i>/</i><span>ε</span></span></span>
+        <span class="note">σ：応力度〔N/mm<sup>2</sup>〕、ε：ひずみ度（単位なし）、E：ヤング係数〔N/mm<sup>2</sup>〕</span>
+      </div>
+      <p>図2の右のグラフは、縦軸が σ、横軸が ε です。直線の傾きは「縦 ÷ 横」なので、σ ÷ ε、つまり E になります。同じ応力度のところを横にたどると、傾きが急な材料ほど、ひずみ度が小さいことがわかります。</p>
+      <p>なお、「E が大きいと変形しにくい」といえるのは、断面と長さが同じときの話です。部材の変形しにくさは、断面の大きさや長さでも変わります。</p>
+
+      <h2 id="s3">ヤング率・縦弾性係数・弾性係数との違いは？</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/young-keisu-namae.webp" alt="ヤング率と縦弾性係数が同じEを指し、横弾性係数Gは別の値であることを、伸びる変形とずれる変形で示した図" width="1600" height="732" loading="lazy">
+        <figcaption>図3　同じ E を指す名前と、別の値 G<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>ヤング係数・ヤング率・縦弾性係数は、名前が違うだけで同じ値</strong>です。本や資料によって書き方が違いますが、記号はどれも E です。この記事では「ヤング係数」にそろえます。</p>
+      <p><strong>弾性係数</strong>は、もう少し広い言葉です。伸び縮みに使う E のほかに、断面がずれる変形に使う<strong>横弾性係数 G</strong>（せん断弾性係数）なども含みます。資料に「弾性係数」とだけ書かれているときは、記号が E か G かを確かめてください。</p>
+
+      <h2 id="s4">ヤング係数の単位と GPa の換算</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/young-keisu-tani.webp" alt="1mm四方に1000Nの力がかかると1GPaになる図と、ひずみ度の単位が消えてEの単位がN/mm2になる説明" width="1600" height="832" loading="lazy">
+        <figcaption>図4　1 GPa の大きさと、単位が応力度と同じになる理由<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>ヤング係数の単位は、応力度と同じ <strong>N/mm<sup>2</sup></strong> です。ひずみ度は「長さ ÷ 長さ」なので、mm どうしが打ち消し合って単位が残りません。応力度を単位のない数で割るため、応力度の単位がそのまま残ります。</p>
+      <p>実感をつかむ例を1つ挙げます。鋼のひずみ度が 0.001、つまり1mの棒が1mm伸びたとき、応力度は 205,000 × 0.001 ＝ 205 N/mm<sup>2</sup> です。</p>
+      <p>資料によっては GPa（ギガパスカル）や kgf/cm<sup>2</sup> で書かれています。換算は次の表のとおりです。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>単位</th><th>N/mm<sup>2</sup> との関係</th><th>鋼材のヤング係数</th></tr></thead>
+        <tbody>
+          <tr><td><strong>N/mm<sup>2</sup>（＝ MPa）</strong></td><td>基準</td><td>205,000</td></tr>
+          <tr><td><strong>GPa（＝ kN/mm<sup>2</sup>）</strong></td><td>1 GPa ＝ 1,000 N/mm<sup>2</sup></td><td>205</td></tr>
+          <tr><td><strong>kgf/cm<sup>2</sup>（古い単位）</strong></td><td>1 kgf/cm<sup>2</sup> ＝ 0.0980665 N/mm<sup>2</sup></td><td>約2.09×10<sup>6</sup></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>kgf/cm<sup>2</sup> への換算は、2段階で考えます。1 cm<sup>2</sup> は 100 mm<sup>2</sup> なので、205,000 N/mm<sup>2</sup> は 20,500,000 N/cm<sup>2</sup> です。1 kgf は約 9.80665 N なので、これで割ります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="(205000× 100)/9.80665≒ 2.09× 10^6 kgf/cm^2"><span class="frac"><span>205000 × 100</span><i>/</i><span>9.80665</span></span> ≒ 2.09 × 10<sup>6</sup> kgf/cm<sup>2</sup></span>
+        <span class="note">単位面積を cm<sup>2</sup> に直してから、力の単位を N から kgf に直す</span>
+      </div>
+      <div class="note-box">
+        <span class="label">桁を間違えないコツ</span>
+        <p><strong>GPa から N/mm<sup>2</sup> へは「×1,000」</strong>、N/mm<sup>2</sup> から GPa へは「÷1,000」です。</p>
+        <p>鋼材の「205 GPa ＝ 205,000 N/mm<sup>2</sup>」を1つ覚えておくと、ほかの材料の桁も確かめられます。</p>
+      </div>
+
+      <h2 id="s5">ヤング係数の求め方（引張試験）</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/young-keisu-shiken.webp" alt="引張試験の試験片と、応力度とひずみ度のグラフの直線部分から傾きを読み取る図" width="1600" height="903" loading="lazy">
+        <figcaption>図5　引張試験の結果から E を読み取る<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>ヤング係数は、材料の試験で求めます。鋼材なら、試験片を引っ張りながら、力と、2つの印の間の伸びを測ります。力を断面積 A で割ると応力度、伸びを印の間の元の長さで割るとひずみ度になります。</p>
+      <p>結果をグラフにすると、はじめは直線になります。その<strong>直線の部分で2つの点をとり、傾きを計算</strong>します。図5では、応力度が 41 から 164 N/mm<sup>2</sup> へ 123 増える間に、ひずみ度は 0.0002 から 0.0008 へ 0.0006 増えました。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="E=(164−41)/(0.0008−0.0002)=123/0.0006=205000 N/mm^2">E = <span class="frac"><span>164 − 41</span><i>/</i><span>0.0008 − 0.0002</span></span> = <span class="frac"><span>123</span><i>/</i><span>0.0006</span></span> = 205000 N/mm<sup>2</sup></span>
+        <span class="note">応力度の増えた分 ÷ ひずみ度の増えた分（説明用の数値です）</span>
+      </div>
+      <p>直線が終わったあとの点を使うと、傾きが小さく出てしまいます。必ず、比例している範囲の点を選びます。</p>
+
+      <h2 id="s6">鋼材のヤング係数は、強度で変わるか</h2>
+      <p><strong>ほとんど変わりません。</strong> 強度は「どこまで耐えるか」、ヤング係数は「耐えている間にどれだけ変形するか」を表す、別々の性質です。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/young-keisu-tsuyosa.webp" alt="降伏点235と325の鋼材のグラフは直線の傾きが重なり、同じ荷重でのたわみも同じになることを示した図" width="1600" height="865" loading="lazy">
+        <figcaption>図6　強い鋼と普通の鋼は、傾きが同じで降伏点の高さが違う<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>図6の左は、降伏点が 235 と 325 N/mm<sup>2</sup> の2つの鋼材です。<strong>降伏点</strong>とは、力を抜いても元の長さに戻らなくなり始める応力度のことです。2本の線は、はじめの直線がぴったり重なり、途中で折れる高さだけが違います。</p>
+      <p>そのため、高張力鋼（強度を高めた鋼材）に替えても、<strong>力を抜けば元に戻る弾性範囲では、たわみは減りません</strong>。荷重・スパン・断面が同じなら、たわみも同じです。</p>
+      <p>設計で注意したいのは、強い鋼に替えて梁を細くする場合です。応力度は許容値に収まっても、断面が小さくなった分だけ、たわみは大きくなります。断面を小さくするときは、強さと変形を別々に確かめます。</p>
+
+      <h2 id="s7">例題　材料が変わると、伸びはどれだけ違うか</h2>
+      <p>直径 20 mm、長さ 4 m の丸い棒を、40 kN の力で引っ張ります。材料が鋼・アルミ・スギのとき、伸びはそれぞれ何 mm でしょうか。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/young-keisu-reidai.webp" alt="直径20mm・長さ4mの棒を40kNで引くと、鋼は約2.5mm、アルミは約7.3mm、スギは約73mm伸びることを示した図" width="1600" height="835" loading="lazy">
+        <figcaption>図7　鋼・アルミ・スギの伸びの比較<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <h3 class="step-ttl"><span>STEP 1</span>応力度を求める</h3>
+      <p>断面積は、円の面積の式で求めます。3つの材料に共通です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="A=(π× 20^2)/4≒ 314.2 mm^2 　　 σ=40000/314.2≒ 127.3 N/mm^2">A = <span class="frac"><span>π × 20<sup>2</sup></span><i>/</i><span>4</span></span> ≒ 314.2 mm<sup>2</sup> &emsp;&emsp; σ = <span class="frac"><span>40000</span><i>/</i><span>314.2</span></span> ≒ 127.3 N/mm<sup>2</sup></span>
+        <span class="note">40 kN ＝ 40,000 N</span>
+      </div>
+      <h3 class="step-ttl"><span>STEP 2</span>ひずみ度を求める</h3>
+      <p>σ ＝ Eε を変形すると、ε ＝ σ ÷ E です。鋼の E ＝ 205,000 N/mm<sup>2</sup> を入れます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="ε=127.3/205000≒ 0.000621">ε = <span class="frac"><span>127.3</span><i>/</i><span>205000</span></span> ≒ 0.000621</span>
+        <span class="note">ひずみ度には単位がありません</span>
+      </div>
+      <h3 class="step-ttl"><span>STEP 3</span>伸びを求める</h3>
+      <p>ひずみ度は「伸び ÷ 元の長さ」なので、元の長さ 4,000 mm を掛けると伸び ΔL になります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="Δ L=0.000621× 4000≒ 2.5 mm">Δ L = 0.000621 × 4000 ≒ 2.5 mm</span>
+        <span class="note">鋼の場合</span>
+      </div>
+      <p>アルミとスギは、E を入れ替えて同じ計算をします。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>材料</th><th>E〔N/mm<sup>2</sup>〕</th><th>ひずみ度 ε</th><th>伸び</th></tr></thead>
+        <tbody>
+          <tr><td><strong>鋼</strong></td><td>205,000</td><td>約0.000621</td><td>約2.5 mm</td></tr>
+          <tr><td><strong>アルミ</strong></td><td>約70,000</td><td>約0.00182</td><td>約7.3 mm</td></tr>
+          <tr><td><strong>スギ</strong></td><td>約7,000</td><td>約0.0182</td><td>約73 mm</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>応力度はどれも同じなのに、伸びは大きく違います。E が約1/3のアルミは約3倍、約1/29のスギは約29倍伸びます。<strong>伸びは E に反比例</strong>するからです。</p>
+      <p>これは、E の効き方を見るための計算上の比較です。スギやアルミの棒がこの力に耐えるという意味ではありません。耐えられるかどうかは、材料の強度と比べて別に確かめます。</p>
+      <div class="note-box">
+        <span class="label">1つの式にまとめると</span>
+        <p><span class="eq" role="math" aria-label="Δ L=PL/EA">Δ L = <span class="frac"><span>PL</span><i>/</i><span>EA</span></span></span></p>
+        <p>P：力〔N〕、L：元の長さ〔mm〕、E：ヤング係数〔N/mm<sup>2</sup>〕、A：断面積〔mm<sup>2</sup>〕。σ ＝ P/A と ε ＝ ΔL/L を、σ ＝ Eε に入れて整理した式です。</p>
+      </div>
+
+      <h2 id="s8">梁のたわみに、ヤング係数はどう効くか</h2>
+      <p>梁が下向きに曲がると、断面の上側は縮み、下側は伸びます。曲げも細かく見れば伸び縮みなので、E が関係します。たとえば、両端で支えた梁（単純梁）の中央に荷重 P が載るとき、たわみ δ（デルタ）は次の式です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="δ=PL^3/48EI">δ = <span class="frac"><span>PL<sup>3</sup></span><i>/</i><span>48EI</span></span></span>
+        <span class="note">L：スパン（支点の間の長さ）、I：断面二次モーメント（断面の形で決まる曲がりにくさ）〔mm<sup>4</sup>〕</span>
+      </div>
+      <p>E と I は、どちらも分母にあります。この <strong>E × I を曲げ剛性</strong>といい、たわみは E × I に反比例します。E が材料、I が断面の形の役割です。曲げ剛性は「剛性とは」、I の求め方は「<a href="danmen-niji-moment.html">断面二次モーメントとは</a>」の記事でくわしく説明します。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/young-keisu-mage.webp" alt="鋼の梁、同じ断面のアルミの梁、Iを約3倍にしたアルミの梁のたわみを比べた図" width="1600" height="906" loading="lazy">
+        <figcaption>図8　E が小さい分は、断面（I）で補える<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>アルミの E は鋼の約1/3です。断面を変えずにアルミに替えると、たわみは約2.9倍（205,000 ÷ 70,000）になります。そこで I を約3倍にすれば、E × I がもとに近い値に戻り、たわみもほぼ同じになります。</p>
+      <p>幅が同じ長方形断面なら、I は高さの3乗に比例します。高さを約1.43倍にすると、1.43 × 1.43 × 1.43 ＝ 約2.9倍です。つまり、<strong>高さを約1.4倍にすれば、E の小ささを補えます</strong>。木の梁が、同じスパンの鉄骨の梁より高さのある断面になりやすいのも、E の小ささが理由の1つです。</p>
+
+      <h2 id="s9">コンクリートのヤング係数の求め方</h2>
+      <p>コンクリートの値は、鋼材のように1つではありません。強度と重さから、次の式で計算します。日本建築学会「鉄筋コンクリート構造計算規準・同解説」の式です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="E=33500× (γ/24)^2× (Fc/60)^1/3">E = 33500 × (<span class="frac"><span>γ</span><i>/</i><span>24</span></span>)<sup>2</sup> × (<span class="frac"><span>F<sub>c</sub></span><i>/</i><span>60</span></span>)<sup>1/3</sup></span>
+        <span class="note">γ（ガンマ）：気乾単位体積重量〔kN/m<sup>3</sup>〕、Fc：設計基準強度〔N/mm<sup>2</sup>〕、E：ヤング係数〔N/mm<sup>2</sup>〕</span>
+      </div>
+      <p>Fc24、γ ＝ 23 kN/m<sup>3</sup> で計算してみます。1/3乗は、3回掛けると元の数になる値（立方根）です。</p>
+      <ul>
+        <li>重さの項：(23 ÷ 24)<sup>2</sup> ＝ 約0.9184</li>
+        <li>強度の項：24 ÷ 60 ＝ 0.4、その1/3乗は 約0.7368</li>
+        <li>E ＝ 33,500 × 0.9184 × 0.7368 ＝ 約22,669。四捨五入して <strong>約22,700 N/mm<sup>2</sup></strong></li>
+      </ul>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/young-keisu-concrete.webp" alt="コンクリートの曲線で原点と圧縮強度の約1/3の点を結んだ傾きをEとする図と、Fc21からFc36で強度は約1.7倍、Eは約1.2倍になる棒グラフ" width="1600" height="885" loading="lazy">
+        <figcaption>図9　コンクリートの傾きのとり方と、強度による増え方<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>コンクリートのグラフは、鋼材と違って、はじめからゆるく曲がっています。直線がはっきりしないので、<strong>原点と曲線の途中の点を結んだ直線の傾き</strong>で E を表します。途中の点には、ふつう、応力度が圧縮強度の1/3くらいになる点をとります。</p>
+      <p>強度が上がると E も大きくなりますが、増え方はゆるやかです。Fc21 から Fc36 へ強度が約1.7倍になっても、E は約1.2倍にしかなりません。式の中で、強度が1/3乗になっているからです。</p>
+      <p>重さの影響は2乗で入ります。同じ強度なら、軽いコンクリートほど E が小さくなり、同じ断面でもたわみが大きくなります。</p>
+
+      <h2 id="s10">ヤング係数比とは</h2>
+      <p><strong>ヤング係数比</strong>は、2つの材料のヤング係数の比です。建築では、おもに鉄筋コンクリートの計算で、鋼（鉄筋）の E をコンクリートの E で割った値を指します。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/young-keisu-hi.webp" alt="コンクリートと鉄筋がいっしょに縮み、ひずみ度0.0003で鉄筋は61.5、コンクリートは約6.8N/mm2の応力度になる図" width="1600" height="895" loading="lazy">
+        <figcaption>図10　同じだけ縮むと、鉄筋の応力度は約9倍になる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>鉄筋とコンクリートはしっかり付いているので、柱を押すと、いっしょに同じだけ縮みます。ひずみ度は同じです。応力度は E × ε なので、E の大きい鉄筋のほうが大きくなります。Fc24 なら、次のように約9倍です。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="205000/22700≒ 9.03"><span class="frac"><span>205000</span><i>/</i><span>22700</span></span> ≒ 9.03</span>
+        <span class="note">鋼の E ÷ コンクリート（Fc24）の E</span>
+      </div>
+      <p>この比を使うと、鉄筋1mm<sup>2</sup>を「コンクリート約9mm<sup>2</sup>分」とみなして計算できます。ただし、実際の設計では、この割り算の値をそのまま使いません。コンクリートには、力がかかり続けると縮みが少しずつ進む性質（<strong>クリープ</strong>）があるためです。</p>
+      <p>縮みが進むと、同じ応力度でもひずみ度が増え、コンクリートの E が小さくなったのと同じことになります。分母が小さくなるので、比は大きくなります。そのため、規準で決められた値は、割り算の約9より大きめです。設計では、<strong>採用する規準で決められた値</strong>を使います。</p>
+
+      <h2 id="s11">間違えやすいポイント</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/young-keisu-machigai.webp" alt="強度とヤング係数の混同、GPaとN/mm2の桁違い、値を1つに決めつける誤りと正しい例を並べた図" width="1600" height="850" loading="lazy">
+        <figcaption>図11　よくある間違いと、正しい考え方<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>強い鋼材は E も大きいと思う</strong>：鋼材どうしなら、E はほぼ同じです。たわみを減らしたいときは、断面の I を大きくする、スパンを短くするなど、別の方法を考えます。</li>
+        <li><strong>GPa の数字をそのまま N/mm<sup>2</sup> の式に入れる</strong>：205 と入れると、たわみや伸びが1,000倍になります。答えが極端に大きいときは、まず E の桁を疑います。</li>
+        <li><strong>コンクリートや木材の値を1つに決めつける</strong>：コンクリートは強度と重さ、木材は樹種と等級で変わります。設計する材料の条件に合わせて選びます。</li>
+      </ul>
+
+      <h2 id="s12">練習問題</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/young-keisu-mondai.webp" alt="70GPaのアルミの換算と、ひずみ度0.0005の鋼材の応力度を求める問題の図" width="1600" height="594" loading="lazy">
+        <figcaption>図12　練習問題<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="note-box">
+        <span class="label">練習問題</span>
+        <p>（1）アルミのヤング係数を 70 GPa とします。N/mm<sup>2</sup> で表すといくつですか。</p>
+        <p>（2）鋼材が引っ張られて、ひずみ度が 0.0005 になりました。応力度は何 N/mm<sup>2</sup> ですか。E ＝ 205,000 N/mm<sup>2</sup> とし、弾性範囲とします。</p>
+        <p>自分で解いてから、次の解答へ進んでください。</p>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/young-keisu-kaitou.webp" alt="70GPaを1000倍して70000N/mm2とする図と、ひずみ度0.0005のとき応力度102.5N/mm2をグラフで読む図" width="1600" height="835" loading="lazy">
+        <figcaption>図13　解答<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="point-box">
+        <span class="label">解答</span>
+        <p>（1）1 GPa ＝ 1,000 N/mm<sup>2</sup> なので、70 × 1,000 ＝ <strong>70,000 N/mm<sup>2</sup></strong>。</p>
+        <p>（2）σ ＝ E × ε ＝ 205,000 × 0.0005 ＝ <strong>102.5 N/mm<sup>2</sup></strong>。</p>
+        <p>（2）の確かめ：102.5 ÷ 0.0005 ＝ 205,000 となり、E に戻ります。</p>
+      </div>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. ヤング係数とは、簡単にいうと何ですか？</h3>
+      <p>材料の伸び縮みのしにくさを表す値です。応力度 ÷ ひずみ度で求め、値が大きい材料ほど、断面と長さが同じなら伸び縮みが小さくなります。</p>
+      <h3>Q2. ヤング係数とヤング率の違いは何ですか？</h3>
+      <p>違いはなく、同じ値を指します。縦弾性係数も同じです。どれも記号 E で表します。</p>
+      <h3>Q3. 鋼材のヤング係数はいくつですか？</h3>
+      <p>205,000 N/mm<sup>2</sup>（205 GPa）です。2.05×10<sup>5</sup> N/mm<sup>2</sup> と書かれることもあります。鋼材の強度が違っても、ほぼ同じ値です。</p>
+      <h3>Q4. ヤング係数の単位は何ですか？</h3>
+      <p>N/mm<sup>2</sup> です。GPa や kN/mm<sup>2</sup> で書かれることもあり、1 GPa ＝ 1 kN/mm<sup>2</sup> ＝ 1,000 N/mm<sup>2</sup> と換算します。</p>
+      <h3>Q5. コンクリートのヤング係数はいくつですか？</h3>
+      <p>Fc24 で約22,700 N/mm<sup>2</sup> です。気乾単位体積重量を 23 kN/m<sup>3</sup> とした計算値で、強度が高いほど、また重いコンクリートほど大きくなります。</p>
+      <h3>Q6. ヤング係数が大きいと、強い材料といえますか？</h3>
+      <p>いえません。ヤング係数は変形しにくさ、強度は耐えられる限界を表す別の性質です。たとえば鋼材は、強度が違っても E はほぼ同じです。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>ヤング係数 E は、応力度とひずみ度を結ぶ値。グラフの傾きが急なほど伸びにくい。</li>
+        <li>鋼材は 205,000 N/mm<sup>2</sup>。GPa で書かれていたら <strong>1,000倍</strong>して N/mm<sup>2</sup> に直す。</li>
+        <li>引張試験では、直線部分の<strong>応力度の増えた分 ÷ ひずみ度の増えた分</strong>で求める。</li>
+        <li>強度と E は別の性質。断面が同じなら、強い鋼に替えても弾性範囲の変形は減らない。</li>
+        <li>梁では <strong>E × I</strong> で考える。コンクリートは強度と重さ、木材は樹種と等級で E を選ぶ。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <ul>
+          <li><a href="oryokudo-hizumi.html"><strong>応力度とひずみ度とは</strong></a>：応力ひずみ曲線の全体の読み方</li>
+          <li><a href="hizumi.html"><strong>ひずみとは</strong></a>：前に読む記事。ε をくわしく</li>
+          <li><a href="tawami.html"><strong>梁のたわみ</strong></a>：E × I を使った計算と制限</li>
+          <li><a href="danmen-niji-moment.html"><strong>断面二次モーメントとは</strong></a>：たわみの式の I</li>
+          <li><a href="zakutsu.html"><strong>座屈とは</strong></a>：E が効くもう1つの計算</li>
+          <li><a href="stainless.html"><strong>ステンレスの特徴</strong></a>：鋼材との性質の比較</li>
+        </ul>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「鉄筋コンクリート構造計算規準・同解説」</li>
+        <li>日本建築学会「鋼構造許容応力度設計規準」</li>
+        <li>日本建築学会「木質構造設計規準・同解説」</li>
+        <li>日本建築学会「構造用教材」</li>
+        <li>構造力学の教科書（応力度とひずみ度の章）</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>この記事は、ヤング係数の考え方を理解するための解説です。表の値には目安を含みます。例題は、自重や接合部の変形などを省いた簡単な条件で示しています。実際の設計では、採用する規準や材料の規格の値を確認してください。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>構造力学の記事</h4>
+        <ul>
+          <li><a href="oryokudo-hizumi.html">応力度とひずみ度とは</a></li>
+          <li><a href="hizumi.html">ひずみとは</a></li>
+          <li><a href="tawami.html">梁のたわみ</a></li>
+          <li><a href="danmen-niji-moment.html">断面二次モーメントとは</a></li>
+          <li><a href="zakutsu.html">座屈とは</a></li>
+          <li><a href="stainless.html">ステンレスの特徴</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

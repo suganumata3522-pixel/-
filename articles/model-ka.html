@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>構造物のモデル化とは？建物を線と点に置き換える方法｜構造設計ナビ</title>
+<meta name="description" content="構造物のモデル化とは、柱や梁を線、つなぎ目を節点、地面との接点を支点、重さを矢印に置き換えて、計算できる形にすることです。5つの手順、負担幅の考え方、端の条件で曲げが変わる計算例、剛域・剛床・耐力壁の扱いを図解します。">
+<meta property="og:title" content="構造物のモデル化とは？建物を線と点に置き換える方法">
+<meta property="og:description" content="柱と梁は線に、つなぎ目は節点に、重さは矢印に。置き換えの5つの手順を図解します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/model-ka.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-model-ka.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-model-ka.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/model-ka.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "構造物のモデル化とは？建物を線と点に置き換える方法をわかりやすく解説",
+   "description": "柱と梁は線に、つなぎ目は節点に、重さは矢印に。置き換えの5つの手順を図解します。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/model-ka.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/model-ka.html",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-model-ka.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "構造力学の基礎",
+     "item": "https://www.kouzou-navi.com/articles.html#kiso"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "構造物のモデル化とは？建物を線と点に置き換える方法をわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/model-ka.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "構造物のモデル化とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "実物の建物を、力の計算ができる簡単な絵に置き換えることです。柱や梁を線、つなぎ目を節点、地面との接点を支点、荷重を矢印で表します。"}},
+ {"@type": "Question", "name": "スパンは芯々と内法のどちらで取りますか？", "acceptedAnswer": {"@type": "Answer", "text": "骨組のモデルでは、柱の中心から中心までの芯々で取るのが基本です。柱の太さの影響は、剛域などで別に取り入れます。内法で計算すると、曲げモーメントを小さく見積もるおそれがあります。"}},
+ {"@type": "Question", "name": "負担幅はどうやって決めますか？", "acceptedAnswer": {"@type": "Answer", "text": "床が一方向に荷重を伝えるときは、両隣の梁までの距離の半分ずつを足します。梁が3m間隔で並んでいれば、1.5m ＋ 1.5m ＝ 3m です。建物の端の梁は片側にしか床がないので、半分の1.5mになります。"}},
+ {"@type": "Question", "name": "床の荷重が三角形や台形になるのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "四辺で支えられた床では、荷重がいちばん近い梁に流れるとみなすからです。角から45度の線で分けると、短い辺の梁は三角形、長い辺の梁は台形の範囲を受け持ちます。"}},
+ {"@type": "Question", "name": "接合部は、剛とピンのどちらで計算しますか？", "acceptedAnswer": {"@type": "Answer", "text": "実際の納まりが、曲げを伝えるかどうかで決めます。鉄骨なら、フランジまでつながっているかが目安です。どちらともいえないときは、回転ばねで表します。床の重さだけを考え、隣の梁の影響が小さければ、両方で解いて比べる方法もあります。水平力や隣の梁の影響があるときは、柱も入れた骨組で解きます。"}},
+ {"@type": "Question", "name": "モデルは細かいほど正確ですか？", "acceptedAnswer": {"@type": "Answer", "text": "必ずしもそうではありません。力の流れが実物と違っていれば、どれだけ細かくしても答えは合いません。入力が増えると間違いも見つけにくくなるので、目的に合った細かさを選びます。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#kiso">構造力学の基礎</a> › 構造物のモデル化</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">構造力学の基礎</span>
+        <span>公開日：2026年12月30日</span>
+      </div>
+      <h1>構造物のモデル化とは？建物を線と点に置き換える方法をわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-model-ka.jpg" alt="構造物のモデル化とは？建物を線と点に置き換える方法をわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>構造物のモデル化</strong>とは、実物の建物を、力の計算ができる簡単な絵に置き換えることです。柱や梁は「線」に、つなぎ目は「点」に、重さや地震の力は「矢印」になります。</p>
+      <p>地図を思い浮かべてください。地図は町そのものではありませんが、道のつながりと距離が合っていれば、目的地に着けます。モデル化も同じです。<strong>目的に必要なものを残し、いらないものを省きます</strong>。この記事では、線の引き方から荷重の置き換えまでを順に見ていきます。</p>
+      <p class="study-route">学ぶ順番：<a href="shiten-setten.html">支点と節点</a> → <strong>構造物のモデル化</strong> → <a href="bunpu-kajuu.html">荷重の種類と置き換え</a></p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>モデル化とは、建物を<strong>線（部材）・点（節点と支点）・矢印（荷重）</strong>に置き換えること。</li>
+          <li>線は断面の<strong>図心</strong>を通す。スパンは柱の芯々（中心から中心まで）、階の高さは梁の芯で取る。</li>
+          <li>床の荷重は、<strong>面の荷重 × 負担幅 ＝ 線の荷重</strong>で梁に載せる。</li>
+          <li>同じ梁でも、端をピンとみるか固定とみるかで、曲げモーメントの<strong>大きさも位置も変わる</strong>。</li>
+          <li>よいモデルの条件は、<strong>力の流れが実物と合い、必要な精度に足り、前提を書き残せる</strong>こと。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#s1">構造物のモデル化とは</a></li>
+          <li><a href="#s2">モデル化の手順は5つ</a></li>
+          <li><a href="#s3">手順① 部材を線にする：材軸と寸法</a></li>
+          <li><a href="#s4">手順② 交点を節点にする：剛かピンか</a></li>
+          <li><a href="#s5">手順③ 地面との接点を支点にする</a></li>
+          <li><a href="#s6">手順④ 荷重を矢印にする：負担幅の考え方</a></li>
+          <li><a href="#s7">手順⑤ 平面に切り出すか、立体で解くか</a></li>
+          <li><a href="#s8">例題 端の決め方で、答えはどう変わるか</a></li>
+          <li><a href="#s9">もう少し実務的な話</a></li>
+          <li><a href="#s10">よいモデルの条件</a></li>
+          <li><a href="#s11">間違えやすいポイント</a></li>
+          <li><a href="#s12">練習問題</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="s1">構造物のモデル化とは</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/model-ka-toha.webp" alt="2階建ての建物の絵と、柱と梁を線、つなぎ目を節点、地面との接点を支点、荷重を矢印で表した骨組モデル" width="1600" height="810" loading="lazy">
+        <figcaption>図1　建物を、線と点と矢印に置き換える<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>実物の建物には、壁紙も窓も家具もあります。すべてを計算に入れようとすると、手がつけられません。そこで、力を支えている柱と梁を取り出し、簡単な線の絵にします。</p>
+      <p>図1の右では、部材と部材のつなぎ目を<strong>節点（せってん）</strong>、地面との接点を<strong>支点（してん）</strong>と呼びます。床や家具の重さは、絵の中では<strong>矢印</strong>になります。窓そのものは消えますが、窓の重さは矢印の大きさに含めます。</p>
+
+      <h2 id="s2">モデル化の手順は5つ</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/model-ka-tejun.webp" alt="門形の骨組について、部材を線にする、節点を決める、支点を決める、荷重を矢印にするという4段階を並べた図" width="1600" height="1168" loading="lazy">
+        <figcaption>図2　門形の骨組を、線・節点・支点・荷重の順に置き換える<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>手順</th><th>決めること</th><th>この記事の図</th></tr></thead>
+        <tbody>
+          <tr><td><strong>① 部材を線に</strong></td><td>どこを通る線にするか、長さはいくつか</td><td>図3</td></tr>
+          <tr><td><strong>② 交点を節点に</strong></td><td>角度を保つ「剛」か、回転できる「ピン」か</td><td>図4</td></tr>
+          <tr><td><strong>③ 地面との接点を支点に</strong></td><td>足元が回転するかどうか</td><td>図5</td></tr>
+          <tr><td><strong>④ 荷重を矢印に</strong></td><td>向き・位置・大きさ</td><td>図6・図7</td></tr>
+          <tr><td><strong>⑤ 平面か立体か</strong></td><td>1枚の骨組に切り出すか、全体を解くか</td><td>図8</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>⑤は最後に書きましたが、建物の形を見て先に決めてもかまいません。順番そのものよりも、<strong>5つを決め忘れない</strong>ことが大切です。</p>
+
+      <h2 id="s3">手順①　部材を線にする：材軸と寸法</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/model-ka-sunpou.webp" alt="柱と梁の実物の図に材軸を引き、芯々6.0m・高さ3.5mと、内法5.4m・2.9mの違いを示し、右に線のモデルを並べた図" width="1600" height="840" loading="lazy">
+        <figcaption>図3　芯々寸法と内法寸法の違い<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>部材を表す線を<strong>材軸（ざいじく）</strong>といいます。断面の<strong>図心</strong>、つまり断面の形の重さの中心にあたる点を、部材の長さ方向につないだ線です。長方形の断面なら、ちょうど真ん中を通ります。</p>
+      <p>寸法は、線から線までで取ります。図3の柱は幅0.6m、梁はせい（断面の高さ）が0.6mです。柱の中心どうしの距離は6.0mですが、柱の内側どうしの距離は 6.0 − 0.6 ＝ 5.4m しかありません。前者を<strong>芯々（しんしん）</strong>、後者を<strong>内法（うちのり）</strong>と呼びます。</p>
+      <p>高さも同じです。上下の梁の芯どうしは3.5m、梁と梁のあいだの内法は 3.5 − 0.6 ＝ 2.9m です。モデルに使うのは、<strong>スパン6.0m、高さ3.5m</strong>のほうです。</p>
+      <h3>階高は、床の基準で取ることもある</h3>
+      <p>図面の階高（かいだか）は、床の表面など、決まった高さどうしの距離で書かれています。上下の階で梁のせいと、床に対する梁の位置が同じなら、梁の芯どうしの距離と同じ値になります。梁のせいが階によって違うときは差が出るので、どちらで取ったかを決めて書いておきます。</p>
+      <h3>内法で計算すると、曲げを小さく見積もる</h3>
+      <p>スパンを間違えると、答えはどれくらい変わるでしょうか。等分布荷重（同じ大きさで並ぶ荷重）を受ける単純梁では、<strong>曲げモーメント</strong>（部材を曲げようとする働きの大きさ。力 × 距離なので、単位は kN・m）はスパンの2乗に比例します。内法5.4mと芯々6.0mの比を取ります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="5.4^2/6.0^2=29.16/36=0.81"><span class="frac"><span>5.4<sup>2</sup></span><i>/</i><span>6.0<sup>2</sup></span></span> = <span class="frac"><span>29.16</span><i>/</i><span>36</span></span> = 0.81</span>
+        <span class="note">内法で計算すると、曲げモーメントは芯々で計算した値の 0.81倍</span>
+      </div>
+      <p>つまり、約2割小さい値になります。柱に太さがあることを計算に生かす方法は別にあり、あとで「剛域」として紹介します。まずは<strong>芯々で取る</strong>と覚えてください。</p>
+
+      <h2 id="s4">手順②　交点を節点にする：剛かピンか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/model-ka-setten.webp" alt="フランジも溶接した剛接合と、ウェブだけをボルトで留めたピン接合について、接合部の図と骨組の変形を比べた図" width="1600" height="847" loading="lazy">
+        <figcaption>図4　つなぎ方によって、骨組の変形が変わる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>柱と梁のつなぎ目は、曲げを伝えるかどうかで2つに分けます。<strong>剛接合</strong>は、力を受けても柱と梁の角度が変わらないつなぎ方です。梁が曲がろうとすると、柱も一緒に曲げられます。<strong>ピン接合</strong>は、ちょうつがいのように自由に回転できるつなぎ方です。</p>
+      <p>鉄骨の梁では、図4のように見分けます。H形の断面のうち、上下の板が<strong>フランジ</strong>、縦の板が<strong>ウェブ</strong>です。曲げは主にフランジが受け持つので、フランジまでつなげば剛接合に、ウェブだけならピン接合に近くなります。</p>
+      <p>鉄筋コンクリート造（RC造）の柱と梁は、鉄筋とコンクリートを一体につくるので、ふつうは剛接合とみなします。</p>
+
+      <h2 id="s5">手順③　地面との接点を支点にする</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/model-ka-shiten.webp" alt="基礎梁で支えた基礎に埋め込んだ柱を固定支点、ボルトが中央寄りの柱をピン支点、ボルトが両側にある柱を回転ばねつきの支点に置き換えた図" width="1600" height="858" loading="lazy">
+        <figcaption>図5　足元の回転のしやすさで、支点を選ぶ<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>支点も、回転できるかどうかで考えます。柱を基礎に深く埋め込み、その基礎も、基礎梁（柱の足元をつなぐ梁）などで回転しないように支えられていれば、足元はほとんど回転しません。このときは<strong>固定支点</strong>とみなします。アンカーボルト（柱を基礎に留めるボルト）が柱の中央に寄っていれば、足元は回転しやすく、<strong>ピン支点</strong>に近くなります。</p>
+      <p>ボルトが両側にある柱脚は、その中間です。少し回転しますが、曲げにも抵抗します。こうしたときは、回転のしにくさを<strong>回転ばね</strong>で表します。なお、RC造などで基礎梁もモデルに入れるときは、基礎梁の下に支点を置きます。</p>
+
+      <h2 id="s6">手順④　荷重を矢印にする：負担幅の考え方</h2>
+      <h3>両側の床から、半分ずつ集まる</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/model-ka-futan.webp" alt="3m間隔で並ぶ梁を上から見た図。中央の梁に両側1.5mずつの床の荷重が集まり、15kN/mの等分布荷重になることを示す" width="1600" height="926" loading="lazy">
+        <figcaption>図6　床の荷重 5 kN/m<sup>2</sup> は、負担幅 3 m の梁では 15 kN/m になる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>床には「1m<sup>2</sup> あたり 5 kN」のように、面の荷重が載ります。梁は線なので、面の荷重を<strong>線の荷重</strong>に直す必要があります。</p>
+      <p>柱と柱をつなぐ梁を<strong>大梁（おおばり）</strong>、大梁に架けて床を支える梁を<strong>小梁（こばり）</strong>といいます。図6の「この梁」は小梁で、左右の大梁に支えられています。</p>
+      <p>図6では、梁が3m間隔で並んでいます。床の荷重は近いほうの梁へ流れるとみなすので、梁と梁の真ん中が分かれ目です。中央の梁には、上側の床から1.5m分、下側の床から1.5m分が集まります。合わせて3mです。この幅を<strong>負担幅</strong>といいます。</p>
+      <p>次に、梁を1mだけ取り出します。図6の濃い色の部分です。梁1mが受け持つ床の広さは 3m × 1m ＝ 3m<sup>2</sup> なので、荷重は 5 × 3 ＝ 15kN です。1mあたり15kNですから、次のように書けます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="5 kN/m^2× 3 m=15 kN/m">5 kN/m<sup>2</sup> × 3 m = 15 kN/m</span>
+        <span class="note">面の荷重 × 負担幅 ＝ 線の荷重</span>
+      </div>
+      <p>この方法は、床が<strong>一方向</strong>に荷重を伝えるときに使います。図6でいうと、荷重が上下の向きにだけ流れる床です。波形の鋼板を使ったデッキ床などが、この形にあたります。なお、床が梁の上で切れずに連続していると、中央の梁の受け持ちは、半分ずつで分けた値より増えることがあります。</p>
+      <h3>四辺で支える床は、45度の線で分ける</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/model-ka-kame.webp" alt="3m×6mの床を四隅から45度の線で分け、短い梁に頂点7.5kN/mの三角形荷重、長い梁に台形荷重がかかる図" width="1600" height="900" loading="lazy">
+        <figcaption>図7　3 m × 6 m の床を45度の線で分けると、三角形と台形になる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>RCの床のように、四辺の梁に向かって両方向に荷重が流れる場合は、分け方が変わります。考え方は同じで、<strong>いちばん近い梁に流れる</strong>とみなします。</p>
+      <p>床の角では、隣り合う2本の梁までの距離が等しい点を結ぶと、45度の線になります。これが荷重の分かれ目です。正方形に近い床で特によく使い、図7の3m×6mの床でも同じように分けられます。短い辺の梁には三角形、長い辺の梁には台形の荷重がかかります。</p>
+      <p>2本の長い梁は3m離れているので、真ん中までの距離は 3 ÷ 2 ＝ 1.5m です。床の奥行きが最大でも1.5mなので、荷重の頂点は 5 × 1.5 ＝ <strong>7.5 kN/m</strong> になります。</p>
+      <p>分け忘れや重なりがないか、面積で確かめます。</p>
+      <ul>
+        <li>三角形：底辺3m × 高さ1.5m ÷ 2 ＝ 2.25 m<sup>2</sup></li>
+        <li>台形：（6m ＋ 3m）× 高さ1.5m ÷ 2 ＝ 6.75 m<sup>2</sup></li>
+        <li>合計：2.25 × 2 ＋ 6.75 × 2 ＝ 18 m<sup>2</sup>。床全体の 3 × 6 ＝ 18 m<sup>2</sup> と一致します。</li>
+      </ul>
+      <p>図7は床1枚の分です。梁の反対側にも同じ床があれば、頂点は2倍の15 kN/mになります。このとき、長いほうの梁を単純梁として解くと、最大の曲げモーメントは約61.9 kN・mです。</p>
+      <p>これを「全長にわたって15 kN/m」と簡単にすると、67.5 kN・mになります。約9%大きめですが、計算はずっと楽です。どちらを使うかは、必要な精度で決めます。</p>
+
+      <h2 id="s7">手順⑤　平面に切り出すか、立体で解くか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/model-ka-kiridasu.webp" alt="立体の骨組から1枚を切り出した図と、壁が片側に寄っているため水平力で床が回転する図" width="1600" height="862" loading="lazy">
+        <figcaption>図8　骨組を1枚だけ切り出す場合と、立体のまま解く場合<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>建物は立体ですが、柱と梁が格子のように整って並んでいれば、骨組を<strong>1枚ずつ切り出して</strong>解けます。平面の骨組なら、力の流れを手計算でも追いやすくなります。</p>
+      <p>一方、図8の右のように壁が片側に寄っていると、水平力を受けた床は回転します。壁の側はあまり動かず、反対側が大きく動きます。1枚だけ見ていては、このねじれに気づけません。形が整っていない建物や、壁の配置がかたよった建物は、<strong>立体のまま</strong>解きます。</p>
+      <p>今は立体で解くプログラムがよく使われます。それでも、平面で考える練習はむだになりません。プログラムの答えがおかしくないかを、1枚の骨組で見当をつけて確かめられるからです。</p>
+
+      <h2 id="s8">例題　端の決め方で、答えはどう変わるか</h2>
+      <p>図6の梁を、2通りのモデルで解いてみます。スパン L ＝ 6m、床の荷重 5 kN/m<sup>2</sup>、負担幅 3m です。</p>
+      <h3 class="step-ttl"><span>STEP 1</span>荷重を線に直す</h3>
+      <p>w ＝ 5 × 3 ＝ <strong>15 kN/m</strong> です。w は梁1mあたりの荷重を表します。</p>
+      <h3 class="step-ttl"><span>STEP 2</span>両端が回転できるとみて解く（単純梁）</h3>
+      <p>両端をピンとローラーで支えた単純梁とみなします。端の曲げモーメント M は0で、中央が最大になります。公式は wL<sup>2</sup>/8 です。</p>
+      <p>実際の接合部が両端ピンでも、下向きの荷重だけなら、梁に横向きの力は生じないと考えます。片方を<strong>ローラー</strong>にしても M は同じで、つり合いだけで解けるので、こう表します。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M=wL^2/8=(15× 6^2)/8=540/8=67.5 kN・ m">M = <span class="frac"><span>wL<sup>2</sup></span><i>/</i><span>8</span></span> = <span class="frac"><span>15 × 6<sup>2</sup></span><i>/</i><span>8</span></span> = <span class="frac"><span>540</span><i>/</i><span>8</span></span> = 67.5 kN・ m</span>
+        <span class="note">中央の値。w は kN/m、L は m で代入</span>
+      </div>
+      <h3 class="step-ttl"><span>STEP 3</span>両端が回転しないとみて解く（両端固定梁）</h3>
+      <p>今度は、両端をがっちり固定したとみなします。端にも曲げモーメントが生じます。端の公式は wL<sup>2</sup>/12、中央の公式は wL<sup>2</sup>/24 です。</p>
+      <p>両端固定梁は、つり合いだけでは解けません。上の2つは、「端の傾きが0になる」という条件も使って求めた公式です。導き方は、<a href="ryoutan-kotei-bari.html">両端固定梁</a>の記事で説明します。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="M=540/12=45 kN・ m　　 M=540/24=22.5 kN・ m">M = <span class="frac"><span>540</span><i>/</i><span>12</span></span> = 45 kN・ m&emsp;&emsp; M = <span class="frac"><span>540</span><i>/</i><span>24</span></span> = 22.5 kN・ m</span>
+        <span class="note">左が端（上側が引張）、右が中央（下側が引張）</span>
+      </div>
+      <h3 class="step-ttl"><span>STEP 4</span>2つの答えを比べる</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/model-ka-tanbu.webp" alt="15kN/m、スパン6mの梁について、単純梁の中央67.5kN・mと、両端固定の端45・中央22.5kN・mを同じ縮尺で比べた図" width="1600" height="1007" loading="lazy">
+        <figcaption>図9　同じ梁を、単純梁と両端固定で解いた M図とたわみ<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>荷重もスパンも同じなのに、最大の曲げモーメントは67.5と45で、1.5倍違います。最大になる場所も、中央から端に変わりました。同じ断面なら、両端固定の中央のたわみは単純梁の1/5です。</p>
+      <p>端の45と中央の22.5を足すと、67.5になります。偶然ではありません。端で受け持った分だけ、M図の曲線が全体に上へ動くからです。<strong>端の固定は、曲げをなくすのではなく、中央から端へ移します</strong>。</p>
+      <h3 class="step-ttl"><span>STEP 5</span>どちらのモデルを選ぶか</h3>
+      <p>選ぶ基準は、計算の楽さではなく<strong>実際の接合部</strong>です。ウェブだけをボルトで留めた鉄骨の小梁なら、単純梁が近いモデルです。フランジも溶接し、相手の柱が十分に固ければ、両端固定に近づきます。</p>
+      <p>実物はその中間になることも多くあります。床の重さだけを考え、隣の梁の影響が小さいときは、両方で解いて答えの幅を見ておくと判断しやすくなります。</p>
+      <p>地震などの水平力や、隣の梁の影響があるときは、端の曲げが両端固定の値を超えることもあります。この場合は、柱や隣の梁も入れた骨組で解きます。</p>
+
+      <h2 id="s9">もう少し実務的な話</h2>
+      <p>線と点だけでは表しにくいものもあります。計算書や解析プログラムでよく出てくる5つを、名前と考え方だけ紹介します。</p>
+      <h3>剛域と剛床：「変形しない」と決める</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/model-ka-goiki.webp" alt="柱と梁が重なる部分の中に、重なりより短い剛域を太い線で示した図と、水平力を受けた床が長方形のまま平行移動と回転をする図" width="1600" height="853" loading="lazy">
+        <figcaption>図10　剛域と剛床は、変形しにくい所を変形しないとみなす約束<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>RC造の柱と梁が重なる部分は、大きなコンクリートのかたまりです。まわりの柱や梁より、ずっと変形しにくくなります。そこで、この部分を<strong>曲がらない線</strong>に置き換えます。これが<strong>剛域（ごういき）</strong>です。芯々で取った線の中に、柱の太さの影響を取り入れる方法といえます。</p>
+      <p>ただし、剛域の長さは重なる部分と同じとは限りません。重なる部分も、端の近くは少し変形します。そのため<strong>重なりより短く取る</strong>ことが多く、長さは採用する規準で確認します。全体を剛域にすると、骨組を実際より固く見積もるおそれがあります。</p>
+      <p><strong>剛床（ごうしょう）</strong>は、床が水平な面の中で伸び縮みもゆがみもしないという約束です。すると、同じ階の柱や壁の頭は、床と一緒に動きます。床の動きが「2方向の移動と回転」の3つだけで決まるので、計算がとても簡単になります。大きな吹抜けがある床や細長い床では、この約束が成り立つかを確かめます。</p>
+      <h3>耐力壁：面を線に置き換える</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/model-ka-kabe.webp" alt="実物の耐力壁と、斜めのブレースに置き換えたモデル、中央の柱と上下の剛な梁に置き換えたモデルを並べた図" width="1600" height="794" loading="lazy">
+        <figcaption>図11　耐力壁を、ブレースや壁の要素に置き換える<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>耐力壁</strong>は、地震や風の水平力を受け持つ壁です。面のままでは線の骨組に入れにくいので、別の部材に置き換えます。1つは、斜めの部材である<strong>ブレース</strong>に置き換える方法です。もう1つは、壁の性質を中央の1本の柱にまとめ、上下を曲がらない梁でつなぐ方法です。図11の右がこの形です。両わきの柱は上下をピンでつなぎ、主に縦方向の力を受け持たせます。</p>
+      <p>どちらも、もとの壁と同じくらい水平に変形しにくくなるように、部材の性質を決めます。変形しにくさが違うと、壁と柱が受け持つ力の割合が実物と変わってしまうからです。</p>
+      <h3>雑壁と基礎：無視してよいかを考える</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/model-ka-zatsuheki.webp" alt="腰壁が付いた柱を下部が曲がらない柱に置き換えた図と、基礎の下の地盤をばねに置き換えた図" width="1600" height="843" loading="lazy">
+        <figcaption>図12　雑壁と地盤が、骨組に与える影響を表す<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>雑壁（ざつかべ）</strong>とは、耐力壁として数えない小さな壁です。窓の下の腰壁や、柱の横に付くそで壁などがあります。強さを当てにしない場合でも、柱にくっついていれば影響は残ります。図12の左では、腰壁の高さの分だけ柱が曲がれなくなり、動ける長さが短くなっています。</p>
+      <p>短い柱は変形しにくいので、同じだけ横に動かされると、大きなせん断力（柱を横にずらそうとする力）を受けます。そのため、<strong>影響を計算に入れる</strong>か、柱との間にすき間を設けて<strong>縁を切る</strong>かを決めます。</p>
+      <p><strong>基礎</strong>は、かたい地盤なら動かない支点とみなせることがあります。地盤の沈み込みが無視できないときは、基礎の下に<strong>ばね</strong>を置きます。沈み方が場所によって違うと、骨組にも力が生じます。ばねを使えば、その力も計算できます。図12の右は、沈み方を表す縦向きのばねだけを描いています。実際のモデルでは、横方向も別に支えます。</p>
+
+      <h2 id="s10">よいモデルの条件</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/model-ka-yoimodel.webp" alt="梁の上に立つ柱について、柱の足元に実物にない支点を置いた誤ったモデルと、力が梁に伝わる正しいモデルを比べた図" width="1600" height="895" loading="lazy">
+        <figcaption>図13　力の道筋が、実物と同じになっているか<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>よいモデルには、3つの条件があります。</p>
+      <p><strong>（1）力の流れが実物と合っている</strong>　図13では、柱が梁の上に立っています。柱の足元に支点を置いてしまうと、力 P はそこで消え、梁の曲げモーメントは0になります。実物では、P は梁を曲げてから両側の柱へ流れます。</p>
+      <p><strong>（2）必要な精度に足りている</strong>　小梁の断面の見当をつけるだけなら、等分布荷重の単純梁で十分なことが多いです。建物全体の地震時の動きを調べるなら、壁や床の扱いまで必要になります。</p>
+      <p><strong>（3）前提を書き残せる</strong>　「小梁の両端はピン」「床は剛床」のように、決めたことを言葉で説明できることです。ほかの人が確かめられ、あとで条件が変わったときも直せます。</p>
+      <p>「細かいほどよい」とは限りません。細かくすると入力する数が増え、間違いも見つけにくくなります。まず簡単なモデルで見当をつけ、足りないところだけを細かくするのがおすすめです。</p>
+      <div class="note-box">
+        <span class="label">構造計算書では、どこを見る？</span>
+        <p>モデル化の前提は、構造計算書の「設計方針」や「構造計算の条件」にあたる部分に書かれます。スパンと階高の取り方、柱脚の扱い、剛床かどうか、雑壁の扱いなどです。図面と見比べて、同じ建物を表しているかを確かめます。</p>
+      </div>
+
+      <h2 id="s11">間違えやすいポイント</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/model-ka-machigai.webp" alt="小梁の荷重の二重計上、負担幅を全幅で取る誤り、固い接合部をピンとみる誤りについて、誤りと正しい例を並べた図" width="1600" height="1057" loading="lazy">
+        <figcaption>図14　荷重の二重計上、負担幅の取りすぎ、固い接合部の見落とし<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>小梁の荷重を二重に数える</strong>：床が小梁へ一方向に荷重を伝える場合です。小梁は、受け取った床の重さを両端から大梁へ渡します。スパン6mの小梁に15 kN/mが載れば、端から渡る力は 15 × 6 ÷ 2 ＝ 45kN です。図14の大梁は建物の端にあり、小梁が片側だけにつながっている例です。大梁に床の荷重 5 kN/m<sup>2</sup> × 3m（小梁の長さの半分）＝ 15 kN/m も載せると、同じ床を2回数えることになります。</li>
+        <li><strong>負担幅を全幅で取る</strong>：隣の梁までの幅をそのまま両側で足すと 3 ＋ 3 ＝ 6m になり、荷重は30 kN/mと2倍になります。取るのは<strong>両側の半分ずつ</strong>で、合わせて3mです。</li>
+        <li><strong>ピンのつもりの接合部が、実は固い</strong>：計算では端の曲げを0としたのに、フランジまで溶接した納まりになっている場合です。端に、見込んでいない曲げが生じます。つながる柱や接合部も、その曲げを受けます。モデルと図面の納まりを必ず合わせます。</li>
+      </ul>
+      <p>二重に数えると大梁の曲げがどれだけ増えるか、図14の左で確かめます。小梁は3m間隔で、スパン6mの大梁の中央に1本架かります。大梁は単純梁とします。中央に集中荷重 P を受ける梁の最大の曲げモーメントは PL/4 です（P は kN、L は m）。</p>
+      <ul>
+        <li>小梁の力だけ：45 × 6 ÷ 4 ＝ <strong>67.5 kN・m</strong></li>
+        <li>床の 15 kN/m による分：15 × 6<sup>2</sup> ÷ 8 ＝ 67.5 kN・m</li>
+        <li>二重に数えた場合：67.5 ＋ 67.5 ＝ <strong>135 kN・m</strong>。正しい値の2倍です。</li>
+      </ul>
+      <p>ただし、図7のように四辺で支える床では、大梁にも床の荷重が直接かかります。小梁から届く力と、大梁が直接受ける分を、<strong>分けて両方とも数えます</strong>。大梁の自重は、どちらの場合も別に加えます。</p>
+
+      <h2 id="s12">練習問題</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/model-ka-mondai.webp" alt="2.5m間隔で並ぶスパン8mの小梁を上から見た図。床の荷重は6kN/m2" width="1600" height="727" loading="lazy">
+        <figcaption>図15　練習問題<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="note-box">
+        <span class="label">練習問題</span>
+        <p>床の荷重が 6 kN/m<sup>2</sup>、小梁の間隔が 2.5m、スパンが 8m です。小梁の両端はピン接合で、床は小梁に向かって一方向に荷重を伝えます。次の3つを求めてください。</p>
+        <p>（1）小梁に載る線荷重 w　　（2）両端の反力　　（3）曲げモーメントの最大値</p>
+        <p>自分で解いてから、次の解答へ進んでください。</p>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/model-ka-kaitou.webp" alt="練習問題の解答。15kN/mの等分布荷重を受けるスパン8mの単純梁で、反力60kN、最大曲げモーメント120kN・m" width="1600" height="1079" loading="lazy">
+        <figcaption>図16　解答のモデルと Q図・M図<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="point-box">
+        <span class="label">解答</span>
+        <p>（1）負担幅は両側から 1.25m ずつで、合わせて 2.5m。w ＝ 6 × 2.5 ＝ <strong>15 kN/m</strong>。</p>
+        <p>（2）荷重の合計は 15 × 8 ＝ 120kN。左右対称なので、反力は 120 ÷ 2 ＝ <strong>60 kN</strong> ずつ。</p>
+        <p>（3）両端がピンで、荷重は下向きだけなので、片方をローラーに置き換えた単純梁とみなす。M ＝ 15 × 8<sup>2</sup> ÷ 8 ＝ 960 ÷ 8 ＝ <strong>120 kN・m</strong>（中央）。</p>
+        <p>確かめ：中央で切って左側を見ると、反力の分が 60 × 4 ＝ 240、荷重の分が（15 × 4）× 2 ＝ 120。差し引き 240 − 120 ＝ 120 kN・m で一致します。</p>
+        <p>Q図の Q はせん断力（梁を切り口でずらそうとする力）です。Q が 0 になる中央で、M は最大になります。</p>
+      </div>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 構造物のモデル化とは何ですか？</h3>
+      <p>実物の建物を、力の計算ができる簡単な絵に置き換えることです。柱や梁を線、つなぎ目を節点、地面との接点を支点、荷重を矢印で表します。</p>
+      <h3>Q2. スパンは芯々と内法のどちらで取りますか？</h3>
+      <p>骨組のモデルでは、柱の中心から中心までの芯々で取るのが基本です。柱の太さの影響は、剛域などで別に取り入れます。内法で計算すると、曲げモーメントを小さく見積もるおそれがあります。</p>
+      <h3>Q3. 負担幅はどうやって決めますか？</h3>
+      <p>床が一方向に荷重を伝えるときは、両隣の梁までの距離の半分ずつを足します。梁が3m間隔で並んでいれば、1.5m ＋ 1.5m ＝ 3m です。建物の端の梁は片側にしか床がないので、半分の1.5mになります。</p>
+      <h3>Q4. 床の荷重が三角形や台形になるのはなぜですか？</h3>
+      <p>四辺で支えられた床では、荷重がいちばん近い梁に流れるとみなすからです。角から45度の線で分けると、短い辺の梁は三角形、長い辺の梁は台形の範囲を受け持ちます。</p>
+      <h3>Q5. 接合部は、剛とピンのどちらで計算しますか？</h3>
+      <p>実際の納まりが、曲げを伝えるかどうかで決めます。鉄骨なら、フランジまでつながっているかが目安です。どちらともいえないときは、回転ばねで表します。床の重さだけを考え、隣の梁の影響が小さければ、両方で解いて比べる方法もあります。水平力や隣の梁の影響があるときは、柱も入れた骨組で解きます。</p>
+      <h3>Q6. モデルは細かいほど正確ですか？</h3>
+      <p>必ずしもそうではありません。力の流れが実物と違っていれば、どれだけ細かくしても答えは合いません。入力が増えると間違いも見つけにくくなるので、目的に合った細かさを選びます。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>モデル化は、建物を<strong>線・点・矢印</strong>の絵に描き直す作業。</li>
+        <li>部材は図心を通る線にして、寸法は<strong>芯々</strong>で測る。</li>
+        <li>節点と支点は、<strong>回転できるかどうか</strong>で種類を選ぶ。</li>
+        <li>床の荷重 5 kN/m<sup>2</sup> は、負担幅 3m を受け持つ梁では <strong>15 kN/m</strong> になる。</li>
+        <li>例題の梁の曲げは、単純梁なら中央で67.5、両端固定なら端で45・中央で22.5 kN・m。</li>
+        <li>細かさよりも、<strong>力の流れが実物と合っていること</strong>を先に確かめる。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <ul>
+          <li><a href="shiten-setten.html"><strong>支点と節点</strong></a>：手順②③をくわしく</li>
+          <li><a href="bunpu-kajuu.html"><strong>分布荷重と置き換え</strong></a>：手順④の続き</li>
+          <li><a href="tanjun-bari.html"><strong>単純梁</strong></a>：例題の STEP 2</li>
+          <li><a href="ryoutan-kotei-bari.html"><strong>両端固定梁</strong></a>：例題の STEP 3</li>
+          <li><a href="goushou.html"><strong>剛床とは</strong></a>：床を変形しないとみなす条件</li>
+          <li><a href="rosyutsu-chuukyaku.html"><strong>露出柱脚の設計</strong></a>：回転ばねで表す柱脚の例</li>
+          <li><a href="tairyoku-heki.html"><strong>耐力壁とは</strong></a>：線に置き換える前の、壁の役割</li>
+          <li><a href="kouzou-keisansho.html"><strong>構造計算書の読み方</strong></a>：モデル化の前提が書かれる場所</li>
+        </ul>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>日本建築学会「構造用教材」</li>
+        <li>日本建築学会「鉄筋コンクリート構造計算規準・同解説」</li>
+        <li>日本建築学会「鋼構造許容応力度設計規準」</li>
+        <li>国土交通省ほか監修「建築物の構造関係技術基準解説書」</li>
+        <li>構造力学の教科書（骨組のモデル化の章）</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>この記事は、モデル化の考え方を理解するための解説です。計算例は、梁の自重などを省いた簡単な条件で示しています。剛域の長さや耐力壁の置き換え方などは、採用する規準と解析プログラムの説明書で確認してください。図は説明用の模式図です。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>構造力学の記事</h4>
+        <ul>
+          <li><a href="shiten-setten.html">支点と節点</a></li>
+          <li><a href="bunpu-kajuu.html">分布荷重と置き換え</a></li>
+          <li><a href="tanjun-bari.html">単純梁</a></li>
+          <li><a href="ryoutan-kotei-bari.html">両端固定梁</a></li>
+          <li><a href="goushou.html">剛床とは</a></li>
+          <li><a href="rosyutsu-chuukyaku.html">露出柱脚の設計</a></li>
+          <li><a href="tairyoku-heki.html">耐力壁とは</a></li>
+          <li><a href="kouzou-keisansho.html">構造計算書の読み方</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

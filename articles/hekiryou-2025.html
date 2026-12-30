@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="cpfmKbcH0I3CJKzolaBFhyAxkHrBuEfA44irTqzoxy0" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3660972292620645" crossorigin="anonymous"></script>
+<title>2025年改正の壁量計算とは？必要壁量と柱の小径｜構造設計ナビ</title>
+<meta name="description" content="2025年4月の改正で、木造の必要壁量は「軽い屋根・重い屋根」の表ではなく、建物の実際の重さから求めるようになりました。新しい式の意味、改正前との比較、柱の小径、準耐力壁等、筋かいの低減、200㎡と300㎡の違い、経過措置を図解します。">
+<meta property="og:title" content="2025年改正の壁量計算とは？必要壁量と柱の小径">
+<meta property="og:description" content="屋根の重さの2区分をやめ、建物の実際の重さから計算。新しい式と、改正前との違いを図解します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kouzou-navi.com/articles/hekiryou-2025.html">
+<meta property="og:image" content="https://www.kouzou-navi.com/assets/eyecatch-hekiryou-2025.jpg">
+<meta property="og:site_name" content="構造設計ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kouzou-navi.com/assets/eyecatch-hekiryou-2025.jpg">
+<link rel="canonical" href="https://www.kouzou-navi.com/articles/hekiryou-2025.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "2025年改正の壁量計算とは？必要壁量と柱の小径の見直しをわかりやすく解説",
+   "description": "屋根の重さの2区分をやめ、建物の実際の重さから計算。新しい式と、改正前との違いを図解します。",
+   "inLanguage": "ja",
+   "url": "https://www.kouzou-navi.com/articles/hekiryou-2025.html",
+   "mainEntityOfPage": "https://www.kouzou-navi.com/articles/hekiryou-2025.html",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "image": "https://www.kouzou-navi.com/assets/eyecatch-hekiryou-2025.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "ホッタ ナオト",
+    "jobTitle": "構造設計一級建築士",
+    "url": "https://www.kouzou-navi.com/about.html#author"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "構造設計ナビ",
+    "url": "https://www.kouzou-navi.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.kouzou-navi.com/assets/apple-touch-icon.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://www.kouzou-navi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "木造（W造）",
+     "item": "https://www.kouzou-navi.com/articles.html#w-zou"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "2025年改正の壁量計算とは？必要壁量と柱の小径の見直しをわかりやすく解説",
+     "item": "https://www.kouzou-navi.com/articles/hekiryou-2025.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "2025年の改正で、壁量計算はどう変わりましたか？", "acceptedAnswer": {"@type": "Answer", "text": "「軽い屋根」「重い屋根」の区分による表が廃止され、建物の重さから必要壁量を計算するようになりました。柱の小径も同じ考え方です。準耐力壁等の算入や、壁倍率の上限の引き上げも行われています。"}},
+ {"@type": "Question", "name": "必要壁量は、必ず増えますか？", "acceptedAnswer": {"@type": "Answer", "text": "必ず増えるとは限りませんが、改正前の表より大きくなることが多いと考えて計画します。国の資料の入力例では、1階が改正前の重い屋根の値の約1.4倍でした。この例から太陽光の重さを除いて計算しても約43cm/㎡で、改正前の33を上回ります。軽い仕様にすれば、重い仕様よりは小さくできます。"}},
+ {"@type": "Question", "name": "平屋で200㎡以下なら、壁量計算をしなくてもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。建築士が設計した場合に省略されるのは、確認申請での構造の審査です。壁量や柱の小径の基準は守る必要があり、設計者が確かめます。"}},
+ {"@type": "Question", "name": "改正前の基準は、まだ使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "新しく着工する建物には使えません。壁量と柱の小径の経過措置は、2026年3月31日までに着工するもので終了しました。確認済証を先に受けていても、着工が2026年4月1日以降なら、改正後の基準への適合を確認する必要があります。"}},
+ {"@type": "Question", "name": "構造計算をすれば、壁量計算はいらないのですか？", "acceptedAnswer": {"@type": "Answer", "text": "告示に定められた構造計算で安全を確かめる場合は、壁量計算は不要です。どの計算が当てはまるかは、昭和56年建設省告示第1100号などの原文で確認してください。"}},
+ {"@type": "Question", "name": "柱の小径が足りないときは、どうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "柱を太くするほかに、強い樹種や等級の材料を選ぶ方法があります。柱を増やして1本が負担する床面積を減らす方法もあります。表計算ツールの②と③の方法で確かめられます。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <span class="logo-mark">構</span>
+      <span>構造設計ナビ<small>STRUCTURAL DESIGN NAVI</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../articles.html#kiso">構造力学の基礎</a></li>
+        <li><a href="../articles.html#kiso-kouzou">基礎構造</a></li>
+        <li><a href="../tools/index.html">計算ツール</a></li>
+        <li><a href="../downloads.html">無料Excel</a></li>
+        <li><a href="../about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="../articles.html#w-zou">木造（W造）</a> › 2025年改正の壁量計算</nav>
+
+  <div class="page-layout">
+    <article class="article-main">
+      <div class="meta">
+        <span class="tag">木造（W造）</span>
+        <span>公開日：2026年12月30日</span>
+      </div>
+      <h1>2025年改正の壁量計算とは？必要壁量と柱の小径の見直しをわかりやすく解説</h1>
+      <p class="byline">監修・執筆：<a href="../about.html#author">ホッタ ナオト</a>（一級建築士・構造設計一級建築士）</p>
+
+      <figure class="article-fig" style="margin:14px 0 22px;">
+        <img src="../assets/eyecatch-hekiryou-2025.jpg" alt="2025年改正の壁量計算とは？必要壁量と柱の小径の見直しをわかりやすく解説" width="1200" height="630" style="max-width:100%;" fetchpriority="high">
+      </figure>
+
+      <p><strong>壁量計算（へきりょうけいさん）</strong>とは、地震や風に耐えるための壁が足りているかを、壁の長さで確かめる計算です。木造住宅の多くで使われています。</p>
+      <p>2025年4月1日に施行された改正で、必要な壁の量（必要壁量）の求め方が変わりました。「軽い屋根か、重い屋根か」で表を引く方法が廃止され、<strong>建物の実際の重さから計算する</strong>方法になっています。</p>
+      <p>この記事では、式の意味を図で分解し、仮の数値で1回計算してみます。柱の太さの決め方、いつの建物から対象になるか、今ある家はどう考えるかも順に説明します。</p>
+      <p class="study-route">学ぶ順番：<a href="kabebairitsu.html">壁倍率と必要壁量</a> → <strong>2025年改正の壁量計算</strong> → <a href="yonbunkatsu.html">四分割法</a></p>
+
+      <div class="point-box">
+        <span class="label">この記事の要点</span>
+        <ul>
+          <li>必要壁量は、「軽い屋根・重い屋根」の表をやめて、<strong>建物の重さから計算</strong>する。</li>
+          <li>理由は、断熱材や太陽光発電設備で<strong>木造の建物が重くなってきた</strong>こと。地震力は重さに比例する。</li>
+          <li><strong>柱の小径（柱の太さ）</strong>も、同じ考え方で重さから求める。</li>
+          <li>窓の上下の壁などの<strong>準耐力壁等</strong>を、条件つきで数えられるようになった。</li>
+          <li><strong>200㎡</strong>は審査を省略できる範囲、<strong>300㎡</strong>は壁量計算を使える範囲。別の話の数字。</li>
+          <li>壁量と柱の小径に改正前の基準を使える経過措置は、<strong>2026年3月31日までに着工する建物</strong>で終わった。</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="目次">
+        <div class="toc-ttl">目次</div>
+        <ol>
+          <li><a href="#s1">何が変わったのか</a></li>
+          <li><a href="#s2">なぜ見直されたのか</a></li>
+          <li><a href="#s3">必要壁量の式の意味</a></li>
+          <li><a href="#s4">例題 仮の数値で必要壁量を計算する</a></li>
+          <li><a href="#s5">改正前の表と比べると、どのくらい違うか</a></li>
+          <li><a href="#s6">柱の小径も、重さから求める</a></li>
+          <li><a href="#s7">窓の上下の壁も数えられる（準耐力壁等）</a></li>
+          <li><a href="#s8">背の高い階と、強い壁の扱い</a></li>
+          <li><a href="#s9">200㎡と300㎡は、何が違うのか</a></li>
+          <li><a href="#s10">いつの建物から対象になるのか</a></li>
+          <li><a href="#s11">間違えやすいポイント</a></li>
+          <li><a href="#s12">練習問題</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#matome">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="s1">何が変わったのか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hekiryou-2025-kawatta.webp" alt="改正前は軽い屋根29・重い屋根33の2区分、改正後は屋根・壁・断熱材・太陽光・窓・床の重さを足して計算することを示した図" width="1600" height="800" loading="lazy">
+        <figcaption>図1　屋根の区分で表を引く方法から、建物の重さで計算する方法へ<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>改正前は、階数と屋根の重さの区分だけで、床面積1㎡あたりに必要な壁の長さが決まっていました。たとえば2階建ての1階なら、軽い屋根で29cm/㎡、重い屋根で33cm/㎡です。</p>
+      <p>この方法は簡単ですが、断熱材が厚い家も、太陽光発電設備を載せた家も、屋根の区分が同じなら同じ値になります。そこで改正後は、<strong>屋根・壁・床・断熱材・設備の重さを足し合わせて</strong>、必要壁量を求めるようになりました。</p>
+      <h3>壁量計算と柱の小径に関わる、主な変更点6つ</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hekiryou-2025-basho.webp" alt="2階建て木造の骨組に、必要壁量・柱の小径・垂れ壁と腰壁・壁倍率の上限・筋かいと高い階・構造計算の6項目の番号を付けた図" width="1600" height="895" loading="lazy">
+        <figcaption>図2　主な変更点6つが、骨組のどこに関わるか<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>番号と項目</th><th>改正前</th><th>2025年4月1日から</th></tr></thead>
+        <tbody>
+          <tr><td><strong>① 必要壁量</strong></td><td>軽い屋根・重い屋根の区分による表</td><td>建物の荷重の実態に応じて算定式で求める</td></tr>
+          <tr><td><strong>② 柱の小径</strong></td><td>軽い屋根・重い屋根などの区分による割合</td><td>建物の荷重の実態に応じて算定式で求める</td></tr>
+          <tr><td><strong>③ 数えられる壁</strong></td><td>耐力壁だけ</td><td>準耐力壁等（垂れ壁・腰壁など）も算入できる</td></tr>
+          <tr><td><strong>④ 壁倍率の上限</strong></td><td>5倍以下</td><td>7倍以下</td></tr>
+          <tr><td><strong>⑤ 高い階の扱い</strong></td><td>—</td><td>高さ3.2mを超える筋かいの壁は倍率を低減。階高3.2m超は接合部の確認方法も限られる</td></tr>
+          <tr><td><strong>⑥ 構造計算をする場合</strong></td><td>壁量計算も必要</td><td>所定の構造計算をすれば、壁量計算は不要</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>表の言葉を先に確認しておきます。<strong>耐力壁</strong>は、地震や風の横向きの力に抵抗する壁です。<strong>壁倍率</strong>はその強さを表す数字で、倍率1の壁は長さ1mで1.96kNの力に抵抗します。</p>
+      <p><strong>存在壁量</strong>は、実際にある壁の量です。壁の長さに壁倍率をかけて、合計します。確かめ方は改正後も同じで、<strong>必要壁量が存在壁量以下</strong>なら合格です。</p>
+      <p>このほか、筋かいに使える材料の拡大や、無筋コンクリート基礎の廃止もあります。枠組壁工法（ツーバイフォー）の壁量の基準も、同じように見直されています。</p>
+      <p>この記事では、柱と梁で組む<strong>木造軸組構法</strong>を中心に説明します。</p>
+
+      <h2 id="s2">なぜ見直されたのか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hekiryou-2025-naze.webp" alt="重さ1.0の家と、断熱材や太陽光で重さ1.2になった家の地震力を矢印の長さで比べた図" width="1600" height="776" loading="lazy">
+        <figcaption>図3　重い建物ほど、大きな地震力を受ける<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>理由は、木造の建物が重くなってきたことです。省エネのために断熱材が厚くなり、窓はトリプルガラスのような重いものが増えました。屋根には太陽光発電設備が載ります。</p>
+      <p>荷物を持って電車に立つ場面を思い浮かべてください。急に揺れたとき、軽いかばんより重い荷物のほうが、強く振られます。建物も同じで、<strong>重さが1.2倍なら、同じ揺れで受ける地震力も1.2倍</strong>です。</p>
+      <p>屋根の区分だけの表では、この違いを拾いきれません。重さに合った壁の量を求めるために、計算の入口から見直されました。</p>
+
+      <h2 id="s3">必要壁量の式の意味</h2>
+      <p>改正後の算定式を、国土交通省の資料のとおりに示します。求める <strong>L<sub>w</sub></strong> は、床面積1㎡あたりに必要な壁の長さ〔cm/㎡〕です。壁倍率1の壁に換算した長さで表します。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="Lw=(Ai× C0× Σ wi)/(0.0196× Afi)">L<sub>w</sub> = <span class="frac"><span>A<sub>i</sub> × C<sub>0</sub> × Σ w<sub>i</sub></span><i>/</i><span>0.0196 × A<sub>fi</sub></span></span></span>
+        <span class="note">Σ（シグマ）は「合計」の記号。i は「i階の値」という意味</span>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hekiryou-2025-shiki.webp" alt="算定式の分子が地震力、0.0196が壁1cmあたりの強さ、Afiが床面積であることを、家・壁・床の図で示した図" width="1600" height="931" loading="lazy">
+        <figcaption>図4　式は「地震力 ÷ 壁1cmの強さ ÷ 床面積」と読める<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>難しく見えますが、していることは割り算です。10人を運ぶのに2人乗りの車が何台いるかは、10 ÷ 2 で求めます。それと同じように、<strong>地震力を、壁1cmが受け持てる力で割って</strong>います。</p>
+      <ul>
+        <li><strong>分子 A<sub>i</sub>・C<sub>0</sub>・Σw<sub>i</sub></strong>：その階に働く地震力〔kN〕です。</li>
+        <li><strong>0.0196</strong>：壁倍率1の壁の、長さ1cmあたりの強さ〔kN/cm〕です。1mで1.96kNなので、1.96 ÷ 100 ＝ 0.0196 です。</li>
+        <li><strong>A<sub>fi</sub></strong>：その階の床面積〔㎡〕です。これで割ると、床1㎡あたりの長さになります。</li>
+      </ul>
+      <p>分子の3つの記号は、次の意味です。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>記号</th><th>名前</th><th>意味</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Σw<sub>i</sub></strong></td><td>その階が地震時に負担する重さ〔kN〕</td><td>固定荷重（建物自体の重さ）と積載荷重（人や家具の重さ）の和</td></tr>
+          <tr><td><strong>C<sub>0</sub></strong></td><td>標準せん断力係数</td><td>重さの何割が横向きの力になるか。0.2。軟弱地盤として指定された区域では0.3</td></tr>
+          <tr><td><strong>A<sub>i</sub></strong></td><td>層せん断力分布係数</td><td>上の階ほど大きく揺れることを表す割増し。1階では1.0</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <h3>Σw<sub>i</sub> には、どこまでの重さを入れるのか</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hekiryou-2025-omosa.webp" alt="2階の計算では2階の壁の上半分より上、1階の計算では1階の壁の上半分より上の重さを数えることを示した断面図" width="1600" height="959" loading="lazy">
+        <figcaption>図5　2階と1階で、数える重さの範囲が違う（1階と2階が同じ広さの例）<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>数えるのは、<strong>その階の高さの真ん中より上にある重さ</strong>です。壁の下半分にかかる地震力は、下の床や基礎へ直接伝わると考えるためです。</p>
+      <p>2階を調べるときは、屋根・天井の断熱材・太陽光発電設備と、2階の壁の上半分を足します。1階を調べるときは、それに2階の壁の下半分、2階の床と積載荷重、1階の壁の上半分を加えます。壁には、内壁・外壁の断熱材・窓も含みます。</p>
+      <p>1階が2階より広く、1階の一部に屋根（下屋）がかかる場合は、<strong>その屋根・天井断熱材・太陽光発電設備の重さも1階に加えます</strong>。平屋では、屋根・天井断熱材・太陽光発電設備と、壁の上半分を数えます。</p>
+      <p>屋根の上に物を載せると、<strong>2階だけでなく1階の必要壁量も増える</strong>ことが、この図からわかります。</p>
+
+      <h2 id="s4">例題　仮の数値で必要壁量を計算する</h2>
+      <p>床面積50㎡の平屋を考えます。地震時に負担する重さ Σw<sub>i</sub> を100kNとします。この100kNは計算の流れを見るための<strong>仮の値</strong>で、実際の家の重さではありません。</p>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hekiryou-2025-reidai.webp" alt="床面積50平方メートルの平屋で、重さ100kNなら20.4、120kNなら24.5cm毎平方メートルになる計算と棒グラフ" width="1600" height="865" loading="lazy">
+        <figcaption>図6　重さ100kNと120kNで、必要壁量を比べる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <h3 class="step-ttl"><span>STEP 1</span>地震力を求める</h3>
+      <p>平屋なので A<sub>i</sub> ＝ 1.0、C<sub>0</sub> ＝ 0.2 です。地震力は 1.0 × 0.2 × 100 ＝ <strong>20 kN</strong> になります。重さの2割の力が、横から働くという意味です。</p>
+      <h3 class="step-ttl"><span>STEP 2</span>L<sub>w</sub> を求める</h3>
+      <p>分母は 0.0196 × 50 ＝ 0.98 です。地震力をこれで割ります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="Lw=(1.0× 0.2× 100)/(0.0196× 50)=20/0.98≒ 20.4 cm/m^2">L<sub>w</sub> = <span class="frac"><span>1.0 × 0.2 × 100</span><i>/</i><span>0.0196 × 50</span></span> = <span class="frac"><span>20</span><i>/</i><span>0.98</span></span> ≒ 20.4 cm/m<sup>2</sup></span>
+        <span class="note">床1㎡につき、壁倍率1の壁が約20.4cm必要</span>
+      </div>
+      <h3 class="step-ttl"><span>STEP 3</span>床面積をかけて、必要壁量にする</h3>
+      <p>20.4 × 50 ＝ 1020 cm、つまり約 <strong>10.2 m</strong> です。これが<strong>地震に対する必要壁量</strong>です。</p>
+      <h3 class="step-ttl"><span>STEP 4</span>壁倍率で割って、実際の壁の長さに直す</h3>
+      <p>10.2m は壁倍率1の壁で数えた長さです。壁倍率2.5の構造用合板の壁を使うなら、10.2 ÷ 2.5 ＝ 約4.1m です。</p>
+      <p>幅0.91mの壁なら、4枚で3.64m、5枚で4.55m なので、地震に対しては5枚以上です。地震の横揺れはどの向きからも来るので、<strong>張り間方向（建物の短い方向）とけた行方向（長い方向）のそれぞれに</strong>必要です。</p>
+      <p>ここまでは地震だけの計算です。必要壁量は風に対しても別に求めます。<strong>風の必要壁量のほうが大きければ、そちらで枚数を決めます</strong>。</p>
+      <h3>重さが2割増えたら</h3>
+      <p>屋根や断熱の仕様が変わり、重さが100kNから120kNになったとします。分子は 1.0 × 0.2 × 120 ＝ 24 kN、分母は 0.98 のままです。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="Lw=24/0.98≒ 24.5 cm/m^2　　 24.5× 50=1225 cm≒ 12.2 m">L<sub>w</sub> = <span class="frac"><span>24</span><i>/</i><span>0.98</span></span> ≒ 24.5 cm/m<sup>2</sup>&emsp;&emsp; 24.5 × 50 = 1225 cm ≒ 12.2 m</span>
+        <span class="note">丸める前の値（1224.5cm）で計算しても約12.2m</span>
+      </div>
+      <p>24.5 ÷ 20.4 は約1.2です。床面積が同じなら、<strong>重さが2割増えれば、必要壁量も2割増える</strong>ことが確かめられました。</p>
+      <h3>2階建ての2階は、A<sub>i</sub> で割増しする</h3>
+      <p>2階では A<sub>i</sub> が1.0より大きくなります。資料の式は次のとおりです。<strong>α<sub>i</sub></strong> は「その階が負担する重さ Σw<sub>i</sub> ÷ 地上部分全体の重さ」、<strong>T</strong> は揺れの周期〔秒〕で、建物の高さ h〔m〕から求めます。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="Ai=1+(1/√(αi)−αi)× 2T/(1+3T)　　 T=0.03h">A<sub>i</sub> = 1 + (<span class="frac"><span>1</span><i>/</i><span><span class="sqrt">√<span>α<sub>i</sub></span></span></span></span> − α<sub>i</sub>) × <span class="frac"><span>2T</span><i>/</i><span>1 + 3T</span></span>&emsp;&emsp; T = 0.03h</span>
+        <span class="note">1階は分子も地上部分全体の重さになるので α が1。かっこの中が 1 − 1 ＝ 0 なので、A は1.0</span>
+      </div>
+      <p>仮に、2階が負担する重さを80kN、全体を200kN、高さを7mとします。2階の α は 80 ÷ 200 ＝ 0.4、T は 0.03 × 7 ＝ 0.21秒です。</p>
+      <p>かっこの中は 1.581 − 0.4 ＝ 1.181、後ろの分数は 0.42 ÷ 1.63 ＝ 約0.2577 です。A<sub>i</sub> は 1 ＋ 1.181 × 0.2577 ＝ <strong>約1.304</strong> になります。</p>
+      <p>2階の床面積を50㎡とすると、L<sub>w</sub> は 1.304 × 0.2 × 80 ÷ 0.98 ＝ 約21.3 cm/㎡ です。割増しがなければ約16.3 cm/㎡なので、A<sub>i</sub> の分だけ約3割増えています。</p>
+      <div class="note-box">
+        <span class="label">地震だけでは終わらない</span>
+        <p>必要壁量は、風に対しても別に求めます。風の必要壁量は、風を受ける面の面積（見付面積）から計算します。</p>
+        <p>地震用と風用を比べて、<strong>大きいほうを満たす</strong>ように壁を置きます。くわしくは「<a href="kabebairitsu.html">壁倍率と必要壁量</a>」の記事をご覧ください。</p>
+      </div>
+
+      <h2 id="s5">改正前の表と比べると、どのくらい違うか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hekiryou-2025-hikaku.webp" alt="瓦屋根・太陽光ありの2階建ての入力例で、1階が33から46、2階が21から28になることを示した棒グラフ" width="1600" height="875" loading="lazy">
+        <figcaption>図7　国の資料の入力例と、改正前の重い屋根の値<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>国土交通省の補足資料に、表計算ツールの入力例が載っています。条件は次のとおりです。</p>
+      <ul>
+        <li>2階建て、各階の床面積50㎡、階高は2階2.86m・1階3.00m</li>
+        <li>瓦屋根（ふき土無）、外壁はサイディング</li>
+        <li>太陽光発電設備等 260 N/㎡、天井断熱材 100 N/㎡、外壁断熱材 70 N/㎡</li>
+      </ul>
+      <p>計算結果は、1階が <strong>46 cm/㎡</strong>、2階が <strong>28 cm/㎡</strong> です。改正前の「重い屋根」の値は、1階33・2階21でした。<strong>この仕様の例では</strong>、1階が 46 ÷ 33 ＝ 約1.4倍、2階が 28 ÷ 21 ＝ 約1.3倍になっています。</p>
+      <p>必要壁量に直すと、1階は 33 × 50 ＝ 1650cm（16.5m）から、46 × 50 ＝ 2300cm（23m）に増えます。壁の配置を考え直すほどの差です。</p>
+      <p>ただし、どの家でも1.4倍になるわけではありません。L<sub>w</sub> は重さに比例するので、軽い仕様にすれば、重い仕様に比べて小さくなります。</p>
+      <p>だからといって、<strong>改正前の表より小さくなるとは限りません</strong>。この入力例から太陽光の重さを除いて計算しても、1階は約43cm/㎡です。断熱材の重さまで除いても40cm/㎡を超え、改正前の33を大きく上回ります。改正前の感覚で壁を見込まず、<strong>自分の建物の仕様で求める</strong>ことが大切です。</p>
+      <h3>求め方は3通りある</h3>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>方法</th><th>すること</th><th>向いている場面</th></tr></thead>
+        <tbody>
+          <tr><td><strong>早見表</strong></td><td>階高・1階と2階の床面積の比・屋根や外壁の仕様・太陽光の有無が合う表を選ぶ</td><td>計画のはじめに、おおよその量をつかむ</td></tr>
+          <tr><td><strong>表計算ツール</strong></td><td>階高・床面積・仕様・設備や断熱材の重さを入力する</td><td>仕様が決まり、建物ごとの値を出す</td></tr>
+          <tr><td><strong>式で直接計算</strong></td><td>重さを自分で集計し、算定式に入れる</td><td>ツールの選択肢にない仕様を使う</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>早見表と表計算ツールは、日本住宅・木材技術センターのホームページで公開されています。国の資料では、確認申請で早見表やツールの出力結果の提出までは、<strong>基本的に求めない</strong>とされています。</p>
+      <p>提出を求めないのは、早見表やツールを出力した用紙のことです。構造の審査を受ける建物では、床面積に乗ずる値・必要壁量・存在壁量・判定結果を、<strong>申請図書に書く必要があります</strong>。計算の根拠も手元に残しておくと、審査での質問や後の変更に対応しやすくなります。提出する図書は、申請先に確認してください。</p>
+      <h3>設計では、仕様を先に決める</h3>
+      <p>改正前は、屋根の種類が決まれば必要壁量を求められました。改正後は、断熱材や太陽光まで決まらないと求められません。間取りの検討と並行して、次の順に進めると手戻りが減ります。</p>
+      <p><strong>（1）</strong>屋根・外壁・断熱材・窓・太陽光発電設備の<strong>仕様を決める</strong>。未定なら、重いほうの仕様を仮定する。</p>
+      <p><strong>（2）</strong>階高と床面積を入れて、<strong>必要壁量と柱の小径を求める</strong>。</p>
+      <p><strong>（3）</strong>間取りに<strong>耐力壁を両方向で配置</strong>し、量が足りるか確かめる。</p>
+      <p><strong>（4）配置の偏り</strong>（四分割法など）と、<strong>柱頭・柱脚（柱の上端・下端）の接合部</strong>を確かめる。</p>
+      <p><strong>（5）</strong>仕様が変わったら、<strong>2番目に戻って計算し直す</strong>。</p>
+
+      <h2 id="s6">柱の小径も、重さから求める</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hekiryou-2025-hashira.webp" alt="柱の長さℓ・小径de・重さWdを示した図と、重さが増えると必要な柱の小径が大きくなるグラフ" width="1600" height="979" loading="lazy">
+        <figcaption>図8　柱の小径の式に入れる値と、重さによる変化<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>柱の小径（しょうけい）</strong>とは、柱の断面の短いほうの辺の長さです。105mm角の柱なら105mmです。</p>
+      <p>細長い物差しを上から押すと、つぶれる前に横へ曲がります。これが<strong>座屈（ざくつ）</strong>です。柱も、細長いほど、また支える重さが大きいほど座屈しやすくなります。そのため、柱の太さにも最低限の決まりがあります。</p>
+      <p>改正後の式は次のとおりです。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="de/l=0.027+(22.5 Wd)/l^2"><span class="frac"><span>d<sub>e</sub></span><i>/</i><span>l</span></span> = 0.027 + <span class="frac"><span>22.5 W<sub>d</sub></span><i>/</i><span>l<sup>2</sup></span></span></span>
+        <span class="note">左辺は、柱の長さに対する太さの割合</span>
+      </div>
+      <ul>
+        <li><strong>d<sub>e</sub></strong>：必要な柱の小径〔mm〕</li>
+        <li><strong>l</strong>（図では ℓ）：横架材（梁や土台などの水平材）の間の垂直距離〔mm〕</li>
+        <li><strong>W<sub>d</sub></strong>：その階が負担する、床面積1㎡あたりの重さ〔N/㎡〕。固定荷重と積載荷重の和で、積雪荷重は含まない</li>
+      </ul>
+      <p>0.027 は、柱の長さだけで決まる分です。後ろの項は、重さに応じた割増しです。両辺に l をかけると、太さがそのまま出る形になり、計算しやすくなります。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="de=0.027 l+(22.5 Wd)/l">d<sub>e</sub> = 0.027 l + <span class="frac"><span>22.5 W<sub>d</sub></span><i>/</i><span>l</span></span></span>
+        <span class="note">割合の式の両辺に l をかけた形</span>
+      </div>
+      <p>仮に l ＝ 2700mm、W<sub>d</sub> ＝ 3000 N/㎡ とします。第1項は 0.027 × 2700 ＝ 72.9、第2項は 22.5 × 3000 ÷ 2700 ＝ 25.0 です。合わせて <strong>97.9mm</strong> なので、105mm角の柱で足ります。</p>
+      <p>重さが2割増えて 3600 N/㎡ になると、第2項が30.0になり、必要な小径は102.9mmです。柱の太さは、壁の量と違って、重さが2割増えても2割は増えません。長さだけで決まる分があるからです。</p>
+      <h3>材料を選んで求める方法もある</h3>
+      <p>上の式は簡易な式です。公布前に公表された案の概要（令和5年12月）では、すぎの無等級材で、柱1本が5㎡の床を支えるなどの仮定を置いた式だと説明されています。</p>
+      <p>表計算ツールでは、座屈の理論式を使った3つの方法から選べます。国の資料の入力例は次のとおりです。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>方法</th><th>求まるもの</th><th>国の資料の例</th></tr></thead>
+        <tbody>
+          <tr><td><strong>① すぎの無等級材を前提にする</strong></td><td>必要な柱の小径</td><td>2階87mm、1階106mm</td></tr>
+          <tr><td><strong>② 樹種・等級を選ぶ</strong></td><td>必要な柱の小径</td><td>2階ひのき（E90）で80mm、1階集成材（E105-F300）で97mm</td></tr>
+          <tr><td><strong>③ 柱の太さを先に決める</strong></td><td>柱1本が負担できる床面積</td><td>1階外周部のすぎ無等級材で、105角なら5.5㎡、120角なら9.7㎡</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>①の1階は106mmで、105mm角では1mm足りません。②で強い材料を選ぶと97mmになり、105mm角で足ります。③では、柱1本が受け持つ床面積を図面から拾い、負担できる面積以下かを確かめます。</p>
+      <p>なお、柱の座屈を止める効果が期待できる壁が取り付く場合は、<strong>その壁の面に沿う方向だけ</strong>、柱の小径の検討が不要とされています。壁と直角の方向は確認が必要です。どの壁が当てはまるかは、国の資料では「今後解説等で示す予定」とされているので、最新の解説書などで確かめてください。</p>
+
+      <h2 id="s7">窓の上下の壁も数えられる（準耐力壁等）</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hekiryou-2025-jun.webp" alt="準耐力壁は幅90cm以上・高さ80%以上、垂れ壁と腰壁は幅90cmから2m・高さ36cm以上で両側に壁が必要なことを示した図" width="1600" height="862" loading="lazy">
+        <figcaption>図9　準耐力壁と、垂れ壁・腰壁の条件<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>準耐力壁等</strong>とは、耐力壁の仕様は満たさないものの、横からの力にある程度抵抗する壁のことです。窓の上の<strong>垂れ壁</strong>、窓の下の<strong>腰壁</strong>も含みます。</p>
+      <p>耐力壁の構造用合板は、柱だけでなく梁や土台にも釘を打ちます。準耐力壁等は<strong>柱と間柱だけに釘を打つ</strong>点が違います。天井や床のところで面材が切れている壁を思い浮かべてください。</p>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>条件</th><th>準耐力壁</th><th>垂れ壁・腰壁</th></tr></thead>
+        <tbody>
+          <tr><td><strong>材料</strong></td><td>面材・木ずり等</td><td>面材・木ずり等</td></tr>
+          <tr><td><strong>くぎ打ち</strong></td><td>柱・間柱のみ</td><td>柱・間柱のみ</td></tr>
+          <tr><td><strong>幅</strong></td><td>90cm以上</td><td>90cm以上、2m以下</td></tr>
+          <tr><td><strong>高さ</strong></td><td>横架材間内法寸法の80%以上</td><td>36cm以上</td></tr>
+          <tr><td><strong>その他</strong></td><td>—</td><td>両側に耐力壁または準耐力壁があること</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p><strong>木ずり</strong>は、幅のせまい板を並べて打った下地です。<strong>横架材間内法寸法</strong>は、上下の梁や土台の、内側から内側までの寸法です。面材や木ずりを複数使う場合は、同じ材料で一続きになっている必要があります。</p>
+      <h3>壁倍率は、面材の高さの割合で決まる</h3>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="壁倍率=0.6× (材料の基準倍率)× 面材の高さの合計/横架材間内法寸法">壁倍率 = 0.6 × (材料の基準倍率) × <span class="frac"><span>面材の高さの合計</span><i>/</i><span>横架材間内法寸法</span></span></span>
+        <span class="note">面材の準耐力壁等の場合。基準倍率は材料と釘の打ち方で決まる値。木ずりは「0.5 × 木ずりの高さの合計 ÷ 横架材間内法寸法」</span>
+      </div>
+      <p>国の資料の例では、基準倍率2.5の構造用合板で、面材の高さの合計が210cm、内法寸法が260cmです。2.5 × 0.6 × 210 ÷ 260 ＝ 約1.2倍になります。</p>
+      <p>木ずりの垂れ壁40cmと腰壁90cmなら、0.5 × (40 ＋ 90) ÷ 260 ＝ 0.25倍です。耐力壁より小さい値ですが、数が多ければ助けになります。</p>
+      <h3>必要壁量の半分を超えて数えるときは、追加の確認がある</h3>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hekiryou-2025-hanbun.webp" alt="準耐力壁等が必要壁量の半分以下の場合と超える場合で、四分割法・接合部・柱の折損の確認がどう変わるかを示した図" width="1600" height="866" loading="lazy">
+        <figcaption>図10　準耐力壁等の割合で、確認する内容が変わる<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>準耐力壁等の量が、必要壁量の<strong>2分の1以下</strong>なら、壁の配置のバランス（四分割法）は耐力壁だけで確かめます。柱の上端と下端の接合部も同じです。ただし、壁倍率が1.5倍を超える準耐力壁等は、接合部の確認に入れます。</p>
+      <p><strong>2分の1を超えて</strong>数える場合は、どちらの確認にも準耐力壁等を含めます。さらに、柱が折れるなどの<strong>もろい壊れ方をしないこと</strong>の確認も必要です。垂れ壁や腰壁は柱の途中を押すので、柱を折る力が働くからです。</p>
+      <p>この割合は、階ごと、方向ごとに調べます。1か所でも半分を超えたら、全部の階と方向を「半分を超える場合」として扱います。</p>
+
+      <h2 id="s8">背の高い階と、強い壁の扱い</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hekiryou-2025-sujikai.webp" alt="高さ2.9mと3.5mの筋かいの壁の比較と、高さが3.2mを超えると係数が下がるグラフ" width="1600" height="891" loading="lazy">
+        <figcaption>図11　高さ3.2mを超える筋かいの壁は、倍率を低減する<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p><strong>筋かい</strong>は、柱と柱の間に斜めに入れる材です。筋かいを入れた壁の高さが <strong>3.2m を超える</strong>と、壁倍率に低減係数 α<sub>h</sub> をかけて小さくします。</p>
+      <div class="formula">
+        <span class="eq" role="math" aria-label="αh=3.5× Ld/H0">α<sub>h</sub> = 3.5 × <span class="frac"><span>L<sub>d</sub></span><i>/</i><span>H<sub>0</sub></span></span></span>
+        <span class="note">L<sub>d</sub>：筋かいを入れた柱の間の距離〔mm〕、H<sub>0</sub>：横架材の上端どうしの垂直距離〔mm〕。1.0を超えたら1.0とする</span>
+      </div>
+      <p>柱の間隔910mm、高さ3500mmなら、3.5 × 910 ÷ 3500 ＝ 0.91 です。壁倍率2.0の筋かいなら、2.0 × 0.91 ＝ 1.82倍として数えます。この倍率は、四分割法や、柱を引き抜く力から金物を選ぶN値計算法でも使います。</p>
+      <p><strong>階高が3.2mを超える階</strong>では、柱の上端・下端の接合部も注意が必要です。告示の表から金物を選ぶ方法は使えず、N値計算法などで確かめます。これは筋かいだけでなく、すべての耐力壁と準耐力壁等に当てはまります。</p>
+      <p>壁倍率の上限は、5倍以下から<strong>7倍以下</strong>に引き上げられました。強い壁を使うと壁の枚数は減らせます。その代わり、柱を引き抜く力や基礎・梁にかかる力が、1か所に集まります。壁の端の金物や基礎も合わせて確かめます。</p>
+
+      <h2 id="s9">200㎡と300㎡は、何が違うのか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hekiryou-2025-menseki.webp" alt="延べ面積と階数の表で、審査が省略される平屋200平方メートル以下と、壁量計算を使える2階以下300平方メートル以下の範囲を塗り分けた図" width="1600" height="824" loading="lazy">
+        <figcaption>図12　200㎡は審査の話、300㎡は計算方法の話<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>改正の説明には、200㎡と300㎡の2つの数字が出てきます。食い違いではなく、<strong>別の話の数字</strong>です。</p>
+      <ul>
+        <li><strong>200㎡</strong>：建築確認で、構造の<strong>審査</strong>が省略される範囲です。建築士が設計した、平屋かつ延べ面積200㎡以下の建物が当たります。<strong>新3号建築物</strong>と呼ばれます。</li>
+        <li><strong>300㎡</strong>：<strong>壁量計算</strong>を使って構造の安全を確かめられる範囲です。2階以下、延べ面積300㎡以下、高さ16m以下の建物です。これを超えると構造計算が必要です。</li>
+      </ul>
+      <p>たとえば2階建て・延べ面積120㎡の住宅は、壁量計算を使えて、審査は省略されません。平屋150㎡なら、壁量計算を使えて、構造の審査は省略されます。</p>
+      <p>審査が省略されても、<strong>基準を守らなくてよいという意味ではありません</strong>。必要壁量や柱の小径は、設計者が確かめます。審査制度の変更は「<a href="yongou-tokurei.html">4号特例の廃止</a>」の記事で説明しています。</p>
+
+      <h2 id="s10">いつの建物から対象になるのか</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hekiryou-2025-keika.webp" alt="2025年4月1日から2026年3月31日までの経過措置の期間と、着工が期間内・期間後の場合の扱いを示した時間軸" width="1600" height="863" loading="lazy">
+        <figcaption>図13　経過措置の期間と、着工日による扱いの違い<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <p>改正は <strong>2025年4月1日</strong> に施行されました。ただし1年間は、改正前の基準によることができる<strong>経過措置</strong>がありました。対象になる基準は、<strong>壁量と柱の小径</strong>です。どちらか片方だけに使うことはできません。</p>
+      <p>審査の対象の見直し（前の節の200㎡の話）まで猶予されたわけではありません。経過措置を使う建物でも、改正前の壁量と柱の小径の基準に合っているかは審査されました。</p>
+      <p>対象になる建物は、2026年3月31日までに<strong>着工する</strong>、延べ面積300㎡以内の旧4号建築物です。補足資料では、階数2以下・高さ13m以下・軒の高さ9m以下の木造とされています。<strong>この経過措置は、すでに終了しています。</strong></p>
+      <p>見るのは、確認済証の日ではなく<strong>着工した日</strong>です。国土交通省は、経過措置で確認済証を受けた建物について、次の2点を案内しています。</p>
+      <ul>
+        <li><strong>2026年3月31日までに着工した場合</strong>：着工後に計画を変更するときは、その審査で、改正前または改正後の基準に適合するかを確認します。</li>
+        <li><strong>やむを得ず4月1日以降に着工した場合</strong>：検査時や、着工後の計画変更の審査時に、<strong>改正後の基準</strong>に適合するかを確認します。</li>
+      </ul>
+      <h3>今ある家は、どう考えればよいか</h3>
+      <p>改正前の基準で建てられた家が、ただちに危険だという意味ではありません。公布前に公表された案の概要（令和5年12月）は、次のように説明しています。</p>
+      <ul>
+        <li><strong>余裕が見込まれる建物</strong>：荷重が特に大きくなく、準耐力壁等が一定程度あるなど、余裕が見込まれる場合です。見直し後の基準で必要とされる安全性を<strong>有するものと考えられる</strong>、とされています。</li>
+        <li><strong>余裕があまり見込まれない建物</strong>：見直し後の基準で検証を行い、必要な補強を行うことが<strong>望ましい</strong>、とされています。</li>
+      </ul>
+      <p>後者の例に挙がっているのは、ZEH水準（省エネ性能が高い水準）等の建物、土壁などの重い仕様の住宅、大きな開口部がある建物です。間仕切り壁が少ない建物や、柱のない大空間がある建物も含まれます。</p>
+      <p>気になる場合は、図面を用意して建築士に相談してください。屋根のふき替えや太陽光発電設備の設置を考えている時期は、確かめるよい機会です。</p>
+
+      <h2 id="s11">間違えやすいポイント</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hekiryou-2025-gokai.webp" alt="一律に厳しくなった、太陽光は後から載せても同じ、壁量だけ見ればよいという3つの誤解と正しい考え方を並べた図" width="1600" height="878" loading="lazy">
+        <figcaption>図14　よくある3つの誤解と、正しい考え方<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <ul>
+        <li><strong>「一律に厳しくなった」</strong>：必要壁量は重さに比例します。軽い仕様なら、重い仕様に比べて小さくなります。ただし、軽い仕様でも改正前の表の値を上回ることはあります。改正の目的は、建物の実際の重さに合わせることです。</li>
+        <li><strong>「太陽光は後から載せても同じ」</strong>：載せた分だけ建物は重くなり、地震力も増えます。壁の量が足りるかを確かめ直します。</li>
+        <li><strong>「壁量だけ見ればよい」</strong>：壁の量が足りていても、偏っていれば建物はねじれます。四分割法、柱頭・柱脚の接合部、柱の小径も確かめます。</li>
+      </ul>
+      <h3>太陽光を載せると、どのくらい増えるか</h3>
+      <p>国の資料の例にある 260 N/㎡ を、荷重の式のとおり2階の床面積50㎡にかけます。0.26 kN/㎡ × 50 ＝ <strong>13 kN</strong> です。</p>
+      <p>1階（A<sub>i</sub> ＝ 1.0）の地震力は、0.2 × 13 ＝ 2.6 kN 増えます。壁倍率1の壁は1mで1.96kNなので、2.6 ÷ 1.96 ＝ <strong>約1.3m</strong> 分の壁が、各方向にさらに必要です。設備の実際の重さによって、この値は変わります。</p>
+
+      <h2 id="s12">練習問題</h2>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hekiryou-2025-mondai.webp" alt="床面積60平方メートルの平屋で、負担する重さが150kNの場合の条件を示した図" width="1600" height="737" loading="lazy">
+        <figcaption>図15　練習問題<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="note-box">
+        <span class="label">練習問題</span>
+        <p>床面積60㎡の平屋で、地震時に負担する重さ Σw<sub>i</sub> を150kNとします（説明用の仮の値）。C<sub>0</sub> ＝ 0.2、A<sub>i</sub> ＝ 1.0 です。</p>
+        <p>（1）L<sub>w</sub>〔cm/㎡〕　　（2）地震に対する必要壁量〔m〕　　（3）壁倍率2.5の壁を使うとき、地震に対して1方向に必要な壁の長さ〔m〕</p>
+        <p>自分で解いてから、次の解答へ進んでください。</p>
+      </div>
+      <figure class="article-fig fig-scroll">
+        <img src="../assets/hekiryou-2025-kaitou.webp" alt="地震に対する必要壁量約15.3mの計算と、10m×6mの平面に縦横それぞれ8枚の壁を置いた平面図" width="1600" height="891" loading="lazy">
+        <figcaption>図16　解答と、壁の配置の例<span class="sp-hint">（横にスクロールできます）</span></figcaption>
+      </figure>
+      <div class="point-box">
+        <span class="label">解答</span>
+        <p>（1）分子は 1.0 × 0.2 × 150 ＝ 30 kN、分母は 0.0196 × 60 ＝ 1.176。30 ÷ 1.176 ＝ <strong>約25.5 cm/㎡</strong>。</p>
+        <p>（2）25.5 × 60 ＝ 1530 cm ＝ <strong>約15.3 m</strong>。これが地震に対する必要壁量です。30 kN ÷ 1.96 kN/m ＝ 約15.3 m と求めても同じです。</p>
+        <p>（3）15.3 ÷ 2.5 ＝ <strong>約6.1 m</strong>。幅0.91mの壁なら、6枚では5.46mで足りず、地震に対しては7枚の6.37mで足ります。図16は、配置のバランスをとって8枚にした例です。実際には、風の必要壁量とも比べ、大きいほうで決めます。</p>
+      </div>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Q1. 2025年の改正で、壁量計算はどう変わりましたか？</h3>
+      <p>「軽い屋根」「重い屋根」の区分による表が廃止され、建物の重さから必要壁量を計算するようになりました。柱の小径も同じ考え方です。準耐力壁等の算入や、壁倍率の上限の引き上げも行われています。</p>
+      <h3>Q2. 必要壁量は、必ず増えますか？</h3>
+      <p>必ず増えるとは限りませんが、改正前の表より大きくなることが多いと考えて計画します。国の資料の入力例では、1階が改正前の重い屋根の値の約1.4倍でした。この例から太陽光の重さを除いて計算しても約43cm/㎡で、改正前の33を上回ります。軽い仕様にすれば、重い仕様よりは小さくできます。</p>
+      <h3>Q3. 平屋で200㎡以下なら、壁量計算をしなくてもよいですか？</h3>
+      <p>いいえ。建築士が設計した場合に省略されるのは、確認申請での構造の審査です。壁量や柱の小径の基準は守る必要があり、設計者が確かめます。</p>
+      <h3>Q4. 改正前の基準は、まだ使えますか？</h3>
+      <p>新しく着工する建物には使えません。壁量と柱の小径の経過措置は、2026年3月31日までに着工するもので終了しました。確認済証を先に受けていても、着工が2026年4月1日以降なら、改正後の基準への適合を確認する必要があります。</p>
+      <h3>Q5. 構造計算をすれば、壁量計算はいらないのですか？</h3>
+      <p>告示に定められた構造計算で安全を確かめる場合は、壁量計算は不要です。どの計算が当てはまるかは、昭和56年建設省告示第1100号などの原文で確認してください。</p>
+      <h3>Q6. 柱の小径が足りないときは、どうすればよいですか？</h3>
+      <p>柱を太くするほかに、強い樹種や等級の材料を選ぶ方法があります。柱を増やして1本が負担する床面積を減らす方法もあります。表計算ツールの②と③の方法で確かめられます。</p>
+
+      <h2 id="matome">まとめ</h2>
+      <ul>
+        <li>2025年4月1日から、必要壁量は<strong>建物の実際の重さ</strong>から求めるようになった。</li>
+        <li>式の意味は、<strong>地震力 ÷ 壁1cmの強さ（0.0196kN）÷ 床面積</strong>。</li>
+        <li>数えるのは、<strong>階の高さの真ん中より上</strong>の重さ。屋根に載せた物は、下の階にも効く。</li>
+        <li>柱の小径も重さから求める。材料を選ぶ方法や、負担できる床面積で確かめる方法もある。</li>
+        <li>準耐力壁等を数えられる。必要壁量の<strong>半分を超える</strong>ときは、追加の確認がいる。</li>
+        <li>200㎡は審査、300㎡は計算方法の話。壁量と柱の小径の経過措置は、2026年3月31日までの着工分で終わった。</li>
+      </ul>
+
+      <div class="note-box">
+        <span class="label">あわせて読みたい</span>
+        <ul>
+          <li><a href="kabebairitsu.html"><strong>壁倍率とは</strong></a>：壁倍率の値と、風に対する必要壁量</li>
+          <li><a href="yongou-tokurei.html"><strong>4号特例の廃止</strong></a>：200㎡の話（審査の範囲）をくわしく</li>
+          <li><a href="yonbunkatsu.html"><strong>四分割法とは</strong></a>：次に読む記事。壁の配置のバランス</li>
+          <li><a href="mokuzou-kanamono.html"><strong>木造の接合金物とは</strong></a>：N値計算と柱の引き抜き</li>
+          <li><a href="sujikai.html"><strong>筋交いとは</strong></a>：図11の筋かいの役割</li>
+          <li><a href="tairyoku-heki.html"><strong>耐力壁とは</strong></a>：壁の種類と配置</li>
+          <li><a href="shoene-kouzou.html"><strong>省エネ化と構造</strong></a>：建物が重くなる理由をくわしく</li>
+        </ul>
+      </div>
+
+      <h2>参考文献</h2>
+      <ol>
+        <li>国土交通省「木造建築物における省エネ化等による建築物の重量化に対応するための必要な壁量等の基準に関する補足資料」（令和6年7月8日）</li>
+        <li>国土交通省「令和8年3月をもって壁量基準等の経過措置が終了します」</li>
+        <li>国土交通省「改正建築基準法 2階建ての木造一戸建て住宅（軸組構法）等の確認申請・審査マニュアル（経過措置対応版）」</li>
+        <li>国土交通省「木造建築物における省エネ化等による建築物の重量化に対応するための必要な壁量等の基準の見直し（案）等の概要（令和5年12月版）」（公布前の資料。既存の家と簡易式の前提で参照）</li>
+        <li>建築基準法施行令 第43条（柱の小径）、第46条（構造耐力上必要な軸組等）</li>
+        <li>昭和56年建設省告示第1100号、平成12年建設省告示第1349号</li>
+        <li>日本住宅・木材技術センター「壁量等の基準（令和7年施行）設計支援ツール」</li>
+        <li>日本建築学会「木質構造設計規準・同解説」</li>
+      </ol>
+      <div class="note-box">
+        <span class="label">ご利用にあたって</span>
+        <p>この記事は、改正の考え方を理解するための解説です。例題の重さは説明用の仮の値です。実際の設計では、政令・告示の原文と、日本住宅・木材技術センターが公表する設計支援ツールの最新版を確認してください。図は説明用の模式図です。</p>
+      </div>
+
+      <div class="article-author">
+        <img src="../assets/profile.png" alt="監修・執筆者 ホッタ ナオト（構造設計一級建築士）" width="76" height="76" loading="lazy">
+        <div class="aa-text">
+          <p class="aa-role">この記事の監修・執筆者</p>
+          <p class="aa-name">ホッタ ナオト</p>
+          <p class="aa-cred">一級建築士・構造設計一級建築士／ゼネコン構造設計部</p>
+          <p class="aa-desc">構造設計・耐震補強・工事監理の実務に10年以上従事。<a href="../about.html#author">プロフィール詳細 ›</a></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>木造の記事</h4>
+        <ul>
+          <li><a href="kabebairitsu.html">壁倍率とは</a></li>
+          <li><a href="yongou-tokurei.html">4号特例の廃止</a></li>
+          <li><a href="yonbunkatsu.html">四分割法とは</a></li>
+          <li><a href="mokuzou-kanamono.html">木造の接合金物とは</a></li>
+          <li><a href="sujikai.html">筋交いとは</a></li>
+          <li><a href="tairyoku-heki.html">耐力壁とは</a></li>
+          <li><a href="shoene-kouzou.html">省エネ化と構造</a></li>
+        </ul>
+      </div>
+      <div class="tool-banner">
+        <div class="tb-ic">🧮</div>
+        <h4>断面性能 計算ツール</h4>
+        <p>b×hを入れるだけで A・I・Z・i を自動計算</p>
+        <a href="../tools/section-calculator.html">無料で使ってみる</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p style="margin-bottom:10px;"><a href="../index.html">ホーム</a>　|　<a href="../articles.html">記事一覧</a>　|　<a href="../downloads.html">無料Excel</a>　|　<a href="../about.html">このサイトについて</a>　|　<a href="../privacy.html">プライバシーポリシー</a>　|　<a href="../otoiawase.html">お問い合わせ</a></p>
+      © 2026 構造設計ナビ All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
