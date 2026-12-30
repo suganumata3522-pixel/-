@@ -121,5 +121,10 @@ cd ../.. && python3 finalize.py d/tanjun-bari ..   # 図を軽くし、Word と 
 | tani-juuryou | 単位体積重量 | tjr |
 | truss-shurui | トラスの種類 | trc |
 | young-keisu | ヤング係数 | yng |
+| gl-fl-sl | GL・FL・SLの違い | gfl |
+| hari-shurui | 梁の種類 | hrs |
+| hashira-shurui | 柱の種類 | hsr |
+| kouzouzu | 構造図 | kzz |
+| toorishin | 通り芯 | trs |
 
 計算例の数値は説明用です。実際の設計には、採用する規準と最新の資料を使ってください。
