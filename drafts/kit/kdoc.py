@@ -47,6 +47,7 @@ class Doc:
         cp = d.core_properties; cp.author = cp.last_modified_by = "構造設計ナビ"; cp.title = title; cp.comments = ""; cp.keywords = ""
         t0 = datetime.datetime(2026, 12, 28, 9, 0, 0); cp.created = cp.modified = t0
         self.nfig = self.nh2 = self.nstep = 0; self.used, self.text, self.marks, self.linkslugs = [], [], set(), []
+        self.need_seo = date != "2026年12月28日"; self.seo_ = None; self.h2s, self.alts, self.leads, self.faqs = [], [], [], []
         self._run(d.add_paragraph(style="Heading 1"), title, None); p = d.add_paragraph(); p.paragraph_format.space_after = Pt(8)
         self._run(p, f"記事草案 ／ 構造設計ナビ　{date}　｜　想定カテゴリ：{cat}　｜　スラッグ案：{slug}.html", 9, GR)
 
@@ -93,16 +94,47 @@ class Doc:
     def memo(self, lines, label="この草案について（記事には載せないメモ）"):
         """先頭の灰色メモ（書く理由・ねらい・他サイトとの違い・要確認事項）。読者には見せない内容はここだけに書く"""
         self._fill(self._cellbox("g"), label, lines, "g", 9.5, True); self._gap(8); self.marks.add("memo"); return self
+    def seo(self, main, sub, title, desc, intent, answer, split, inbound, plus=None):
+        """SEO設計（運営者向け。記事には載せない）。memo の直後に置く。
+        main=主な検索語（半角スペース区切り。例 "kN kg 換算"） sub=[関連する検索語] title=titleタグ（20〜32字。サイト名は付けない） desc=説明文（90〜130字）
+        intent=検索する人が知りたいこと answer=冒頭で返す答え（40〜120字。リードの1文目か早見表と同じ内容） split=既存記事とのすみ分け
+        inbound=[(既存記事のスラッグ, 置く場所, リンクの文字)] 3件以上 plus=[公開時にさらにできること]"""
+        self.seo_ = dict(main=main, sub=list(sub), title=title, desc=desc, answer=answer, inbound=list(inbound))
+        L = [f"**主な検索語**：{main}", "**関連する検索語**：" + "／".join(sub), f"**title タグ**：{title}｜構造設計ナビ", f"**説明文（description）**：{desc}", f"**検索する人が知りたいこと**：{intent}",
+             f"**冒頭で返す答え**：{answer}", f"**既存記事とのすみ分け**：{split}"] + [f"**内部リンクを足す記事**：{s}.html の{w}に「{a}」" for s, w, a in inbound] + [f"**公開時の追加案**：{x}" for x in (plus or [])]
+        L = [x.replace("_", "\\_").replace("^2", "^{2}") for x in L]; self._fill(self._cellbox("t"), "SEO設計（記事には載せないメモ）", L, "t", 9.5, True); self._gap(8); self.marks.add("seo"); return self
+
+    def _seo_check(self):
+        """SEO設計と本文が合っているかの検査。戻り値=問題の並び"""
+        if not self.need_seo: return []
+        if not self.seo_: return ["SEO設計（d.seo）がない"]
+        e = self.seo_; m = []; wid = lambda t: sum(1 if ord(c) > 0x2E7F or c in "…–—" else 0.5 for c in t); norm = lambda t: re.sub(r"[\s\^_{}＊*]", "", str(t)).replace("²", "2").replace("³", "3").replace("／", "/").lower(); ks = [norm(k) for k in e["main"].split()]
+        if not 20 <= wid(e["title"]) <= 32: m.append(f"SEO title は全角20〜32字（いま{wid(e['title']):g}）")
+        if not 90 <= len(e["desc"]) <= 130: m.append(f"SEO 説明文は90〜130字（いま{len(e['desc'])}）")
+        if not 40 <= len(e["answer"]) <= 120: m.append(f"SEO 冒頭の答えは40〜120字（いま{len(e['answer'])}）")
+        for nm, t in (("title", e["title"]), ("見出し1(H1)", self.title), ("説明文", e["desc"]), ("リード1段落目", self.leads[0] if self.leads else ""), ("H2見出しのどれか", " ".join(self.h2s)), ("図の alt のどれか", " ".join(self.alts)), ("よくある質問", " ".join(q + a for q, a in self.faqs))):
+            miss = [k for k in ks if k not in norm(t)]
+            if miss: m.append(f"SEO 主な検索語「{'・'.join(miss)}」が {nm} にない")
+        used = norm("".join(self.text)); no = [k for k in e["sub"] if not all(norm(x) in used for x in k.split())]
+        if len(no) > max(1, len(e["sub"]) * 0.2): m.append("SEO 関連語が本文に出てこない: " + "／".join(no))
+        if len(e["inbound"]) < 3: m.append("SEO 内部リンクを足す既存記事が3件未満")
+        for s, _, _ in e["inbound"]:
+            if not os.path.exists(os.path.join(SITE, s + ".html")): m.append(f"SEO 内部リンク元が存在しない: {s}.html")
+        if len(set(self.h2s)) != len(self.h2s): m.append("同じ見出し(H2)が2つある")
+        if len(self.faqs) < 5: m.append("よくある質問が5問未満")
+        if len(set(self.alts)) != len(self.alts): m.append("同じ alt の図がある")
+        return m
+
     def route(self, prev, now, nxt):
         """学ぶ順番の帯。prev/nxt は記事名（文字列）。例: d.route('反力の求め方', '単純梁', '張り出し梁とゲルバー梁')"""
         c = self._cellbox("n"); p = c.paragraphs[0]; p.alignment = WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_after = Pt(0)
         self._run(p, "学ぶ順番　", 9.5, GR); self._run(p, prev + "　→　", 10, SL); self._run(p, now, 11, TEAL, True); self._run(p, "　→　" + nxt, 10, SL); self._gap(6); self.marks.add("route"); return self
     def lead(self, *ps):
-        for s in ps: self._run(self.d.add_paragraph(), s)
+        for s in ps: self._run(self.d.add_paragraph(), s); self.leads.append(s)
         self.marks.add("lead"); return self
     def points(self, items, label="この記事の要点"): self._fill(self._cellbox("t"), label, items, "t", 10.5, True); self._gap(4); self.marks.add("points"); return self
     def h2(self, s):
-        self.nh2 += 1; p = self.d.add_paragraph(style="Heading 2"); pPr = p._p.get_or_add_pPr()
+        self.nh2 += 1; self.h2s.append(s); p = self.d.add_paragraph(style="Heading 2"); pPr = p._p.get_or_add_pPr()
         pPr.append(parse_xml(f'<w:pBdr {nsdecls("w")}><w:left w:val="single" w:sz="36" w:space="6" w:color="16365A"/></w:pBdr>')); pPr.append(parse_xml(f'<w:shd {nsdecls("w")} w:val="clear" w:color="auto" w:fill="EEF3F8"/>'))
         self._run(p, " " + s, None); return self
     def h3(self, s): self._run(self.d.add_paragraph(style="Heading 3"), s, None); return self
@@ -121,7 +153,7 @@ class Doc:
         path = os.path.join(self.figdir, name + ".png")
         if not os.path.exists(path): raise FileNotFoundError(path)
         self.nfig += 1; self.used.append(name); p = self.d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_before = Pt(6); p.paragraph_format.space_after = Pt(3); p.paragraph_format.keep_with_next = True; p.paragraph_format.line_spacing = 1.0
-        sh = p.add_run().add_picture(path, width=Cm(15.8)); dp = sh._inline.docPr; dp.set("descr", alt or caption); dp.set("name", name)
+        self.alts.append(alt or caption); sh = p.add_run().add_picture(path, width=Cm(15.8)); dp = sh._inline.docPr; dp.set("descr", alt or caption); dp.set("name", name)
         c = self.d.add_paragraph(); c.alignment = WD_ALIGN_PARAGRAPH.CENTER; c.paragraph_format.space_after = Pt(11); self._run(c, f"図{self.nfig}　{caption}", 9, SL); return self
 
     def eq(self, latex, note=None, tone="n"):
@@ -169,7 +201,7 @@ class Doc:
     def faq(self, qa):
         self.h2("よくある質問")
         for i, (q, a) in enumerate(qa, 1): self.h3(f"Q{i}. {q}"); self._run(self.d.add_paragraph(), a)
-        self.marks.add("faq"); self.nfaq = len(qa); return self
+        self.marks.add("faq"); self.nfaq = len(qa); self.faqs = [(str(q), str(a)) for q, a in qa]; return self
     def summary(self, items): self.h2("まとめ"); self.ul(items); self.marks.add("summary"); return self
     def refs(self, items): self.h2("参考文献（案）"); self.ul(items); self.marks.add("refs"); return self
     def notice(self, text):
@@ -201,6 +233,7 @@ class Doc:
             if len(s) > 85: msg.append(f"一文が長い({len(s)}字): {s[:42]}…")
         for w in ("一目瞭然", "TODO", "XXX", "〜かもしれません", "検索ボリューム", "月間検索"):
             if w in body: msg.append(f"使わない語: {w}")
+        msg += self._seo_check()
         n = len(re.sub(r"\s", "", body)); print(f"{'  OK  ' if not msg else ' ★NG '}{os.path.basename(out)}  図{self.nfig}点  見出し{self.nh2}  約{n}字  {os.path.getsize(out) // 1024}KB")
         for m in msg: print("        - " + m)
         return 1 if msg else 0

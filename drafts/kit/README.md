@@ -40,11 +40,14 @@ cd ../.. && python3 finalize.py d/tanjun-bari ..   # 図を軽くし、Word と 
 | ファイル | 役目 |
 |---|---|
 | `kf.py` | 図を描く部品（梁・支点・荷重・寸法・Q図・M図・たわみ・骨組・数式など）と、書き出し・自動検査 |
+| `kb.py` | 建物の図の部品（平面図・断面図・通り芯・レベル・身近な物など）。見本は `samples/kb_sheet.png` |
+| `ks.py` | 鉄骨の図の部品（H形鋼・ボルト・溶接・柱脚・接合部など）。見本は `samples/ks_sheet.png` |
 | `mech.py` | 力学の計算（梁と平面骨組。変位・反力・N・Q・M） |
 | `tex.py` | 数式を、図用と Word 用に変換する |
 | `kdoc.py` | Word の体裁（要点・囲み・例題・練習問題・FAQ・参考文献など）と自動検査 |
 | `samples/figs.py` | 作図部品の見本帳 |
 | `d/<草案の名前>/` | 草案ごとの図（`figs.py`）・数値の照合（`check.py`）・本文（`doc.py`） |
+| `contact.py`・`showfig.py` | 図の一覧を1枚にまとめる・図1点のプログラムを表示する |
 | `dump.py` | 草案の本文を文字で書き出す（読み合わせ用） |
 
 ## 図の約束
@@ -103,3 +106,20 @@ cd ../.. && python3 finalize.py d/tanjun-bari ..   # 図を軽くし、Word と 
 | hekiryou-2025 | 2025年改正の壁量計算と柱の小径 | hkr |
 
 計算例の数値は説明用です。実際の設計には、採用する規準と最新の資料を使ってください。
+| danmen-koushiki | 断面性能の公式一覧 | dmk |
+| gousei | 剛性 | gse |
+| hizumi | ひずみ | hzm |
+| hosonagahi | 細長比 | hsn |
+| jikuryoku | 軸力 | jkr |
+| katamochi-koushiki | 片持ち梁の公式 | ktk |
+| kn-kansan | kNとkgの換算 | knk |
+| kouzou-keishiki | 構造形式 | kzk |
+| mage-moment | 曲げモーメント | mgm |
+| mage-ouryokudo | 曲げ応力度 | mgo |
+| mitsudo-hijuu | 密度と比重 | mth |
+| mpa-kansan | MPaとN／mm2の換算 | mpk |
+| sendan-ryoku | せん断力 | sdr |
+| shukushaku | 縮尺の計算 | sks |
+| tani-juuryou | 単位体積重量 | tjr |
+| truss-shurui | トラスの種類 | trc |
+| young-keisu | ヤング係数 | yng |
