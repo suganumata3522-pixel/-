@@ -145,5 +145,7 @@ cd ../.. && python3 finalize.py d/tanjun-bari ..   # 図を軽くし、Word と 
 | suminiku-yousetsu | 隅肉溶接 | smy |
 | kouzai-juuryou | 鋼材の重量計算 | kjk |
 | tekkin-danmenseki | 鉄筋の断面積一覧 | tdm |
+| diaphragm | ダイアフラム | dfr |
+| gusset | ガセットプレート | gsp |
 
 計算例の数値は説明用です。実際の設計には、採用する規準と最新の資料を使ってください。
