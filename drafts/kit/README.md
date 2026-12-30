@@ -131,5 +131,7 @@ cd ../.. && python3 finalize.py d/tanjun-bari ..   # 図を軽くし、Word と 
 | enchoku-suichoku | 鉛直と垂直の違い | ens |
 | harima-ketayuki | 梁間方向と桁行方向 | hrk |
 | koubai | 勾配の計算 | kbi |
+| kyoyo-kouzai | 鋼材の許容応力度と基準強度 | kkz |
+| ss400 | SS400 | ssy |
 
 計算例の数値は説明用です。実際の設計には、採用する規準と最新の資料を使ってください。
