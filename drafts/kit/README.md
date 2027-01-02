@@ -151,5 +151,7 @@ cd ../.. && python3 finalize.py d/tanjun-bari ..   # 図を軽くし、Word と 
 | setsugou-shurui | 剛接合とピン接合 | stg |
 | hippari-zai | 引張材の設計 | hpz |
 | brace-shurui | 鉄骨ブレースの種類 | brs |
+| yousetsu-shurui | 溶接の種類 | yst |
+| tekkotsu-tsugite | 鉄骨の継手と仕口 | tkt |
 
 計算例の数値は説明用です。実際の設計には、採用する規準と最新の資料を使ってください。
