@@ -153,5 +153,7 @@ cd ../.. && python3 finalize.py d/tanjun-bari ..   # 図を軽くし、Word と 
 | brace-shurui | 鉄骨ブレースの種類 | brs |
 | yousetsu-shurui | 溶接の種類 | yst |
 | tekkotsu-tsugite | 鉄骨の継手と仕口 | tkt |
+| tekkotsu-buzai | 鉄骨の部材名称 | tkb |
+| mukuri | むくり | mkr |
 
 計算例の数値は説明用です。実際の設計には、採用する規準と最新の資料を使ってください。
