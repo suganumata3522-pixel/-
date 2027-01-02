@@ -147,5 +147,7 @@ cd ../.. && python3 finalize.py d/tanjun-bari ..   # 図を軽くし、Word と 
 | tekkin-danmenseki | 鉄筋の断面積一覧 | tdm |
 | diaphragm | ダイアフラム | dfr |
 | gusset | ガセットプレート | gsp |
+| doubuchi | 胴縁 | dbc |
+| setsugou-shurui | 剛接合とピン接合 | stg |
 
 計算例の数値は説明用です。実際の設計には、採用する規準と最新の資料を使ってください。
