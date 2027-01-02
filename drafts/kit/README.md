@@ -12,8 +12,8 @@
 |---|---|
 | Python 3.11 以上、`pip install numpy sympy python-docx pillow playwright` | 全部 |
 | Chromium（`playwright install chromium`） | 図の書き出し |
-| Noto Sans JP の `NotoSansJP_400Regular.ttf` と `NotoSansJP_700Bold.ttf` | 図の文字。`~/.fonts` に置く |
-| LibreOffice と poppler | Word の仕上がりを画像で見るとき（`pages.sh`）だけ |
+| Noto Sans JP の `NotoSansJP_400Regular.ttf` と `NotoSansJP_700Bold.ttf` | 図の文字。`~/.fonts` に置く（npm の `@expo-google-fonts/noto-sans-jp` に入っている） |
+| LibreOffice（Writer と Math）と poppler | Word の仕上がりを画像で見るとき（`pages.sh`）だけ。Math（`libreoffice-math`）がないと、数式が空白になる |
 
 フォントの場所は環境変数 `KF_FONTDIR`、Chromium の場所は `KF_CHROME` で変えられます。
 
