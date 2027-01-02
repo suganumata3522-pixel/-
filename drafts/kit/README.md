@@ -155,5 +155,7 @@ cd ../.. && python3 finalize.py d/tanjun-bari ..   # 図を軽くし、Word と 
 | tekkotsu-tsugite | 鉄骨の継手と仕口 | tkt |
 | tekkotsu-buzai | 鉄骨の部材名称 | tkb |
 | mukuri | むくり | mkr |
+| keiryou-juuryou | 軽量鉄骨と重量鉄骨の違い | kjt |
+| h-taikajuu | H鋼の耐荷重の計算 | hth |
 
 計算例の数値は説明用です。実際の設計には、採用する規準と最新の資料を使ってください。
